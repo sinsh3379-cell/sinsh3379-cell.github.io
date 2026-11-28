@@ -136,7 +136,7 @@ body{background:var(--bg);color:var(--ink);
 /* 가리기 — 숫자 탭에서만 */
 body.masking #p-table .rw-r .v:not(.shown){color:transparent!important;text-shadow:0 0 8px rgba(18,58,99,.5);
   background:#e6edf8;cursor:pointer;user-select:none;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 3px}
-body.masking #p-table .rw-r{cursor:pointer}
+body.masking #p-table .row{cursor:pointer}
 body.masking #p-table .row.revealed{background:#f3f8f1}
 
 /* PC */
@@ -388,13 +388,12 @@ body.masking #p-table .row.revealed{background:#f3f8f1}
   $('sw').addEventListener('click', function(){ state.mask = !state.mask; applySw(); });
   $('p-table').addEventListener('click', function(e){
     if (!state.mask) return;
-    var r = e.target.closest('.rw-r');
-    if (!r) return;
-    var v = r.querySelector('.v');
+    var row = e.target.closest('.row');
+    if (!row) return;
+    var v = row.querySelector('.v');
     if (!v) return;
     v.classList.toggle('shown');
-    var row = r.closest('.row');
-    if (row) row.classList.toggle('revealed', v.classList.contains('shown'));
+    row.classList.toggle('revealed', v.classList.contains('shown'));
   });
 
   renderFormula();
