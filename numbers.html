@@ -236,7 +236,7 @@ body.masking #p-table .row.revealed{background:#f3f8f1}
       h += '<div class="fbox">' + fs.map(function(l){ return '<span class="blk">' + esc(l.x) + '</span>'; }).join('') + '</div>';
     }
     c.lines.forEach(function(l){
-      if (l.t==='n') h += '<div class="note"><span class="lb">＋</span>' + esc(l.x.replace(/^·\s*/,'')) + '</div>';
+      if (l.t==='n') h += '<div class="note">' + esc(l.x) + '</div>';
       if (l.t==='e'){
         var m = l.x.match(/^기출([^:]*):\s*(.*)$/);
         h += '<div class="ex"><div class="ex-h">✏️ 기출' + esc(m? m[1] : '') + '</div>' +
