@@ -560,7 +560,7 @@ body.exampaused .exsp{display:inline}
 
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   🔥 최근 3개년 · 🧩 빈칸 암기 · ⚡ 지문 O/X · 📝 메모 · 📄 오답 PDF  (2026-11-25)
+   🔥 최근 3개년 · ⚡ 지문 O/X · 📝 메모 · 📄 오답 PDF  (2026-11-25)
    ─ 기존 화면(형광펜·회독·레이더·모의고사) 위에 얹기만 하고 기록 키는 건드리지 않는다.
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -573,10 +573,10 @@ body.exampaused .exsp{display:inline}
 .nfb .ns{display:none}
 .nfb:active{background:#eef2f8}
 .nfb .nic{font-size:14px;line-height:1}
+.nfb.num{border-color:#b9cdf0;background:#eef4ff;color:#12457c;text-decoration:none}
+.nfb.num:active{background:#e2ecff}
 .nfb.y3{border-color:#f0c9a0;background:#fff8ef;color:#8a4a00}
 .nfb.y3.on{background:#b85c00;border-color:#b85c00;color:#fff;box-shadow:0 0 0 2px rgba(184,92,0,.15)}
-.nfb.blank{border-color:#c9bce8;background:#f8f5ff;color:#4b2c8a}
-.nfb.blank.on{background:#5b34a8;border-color:#5b34a8;color:#fff;box-shadow:0 0 0 2px rgba(91,52,168,.15)}
 .nfb.ox{border-color:#a9d8cd;background:#f2fbf8;color:#0d5c4b}
 .nfb.ox.on{background:#0f6b57;border-color:#0f6b57;color:#fff;box-shadow:0 0 0 2px rgba(15,107,87,.15)}
 .nfb.pdf{border-color:#c8d3e2;background:#f7f9fc;color:#243a5e}
@@ -592,16 +592,6 @@ body.readmode .nfb.hlrd{display:inline-flex}
   body.readmode .nfb{font-size:11px;padding:5px 3px}
 }
 
-/* ── 🧩 빈칸 ─────────────────────────────────────────────────────── */
-.modenote{margin:0 0 12px;border:1px dashed #c9bce8;background:#f8f5ff;color:#4b2c8a;border-radius:10px;
-  padding:8px 11px;font-size:12.5px;font-weight:800;line-height:1.5}
-.modenote .mnum{color:#5b34a8;font-variant-numeric:tabular-nums}
-.bk{appearance:none;border:0;border-bottom:1.6px dashed #8b78c4;background:#f1ecfb;color:#5b34a8;
-  border-radius:5px;padding:1px 6px;margin:0 2px;font:inherit;font-size:.94em;font-weight:800;
-  cursor:pointer;line-height:1.45;vertical-align:baseline;word-break:keep-all}
-.bk:active{background:#e4d9fa}
-.bk.on{background:#eaf7ef;border-bottom-color:#8fc7a6;color:#14603c;font-weight:900}
-body.blankmode .opt.correct .txt{background:#eaf7ef;border-radius:5px}
 
 /* ── 📝 메모 ─────────────────────────────────────────────────────── */
 .memobox{margin-top:14px;border:1px solid #e0e6f0;border-radius:12px;background:#fbfcfe;padding:10px 12px}
@@ -739,7 +729,7 @@ body.pdfopen .pdfview{display:block;position:fixed;inset:0;z-index:70;background
 
 <div class="selin newrow" id="newRow">
   <button type="button" class="nfb y3" id="btnY3" aria-pressed="false" title="27·28·29회에 나온 문항(선지 출처 포함)만 모아 봅니다"><span class="nic">🔥</span><span class="nlbl">최근 3개년</span></button>
-  <button type="button" class="nfb blank" id="btnBlank" aria-pressed="false" title="정답 지문·해설의 숫자와 조문을 [ ___ ]로 가립니다 — 눌러서 확인"><span class="nic">🧩</span><span class="nlbl">빈칸 암기</span></button>
+  <a class="nfb num" href="numbers.html" title="계산공식 51개 · 5과목 숫자 770항목"><span class="nic">📐</span><span class="nlbl">공식·숫자</span><span class="ns">공식</span></a>
   <button type="button" class="nfb ox" id="btnOX" title="5지선다의 각 지문을 하나씩 O/X로 판별하는 스피드 퀴즈 (연습 — 기록 불변)"><span class="nic">⚡</span><span class="nlbl">O/X 퀴즈</span></button>
   <button type="button" class="nfb pdf" id="btnPDF" title="지금 남아 있는 오답과 내 메모를 A4로 인쇄·PDF 저장"><span class="nic">📄</span><span class="nlbl">오답 PDF</span></button>
   <button type="button" class="nfb hlrd" id="btnReadHL" aria-pressed="false" title="회독 모드에서 형광펜 모드를 켜고 끕니다 — 글자를 드래그해 선택하면 칠해지고, 칠한 곳을 누르면 지워집니다"><span class="nic">🖍️</span><span class="nlbl">형광펜</span><span class="ns">형광</span></button>
@@ -3514,17 +3504,16 @@ window.__radarExam = {radarRows: radarRows, openRadar: openRadar, closeRadar: cl
 <div class="pdfview" id="pdfview"></div>
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
-   🔥 최근 3개년 · 🧩 빈칸 암기 · ⚡ 지문 O/X · 📝 1줄 메모 · 📄 오답 PDF  (2026-11-25)
+   🔥 최근 3개년 · ⚡ 지문 O/X · 📝 1줄 메모 · 📄 오답 PDF  (2026-11-25)
    ─ 기존 채점·오답·형광펜·회독·레이더·모의고사·동기화 기록은 읽기만 하고 건드리지 않는다.
    ─ O/X 퀴즈는 화면 안에서만 도는 연습이고, 정답을 골라도 state·mistakes는 변하지 않는다.
-   ─ 새 저장 키는 세 개뿐: LS+'_y3'(필터) · LS+'_blank'(빈칸) · LS+'_memo1'(메모)
+   ─ 새 저장 키는 두 개: LS+'_y3'(필터) · LS+'_memo1'(메모)
    ═══════════════════════════════════════════════════════════════════════════ */
 (function(){
 'use strict';
 if (window.__cbtFull) return;
 
 var KY = LS + '_y3';
-var KB = LS + '_blank';
 var KM = LS + '_memo1';
 
 function $(id){ return document.getElementById(id); }
@@ -3542,7 +3531,6 @@ function brandName(){
 }
 
 var Y3    = R(KY, false) === true;         /* 🔥 최근 3개년 */
-var BLANK = R(KB, false) === true;         /* 🧩 빈칸 암기 */
 var MEMO  = R(KM, {}) || {};
 if (!MEMO || typeof MEMO !== 'object' || Array.isArray(MEMO)) MEMO = {};
 
@@ -3571,81 +3559,7 @@ if (typeof _base === 'function'){
   };
 }
 
-/* ═══════════════════════════════════════════════════════════════════════════
-   ② 🧩 빈칸 암기 — 정답 지문·해설 안의 숫자·조문만 [ ___ ] 버튼으로 가린다
-   ═══════════════════════════════════════════════════════════════════════════ */
-var NUM_UNITS = '년|개년|개월|월|일|시간|분|초|%|퍼센트|원|㎡|m²|제곱미터|평|층|세대|호|인|명|회|개|점|배';
-var TOK = new RegExp('\\d[\\d,\\.]*\\s?(?:' + NUM_UNITS + ')|제\\s?\\d+조(?:의\\s?\\d+)?|제\\s?\\d+항|제\\s?\\d+호', 'g');
-var MASK_SEL = '.opt.correct .txt, .rans .tx, .core, .note .tx, .keybox, .termbox, .addbox-p, .amendbox, .wpick.ans .tx, .wexp .hlz';
 
-function blankBtn(ans){
-  var b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'bk';
-  b.setAttribute('data-a', ans);
-  b.setAttribute('aria-label', '빈칸 — 눌러서 정답 확인');
-  b.textContent = '[ ___ ]';
-  return b;
-}
-function maskText(root, stat){
-  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
-  var nodes = [], n;
-  while ((n = walker.nextNode())) nodes.push(n);
-  for (var k = 0; k < nodes.length; k++){
-    var tn = nodes[k], v = tn.nodeValue;
-    if (!v || !/\d/.test(v)) continue;
-    var p = tn.parentNode;
-    if (p && p.closest && p.closest('mark,.bk,button,input,textarea,select,.rd')) continue;
-    TOK.lastIndex = 0;
-    var m, last = 0, frag = null;
-    while ((m = TOK.exec(v))){
-      if (!frag) frag = document.createDocumentFragment();
-      if (m.index > last) frag.appendChild(document.createTextNode(v.slice(last, m.index)));
-      frag.appendChild(blankBtn(m[0]));
-      last = m.index + m[0].length;
-      stat.n++;
-    }
-    if (frag){
-      if (last < v.length) frag.appendChild(document.createTextNode(v.slice(last)));
-      tn.parentNode.replaceChild(frag, tn);
-    }
-  }
-}
-function maskZones(root, stat){
-  var zones = root.querySelectorAll(MASK_SEL);
-  for (var i = 0; i < zones.length; i++) maskText(zones[i], stat);
-  /* 관련 조문 chip 은 통째로 한 칸 */
-  var chips = root.querySelectorAll('.cites .chip');
-  for (var j = 0; j < chips.length; j++){
-    var c = chips[j];
-    if (c.querySelector('.bk')) continue;
-    var t = (c.textContent || '').trim();
-    if (!t) continue;
-    c.textContent = '';
-    c.appendChild(blankBtn(t));
-    stat.n++;
-  }
-}
-function applyMask(root, stat, maxSel, maxN){
-  if (!root) return stat;
-  if (maxSel){
-    /* 회독·오답 목록처럼 카드가 수백 장이면 앞쪽만 가린다(화면이 무거워지지 않게) */
-    var cards = root.querySelectorAll(maxSel), done = 0;
-    for (var i = 0; i < cards.length && done < maxN; i++){ maskZones(cards[i], stat); done++; }
-    stat.capped = cards.length > maxN ? cards.length : 0;
-    return stat;
-  }
-  maskZones(root, stat);
-  return stat;
-}
-/* 빈칸 탭 → 펼치기 / 다시 가리기 (capture 단계에서 처리해 선지 선택을 막는다) */document.addEventListener('click', function(e){
-  var t = e.target;
-  var b = (t && t.closest) ? t.closest('.bk') : null;
-  if (!b) return;
-  e.preventDefault(); e.stopPropagation();
-  if (b.classList.contains('on')){ b.textContent = '[ ___ ]'; b.classList.remove('on'); }
-  else { b.textContent = b.getAttribute('data-a') || ''; b.classList.add('on'); }
-}, true);
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ③ 📝 문제별 1줄 메모
@@ -3729,48 +3643,16 @@ function annotateGrid(){
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   ④ 화면 그리기 뒤처리 — 메모 상자·메모 배지·빈칸 가리기
+   ④ 화면 그리기 뒤처리 — 메모 상자·메모 배지
    ═══════════════════════════════════════════════════════════════════════════ */
-function blankNote(card, stat){
-  var note = card.querySelector('.modenote');
-  if (note) note.parentNode.removeChild(note);
-  var q = list[cur];
-  var graded = !!(q && state.graded && state.graded[q.id] !== undefined && state.graded[q.id] !== null);
-  var d = document.createElement('div');
-  d.className = 'modenote';
-  d.innerHTML = stat.n
-    ? '🧩 빈칸 암기 — 가려진 <b class="mnum">[ ___ ] ' + stat.n + '개</b>를 누르면 정답이 펼쳐집니다. (풀이·오답 기록은 그대로)'
-    : (graded ? '🧩 이 문항에는 가릴 숫자·조문이 없습니다.'
-              : '🧩 아직 채점 전이라 가릴 해설이 없습니다. 답을 고르면 정답 지문·해설의 숫자가 가려집니다.');
-  var head = card.querySelector('.qhead');
-  if (head && head.nextSibling) card.insertBefore(d, head.nextSibling);
-  else card.insertBefore(d, card.firstChild);
-}
 function afterRender(){
   if (exOn()) return;
   var card = $('card');
   if (!card) return;
-  if (readMode){
-    if (BLANK){
-      var st = {n: 0};
-      applyMask(card, st, '.rcard', 120);
-      var old = card.querySelector('.modenote');
-      if (old) old.parentNode.removeChild(old);
-      var d = document.createElement('div');
-      d.className = 'modenote';
-      d.innerHTML = '🧩 빈칸 암기 — 가려진 <b class="mnum">[ ___ ] ' + st.n + '개</b>를 누르면 정답이 펼쳐집니다.' +
-        (st.capped ? ' 회독 모드는 앞 120문항까지만 가립니다(단원을 좁히면 그 단원 전부).' : '');
-      card.insertBefore(d, card.firstChild);
-    }
-  } else {
+  if (!readMode){
     var q = list[cur];
     addMemo(card, q);
     memoBadge();
-    if (BLANK){
-      var s2 = {n: 0};
-      applyMask(card, s2);
-      blankNote(card, s2);
-    }
   }
   annotateGrid();
   syncBtns();
@@ -3789,15 +3671,6 @@ if (typeof _renderGrid === 'function') window.renderGrid = function(){
 if (typeof _renderWrong === 'function') window.renderWrongList = function(){
   var r = _renderWrong.apply(this, arguments);
   try {
-    if (BLANK && !exOn()){
-      var card = $('card'), st = {n: 0};
-      applyMask(card, st, '.wcard', 80);
-      var d = document.createElement('div');
-      d.className = 'modenote';
-      d.innerHTML = '🧩 빈칸 암기 — 가려진 <b class="mnum">[ ___ ] ' + st.n + '개</b>를 누르면 정답이 펼쳐집니다.' +
-        (st.capped ? ' 오답이 많아 앞 80문항까지만 가립니다.' : '');
-      card.insertBefore(d, card.firstChild);
-    }
     annotateGrid(); syncBtns();
   } catch(e){}
   return r; };
@@ -3809,14 +3682,7 @@ document.addEventListener('keydown', function(e){
   if (t.tagName === 'TEXTAREA' || t.isContentEditable) e.stopPropagation();
 }, true);
 
-/* 빈칸 암기 중에는 형광펜을 켜지 못하게 한다(가린 글자 위에 칠하면 자리 계산이 어긋난다) */
-document.addEventListener('click', function(e){
-  if (!BLANK) return;
-  var t = e.target;
-  if (!t || !t.closest || !t.closest('#btnHL')) return;
-  e.preventDefault(); e.stopPropagation();
-  say('🧩 빈칸 암기 중에는 형광펜을 쓸 수 없습니다. 빈칸 암기를 끄고 칠하세요.', 2600);
-}, true);
+
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ⑤ ⚡ 지문 O/X 쪼개기 스피드 퀴즈 (연습용 — 기록 불변)
@@ -4048,13 +3914,6 @@ function syncBtns(){
     by.innerHTML = '<span class="nic">🔥</span><span class="nlbl">최근 3개년' + (Y3 ? ' ✓' : '') +
       '</span><span class="ns">3개년</span>';
   }
-  var bb = $('btnBlank');
-  if (bb){
-    bb.classList.toggle('on', BLANK);
-    bb.setAttribute('aria-pressed', BLANK ? 'true' : 'false');
-    bb.innerHTML = '<span class="nic">🧩</span><span class="nlbl">빈칸 암기' + (BLANK ? ' ✓' : '') +
-      '</span><span class="ns">빈칸</span>';
-  }
   var bo = $('btnOX');
   if (bo){
     bo.classList.toggle('on', OX.on);
@@ -4079,34 +3938,13 @@ function setY3(v){
   say(Y3 ? '🔥 최근 3개년(27·28·29회)만 — 이 조건 ' + list.length + '문항'
          : '🔥 최근 3개년 필터를 껐습니다 — 이 조건 ' + list.length + '문항', 2400);
 }
-function setBlank(v){
-  BLANK = !!v;
-  W(KB, BLANK);
-  document.body.classList.toggle('blankmode', BLANK);
-  if (BLANK){
-    try {
-      if (typeof hlOn !== 'undefined' && hlOn){
-        hlOn = false;
-        W(LS + '_hlon', false);
-        document.body.classList.remove('hlmode');
-      }
-    } catch(e){}
-  }
-  try { rebuild(); } catch(e){ safeAfter(); }
-  syncBtns();
-  say(BLANK ? '🧩 빈칸 암기 — 가려진 [ ___ ]를 눌러 정답을 확인하세요.'
-            : '🧩 빈칸 암기를 껐습니다 — 원래 지문으로 돌아왔습니다.', 2400);
-}
-
 var by2 = $('btnY3');    if (by2) by2.onclick = function(){ setY3(!Y3); };
-var bb2 = $('btnBlank'); if (bb2) bb2.onclick = function(){ setBlank(!BLANK); };
 var bo2 = $('btnOX');    if (bo2) bo2.onclick = openOx;
 var bp2 = $('btnPDF');   if (bp2) bp2.onclick = openPdf;
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ⑧ 시작 — 저장된 모드 복원
    ═══════════════════════════════════════════════════════════════════════════ */
-document.body.classList.toggle('blankmode', BLANK);
 syncBtns();
 try {
   if (Y3){ buildSelectors(); rebuild(); }
@@ -4116,12 +3954,11 @@ try {
 /* 점검용 손잡이 */
 window.__cbtFull = {
   y3: y3hit, getY3: function(){ return Y3; }, setY3: setY3,
-  getBlank: function(){ return BLANK; }, setBlank: setBlank,
   memo: function(id){ return memoOf(id); }, setMemo: setMemo, memoAll: function(){ return MEMO; },
   openOx: openOx, closeOx: closeOx, ox: OX, oxAnswer: oxAnswer, oxNext: oxNext,
   openPdf: openPdf, closePdf: closePdf, pdfHtml: pdfHtml,
   activeWrongs: activeWrongs, afterRender: safeAfter,
-  state: function(){ return {y3: Y3, blank: BLANK, memoN: Object.keys(MEMO).length,
+  state: function(){ return {y3: Y3, memoN: Object.keys(MEMO).length,
                              listN: (typeof list !== 'undefined' && list) ? list.length : -1}; }
 };
 })();
