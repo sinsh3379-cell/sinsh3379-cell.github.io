@@ -551,6 +551,26 @@ body.pdfopen .pdfview{display:block;position:fixed;inset:0;z-index:70;background
   .pdfitem{padding:7px 0 9px}
 }
 
+
+/* ═══ [2026-11-29 통일] ① 회차 배지 난이도 색 ② 상 문제 킬러 PASS 문구 ③ 상단 카테고리 배치 ═══ */
+.b.round.r-ha{background:#d93829;color:#fff}
+.b.round.r-jung{background:#1d63dc;color:#fff}
+.b.round.r-sang{background:transparent;color:#6c7684;border:1px solid #cbd3de}
+.sang-tip{margin:12px 0 4px;padding:10px 13px;border-radius:10px;background:#f8f9fb;border:1.5px dashed #b8c2cf;color:#475467;font-size:13px;line-height:1.45;font-weight:600}
+.sang-tip b{color:#344054}
+/* 상단 카테고리: 1줄 PART(100%) · 2줄 단원(100%) · 3줄 보조 필터(1개면 100%, 2개면 2열 균등) */
+.selrow>.selin.selcat{gap:8px}
+.selrow>.selin.selcat>select{flex:1 1 100%;width:100%;min-width:0;box-sizing:border-box}
+.selrow>.selin.selcat>select.halfcol{flex:1 1 calc(50% - 4px);width:calc(50% - 4px)}
+@media (max-width:768px){
+  .selrow>.selin.selcat{gap:6px !important}
+}
+
+/* ═══ [2026-11-29 통일] 모바일 셀렉트 크기 — 다른 6개 화면과 동일 ═══ */
+@media (max-width:768px){
+  .selin{padding:6px 12px !important;gap:4px !important}
+  select{padding:6px 26px 6px 8px !important;font-size:12px !important;border-radius:8px !important}
+}
 </style>
 </head>
 <body>
@@ -567,7 +587,7 @@ body.pdfopen .pdfview{display:block;position:fixed;inset:0;z-index:70;background
 </header>
 
 <div class="selrow">
-  <div class="selin">
+  <div class="selin selcat">
     <select id="selPart" title="PART"></select>
     <select id="selChapter" title="CHAPTER — 교재 목차"></select>
     <select id="selUnit" title="세부 단원"></select>
@@ -1298,7 +1318,7 @@ function readCardOf(q, i){
   const wc = w2(q.id);
   const lv = Math.min(3, stored);
   const badges =
-    '<span class="b ' + (q.roundLabel === '2027 개정' ? 'new' : 'round') + '">' + esc(q.roundLabel) + '</span>' +
+    '<span class="b ' + (q.roundLabel === '2027 개정' ? 'new' : 'round ' + roundCls(q)) + '">' + esc(q.roundLabel) + '</span>' +
     diffBadge(q) +
     '<span class="runit">' + esc(q.chapter || q.unit || q.part || '') + '</span>' +
     (stored ? '<span class="b miss" title="누적 오답 ' + stored + '회">❌ ' + stored + '회</span>' : '') +
@@ -1342,7 +1362,9 @@ function readCardOf(q, i){
     '<div class="rhead"><div class="rno">' + (i + 1) + '.</div><div class="rmeta">' + badges + '</div></div>' +
     '<div class="stem hlz" data-hl="stem">' +
       (q.stemBr ? esc(q.stem).replace(/○/g, '<br>○') : esc(q.stem)) + '</div>' +
-    intro + bogi + tables + img + opts + readAnsLine(q) + readExp(q) +
+    intro + bogi + tables + img + opts +
+    (q.diff === '상' ? '<div class="sang-tip">💣 <b>[킬러 PASS]</b> 70점 목표면 시간 아껴 과감히 넘겨도 되는 고난이도 문제입니다.</div>' : '') +
+    readAnsLine(q) + readExp(q) +
   '</section>';
 }
 /* 회독 화면 전체 — list의 모든 문제를 위아래로 이어 붙인다 */
@@ -1422,6 +1444,8 @@ function toggleRead(){
 }
 
 /* ── 렌더 ─────────────────────────────────────────────────────────── */
+/* 회차 배지 난이도 색 — 하=빨강 · 중=파랑 · 상=무색 (2027 개정 배지는 기존 색 유지) */
+function roundCls(q){ return q.diff === '하' ? 'r-ha' : (q.diff === '상' ? 'r-sang' : 'r-jung'); }
 function diffBadge(q){
   const map = {'상':['d-sang','난이도 상 · 버려도 되는 문제'], '중':['d-jung','난이도 중 · 공부해서 풀 문제'], '하':['d-ha','난이도 하 · 무조건 맞출 문제']};
   const m = map[q.diff] || map['중'];
@@ -1538,7 +1562,7 @@ function render(){
       <div class="qno">${cur + 1}.</div>
       <div class="qmain">
         <div class="qmeta">
-          <span class="b ${q.roundLabel === '2027 개정' ? 'new' : 'round'}">${esc(q.roundLabel)}</span>
+          <span class="b ${q.roundLabel === '2027 개정' ? 'new' : 'round ' + roundCls(q)}">${esc(q.roundLabel)}</span>
           ${q.chapter ? `<span class="b chap">${esc(q.chapter)}</span>` : ''}
           ${diffBadge(q)}
           ${stored ? `<span class="b miss" title="누적 오답 ${stored}회">❌ ${stored}회</span>` : ''}
@@ -1553,6 +1577,7 @@ function render(){
       </div>
     </div>
     ${intro}${bogi}${tables}${img}${opts}
+    ${q.diff === '상' ? '<div class="sang-tip">💣 <b>[킬러 PASS]</b> 70점 목표면 시간 아껴 과감히 넘겨도 되는 고난이도 문제입니다.</div>' : ''}
     <div class="actions">
       <button class="btn" id="btnPrev">← 이전</button>
       <button class="btn" id="btnNext">다음 →</button>
