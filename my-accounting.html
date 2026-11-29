@@ -735,7 +735,6 @@ body.pdfopen .pdfview{display:block;position:fixed;inset:0;z-index:70;background
   <div class="selin selcat">
     <select id="selPart" title="PART"></select>
     <select id="selChapter" title="CHAPTER — 교재 목차"></select>
-    <select id="selUnit" title="세부 단원"></select>
     <select id="selKind" title="유형"></select>
     <select id="selView" title="보기 범위" style="display:none"></select>
   </div>
@@ -849,6 +848,10 @@ state = load();
     (state.part === '전체' || ch.part === state.part));
   if (okCh) return;
   state.chapter = '전체 CHAPTER';
+  /* ✂️ 옛 저장값(CHAPTER 항목이 없던 시절)만 세부 단원에서 CHAPTER를 되살린다.
+     CHAPTER를 저장해 둔 상태라면 옛 unit 값 때문에 화면이 좁아지지 않게 그대로 둔다. */
+  const raw = readJSON(LS, null) || {};
+  if (typeof raw.chapter === 'string' && raw.chapter) return;
   if (state.unit && state.unit !== '전체 단원') {
     const chs = chaptersOfUnit(state.unit).filter(n => {
       const ch = META.chapters.filter(c => c.name === n)[0];
@@ -857,6 +860,9 @@ state = load();
     if (chs.length === 1) state.chapter = chs[0];
   }
 })();
+/* ✂️ 세부 단원 카테고리 제거 — 옛 저장값의 unit은 위 CHAPTER 복원에만 쓰고, 필터에는 쓰지 않는다 */
+state.unit = '전체 단원'; state.sub = '전체 세부';
+
 /* 옛 화면의 숫자 답(1~5)을 새 선지 기호(①~⑤)로 맞춘다 */
 (function fixOldAnswers(){
   const map = {};
@@ -1280,7 +1286,6 @@ function baseFilter(q){
   if (state.part !== '전체' && q.part !== state.part) return false;
   if (state.chapter !== '전체 CHAPTER' && q.chapter !== state.chapter) return false;
   if (state.kind && state.kind !== '전체' && q.kind !== state.kind) return false;
-  if (state.unit && state.unit !== '전체 단원' && q.unit !== state.unit) return false;
   if (HAS_SUB && state.sub && state.sub !== '전체 세부' && q.sub !== state.sub) return false;
   if (HAS_SHORT && state.type && state.type !== 'all' && q.type !== state.type) return false;
   return true;
@@ -1340,14 +1345,6 @@ function buildSelectors(){
   }
 
   const us = unitsOfPart();
-  const su = document.getElementById('selUnit');
-  const ucnt = u => DATA.filter(q => q.part === u.part && q.unit === u.name && kn(q) &&
-    (state.chapter === '전체 CHAPTER' || q.chapter === state.chapter)).length;
-  const tot = us.reduce((a, u) => a + ucnt(u), 0);
-  su.innerHTML = `<option value="전체 단원">전체 단원 (10년간 ${tot}문제)</option>` +
-    us.map(u => `<option value="${esc(u.name)}">${esc(u.name)} (10년간 ${ucnt(u)}문제)</option>`).join('');
-  if (!us.some(u => u.name === state.unit)) state.unit = '전체 단원';
-  su.value = state.unit;
 
   const ss = document.getElementById('selSub');
   if (ss) {
@@ -1385,7 +1382,6 @@ function buildSelectors(){
   renderModeTabs();
 
   sl.onchange = () => { state.part = sl.value; state.chapter = '전체 CHAPTER'; state.unit = '전체 단원'; state.sub = '전체 세부'; state.idx = 0; save(); buildSelectors(); rebuild(); };
-  su.onchange = () => { state.unit = su.value; state.sub = '전체 세부'; state.idx = 0; save(); buildSelectors(); rebuild(); };
 }
 
 function rebuild(){
@@ -3111,8 +3107,8 @@ function jumpTo(r){
   closeRadar();
   state.part = r.part || '전체';
   if (HAS_CH){
-    state.chapter = r.name;
-    state.unit = '';
+    state.chapter = (r.kid && r.g) ? r.g.name : r.name;   /* 세부 단원 행은 그 단원이 속한 CHAPTER로 이동 */
+    state.unit = '전체 단원';
     state.sub = '전체 세부';
   } else {
     state.unit = r.name;
