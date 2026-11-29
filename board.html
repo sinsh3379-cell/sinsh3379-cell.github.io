@@ -358,8 +358,9 @@ function fmtSize(n){
 function parseDate(s){
   if (!s) return null;
   var m = String(s).match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?/);
-  if (!m) return null;
-  return new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5], +(m[6]||0));
+  if (m) return new Date(+m[1], +m[2]-1, +m[3], +m[4], +m[5], +(m[6]||0));
+  var d = new Date(s);                       /* 시트가 날짜로 바꿔 돌려준 경우 */
+  return isNaN(d.getTime()) ? null : d;
 }
 function fmtTime(s){
   var d = parseDate(s);
@@ -645,6 +646,11 @@ function syncList(silent){
   if (!silent) spin.classList.add('spin');
   return api('list', {}, true).then(function(data){
     state.items = data.items || [];
+    state.items.sort(function(a, b){
+      var ta = a.ts || (parseDate(a.createdAt) ? parseDate(a.createdAt).getTime() : 0);
+      var tb = b.ts || (parseDate(b.createdAt) ? parseDate(b.createdAt).getTime() : 0);
+      return (tb || 0) - (ta || 0);
+    });
     state.folderUrl = data.folderUrl || state.folderUrl;
     state.sheetUrl = data.sheetUrl || state.sheetUrl;
     state.lastSyncAt = nowMs();
