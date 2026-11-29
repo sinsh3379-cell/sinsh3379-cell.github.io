@@ -28,6 +28,8 @@ var CONFIG = {
   DEFAULT_PIN: '0204',
   MAX_LIST: 500,          // 목록으로 돌려줄 최대 건수
   MAX_TEXT_LEN: 20000,    // 메모 한 건 최대 글자 수
+  MAX_FAILS: 8,           // PIN 연속 오답 허용 횟수
+  BLOCK_MINUTES: 10,      // 넘었을 때 잠금 시간(분)
   TRASH_OLDER_DAYS: 0     // 0 이면 자동 삭제 없음
 };
 
@@ -68,10 +70,17 @@ function doPost(e) {
 
 function handle_(p) {
   try {
+    var blockedUntil = getBlockedUntil_();
+    if (blockedUntil > new Date().getTime()) {
+      var left = Math.ceil((blockedUntil - new Date().getTime()) / 60000);
+      return { ok: false, locked: true, blocked: true, error: 'PIN을 여러 번 틀렸습니다. ' + left + '분 뒤에 다시 시도해 주세요.' };
+    }
     var pin = String(p.pin === undefined ? '' : p.pin);
     if (pin !== getPin_()) {
+      noteFail_();
       return { ok: false, locked: true, error: 'PIN이 맞지 않습니다.' };
     }
+    clearFail_();
     var action = String(p.action || 'list');
     if (action === 'ping') {
       return { ok: true, service: '모찌 공유보드', count: listAll_().length };
@@ -230,6 +239,28 @@ function itemFromRow_(v) {
 
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* PIN 오답 누적 → 일정 시간 차단 */
+function getBlockedUntil_() {
+  try { return Number(PropertiesService.getScriptProperties().getProperty('BLOCK_UNTIL') || 0); } catch (e) { return 0; }
+}
+function noteFail_() {
+  try {
+    var props = PropertiesService.getScriptProperties();
+    var n = Number(props.getProperty('FAIL_COUNT') || 0) + 1;
+    props.setProperty('FAIL_COUNT', String(n));
+    if (n >= CONFIG.MAX_FAILS) {
+      props.setProperty('BLOCK_UNTIL', String(new Date().getTime() + CONFIG.BLOCK_MINUTES * 60000));
+      props.setProperty('FAIL_COUNT', '0');
+    }
+  } catch (e) {}
+}
+function clearFail_() {
+  try {
+    var props = PropertiesService.getScriptProperties();
+    if (props.getProperty('FAIL_COUNT')) props.deleteProperty('FAIL_COUNT');
+  } catch (e) {}
 }
 
 function getPin_() {
