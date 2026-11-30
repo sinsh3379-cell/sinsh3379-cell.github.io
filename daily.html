@@ -281,7 +281,7 @@ a{color:var(--navy-l)}
       + '<div class="hint">채점·클릭 없이 <b>문제 → 정답 → 해설</b> 순서로 그대로 읽습니다. 과목 탭으로 한 과목만 골라 볼 수 있습니다.</div>';
 
     /* 본문 */
-    var out = [];
+    var out = [], seq = 0;
     d.sections.forEach(function(s){
       if(curSub !== "전체" && curSub !== s.subject) return;
       out.push(
@@ -292,6 +292,8 @@ a{color:var(--navy-l)}
       if(s.note) out.push('<div class="secnote">'+esc(s.note)+"</div>");
 
       s.items.forEach(function(it){
+        seq++;
+        var shownNo = (curSub === "전체") ? seq : it.n;
         var isMc = it.type === "mc";
         var cls = "q" + (isMc ? " is-mc" : "");
         var badge, abCls;
@@ -299,7 +301,7 @@ a{color:var(--navy-l)}
         else { abCls = (it.a === "O" ? "o" : "x"); badge = "정답 " + it.a; }
 
         var html = '<article class="'+cls+'" id="q-'+esc(s.subject)+'-'+it.n+'">';
-        html += '<div class="qh"><span class="qn">'+pad(it.n)+'</span>'
+        html += '<div class="qh"><span class="qn">'+pad(shownNo)+'</span>'
              + (it.tag ? '<span class="qtag">'+esc(it.tag)+"</span>" : "") + "</div>";
         html += '<div class="qt">'+esc(it.q)+"</div>";
 
