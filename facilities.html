@@ -895,7 +895,7 @@ html.hdrcollapsed .selrow{display:none}
     <a class="tpi hi" href="traps50.html"><span class="tpic">⚠️</span><span class="tptx"><b>함정 50선</b><i>출제위원 말장난·함정 패턴 50개</i></span></a>
     <a class="tpi" href="numbers.html"><span class="tpic">📐</span><span class="tptx"><b>공식·숫자</b><i>계산공식 51 · 5과목 숫자 770</i></span></a>
     <a class="tpi" href="speed-drill.html"><span class="tpic">⏱️</span><span class="tptx"><b>5초컷·10초선별</b><i>부등호 150선 · 회계 400문항 속도 훈련</i></span></a>
-    <button type="button" class="tpi" id="btnOX"><span class="tpic">⚡</span><span class="tptx"><b>O/X 퀴즈</b><i>5지선다 지문을 하나씩 O/X로 판별</i></span></button>
+    <button type="button" class="tpi" id="btnOX"><span class="tpic">⭕</span><span class="tptx"><b>O/X 퀴즈</b><i>5지선다 지문을 하나씩 O/X로 판별</i></span></button>
     <button type="button" class="tpi" id="btnPic"><span class="tpic">🖼️</span><span class="tptx"><b>그림 암기장</b><i>지금 보는 단원의 그림·표 암기장 01~08</i></span></button>
     <a class="tpi" href="mindmap.html"><span class="tpic">🧠</span><span class="tptx"><b>마인드맵</b><i>5과목 뼈대 목차 60장</i></span></a>
     <a class="tpi" href="daily.html"><span class="tpic">📅</span><span class="tptx"><b>오늘의 43문제</b><i>매일 아침 43문항 · 자세한 해설</i></span></a>
@@ -4291,7 +4291,8 @@ function syncBtns(){
   if (bo){
     bo.classList.toggle('on', OX.on);
     bo.setAttribute('aria-pressed', OX.on ? 'true' : 'false');
-    bo.innerHTML = '<span class="nic">⚡</span><span class="nlbl">O/X 퀴즈</span><span class="ns">O/X</span>';
+    bo.innerHTML = '<span class="tpic">⭕</span><span class="tptx"><b>O/X 퀴즈' + (OX.on ? ' ✓' : '') +
+      '</b><i>5지선다 지문을 하나씩 O/X로 판별</i></span>';   /* 📚 특훈 도구 메뉴 항목 모양 */
   }
   var bp = $('btnPDF');
   if (bp){
