@@ -101,7 +101,7 @@ a{color:var(--navy-l)}
 .q{
   background:#fff;border:1px solid var(--line);border-radius:var(--r);
   padding:13px 13px 12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(15,23,42,.04);
-  scroll-margin-top:120px;
+  scroll-margin-top:170px;
 }
 .qh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
 .qn{
@@ -165,6 +165,40 @@ a{color:var(--navy-l)}
 .foot a{color:var(--navy-l);text-decoration:none;font-weight:700}
 .foot .cp{display:block;margin-top:6px;font-size:11px;color:#a3adbd}
 
+/* ── 🖍️ 형광펜 ── */
+.hltools{display:flex;align-items:center;gap:7px;max-width:760px;margin:0 auto;padding:0 0 9px}
+.hlbtn{
+  flex:0 0 auto;appearance:none;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.3px;
+  border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.12);color:#fff;
+  border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:4px;line-height:1.25;
+}
+.hlbtn:active{opacity:.82}
+.hlbtn.on{background:#fff;border-color:#fff;color:var(--navy);box-shadow:0 0 0 2px rgba(255,233,92,.5)}
+.hlbtn .hn{font-weight:900;font-variant-numeric:tabular-nums;opacity:.85}
+.hlsyn{
+  flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:3px;
+  font-size:10px;font-weight:800;letter-spacing:-.2px;color:#c9d8ec;white-space:nowrap;
+}
+.hlsyn.wait{color:#ffe08a}
+.hlsyn.ok{color:#a6ebca}
+.hlsyn.err{color:#ffc2b8}
+.qhl{
+  display:inline-flex;align-items:center;gap:3px;margin-left:auto;flex:0 0 auto;appearance:none;font-family:inherit;
+  font-size:11px;font-weight:800;color:#8a6100;background:#fffdf5;border:1px solid #e3d3a6;
+  border-radius:999px;padding:2px 8px;cursor:pointer;white-space:nowrap;line-height:1.5;
+}
+.qhl:active{opacity:.82}
+.qhl.on{background:#ffe95c;border-color:#e0c400;color:#5a4200}
+.qt.hlstem{background:#fff3a3;box-shadow:0 0 0 5px #fff3a3;border-radius:3px}
+#hltoast{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:80;
+  background:rgba(20,30,48,.94);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.2px;
+  border-radius:999px;padding:8px 14px;max-width:88vw;text-align:center;line-height:1.4;
+  opacity:0;pointer-events:none;transition:opacity .18s;
+}
+#hltoast.show{opacity:1}
+
 @media (max-width:380px){
   .tabs{flex-wrap:wrap;overflow:visible;justify-content:center}
 }
@@ -180,11 +214,13 @@ a{color:var(--navy-l)}
   .det p{font-size:14.5px}
   .opts li{font-size:14px}
   .why{font-size:14px}
+  .hlbtn{font-size:12px;padding:6px 13px}
 }
 @media print{
   .hd{position:static;box-shadow:none}
-  .tabs,.dateline,.hd-badge,.hd-links{display:none!important}
+  .tabs,.dateline,.hd-badge,.hd-links,.hltools,.qhl,#hltoast{display:none!important}
   .q{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+  .qt.hlstem{background:#fff3a3!important;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
 }
 </style>
@@ -204,6 +240,10 @@ a{color:var(--navy-l)}
     <a class="hlnk tr" href="traps50.html">⚠️ 함정 50선</a>
   </nav>
   <nav class="tabs" id="tabs" aria-label="과목 선택"></nav>
+  <div class="hltools" id="hlTools">
+    <button type="button" class="hlbtn only" id="btnOnly" aria-pressed="false" title="형광펜을 칠해 둔 문항만 모아 봅니다 — 다시 누르면 전체 문제로 돌아갑니다">🖍️ 칠한 것만 <b class="hn" id="hlOnlyN">0</b></button>
+    <span class="hlsyn" id="hlSync" title="기기 간 동기화"><span class="syni">☁️</span><span class="synt" id="hlSyncT">확인 중</span></span>
+  </div>
 </header>
 
 <main class="wrap">
@@ -214,6 +254,7 @@ a{color:var(--navy-l)}
   </section>
 
   <button type="button" class="top" id="top" aria-label="맨 위로" hidden>↑</button>
+  <div id="hltoast" role="status" aria-live="polite"></div>
 
   <p class="foot">
     매일 아침 <b>43문항</b> · 문제 바로 밑에 정답과 해설 · 채점 없이 읽기 전용
@@ -229,12 +270,18 @@ a{color:var(--navy-l)}
 (function(){
   "use strict";
   var DATA = null, curDay = 0, curSub = "전체";
+  var hlFilter = false;
+  var QINFO = {};
   var $tabs = document.getElementById("tabs");
   var $list = document.getElementById("list");
   var $msg  = document.getElementById("msg");
   var $lead = document.getElementById("lead");
   var $date = document.getElementById("dateline");
   var $sub  = document.getElementById("hdSub");
+  var $btnOnly = document.getElementById("btnOnly");
+  var $sync = document.getElementById("hlSync");
+  var $syncT = document.getElementById("hlSyncT");
+  var $toast = document.getElementById("hltoast");
 
   function esc(s){
     return String(s).replace(/[&<>"]/g, function(c){
@@ -250,7 +297,360 @@ a{color:var(--navy-l)}
     });
   }
 
+  /* ══ 🖍️ 형광펜 — 지문 통째로 칠하기 ═══════════════════════════════════
+     · 문항 카드 머리의 🖍️ 단추를 한 번 누르면 그 문제 지문 전체가 노란 형광펜으로 칠해지고,
+       다시 누르면 지워집니다. (모드 켜기/끄기 같은 사전 동작이 없습니다)
+     · 칠한 문항은 날짜·과목·번호와 함께 문제 원문·선지·정답·해설을 통째로 localStorage 에 보관합니다.
+       그래서 날짜가 daily-data.json 에서 빠져도 '칠한 것만' 화면에서 그대로 다시 펼쳐 볼 수 있습니다.
+     · 기기 간 동기화는 7개 CBT 와 같은 무로그인 저장소(MantleDB)의 이 페이지 몫에 가볍게 올립니다.
+       (올리는 것은 문항 키와 시각뿐 — 본문은 각 기기 localStorage 에만 있습니다) */
+
+  var HL_KEY = "daily43_hl_v1";       /* qk -> {t, d, s, si, n, q, a, why, opts, detail, trap, tag, type} */
+  var HX_KEY = "daily43_hlx_v1";      /* qk -> 지운 시각(다른 기기에 삭제를 알리는 표시) */
+  var SYNC_URL = "https://mantledb.sh/v2/sin-cbt-8f63a95fe0dabf99ceeaf55a/s/daily43hl";
+
+  var HLM = lsJSON(HL_KEY, {});
+  var HLX = lsJSON(HX_KEY, {});
+  var syncTimer = 0, syncBusy = false, syncAgain = false;
+
+  function lsJSON(k, dflt){
+    try{
+      var v = JSON.parse(window.localStorage.getItem(k));
+      return (v && typeof v === "object" && !Array.isArray(v)) ? v : dflt;
+    }catch(e){ return dflt; }
+  }
+  function lsSet(k, v){ try{ window.localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function hlSave(){ lsSet(HL_KEY, HLM); }
+  function hxSave(){ lsSet(HX_KEY, HLX); }
+
+  var toastTimer = 0;
+  function toast(msg, ms){
+    if(!$toast) return;
+    $toast.textContent = msg;
+    $toast.classList.add("show");
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ $toast.classList.remove("show"); }, ms || 1600);
+  }
+
+  /* 문항 key = 날짜|과목|번호 */
+  function qKeyOf(d, s, n){ return d + "|" + s + "|" + n; }
+
+  /* 현재 불러온 문제들에서 그 문항의 원문·해설을 통째로 담는다 */
+  function recFromInfo(qk){
+    var inf = QINFO[qk];
+    if(!inf || !inf.it) return null;
+    var it = inf.it;
+    var rec = {
+      t: Date.now(), d: inf.d, s: inf.s, si: inf.si, n: it.n,
+      tag: it.tag || "", type: it.type || "ox",
+      q: it.q || "", a: it.a || "", why: it.why || ""
+    };
+    if(it.opts && it.opts.length) rec.opts = it.opts.slice(0);
+    if(it.detail && it.detail.length) rec.detail = it.detail.slice(0);
+    if(it.trap) rec.trap = it.trap;
+    return rec;
+  }
+
+  /* 칠하기 / 지우기 */
+  function hlToggle(qk){
+    if(!qk) return;
+    var art = artByKey(qk);
+    if(HLM[qk]){
+      var t = Date.now();
+      delete HLM[qk];
+      HLX[qk] = t;
+      hlSave(); hxSave();
+      hlPaintCard(art, false);
+      toast("형광펜을 지웠습니다.", 1100);
+    } else {
+      var rec = recFromInfo(qk);
+      if(!rec){ toast("이 문항의 본문을 아직 불러오지 못했습니다.", 1500); return; }
+      HLM[qk] = rec;
+      delete HLX[qk];
+      hlSave(); hxSave();
+      hlPaintCard(art, true);
+      toast("🖍️ 지문을 통째로 칠했습니다.", 1200);
+    }
+    syncHLUI();
+    scheduleSync();
+    if(hlFilter) renderFilter();
+  }
+
+  function artByKey(qk){
+    var els = $list.querySelectorAll("article.q[data-qk]");
+    for(var i=0;i<els.length;i++){
+      if(els[i].getAttribute("data-qk") === qk) return els[i];
+    }
+    return null;
+  }
+  function hlPaintCard(art, on){
+    if(!art) return;
+    var qt = art.querySelector(".qt");
+    if(qt) qt.classList.toggle("hlstem", !!on);
+    var chip = art.querySelector(".qhl");
+    if(chip){
+      chip.classList.toggle("on", !!on);
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+      chip.textContent = on ? "🖍️ 칠함" : "🖍️";
+      chip.title = on ? "이 지문의 형광펜을 지웁니다" : "이 지문 전체를 형광펜으로 칠합니다";
+    }
+  }
+  function paintMarks(){
+    var arts = $list.querySelectorAll("article.q[data-qk]");
+    for(var i=0;i<arts.length;i++){
+      var qk = arts[i].getAttribute("data-qk");
+      hlPaintCard(arts[i], !!HLM[qk]);
+    }
+  }
+
+  /* 하루치 지우기는 상단 툴바를 간소화하면서 없앴습니다 — 문항 🖍️ 단추로 하나씩 지웁니다. */
+
+  /* 보관 정리 — 최근 10일치만 남기고, 30일 지난 삭제 표시는 버린다.
+     (날짜가 daily-data.json 에서 빠진 것만으로는 절대 지우지 않는다) */
+  function pruneArchive(){
+    var dates = {};
+    Object.keys(HLM).forEach(function(qk){ var d = HLM[qk] && HLM[qk].d; if(d) dates[d] = 1; });
+    var ds = Object.keys(dates).sort();
+    if(ds.length > 10){
+      var drop = {};
+      ds.slice(0, ds.length - 10).forEach(function(d){ drop[d] = 1; });
+      Object.keys(HLM).forEach(function(qk){ if(drop[HLM[qk].d]) delete HLM[qk]; });
+      Object.keys(HLX).forEach(function(qk){ if(drop[qk.split("|")[0]]) delete HLX[qk]; });
+      hlSave(); hxSave();
+    }
+    var floor = Date.now() - 30*86400000;
+    Object.keys(HLX).forEach(function(qk){
+      if(!HLM[qk] && (HLX[qk] || 0) < floor) delete HLX[qk];
+    });
+  }
+
+  function hlCount(){ return Object.keys(HLM).length; }
+
+  function syncHLUI(){
+    var n = hlCount();
+    var el = document.getElementById("hlOnlyN");
+    if(el) el.textContent = n;
+    if($btnOnly){ $btnOnly.classList.toggle("on", hlFilter); $btnOnly.setAttribute("aria-pressed", hlFilter ? "true" : "false"); }
+  }
+
+  function setFilter(on){
+    if(!DATA){ toast("문제를 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.", 1600); return; }
+    hlFilter = !!on;
+    syncHLUI();
+    render();
+    window.scrollTo({top:0, behavior:"auto"});
+  }
+
+  /* ☁️ 기기 간 동기화 — 문항 키와 시각만 올리고, 본문은 각 기기에 보관한다 */
+  function setSync(kind, label, title){
+    if(!$sync) return;
+    $sync.className = "hlsyn" + (kind ? " " + kind : "");
+    if($syncT) $syncT.textContent = label;
+    $sync.title = title || label;
+  }
+  function buildDoc(){
+    var m = {};
+    Object.keys(HLM).forEach(function(qk){ m[qk] = [HLM[qk].t || 1, 1]; });
+    Object.keys(HLX).forEach(function(qk){ if(!m[qk]) m[qk] = [HLX[qk] || 1, 0]; });
+    return {v:1, u:Date.now(), m:m};
+  }
+  function trimDoc(doc){
+    if(JSON.stringify(doc).length <= 55000) return doc;
+    var ks = Object.keys(doc.m);
+    ks.sort(function(a,b){ return (doc.m[a][0]||0) - (doc.m[b][0]||0); });     /* 오래된 것부터 버림 */
+    var order = ks.filter(function(k){ return doc.m[k][1] === 0; })
+                  .concat(ks.filter(function(k){ return doc.m[k][1] === 1; }));
+    for(var i=0;i<order.length && JSON.stringify(doc).length > 55000;i++) delete doc.m[order[i]];
+    return doc;
+  }
+  function applyCloud(doc){
+    var m = (doc && doc.m && typeof doc.m === "object") ? doc.m : null;
+    if(!m) return false;
+    var changed = false;
+    Object.keys(m).forEach(function(qk){
+      var e = m[qk];
+      if(!e || e.length < 2) return;
+      var ct = Number(e[0]) || 0, on = !!e[1];
+      var lt = HLM[qk] ? (HLM[qk].t || 0) : (HLX[qk] || 0);
+      if(ct <= lt) return;
+      if(on){
+        var rec = HLM[qk] || recFromInfo(qk);
+        if(!rec){
+          var parts = qk.split("|");
+          rec = { t: ct, d: parts[0] || "", s: parts[1] || "", si: 99, n: parseInt(parts[2],10) || 0, pend: 1 };
+        }
+        rec.t = ct;
+        HLM[qk] = rec;
+        delete HLX[qk];
+      } else {
+        delete HLM[qk];
+        HLX[qk] = ct;
+      }
+      changed = true;
+    });
+    if(changed){ hlSave(); hxSave(); }
+    return changed;
+  }
+  function syncNow(){
+    if(syncBusy){ syncAgain = true; return; }
+    syncBusy = true;
+    setSync("wait", "확인 중", "기기 간 기록을 확인하는 중입니다.");
+    fetch(SYNC_URL, {cache:"no-store"})
+      .then(function(r){
+        if(r.status === 404) return null;
+        if(!r.ok) throw new Error("GET " + r.status);
+        return r.json();
+      })
+      .then(function(raw){
+        var cloud = (raw && raw.raw && typeof raw.raw === "object") ? raw.raw : (raw && raw.m ? raw : null);
+        var changed = cloud ? applyCloud(cloud) : false;
+        if(changed){
+          fillPending();
+          pruneArchive();
+          if(hlFilter) renderFilter(); else paintMarks();
+          syncHLUI();
+        }
+        var doc = trimDoc(buildDoc());
+        if(!Object.keys(doc.m).length){
+          setSync("ok", "동기화됨", "아직 올릴 형광펜 기록이 없습니다.");
+          return null;
+        }
+        var same = cloud && JSON.stringify(cloud.m || {}) === JSON.stringify(doc.m);
+        if(same){ setSync("ok", "동기화됨", "기기 간 기록이 같습니다."); return null; }
+        return fetch(SYNC_URL, {
+          method:"POST", headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({v:1, raw: doc})
+        }).then(function(r2){
+          if(!r2.ok) throw new Error("POST " + r2.status);
+          setSync("ok", "동기화됨", "기기 간 형광펜 기록을 맞췄습니다.");
+        });
+      })
+      .catch(function(){
+        setSync("err", "오프라인", "연결되면 다시 올립니다. 기록은 이 기기에 저장되어 있습니다.");
+      })
+      .then(function(){
+        syncBusy = false;
+        if(syncAgain){ syncAgain = false; setTimeout(syncNow, 400); }
+      });
+  }
+  function scheduleSync(){
+    if(syncTimer) clearTimeout(syncTimer);
+    syncTimer = setTimeout(function(){ syncTimer = 0; syncNow(); }, 1500);
+  }
+
+  /* 저장된 기록에 본문이 비어 있으면 지금 불러온 문제들로 채운다 */
+  function fillPending(){
+    var changed = false;
+    Object.keys(HLM).forEach(function(qk){
+      var r = HLM[qk];
+      if(r && r.pend){
+        var full = recFromInfo(qk);
+        if(full){ full.t = r.t || Date.now(); HLM[qk] = full; changed = true; }
+      }
+    });
+    if(changed) hlSave();
+    return changed;
+  }
+
+  /* ── 문항 카드 (본문 화면과 '칠한 것만' 화면이 같은 모양을 쓴다) ── */
+  function cardHTML(it, shownNo, qk){
+    var isMc = it.type === "mc";
+    var cls = "q" + (isMc ? " is-mc" : "");
+    var abCls, badge = "정답 " + it.a;
+    if(isMc){ abCls = "mc"; }
+    else { abCls = (it.a === "O" ? "o" : "x"); }
+
+    var h = '<article class="'+cls+'" data-qk="'+esc(qk)+'">';
+    h += '<div class="qh"><span class="qn">'+pad(shownNo)+'</span>'
+       + (it.tag ? '<span class="qtag">'+esc(it.tag)+"</span>" : "")
+       + '<button type="button" class="qhl" data-hlq="1" aria-pressed="false" title="이 지문 전체를 형광펜으로 칠합니다">🖍️</button>'
+       + "</div>";
+    h += '<div class="qt">'+esc(it.q)+"</div>";
+
+    if(isMc && it.opts && it.opts.length){
+      h += '<ol class="opts">';
+      it.opts.forEach(function(o){
+        var pick = it.a && o.trim().charAt(0) === it.a.charAt(0) ? ' class="pick"' : "";
+        h += "<li"+pick+">"+esc(o)+"</li>";
+      });
+      h += "</ol>";
+    }
+
+    h += '<div class="ans"><span class="ab '+abCls+'">'+esc(badge)+"</span>"
+       + '<span class="why">'+esc(it.why||"")+"</span></div>";
+
+    if(it.detail && it.detail.length){
+      h += '<div class="det">' + it.detail.map(function(p){
+        return "<p>"+esc(p)+"</p>";
+      }).join("") + "</div>";
+    }
+    if(it.trap){
+      h += '<div class="trap"><b>⚠ 함정 포인트</b> · '+esc(it.trap)+"</div>";
+    }
+    h += "</article>";
+    return h;
+  }
+
+  /* ── 🖍️ 칠한 것만 모아 보기 ── */
+  function renderFilter(){
+    var qks = Object.keys(HLM).sort(function(a,b){
+      var A = HLM[a], B = HLM[b];
+      if(A.d !== B.d) return A.d < B.d ? 1 : -1;
+      if((A.si||0) !== (B.si||0)) return (A.si||0) - (B.si||0);
+      return (A.n||0) - (B.n||0);
+    });
+
+    $date.hidden = true;
+    $lead.hidden = true;
+    $tabs.innerHTML = "";
+    $sub.textContent = "🖍️ 칠한 것만 · " + qks.length + "문항";
+    document.title = "🖍️ 칠한 것만 — 오늘의 43문제";
+
+    var out = [];
+    if(qks.length){
+      out.push('<div class="lead"><div><b>🖍️ 칠한 것만</b> · 저장된 <b>' + qks.length + '문항</b></div>'
+        + '<div class="hint">지문을 통째로 칠해 둔 문항만 모았습니다. 날짜가 지나 문제 목록에서 빠져도 여기서 그대로 다시 볼 수 있습니다. '
+        + '위의 <b>🖍️ 칠한 것만</b>을 다시 누르면 전체 문제로 돌아갑니다.</div></div>');
+    }
+    var lastDate = "";
+    var subsByDate = {};
+    qks.forEach(function(qk){
+      var r = HLM[qk];
+      var arr = subsByDate[r.d] || (subsByDate[r.d] = []);
+      if(r.s && arr.indexOf(r.s) < 0) arr.push(r.s);
+    });
+    qks.forEach(function(qk){
+      var rec = HLM[qk];
+      if(rec.d !== lastDate){
+        lastDate = rec.d;
+        var wd = "";
+        for(var i=0;i<(DATA && DATA.days ? DATA.days.length : 0);i++){
+          if(DATA.days[i].date === rec.d){ wd = DATA.days[i].weekday || ""; break; }
+        }
+        out.push('<div class="sechd"><span class="ic">🖍️</span><div><h2>' + esc(rec.d) + (wd ? " " + esc(wd) : "")
+          + '</h2><span class="src">형광펜 칠한 문항 · ' + esc((subsByDate[rec.d] || []).join(" · ")) + '</span></div></div>');
+      }
+      if(rec.pend){
+        out.push('<article class="q" data-qk="' + esc(qk) + '"><div class="qh"><span class="qn">' + pad(rec.n || 0) + '</span>'
+          + '<span class="qtag">' + esc(rec.s || "") + '</span>'
+          + '<button type="button" class="qhl on" data-hlq="1" aria-pressed="true">🖍️ 칠함</button></div>'
+          + '<div class="qt">본문을 아직 불러오지 못한 기록입니다. 이 날짜가 문제 목록에 다시 들어오면 본문이 채워집니다.</div></article>');
+      } else {
+        out.push(cardHTML(rec, rec.n, qk));
+      }
+    });
+    if(!qks.length){
+      out.push('<div class="msg"><b>아직 형광펜을 칠한 문항이 없습니다.</b><br>'
+        + '문제 카드 머리의 <b>🖍️</b>를 한 번 누르면 그 지문이 통째로 칠해집니다.</div>');
+    }
+    $list.innerHTML = out.join("");
+    paintMarks();
+  }
+
+  /* ── 본문 렌더 ── */
   function render(){
+    if(!DATA) return;
+    if(hlFilter){ renderFilter(); return; }
     var d = DATA.days[curDay];
     var subjects = [], counts = {};
     d.sections.forEach(function(s){
@@ -258,6 +658,14 @@ a{color:var(--navy-l)}
       counts[s.subject] = s.items.length;
     });
     var total = d.sections.reduce(function(a,s){ return a + s.items.length; }, 0);
+
+    /* 이 날짜의 모든 문항 정보를 담아 둔다(형광펜 저장·보충용) */
+    QINFO = {};
+    d.sections.forEach(function(s, si){
+      s.items.forEach(function(it){
+        QINFO[qKeyOf(d.date, s.subject, it.n)] = { d: d.date, si: si, s: s.subject, n: it.n, it: it };
+      });
+    });
 
     $sub.textContent = d.date + " " + (d.weekday||"") + " · 총 " + total + "문항";
     document.title = "오늘의 " + total + "문제 — " + d.date + " (" + (d.weekday||"") + ")";
@@ -291,7 +699,8 @@ a{color:var(--navy-l)}
       '<div><b>'+esc(d.date)+' '+(d.weekday?esc(d.weekday):"")+'</b> · '
       + (d.headline?esc(d.headline):"")+' · 지금 <b>'+shown+'문항</b> 보기</div>'
       + '<div class="sum">'+chips+"</div>"
-      + '<div class="hint">채점·클릭 없이 <b>문제 → 정답 → 해설</b> 순서로 그대로 읽습니다. 과목 탭으로 한 과목만 골라 볼 수 있습니다.</div>';
+      + '<div class="hint">채점·클릭 없이 <b>문제 → 정답 → 해설</b> 순서로 그대로 읽습니다. 과목 탭으로 한 과목만 골라 볼 수 있습니다.'
+      + ' 칠해 두고 싶은 문항은 카드 머리의 <b>🖍️</b>를 누르면 지문이 통째로 칠해집니다.</div>';
 
     /* 본문 */
     var out = [], seq = 0;
@@ -307,39 +716,7 @@ a{color:var(--navy-l)}
       s.items.forEach(function(it){
         seq++;
         var shownNo = (curSub === "전체") ? seq : it.n;
-        var isMc = it.type === "mc";
-        var cls = "q" + (isMc ? " is-mc" : "");
-        var badge, abCls;
-        if(isMc){ abCls = "mc"; badge = "정답 " + it.a; }
-        else { abCls = (it.a === "O" ? "o" : "x"); badge = "정답 " + it.a; }
-
-        var html = '<article class="'+cls+'" id="q-'+esc(s.subject)+'-'+it.n+'">';
-        html += '<div class="qh"><span class="qn">'+pad(shownNo)+'</span>'
-             + (it.tag ? '<span class="qtag">'+esc(it.tag)+"</span>" : "") + "</div>";
-        html += '<div class="qt">'+esc(it.q)+"</div>";
-
-        if(isMc && it.opts && it.opts.length){
-          html += '<ol class="opts">';
-          it.opts.forEach(function(o){
-            var pick = it.a && o.trim().charAt(0) === it.a.charAt(0) ? ' class="pick"' : "";
-            html += "<li"+pick+">"+esc(o)+"</li>";
-          });
-          html += "</ol>";
-        }
-
-        html += '<div class="ans"><span class="ab '+abCls+'">'+esc(badge)+"</span>"
-             + '<span class="why">'+esc(it.why||"")+"</span></div>";
-
-        if(it.detail && it.detail.length){
-          html += '<div class="det">' + it.detail.map(function(p){
-            return "<p>"+esc(p)+"</p>";
-          }).join("") + "</div>";
-        }
-        if(it.trap){
-          html += '<div class="trap"><b>⚠ 함정 포인트</b> · '+esc(it.trap)+"</div>";
-        }
-        html += "</article>";
-        out.push(html);
+        out.push(cardHTML(it, shownNo, qKeyOf(d.date, s.subject, it.n)));
       });
     });
 
@@ -347,12 +724,16 @@ a{color:var(--navy-l)}
       out.push('<div class="msg">해당 과목 문항이 없습니다.</div>');
     }
     $list.innerHTML = out.join("");
+    fillPending();
+    paintMarks();
+    syncHLUI();
   }
 
   $tabs.addEventListener("click", function(e){
     var b = e.target.closest(".tab");
     if(!b) return;
     curSub = b.getAttribute("data-sub");
+    hlFilter = false;
     render();
     window.scrollTo({top:0, behavior:"auto"});
   });
@@ -361,9 +742,20 @@ a{color:var(--navy-l)}
     if(!b) return;
     curDay = parseInt(b.getAttribute("data-day"),10) || 0;
     curSub = "전체";
+    hlFilter = false;
     render();
     window.scrollTo({top:0, behavior:"auto"});
   });
+
+  /* 형광펜 단추 */
+  $list.addEventListener("click", function(e){
+    var t = e.target;
+    var art = t.closest ? t.closest("article.q") : null;
+    if(!art) return;
+    if(t.closest(".qhl")) hlToggle(art.getAttribute("data-qk"));
+  });
+
+  $btnOnly.addEventListener("click", function(){ setFilter(!hlFilter); });
 
   /* 맨 위로 */
   var $top = document.getElementById("top");
@@ -383,7 +775,11 @@ a{color:var(--navy-l)}
       DATA = json;
       DATA.days.sort(function(a,b){ return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
       if($msg) $msg.remove();
+      pruneArchive();
+      syncHLUI();
       render();
+      /* 보관본이 있으면 첫 화면부터 '칠한 것만' 개수를 보여 주고, 클라우드와 한 번 맞춘다 */
+      setTimeout(syncNow, 600);
     })
     .catch(function(err){
       $list.innerHTML = '<div class="msg"><b>문제 데이터를 불러오지 못했습니다.</b><br>'
@@ -391,6 +787,12 @@ a{color:var(--navy-l)}
         + "주소: <a href=\"https://sinsh3379-cell.github.io/daily.html\">sinsh3379-cell.github.io/daily.html</a>"
         + '<br><span style="font-size:11.5px;color:#a3adbd">(' + esc(err && err.message ? err.message : "error") + ")</span></div>";
     });
+
+  /* 화면을 다시 열 때·가끔 한 번씩 다른 기기 기록을 확인 */
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden && DATA) syncNow();
+  });
+  setInterval(function(){ if(!document.hidden && DATA) syncNow(); }, 120000);
 })();
 </script>
 </body>
