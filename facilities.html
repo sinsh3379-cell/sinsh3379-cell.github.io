@@ -154,6 +154,12 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 .gi.done{background:var(--greenbg);border-color:var(--greenline);color:var(--green)}
 .gi.bad{background:var(--redbg);border-color:var(--redline);color:var(--red)}
 .gi.cur{outline:2.5px solid var(--navy2);outline-offset:1px}
+/* 📖 회독 모드 — 읽은 문제(진한 파란 점) · 지금 읽는 문제(빨간 테두리 + 📖) */
+body.readmode .gi.rseen{background:#eef3fb;border-color:#c6d6ee;color:#33496e}
+body.readmode .gi.rseen::after{content:'';position:absolute;left:3px;top:3px;width:5px;height:5px;border-radius:50%;background:#3b76c9}
+body.readmode .gi.rcur{outline:2.5px solid #d94b3f;outline-offset:1px;font-weight:900;background:#fff4f2;border-color:#efb8b0;color:#a8392f}
+body.readmode .gi.rcur::after{content:'';position:absolute;left:3px;top:3px;width:5px;height:5px;border-radius:50%;background:#d94b3f}
+body.readmode .gi.rcur::before{content:'📖';position:absolute;top:-9px;left:-4px;font-size:10px;line-height:1}
 .gi .st{position:absolute;top:-5px;right:-4px;font-size:12px;color:#d29b00}
 .gi .mc{position:absolute;bottom:-4px;right:2px;font-size:10.5px;font-weight:900;color:var(--red);background:#fff;border-radius:6px;padding:0 3px}
 .today{padding:10px 0 8px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13.5px;color:#33405a}
@@ -939,6 +945,12 @@ if (!readPos || typeof readPos !== 'object' || Array.isArray(readPos)) readPos =
 let readPosTimer = 0;                     // 스크롤 저장 debounce(150ms)
 let readLockUntil = 0;                    // 복원·조건 변경이 옮긴 자리는 읽던 자리가 아니다
 let readTouched = false;                  // 새로고침 복원 뒤 사용자가 직접 움직였는지
+const LSRS = LS + '_readseen';            // 📖 조건(단원·필터)별 회독에서 읽은 문제 id 모음 — 전용 키
+const LSRT = LS + '_readpos_t';           // 📖 조건별 읽던 자리 저장 시각(다른 기기 기록과 비교)
+let readSeen = readJSON(LSRS, {});
+if (!readSeen || typeof readSeen !== 'object' || Array.isArray(readSeen)) readSeen = {};
+let readPosT = readJSON(LSRT, {});
+if (!readPosT || typeof readPosT !== 'object' || Array.isArray(readPosT)) readPosT = {};
 let readCalcN = 0;                        // 회독 모드에서 뺀 계산문제 수(상단 표시·빈 목록 안내용)
 
 
@@ -2142,7 +2154,9 @@ function readPosKey(){
 }
 function readTrimPos(){
   const ks = Object.keys(readPos);
-  for (let i = 0; i < ks.length - 60; i++) delete readPos[ks[i]];   /* 오래된 조건부터 버린다 */
+  for (let i = 0; i < ks.length - 60; i++) {                        /* 오래된 조건부터 버린다 */
+    delete readPos[ks[i]]; delete readSeen[ks[i]]; delete readPosT[ks[i]];
+  }
 }
 /* .stickyhead 바로 아래에 보이는 문제의 목록 위치 */
 function readScreenIndex(){
@@ -2154,16 +2168,86 @@ function readScreenIndex(){
   }
   return cards.length - 1;
 }
+/* 지금 화면에 걸쳐 있는 회독 카드 범위 [처음, 끝] — 없으면 null */
+function readVisibleRange(){
+  const cards = document.querySelectorAll('#card .rcard');
+  if (!cards.length) return null;
+  const hh = headHeight(), vh = window.innerHeight || document.documentElement.clientHeight || 800;
+  let a = -1, b = -1;
+  for (let i = 0; i < cards.length; i++) {
+    const r = cards[i].getBoundingClientRect();
+    if (r.bottom > hh + 6 && r.top < vh - 4) { if (a < 0) a = i; b = i; }
+  }
+  return (a < 0) ? null : [a, b];
+}
+/* ── 📖 회독에서 '읽은 문제' 기록 ────────────────────────────────────────
+   조건(단원·필터)별로 화면에 들어왔던 문제 id만 모은다. 풀이 기록
+   (state·mistakes·marks·HLS)과 섞이지 않는 전용 키(LSRS)만 쓴다. */
+function readSeenIds(key){
+  const v = readSeen[(key == null) ? readPosKey() : key];
+  return v ? String(v).split(',') : [];
+}
+function readSeenSet(key){
+  const arr = readSeenIds(key), m = {};
+  for (let i = 0; i < arr.length; i++) if (arr[i]) m[arr[i]] = 1;
+  return m;
+}
+function readTrimSeen(){                          /* 최근 12개 조건만 남긴다 */
+  const ks = Object.keys(readSeen);
+  if (ks.length <= 12) return;
+  ks.sort((a, b) => (readPosT[a] || 0) - (readPosT[b] || 0));
+  for (let i = 0; i < ks.length - 12; i++) { delete readSeen[ks[i]]; delete readPosT[ks[i]]; }
+}
+function readMarkSeen(i0, i1){
+  if (!readMode || !list.length) return false;
+  const k = readPosKey(), set = readSeenSet();
+  let added = false;
+  const a = Math.max(0, i0 | 0), b = Math.min(list.length - 1, i1 | 0);
+  for (let i = a; i <= b; i++) {
+    const id = list[i] && list[i].id;
+    if (id && !set[id]) { set[id] = 1; added = true; }
+  }
+  if (!added) return false;
+  readSeen[k] = Object.keys(set).slice(-600).join(',');
+  readTrimSeen();
+  writeJSON(LSRS, readSeen);
+  readPaintGrid();                                 /* 오른쪽 목록에 바로 표시 */
+  return true;
+}
+/* 읽은 표시만 목록에 바로 칠한다 — 스크롤마다 목록 전체를 다시 그리지 않는다 */
+function readPaintGrid(){
+  if (!readMode) return;
+  const g = document.getElementById('grid');
+  if (!g) return;
+  const cells = g.querySelectorAll('.gi');
+  if (cells.length !== list.length) return;        /* 목록이 바뀌었으면 다음 renderGrid가 그린다 */
+  const set = readSeenSet(), cid = readPos[readPosKey()] || '';
+  for (let i = 0; i < cells.length; i++) {
+    const q = list[i];
+    if (!q) continue;
+    cells[i].classList.toggle('rseen', !!set[q.id]);
+    cells[i].classList.toggle('rcur', !!cid && q.id === cid);
+  }
+  updateProgress();
+}
+/* 지금 화면에 보이는 문제를 읽음으로 남긴다 */
+function readMarkVisible(){
+  const rng = readVisibleRange();
+  return rng ? readMarkSeen(rng[0], rng[1]) : false;
+}
 function saveReadPos(){
   if (!readMode) return;
   if (Date.now() < readLockUntil) return;        /* 복원·조건 변경이 옮긴 자리는 저장하지 않는다 */
+  const rng = readVisibleRange();
+  if (rng) readMarkSeen(rng[0], rng[1]);         /* 화면에 걸친 문제 = 이번에 읽은 문제 */
   const i = readScreenIndex();
   const q = (i < 0) ? null : list[i];
   if (!q || !q.id) return;
   const k = readPosKey();
   if (readPos[k] === q.id) return;               /* 같은 자리면 다시 쓰지 않는다 */
-  readPos[k] = q.id; readTrimPos();
-  writeJSON(LSRP, readPos);
+  readPos[k] = q.id; readPosT[k] = Date.now(); readTrimPos();
+  writeJSON(LSRP, readPos); writeJSON(LSRT, readPosT);
+  readPaintGrid();
 }
 function saveReadPosSoon(){                       /* 스크롤 중 과도한 쓰기를 막는 debounce */
   if (!readMode) return;
@@ -2181,6 +2265,22 @@ function restoreReadPos(){
   if (i < 0) return false;
   scrollToRead(i, false);
   return true;
+}
+/* 오른쪽 문제 목록에서 번호를 눌러 그 문제로 이동 — 읽던 자리·읽음 표시를 바로 저장한다 */
+function readJumpTo(qi){
+  if (!list[qi]) return;
+  cur = qi;
+  scrollToRead(qi, false);                       /* 고른 문제로 바로 이동(지나가는 자리는 건드리지 않음) */
+  const k = readPosKey();
+  if (list[qi].id) {
+    readPos[k] = list[qi].id; readPosT[k] = Date.now(); readTrimPos();
+    writeJSON(LSRP, readPos); writeJSON(LSRT, readPosT);
+  }
+  readMarkSeen(qi, qi);
+  lockReadScroll(500);                           /* 이미지가 늦게 붙어 자리가 밀려도 고른 문제를 유지 */
+  setTimeout(function(){ try { if (readMode) { readMarkVisible(); saveReadPos(); } } catch(e){} }, 600);
+  renderGrid(); readPaintGrid();
+  try { closeDrawer(); } catch(e){}
 }
 /* 저장된 형광펜을 회독 카드에도 그대로 칠한다 — 카드마다 그 문제(q.id)의 기록만 쓴다 */
 function paintReadHL(){
@@ -2360,6 +2460,7 @@ function toggleRead(){
     renderRead(); renderGrid(); renderScore();
     lockReadScroll(700);
     if (!restoreReadPos()) scrollToRead(cur, false);
+    setTimeout(function(){ try { if (readMode) { readMarkVisible(); saveReadPos(); } } catch(e){} }, 950);
     toast('📖 회독 모드 — 정답·해설을 모두 펼쳐 봅니다. 기록은 바뀌지 않습니다.' +
           (readCalcN ? ' 계산문제 ' + readCalcN + '개는 뺐습니다.' : ''), 3000);
   } else {
@@ -2467,9 +2568,23 @@ function go(d){
 function updateProgress(){
   const txt = document.getElementById('progtxt'), fill = document.getElementById('progfill');
   if (readMode) {
-    txt.textContent = '📖 회독 ' + list.length + '문항' +
-      ((readCalcN && window.innerWidth >= 470) ? ' · 계산 ' + readCalcN + ' 제외' : '');
-    fill.style.width = '100%';
+    const rs = readSeenSet(), tot = list.length;
+    let seen = 0, ci = -1;
+    const cid = readPos[readPosKey()];
+    for (let i = 0; i < tot; i++) {
+      const q = list[i];
+      if (!q) continue;
+      if (rs[q.id]) seen++;
+      if (cid && q.id === cid) ci = i;
+    }
+    const narrow = window.innerWidth < 470;
+    txt.textContent = narrow
+      ? '📖 ' + seen + '/' + tot + (ci >= 0 ? ' · ' + (ci + 1) + '번' : '')
+      : '📖 회독 ' + seen + '/' + tot + (ci >= 0 ? ' (현재 ' + (ci + 1) + '번)' : '') +
+        ((typeof readCalcN === 'number' && readCalcN) ? ' · 계산 ' + readCalcN + ' 제외' : '');
+    fill.style.width = (tot ? Math.round(seen / tot * 100) : 0) + '%';
+    const sc0 = document.getElementById('sideCount');          /* 목록 제목 옆 요약 */
+    if (sc0) sc0.textContent = '📖 ' + seen + '/' + tot;
     return;
   }
   if (state.view === 'fp' || state.view === 'num') {
@@ -2484,12 +2599,16 @@ function updateProgress(){
 }
 function renderGrid(){
   const g = document.getElementById('grid');
+  const rSeen = readMode ? readSeenSet() : null;                 /* 📖 읽은 문제 */
+  const rCur = readMode ? (readPos[readPosKey()] || '') : '';    /* 📖 지금 읽는 문제 */
   g.innerHTML = list.map((q, i) => {
     const gr = state.graded[q.id];
     let cls = 'gi';
     if (gr === true) cls += ' done';
     else if (gr === false) cls += ' bad';
-    if (i === cur) cls += ' cur';
+    if (i === cur && !readMode) cls += ' cur';   /* 회독에서는 읽는 자리(rcur)만 표시 */
+    if (rSeen && q.id && rSeen[q.id]) cls += ' rseen';
+    if (rCur && q.id === rCur) cls += ' rcur';
     const st = marks[q.id] ? '<span class="st pin">📌</span>' : '';
     const lv = starLv(q.id);
     const ast = lv ? `<span class="ast s${lv}">${'★'.repeat(lv)}</span>` : '';
@@ -2500,10 +2619,7 @@ function renderGrid(){
     el.onclick = () => {
       const qi = +el.dataset.i;
       if (readMode) {                              /* 📖 회독 모드 — 채점 없이 그 문제로 이동 */
-        if (!list[qi]) return;
-        cur = qi; renderGrid(); updateProgress(); closeDrawer();
-        scrollToRead(qi, true);
-        if (list[qi].id) { readPos[readPosKey()] = list[qi].id; readTrimPos(); writeJSON(LSRP, readPos); }
+        readJumpTo(qi);
         return;
       }
       if (state.view === 'fp' || state.view === 'num') { closeDrawer(); focusQuestion((list[qi] || {}).id); return; }
@@ -2529,7 +2645,13 @@ function renderScore(){
     `<br>📌 핀 마킹 <b>${marked}</b>개 · ✗ 틀린 문제 <b>${wrongQ}</b>개 (누적 오답 <b>${totWrong}</b>회 · 🎓 졸업 <b>${gradQ}</b>개)` +
     `<br>⚠ 내가 고른 오답 <b>${fpQ}</b>개 · 🔢 숫자 문항 <b>${numQ}</b>개`;
   const sc = document.getElementById('sideCount');
-  if (sc) sc.textContent = `${list.length}문항`;
+  if (sc) {
+    if (readMode) {
+      const rs2 = readSeenSet(); let n2 = 0;
+      for (let i = 0; i < list.length; i++) { if (list[i] && rs2[list[i].id]) n2++; }
+      sc.textContent = '📖 ' + n2 + '/' + list.length;
+    } else sc.textContent = `${list.length}문항`;
+  }
   renderDaily();
 }
 function openDrawer(){ document.querySelector('.drawer').classList.add('open'); renderGrid(); }
@@ -2633,11 +2755,18 @@ if (readMode) {
   });
   updateProgress();
 }
+/* 📖 회독 화면을 열었을 때 지금 보이는 문제까지 '읽음'으로 남긴다 */
+if (readMode) {
+  setTimeout(function(){
+    try { if (readMode && !readTouched) { readMarkVisible(); saveReadPos(); } } catch(e){}
+  }, 1100);
+}
 
 
 /* ── ☁️ 기기 간 자동 동기화 (회사 태블릿 · 집 태블릿 · 스마트폰) ─────────────
    무로그인 공용 JSON 저장소(MantleDB)에 이 과목의 풀이 기록을 올리고,
-   페이지를 열 때마다 내려받아 병합합니다. 기기별 위치·필터는 동기화하지 않습니다. */
+   페이지를 열 때마다 내려받아 병합합니다. 단원·뷰 필터는 기기별로 두고,
+   📖 회독 읽은 자리·읽은 문제만 함께 맞춥니다. */
 (function(){
   if (window.__cbtSync) return;
   window.__cbtSync = true;
@@ -2666,6 +2795,7 @@ if (readMode) {
   var snapMis = jclone(mistakes), snapMarks = jclone(marks), snapHL = jclone(HLS);
   var snapW2 = jclone(wrong2);
   var snapFP = jclone(firstPick);
+  var snapRP = jclone(readPos), snapRS = jclone(readSeen), snapRT = jclone(readPosT);
 
   var chip = document.getElementById('synchip');
   function setChip(kind, label, title){
@@ -2683,12 +2813,27 @@ if (readMode) {
     var dayN = 0;
     keys(d.day).forEach(function(k){ dayN += keys(d.day[k]).length; });
     return !keys(d.ans).length && !keys(d.mis).length && !keys(d.mk).length &&
-           !keys(d.hl).length && !keys(d.fp).length && !keys(d.ws).length && !dayN;
+           !keys(d.hl).length && !keys(d.fp).length && !keys(d.ws).length && !dayN &&
+           !keys(d.rr).length;
+  }
+
+  /* ── 📖 회독 읽은 기록 → 클라우드 문서(rr) ────────────────────────────
+     전용 키만 담는다(풀이 기록과 섞이지 않음). [시각, 현재 문제 id, 읽은 문제 id들] */
+  function readDocRR(){
+    var out = {}, ks = [];
+    keys(readSeen).forEach(function(k){ if (readSeen[k]) ks.push(k); });
+    ks.sort(function(a, b){ return (readPosT[b] || 0) - (readPosT[a] || 0); });   /* 최근 조건부터 */
+    ks.slice(0, 12).forEach(function(k){
+      var arr = String(readSeen[k] || '').split(',');
+      if (arr.length > 600) arr = arr.slice(arr.length - 600);   /* 오래된 문제부터 버림 */
+      out[k] = [ readPosT[k] || 0, readPos[k] || '', arr.join(',') ];
+    });
+    return out;
   }
 
   /* ── 로컬 상태 → 클라우드 문서 ─────────────────────────────────────── */
   function buildDoc(){
-    var doc = {v:1, u:Date.now(), ans:{}, mis:{}, mk:{}, hl:{}, day:{}, fp:{}, ws:{}};
+    var doc = {v:1, u:Date.now(), ans:{}, mis:{}, mk:{}, hl:{}, day:{}, fp:{}, ws:{}, rr: readDocRR()};
     var a = state.answers || {}, g = state.graded || {};
 
     var ids = {};
@@ -2757,7 +2902,7 @@ if (readMode) {
     return (ls >= cs) ? l : c;                          // 결정적 tie-break(두 기기 결과 동일)
   }
   function mergeDocs(L, C){
-    var out = {v:1, u:Math.max(L.u || 0, C.u || 0), ans:{}, mis:{}, mk:{}, hl:{}, day:{}, fp:{}, ws:{}};
+    var out = {v:1, u:Math.max(L.u || 0, C.u || 0), ans:{}, mis:{}, mk:{}, hl:{}, day:{}, fp:{}, ws:{}, rr:{}};
     var set = {};
     keys(L.ans).forEach(function(k){ set[k] = 1; }); keys(C.ans).forEach(function(k){ set[k] = 1; });
     keys(set).forEach(function(k){
@@ -2824,6 +2969,19 @@ if (readMode) {
     });
     var dks = keys(out.day).sort();
     while (dks.length > 2) delete out.day[dks.shift()];     // 날짜 버킷은 최근 2일만 유지
+    /* 📖 회독 — 읽은 문제는 합집합, 현재 읽는 자리는 더 최근 기록을 쓴다 */
+    var sr = {};
+    keys(L.rr).forEach(function(k){ sr[k] = 1; }); keys(C.rr).forEach(function(k){ sr[k] = 1; });
+    keys(sr).forEach(function(k){
+      var l = L.rr[k], c = C.rr[k];
+      if (!l) { out.rr[k] = c; return; }
+      if (!c) { out.rr[k] = l; return; }
+      var set = {};
+      String(l[2] || '').split(',').forEach(function(x){ if (x) set[x] = 1; });
+      String(c[2] || '').split(',').forEach(function(x){ if (x) set[x] = 1; });
+      var lt = l[0] | 0, ct = c[0] | 0;
+      out.rr[k] = [ (lt >= ct ? lt : ct), (lt >= ct ? (l[1] || '') : (c[1] || '')), keys(set).join(',') ];
+    });
     return out;
   }
 
@@ -2905,6 +3063,30 @@ if (readMode) {
         });
       }
 
+      /* 📖 회독 읽은 자리·읽은 문제 — 전용 키(rr)만 병합한다 */
+      var rr = doc.rr || {}, curKey = readPosKey(), movedKey = '';
+      keys(rr).forEach(function(k){
+        var e = rr[k];
+        if (!e || !k) return;
+        var t = e[0] | 0, cid = e[1] || '', s = e[2] || '';
+        var loc = readSeen[k] ? String(readSeen[k]) : '';
+        var set = {};
+        loc.split(',').forEach(function(x){ if (x) set[x] = 1; });
+        String(s).split(',').forEach(function(x){ if (x) set[x] = 1; });
+        var uni = keys(set).join(',');
+        if (uni !== loc) { readSeen[k] = uni; redraw = true; }
+        if (cid && t >= (readPosT[k] || 0)) {
+          if (readPos[k] !== cid) redraw = true;
+          readPos[k] = cid; readPosT[k] = t;
+          if (k === curKey) movedKey = cid;
+        }
+      });
+      if (keys(rr).length) {
+        origWriteJSON(LSRS, readSeen);
+        origWriteJSON(LSRP, readPos);
+        origWriteJSON(LSRT, readPosT);
+      }
+
       origWriteJSON(LS, state);
       origWriteJSON(LSM, mistakes);
       origWriteJSON(LSW, wrong2);
@@ -2921,9 +3103,17 @@ if (readMode) {
       snapMis = jclone(mistakes); snapMarks = jclone(marks); snapHL = jclone(HLS);
       snapFP = jclone(firstPick);
       snapW2 = jclone(wrong2);
+      snapRP = jclone(readPos); snapRS = jclone(readSeen); snapRT = jclone(readPosT);
       dirty = false;
     }
     if (redraw) redrawView();
+    /* 다른 기기가 남긴 읽던 자리로 옮겨 왔으면 그 자리로 스크롤한다(사용자가 만지기 전에만) */
+    if (movedKey && readMode && !readTouched) {
+      try {
+        lockReadScroll(900);
+        setTimeout(function(){ try { if (readMode && !readTouched) restoreReadPos(); } catch(e){} }, 80);
+      } catch(e){}
+    }
   }
 
   function redrawView(){
@@ -3012,7 +3202,7 @@ if (readMode) {
   }
   function normDoc(d){
     if (!d || typeof d !== 'object' || Array.isArray(d)) return null;
-    if (!d.ans && !d.hl && !d.mk && !d.mis && !d.day) return null;
+    if (!d.ans && !d.hl && !d.mk && !d.mis && !d.day && !d.rr) return null;
     d.ans = (d.ans && typeof d.ans === 'object') ? d.ans : {};
     d.hl  = (d.hl  && typeof d.hl  === 'object') ? d.hl  : {};
     d.mk  = (d.mk  && typeof d.mk  === 'object') ? d.mk  : {};
@@ -3020,6 +3210,7 @@ if (readMode) {
     d.day = (d.day && typeof d.day === 'object') ? d.day : {};
     d.fp  = (d.fp  && typeof d.fp  === 'object') ? d.fp  : {};
     d.ws  = (d.ws  && typeof d.ws  === 'object') ? d.ws  : {};
+    d.rr  = (d.rr  && typeof d.rr  === 'object' && !Array.isArray(d.rr)) ? d.rr  : {};
     return d;
   }
   function unpack(obj){
@@ -3050,6 +3241,12 @@ if (readMode) {
       delete doc.hl[pairs[i][0]][pairs[i][1]];
       if (!keys(doc.hl[pairs[i][0]]).length) delete doc.hl[pairs[i][0]];
       body = JSON.stringify(doc);
+    }
+    /* 📖 회독 기록까지 넘치면 오래된 조건부터 줄인다 */
+    var rks = keys(doc.rr);
+    if (rks.length > 1) {
+      rks.sort(function(a, b){ return (doc.rr[a][0] || 0) - (doc.rr[b][0] || 0); });
+      while (body.length > 60000 && rks.length > 1) { delete doc.rr[rks.shift()]; body = JSON.stringify(doc); }
     }
     return body;
   }
@@ -3093,7 +3290,7 @@ if (readMode) {
         if (!cloudHas) return pushDoc(merged);                       // 첫 올리기(빈 저장소 채우기)
         var localNew = !jEq(merged.ans, cloud.ans) || !jEq(merged.mis, cloud.mis) ||
                        !jEq(merged.mk, cloud.mk) || !jEq(merged.hl, cloud.hl) || !jEq(merged.day, cloud.day) ||
-                       !jEq(merged.ws, cloud.ws);
+                       !jEq(merged.ws, cloud.ws) || !jEq(merged.rr, cloud.rr);
         var beat = (Date.now() - (meta.push || 0)) > HEARTBEAT;      // 저장소 유지용 되살리기
         if (localNew || beat || reason === 'user') return pushDoc(merged);
         setChip('ok', '동기화됨', '마지막 확인 ' + timeLabel());
@@ -3182,6 +3379,12 @@ if (readMode) {
         if (!jEq(v, snapW2)) { touched = true; snapW2 = jclone(v) || {}; }
       } else if (k === LSF) {
         if (!jEq(v, snapFP)) { touched = true; snapFP = jclone(v) || {}; }
+      } else if (k === LSRP) {
+        if (!jEq(v, snapRP)) { snapRP = jclone(v) || {}; touched = true; }
+      } else if (k === LSRS) {
+        if (!jEq(v, snapRS)) { snapRS = jclone(v) || {}; touched = true; }
+      } else if (k === LSRT) {
+        if (!jEq(v, snapRT)) { snapRT = jclone(v) || {}; touched = true; }
       } else if (k === LSH) {
         var qs = {};
         keys(v).forEach(function(x){ qs[x] = 1; }); keys(snapHL).forEach(function(x){ qs[x] = 1; });
@@ -3227,7 +3430,7 @@ if (readMode) {
     });
   }
 
-  window.__syncDebug = {build: buildDoc, merge: mergeDocs, apply: applyDoc, url: URL_, meta: function(){ return meta; }};
+  window.__syncDebug = {build: buildDoc, merge: mergeDocs, apply: applyDoc, url: URL_, meta: function(){ return meta; }, rr: function(){ return readDocRR(); }};
 
   setChip('', '확인 중', '기록을 확인하는 중입니다.');
   performSync('load');
