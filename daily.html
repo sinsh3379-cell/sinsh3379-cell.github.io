@@ -101,7 +101,7 @@ a{color:var(--navy-l)}
 .q{
   background:#fff;border:1px solid var(--line);border-radius:var(--r);
   padding:13px 13px 12px;margin-bottom:10px;box-shadow:0 1px 2px rgba(15,23,42,.04);
-  scroll-margin-top:170px;
+  scroll-margin-top:120px;
 }
 .qh{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:7px}
 .qn{
@@ -144,6 +144,55 @@ a{color:var(--navy-l)}
 }
 .trap b{font-weight:900}
 
+/* ── 🖍️ 형광펜 ──────────────────────────────────────────────── */
+.hltools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:760px;margin:0 auto;padding:0 0 10px}
+.hlbtn{
+  appearance:none;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.3px;
+  border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.12);color:#fff;
+  border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.hlbtn:active{opacity:.82}
+.hlbtn.on{background:#ffe95c;border-color:#e0c400;color:#5a4200;box-shadow:0 0 0 2px rgba(255,233,92,.35)}
+.hlbtn .hn{font-weight:900;font-variant-numeric:tabular-nums}
+.hlbtn .hn.zero{opacity:.6}
+.hlsyn{font-size:10.5px;color:#c9d8ec;font-weight:700;display:inline-flex;align-items:center;gap:3px;margin-left:2px}
+.hlsyn.wait{color:#ffe08a}
+.hlsyn.ok{color:#a6ebca}
+.hlsyn.err{color:#ffc2b8}
+
+.hlz{-webkit-user-select:text;user-select:text}
+mark.user-hl{
+  background:#ffe95c;color:inherit;padding:0;border-radius:2px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+body.hlmode .hlz{cursor:text}
+body.hlmode mark.user-hl{cursor:pointer}
+body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
+
+.hlfloat{
+  position:fixed;left:0;top:0;z-index:70;display:none;appearance:none;border:none;
+  background:#2a2205;color:#fff;border-radius:12px;padding:10px 15px;font-size:14px;font-weight:800;
+  box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;white-space:nowrap;font-family:inherit;
+}
+.hlfloat.show{display:inline-flex;align-items:center;gap:6px}
+
+.hlbar{
+  display:block;
+  background:#fffbe6;border:1px solid #ecd39b;border-radius:10px;padding:8px 11px;margin:0 0 10px;
+  font-size:12px;font-weight:700;color:#7a5a00;line-height:1.6;letter-spacing:-.2px;
+}
+.hlbar b{font-weight:900}
+
+#hltoast{
+  position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));z-index:75;
+  transform:translateX(-50%) translateY(8px);background:#2a2205;color:#fff;
+  border-radius:14px;padding:9px 16px;font-size:12.5px;font-weight:800;line-height:1.45;
+  max-width:calc(100% - 28px);text-align:center;opacity:0;pointer-events:none;
+  transition:opacity .18s,transform .18s;box-shadow:0 8px 22px rgba(0,0,0,.25);
+}
+#hltoast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
 .msg{
   background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 16px;
   text-align:center;color:var(--grey);font-size:13.5px;line-height:1.7;
@@ -165,41 +214,6 @@ a{color:var(--navy-l)}
 .foot a{color:var(--navy-l);text-decoration:none;font-weight:700}
 .foot .cp{display:block;margin-top:6px;font-size:11px;color:#a3adbd}
 
-/* ── 🖍️ 형광펜 ── */
-.hltools{display:flex;align-items:center;gap:7px;max-width:760px;margin:0 auto;padding:0 0 9px}
-.hlbtn{
-  flex:0 0 auto;appearance:none;font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.3px;
-  border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.12);color:#fff;
-  border-radius:999px;padding:5px 11px;cursor:pointer;white-space:nowrap;
-  display:inline-flex;align-items:center;gap:4px;line-height:1.25;
-}
-.hlbtn:active{opacity:.82}
-.hlbtn.on{background:#fff;border-color:#fff;color:var(--navy);box-shadow:0 0 0 2px rgba(255,233,92,.5)}
-.hlbtn .hn{font-weight:900;font-variant-numeric:tabular-nums;opacity:.85}
-.hlsyn{
-  flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;gap:3px;
-  font-size:10px;font-weight:800;letter-spacing:-.2px;color:#c9d8ec;white-space:nowrap;
-}
-.hlsyn.wait{color:#ffe08a}
-.hlsyn.ok{color:#a6ebca}
-.hlsyn.err{color:#ffc2b8}
-.qhl{
-  display:inline-flex;align-items:center;gap:3px;margin-left:auto;flex:0 0 auto;appearance:none;font-family:inherit;
-  font-size:11px;font-weight:800;color:#8a6100;background:#fffdf5;border:1px solid #e3d3a6;
-  border-radius:999px;padding:2px 8px;cursor:pointer;white-space:nowrap;line-height:1.5;
-}
-.qhl:active{opacity:.82}
-.qhl.on{background:#ffe95c;border-color:#e0c400;color:#5a4200}
-/* 형광펜은 정답 부분에만 — 지문(.qt)은 원래 바탕 그대로 둔다 */
-.q.is-hl .ans{background:#fff3a3;box-shadow:0 0 0 5px #fff3a3;border-radius:6px}
-#hltoast{
-  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:80;
-  background:rgba(20,30,48,.94);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.2px;
-  border-radius:999px;padding:8px 14px;max-width:88vw;text-align:center;line-height:1.4;
-  opacity:0;pointer-events:none;transition:opacity .18s;
-}
-#hltoast.show{opacity:1}
-
 @media (max-width:380px){
   .tabs{flex-wrap:wrap;overflow:visible;justify-content:center}
 }
@@ -208,6 +222,7 @@ a{color:var(--navy-l)}
   .qt{font-size:14.5px}
   .det p,.opts li{font-size:13px}
   .why{font-size:13px}
+  .hlbtn{font-size:11.5px;padding:6px 10px}
 }
 @media (min-width:760px){
   body{font-size:16px}
@@ -215,14 +230,13 @@ a{color:var(--navy-l)}
   .det p{font-size:14.5px}
   .opts li{font-size:14px}
   .why{font-size:14px}
-  .hlbtn{font-size:12px;padding:6px 13px}
 }
 @media print{
   .hd{position:static;box-shadow:none}
-  .tabs,.dateline,.hd-badge,.hd-links,.hltools,.qhl,#hltoast{display:none!important}
+  .tabs,.dateline,.hd-badge,.hd-links,.hltools,.hlfloat,#hltoast,.hlbar{display:none!important}
   .q{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
-  .q.is-hl .ans{background:#fff3a3!important;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
+  mark.user-hl{background:#ffe95c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
@@ -242,7 +256,8 @@ a{color:var(--navy-l)}
   </nav>
   <nav class="tabs" id="tabs" aria-label="과목 선택"></nav>
   <div class="hltools" id="hlTools">
-    <button type="button" class="hlbtn only" id="btnOnly" aria-pressed="false" title="형광펜을 칠해 둔 문항만 모아 봅니다 — 다시 누르면 전체 문제로 돌아갑니다">🖍️ 칠한 것만 <b class="hn" id="hlOnlyN">0</b></button>
+    <button type="button" class="hlbtn" id="btnHL" aria-pressed="false" title="형광펜 모드 — 켜면 원하는 글자를 선택해 칠할 수 있습니다. 다시 누르면 꺼집니다">🖍️ 형광펜</button>
+    <button type="button" class="hlbtn only" id="btnOnly" aria-pressed="false" title="형광펜을 칠해 둔 문항만 모아 봅니다 — 다시 누르면 전체 문제로 돌아갑니다">🖍️ 칠한 것만 <b class="hn zero" id="hlOnlyN">0</b></button>
     <span class="hlsyn" id="hlSync" title="기기 간 동기화"><span class="syni">☁️</span><span class="synt" id="hlSyncT">확인 중</span></span>
   </div>
 </header>
@@ -250,12 +265,12 @@ a{color:var(--navy-l)}
 <main class="wrap">
   <div class="dateline" id="dateline" hidden></div>
   <div class="lead" id="lead" hidden></div>
+  <div class="hlbar" id="hlbar" hidden></div>
   <section id="list" aria-live="polite">
     <div class="msg" id="msg">불러오는 중…</div>
   </section>
 
   <button type="button" class="top" id="top" aria-label="맨 위로" hidden>↑</button>
-  <div id="hltoast" role="status" aria-live="polite"></div>
 
   <p class="foot">
     매일 아침 <b>43문항</b> · 문제 바로 밑에 정답과 해설 · 채점 없이 읽기 전용
@@ -267,25 +282,31 @@ a{color:var(--navy-l)}
   </p>
 </main>
 
+<button type="button" class="hlfloat" id="hlfloat">🖍️ 칠하기</button>
+<div id="hltoast" role="status" aria-live="polite"></div>
+
 <script>
 (function(){
   "use strict";
   var DATA = null, curDay = 0, curSub = "전체";
-  var hlFilter = false;
+  var hlFilter = false, hlOn = false;
   var QINFO = {};
-  var $tabs = document.getElementById("tabs");
-  var $list = document.getElementById("list");
-  var $msg  = document.getElementById("msg");
-  var $lead = document.getElementById("lead");
-  var $date = document.getElementById("dateline");
-  var $sub  = document.getElementById("hdSub");
+  var $tabs  = document.getElementById("tabs");
+  var $list  = document.getElementById("list");
+  var $msg   = document.getElementById("msg");
+  var $lead  = document.getElementById("lead");
+  var $date  = document.getElementById("dateline");
+  var $sub   = document.getElementById("hdSub");
+  var $bar   = document.getElementById("hlbar");
+  var $btnHL = document.getElementById("btnHL");
   var $btnOnly = document.getElementById("btnOnly");
-  var $sync = document.getElementById("hlSync");
+  var $sync  = document.getElementById("hlSync");
   var $syncT = document.getElementById("hlSyncT");
   var $toast = document.getElementById("hltoast");
+  var $float = document.getElementById("hlfloat");
 
   function esc(s){
-    return String(s).replace(/[&<>"]/g, function(c){
+    return String(s).replace(/[&<>\"]/g, function(c){
       return ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"})[c];
     });
   }
@@ -298,21 +319,23 @@ a{color:var(--navy-l)}
     });
   }
 
-  /* ══ 🖍️ 형광펜 — 정답 부분만 칠해 두기 ═════════════════════════════
-     · 문항 카드 머리의 🖍️ 단추를 한 번 누르면 그 문항의 정답 부분(정답 O/X 배지·정답 문장)에만
-       노란 형광펜이 들어가고, 다시 누르면 지워집니다. 지문과 보기는 그대로 둡니다.
-     · 칠한 문항은 날짜·과목·번호와 함께 문제 원문·선지·정답·해설을 통째로 localStorage 에 보관합니다.
-       그래서 날짜가 daily-data.json 에서 빠져도 '칠한 것만' 화면에서 그대로 다시 펼쳐 볼 수 있습니다.
-     · 기기 간 동기화는 7개 CBT 와 같은 무로그인 저장소(MantleDB)의 이 페이지 몫에 가볍게 올립니다.
-       (올리는 것은 문항 키와 시각뿐 — 본문은 각 기기 localStorage 에만 있습니다) */
+  /* ══ 🖍️ 형광펜 — 7개 CBT(minbeop.html 등)와 같은 '직접 그어서 칠하기' ══════════
+     · 위의 [🖍️ 형광펜]을 켠 뒤 지문·선지·정답·해설에서 원하는 글자만 손가락으로 길게 눌러
+       선택하거나 마우스로 드래그하면, 딱 그 구간만 노란 형광펜(<mark>)으로 칠해집니다.
+     · 형광펜 모드가 꺼져 있으면 스크롤·복사·단추 누르기를 전혀 가로채지 않습니다.
+     · 칠한 구간은 문항 키(날짜|과목|번호)와 구역 키(stem·opt-0·why·det-0·trap·ans)별
+       글자 오프셋으로 localStorage 에 보관하고, 그 문항의 원문·정답·해설도 함께 보관합니다.
+       그래서 새로고침하거나 날짜가 daily-data.json 에서 빠져도 [🖍️ 칠한 것만]에서 그대로 보입니다.
+     · 기기 간에는 같은 문항의 구간만 가볍게 맞춥니다(MantleDB 'daily43hl' 몫). */
 
-  var HL_KEY = "daily43_hl_v1";       /* qk -> {t, d, s, si, n, q, a, why, opts, detail, trap, tag, type} */
-  var HX_KEY = "daily43_hlx_v1";      /* qk -> 지운 시각(다른 기기에 삭제를 알리는 표시) */
+  var HL_KEY = "daily43_hl_v2";       /* qk -> {t,d,s,si,n,tag,type,q,a,why,opts,detail,trap,g:{key:[[s,e]]}} */
+  var HX_KEY = "daily43_hlx_v2";      /* qk -> 지운 시각(다른 기기에 삭제를 알리는 표시) */
   var SYNC_URL = "https://mantledb.sh/v2/sin-cbt-8f63a95fe0dabf99ceeaf55a/s/daily43hl";
 
   var HLM = lsJSON(HL_KEY, {});
   var HLX = lsJSON(HX_KEY, {});
   var syncTimer = 0, syncBusy = false, syncAgain = false;
+  var lastPaint = 0, lastApplyTs = 0, lastValidHL = null, lastPointer = "mouse";
 
   function lsJSON(k, dflt){
     try{
@@ -333,10 +356,9 @@ a{color:var(--navy-l)}
     toastTimer = setTimeout(function(){ $toast.classList.remove("show"); }, ms || 1600);
   }
 
-  /* 문항 key = 날짜|과목|번호 */
+  /* ── 문항 키·보관 기록 ───────────────────────────────────────── */
   function qKeyOf(d, s, n){ return d + "|" + s + "|" + n; }
 
-  /* 현재 불러온 문제들에서 그 문항의 원문·해설을 통째로 담는다 */
   function recFromInfo(qk){
     var inf = QINFO[qk];
     if(!inf || !inf.it) return null;
@@ -344,95 +366,284 @@ a{color:var(--navy-l)}
     var rec = {
       t: Date.now(), d: inf.d, s: inf.s, si: inf.si, n: it.n,
       tag: it.tag || "", type: it.type || "ox",
-      q: it.q || "", a: it.a || "", why: it.why || ""
+      q: it.q || "", a: it.a || "", why: it.why || "", g: {}
     };
     if(it.opts && it.opts.length) rec.opts = it.opts.slice(0);
     if(it.detail && it.detail.length) rec.detail = it.detail.slice(0);
     if(it.trap) rec.trap = it.trap;
     return rec;
   }
-
-  /* 칠하기 / 지우기 */
-  function hlToggle(qk){
-    if(!qk) return;
-    var art = artByKey(qk);
-    if(HLM[qk]){
-      var t = Date.now();
-      delete HLM[qk];
-      HLX[qk] = t;
+  function pendRec(qk){
+    var parts = String(qk).split("|");
+    return { t: Date.now(), d: parts[0] || "", s: parts[1] || "", si: 99,
+             n: parseInt(parts[2],10) || 0, type: "ox", q: "", a: "", why: "",
+             pend: 1, g: {} };
+  }
+  function hasRanges(rec){
+    var g = rec && rec.g;
+    if(!g) return false;
+    for(var k in g){ if(Object.prototype.hasOwnProperty.call(g,k) && g[k] && g[k].length) return true; }
+    return false;
+  }
+  function normalizeHL(){
+    var changed = false;
+    Object.keys(HLM).forEach(function(qk){
+      var r = HLM[qk];
+      if(!r || typeof r !== "object" || !hasRanges(r)){ delete HLM[qk]; changed = true; }
+    });
+    if(changed) hlSave();
+  }
+  /* 저장 기록에 본문이 비어 있으면 지금 불러온 문제들로 채운다 */
+  function fillPending(){
+    var changed = false;
+    Object.keys(HLM).forEach(function(qk){
+      var r = HLM[qk];
+      if(r && (r.pend || !r.q)){
+        var full = recFromInfo(qk);
+        if(full){ full.t = r.t || Date.now(); full.g = r.g || {}; HLM[qk] = full; changed = true; }
+      }
+    });
+    if(changed) hlSave();
+    return changed;
+  }
+  /* 보관 정리 — 본문 기록이 1.8MB 를 넘을 때만 오래된 날짜부터 덜어낸다.
+     삭제 표시는 30일이 지나면 버린다. (날짜가 문제 목록에서 빠진 것만으로는 지우지 않는다) */
+  function pruneArchive(){
+    try{
+      if(JSON.stringify(HLM).length > 1800000){
+        var dates = {};
+        Object.keys(HLM).forEach(function(qk){ var d = HLM[qk] && HLM[qk].d; if(d) dates[d] = 1; });
+        var ds = Object.keys(dates).sort();
+        while(ds.length > 1 && JSON.stringify(HLM).length > 1800000){
+          var drop = ds.shift();
+          Object.keys(HLM).forEach(function(qk){ if(HLM[qk] && HLM[qk].d === drop) delete HLM[qk]; });
+        }
+      }
+      var floor = Date.now() - 30*86400000;
+      Object.keys(HLX).forEach(function(qk){
+        if(!HLM[qk] && (HLX[qk] || 0) < floor) delete HLX[qk];
+      });
       hlSave(); hxSave();
-      hlPaintCard(art, false);
-      toast("형광펜을 지웠습니다.", 1100);
-    } else {
-      var rec = recFromInfo(qk);
-      if(!rec){ toast("이 문항의 본문을 아직 불러오지 못했습니다.", 1500); return; }
-      HLM[qk] = rec;
-      delete HLX[qk];
-      hlSave(); hxSave();
-      hlPaintCard(art, true);
-      toast("🖍️ 정답 부분을 칠해 저장했습니다.", 1200);
-    }
-    syncHLUI();
-    scheduleSync();
-    if(hlFilter) renderFilter();
+    }catch(e){}
   }
 
-  function artByKey(qk){
+  /* ── 형광펜 그리기 (minbeop.html 과 같은 방식) ───────────────── */
+  function mergeHL(arr0){
+    var a = (arr0 || []).map(function(r){
+      return [Math.max(0, Math.round(Number(r[0]))), Math.max(0, Math.round(Number(r[1])))];
+    }).filter(function(r){ return isFinite(r[0]) && isFinite(r[1]) && r[1] > r[0]; })
+      .sort(function(x, y){ return x[0] - y[0] || x[1] - y[1]; });
+    var out = [];
+    a.forEach(function(r){
+      var last = out[out.length - 1];
+      if(last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
+      else out.push([r[0], r[1]]);
+    });
+    return out;
+  }
+  function locateText(root, offset){
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var acc = 0, n;
+    while((n = w.nextNode())){
+      var len = n.nodeValue.length;
+      if(offset <= acc + len) return { node: n, off: Math.max(0, offset - acc) };
+      acc += len;
+    }
+    return null;
+  }
+  function unwrapMarks(zone){
+    [].slice.call(zone.querySelectorAll("mark.user-hl")).forEach(function(m){
+      var p = m.parentNode;
+      while(m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m);
+    });
+    zone.normalize();
+  }
+  function paintZone(zone, ranges){
+    if(!zone) return;
+    unwrapMarks(zone);
+    var len = zone.textContent.length;
+    var rs = mergeHL(ranges).map(function(r){ return [r[0], Math.min(r[1], len)]; })
+      .filter(function(r){ return r[0] < len && r[1] > r[0]; });
+    for(var i = rs.length - 1; i >= 0; i--){
+      var s = rs[i][0], e = rs[i][1];
+      var a = locateText(zone, s), b = locateText(zone, e);
+      if(!a || !b) continue;
+      var rg = document.createRange();
+      try{ rg.setStart(a.node, a.off); rg.setEnd(b.node, b.off); }catch(err){ continue; }
+      var mk = document.createElement("mark");
+      mk.className = "user-hl";
+      mk.dataset.range = s + "-" + e;
+      try{ rg.surroundContents(mk); }
+      catch(err){
+        try{ var frag = rg.extractContents(); mk.appendChild(frag); rg.insertNode(mk); }catch(err2){}
+      }
+    }
+  }
+  function artOf(qk){
     var els = $list.querySelectorAll("article.q[data-qk]");
     for(var i=0;i<els.length;i++){
       if(els[i].getAttribute("data-qk") === qk) return els[i];
     }
     return null;
   }
-  function hlPaintCard(art, on){
-    if(!art) return;
-    art.classList.toggle("is-hl", !!on);
-    var chip = art.querySelector(".qhl");
-    if(chip){
-      chip.classList.toggle("on", !!on);
-      chip.setAttribute("aria-pressed", on ? "true" : "false");
-      chip.textContent = on ? "🖍️ 저장됨" : "🖍️";
-      chip.title = on ? "이 문항의 형광펜을 지웁니다" : "이 문항의 정답 부분을 형광펜으로 칠해 저장합니다";
-    }
+  function zoneOf(qk, key){
+    var a = artOf(qk);
+    return a ? a.querySelector('[data-hl="' + key + '"]') : null;
   }
-  function paintMarks(){
+  function paintAll(){
     var arts = $list.querySelectorAll("article.q[data-qk]");
     for(var i=0;i<arts.length;i++){
       var qk = arts[i].getAttribute("data-qk");
-      hlPaintCard(arts[i], !!HLM[qk]);
+      var rec = HLM[qk];
+      var g = (rec && rec.g) || {};
+      var zs = arts[i].querySelectorAll("[data-hl]");
+      for(var j=0;j<zs.length;j++){
+        var key = zs[j].getAttribute("data-hl");
+        paintZone(zs[j], g[key] || []);
+      }
     }
   }
 
-  /* 하루치 지우기는 상단 툴바를 간소화하면서 없앴습니다 — 문항 🖍️ 단추로 하나씩 지웁니다. */
-
-  /* 보관 정리 — 최근 10일치만 남기고, 30일 지난 삭제 표시는 버린다.
-     (날짜가 daily-data.json 에서 빠진 것만으로는 절대 지우지 않는다) */
-  function pruneArchive(){
-    var dates = {};
-    Object.keys(HLM).forEach(function(qk){ var d = HLM[qk] && HLM[qk].d; if(d) dates[d] = 1; });
-    var ds = Object.keys(dates).sort();
-    if(ds.length > 10){
-      var drop = {};
-      ds.slice(0, ds.length - 10).forEach(function(d){ drop[d] = 1; });
-      Object.keys(HLM).forEach(function(qk){ if(drop[HLM[qk].d]) delete HLM[qk]; });
-      Object.keys(HLX).forEach(function(qk){ if(drop[qk.split("|")[0]]) delete HLX[qk]; });
-      hlSave(); hxSave();
-    }
-    var floor = Date.now() - 30*86400000;
-    Object.keys(HLX).forEach(function(qk){
-      if(!HLM[qk] && (HLX[qk] || 0) < floor) delete HLX[qk];
-    });
+  /* ── 선택 → 오프셋 ─────────────────────────────────────────── */
+  function hlZoneOf(node){
+    var el = node && (node.nodeType === 1 ? node : node.parentElement);
+    return (el && el.closest) ? el.closest("[data-hl]") : null;
+  }
+  function textOffsetIn(zone, node, off){
+    if(!zone.contains(node)) return null;
+    var pre = document.createRange();
+    pre.selectNodeContents(zone);
+    try{ pre.setEnd(node, off); }catch(err){ return null; }
+    return pre.toString().length;
+  }
+  function hlSelection(){
+    var sel = window.getSelection();
+    if(!sel || !sel.rangeCount || sel.isCollapsed) return null;
+    var r = sel.getRangeAt(0);
+    var z1 = hlZoneOf(r.startContainer), z2 = hlZoneOf(r.endContainer);
+    if(!z1 || !z2 || z1 !== z2) return null;
+    var art = z1.closest("article.q[data-qk]");
+    if(!art) return null;
+    var txt = z1.textContent;
+    var s = textOffsetIn(z1, r.startContainer, r.startOffset);
+    var e = textOffsetIn(z1, r.endContainer, r.endOffset);
+    if(s == null || e == null) return null;
+    while(s < e && /\s/.test(txt.charAt(s))) s++;
+    while(e > s && /\s/.test(txt.charAt(e - 1))) e--;
+    if(e <= s) return null;
+    return { qk: art.getAttribute("data-qk"), key: z1.getAttribute("data-hl"), start: s, end: e };
+  }
+  function hideFloat(){ if($float) $float.classList.remove("show"); }
+  function updateFloat(){
+    if(!$float) return;
+    if(!hlOn){ hideFloat(); return; }
+    var hit = hlSelection();
+    if(!hit){ hideFloat(); return; }
+    lastValidHL = hit;
+    var sel = window.getSelection();
+    var rect = sel.getRangeAt(0).getBoundingClientRect();
+    $float.classList.add("show");
+    var w = $float.offsetWidth || 120, h = $float.offsetHeight || 40;
+    var left = rect.left + rect.width/2 - w/2;
+    left = Math.max(8, Math.min(window.innerWidth - w - 8, left));
+    var top = rect.bottom + 10;
+    if(top + h > window.innerHeight - 8) top = Math.max(8, rect.top - h - 10);
+    $float.style.left = left + "px";
+    $float.style.top = top + "px";
   }
 
+  /* ── 칠하기 / 지우기 ───────────────────────────────────────── */
+  function addRange(qk, key, s, e){
+    if(!qk || !key || e <= s) return false;
+    var rec = HLM[qk];
+    if(!rec){
+      rec = recFromInfo(qk) || pendRec(qk);
+      HLM[qk] = rec;
+    }
+    delete HLX[qk];
+    rec.t = Date.now();
+    rec.pend = 0;
+    var g = rec.g || (rec.g = {});
+    g[key] = mergeHL((g[key] || []).concat([[s, e]]));
+    hlSave();
+    lastPaint = Date.now();
+    paintZone(zoneOf(qk, key), g[key]);
+    afterChange();
+    return true;
+  }
+  function dropRange(qk, key, s, e){
+    var rec = HLM[qk];
+    if(!rec || !rec.g || !rec.g[key]) return;
+    var g = rec.g;
+    g[key] = mergeHL(g[key]).filter(function(r){ return !(r[0] === s && r[1] === e); });
+    if(!g[key].length) delete g[key];
+    var t = Date.now();
+    if(!Object.keys(g).length){ delete HLM[qk]; HLX[qk] = t; }
+    else rec.t = t;
+    hlSave(); hxSave();
+    lastPaint = t;
+    paintZone(zoneOf(qk, key), g[key] || []);
+    afterChange();
+  }
+  function afterChange(){
+    syncHLUI();
+    scheduleSync();
+    if(hlFilter){ renderFilter(); }
+  }
+  function applyHLSelection(){
+    var hit = hlSelection() || lastValidHL;
+    if(!hit) return false;
+    lastValidHL = null;
+    var sel = window.getSelection();
+    if(sel) sel.removeAllRanges();
+    addRange(hit.qk, hit.key, hit.start, hit.end);
+    hideFloat();
+    toast("🖍️ 칠했습니다. 칠한 곳을 다시 누르면 지워집니다.", 1400);
+    return true;
+  }
+  function tryApplyHL(){
+    var hit = hlSelection() || lastValidHL;
+    if(!hit) return false;
+    var now = Date.now();
+    if(now - lastApplyTs < 400) return false;
+    lastApplyTs = now;
+    return applyHLSelection();
+  }
+
+  /* ── 형광펜 모드 켜기/끄기 ─────────────────────────────────── */
+  function setHlMode(on, quiet){
+    hlOn = !!on;
+    document.body.classList.toggle("hlmode", hlOn);
+    if($btnHL){
+      $btnHL.classList.toggle("on", hlOn);
+      $btnHL.setAttribute("aria-pressed", hlOn ? "true" : "false");
+    }
+    if(!hlOn){
+      hideFloat();
+      lastValidHL = null;
+      try{ var s = window.getSelection(); if(s && s.removeAllRanges) s.removeAllRanges(); }catch(e){}
+      if($bar && !hlFilter){ /* 본문 화면에는 안내를 띄우지 않는다 */ }
+    }
+    if(!quiet){
+      toast(hlOn
+        ? "🖍️ 형광펜 모드 — 칠할 글자를 손가락으로 길게 눌러 선택하세요. 컴퓨터에서는 마우스로 드래그하면 바로 칠해집니다. 칠한 곳을 다시 누르면 지워집니다."
+        : "형광펜 모드를 껐습니다. (칠한 표시는 그대로 남습니다)", hlOn ? 3200 : 1600);
+    }
+  }
+  function syncHlBtn(){ setHlMode(hlOn, true); }
+
+  /* ── 개수·모아보기 ─────────────────────────────────────────── */
   function hlCount(){ return Object.keys(HLM).length; }
-
   function syncHLUI(){
     var n = hlCount();
     var el = document.getElementById("hlOnlyN");
-    if(el) el.textContent = n;
-    if($btnOnly){ $btnOnly.classList.toggle("on", hlFilter); $btnOnly.setAttribute("aria-pressed", hlFilter ? "true" : "false"); }
+    if(el){ el.textContent = n; el.classList.toggle("zero", n === 0); }
+    if($btnOnly){
+      $btnOnly.classList.toggle("on", hlFilter);
+      $btnOnly.setAttribute("aria-pressed", hlFilter ? "true" : "false");
+    }
   }
-
   function setFilter(on){
     if(!DATA){ toast("문제를 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.", 1600); return; }
     hlFilter = !!on;
@@ -441,23 +652,35 @@ a{color:var(--navy-l)}
     window.scrollTo({top:0, behavior:"auto"});
   }
 
-  /* ☁️ 기기 간 동기화 — 문항 키와 시각만 올리고, 본문은 각 기기에 보관한다 */
+  /* ── ☁️ 기기 간 동기화 (문항 키 + 구간 + 본문) ───────────────── */
   function setSync(kind, label, title){
     if(!$sync) return;
     $sync.className = "hlsyn" + (kind ? " " + kind : "");
     if($syncT) $syncT.textContent = label;
     $sync.title = title || label;
   }
+  function slimRec(r){
+    var o = { d:r.d||"", s:r.s||"", si:r.si||0, n:r.n||0, tag:r.tag||"",
+              type:r.type||"ox", q:r.q||"", a:r.a||"", why:r.why||"" };
+    if(r.opts) o.opts = r.opts;
+    if(r.detail) o.detail = r.detail;
+    if(r.trap) o.trap = r.trap;
+    return o;
+  }
   function buildDoc(){
     var m = {};
-    Object.keys(HLM).forEach(function(qk){ m[qk] = [HLM[qk].t || 1, 1]; });
+    Object.keys(HLM).forEach(function(qk){
+      var r = HLM[qk];
+      if(!r || r.pend) return;                       /* 본문 없는 기록은 올리지 않는다 */
+      m[qk] = [r.t || 1, 1, r.g || {}, slimRec(r)];
+    });
     Object.keys(HLX).forEach(function(qk){ if(!m[qk]) m[qk] = [HLX[qk] || 1, 0]; });
-    return {v:1, u:Date.now(), m:m};
+    return { v:2, u:Date.now(), m:m };
   }
   function trimDoc(doc){
     if(JSON.stringify(doc).length <= 55000) return doc;
     var ks = Object.keys(doc.m);
-    ks.sort(function(a,b){ return (doc.m[a][0]||0) - (doc.m[b][0]||0); });     /* 오래된 것부터 버림 */
+    ks.sort(function(a,b){ return (doc.m[a][0]||0) - (doc.m[b][0]||0); });   /* 오래된 것부터 버림 */
     var order = ks.filter(function(k){ return doc.m[k][1] === 0; })
                   .concat(ks.filter(function(k){ return doc.m[k][1] === 1; }));
     for(var i=0;i<order.length && JSON.stringify(doc).length > 55000;i++) delete doc.m[order[i]];
@@ -471,15 +694,25 @@ a{color:var(--navy-l)}
       var e = m[qk];
       if(!e || e.length < 2) return;
       var ct = Number(e[0]) || 0, on = !!e[1];
+      var g = (e[2] && typeof e[2] === "object") ? e[2] : {};
+      var rr = (e[3] && typeof e[3] === "object") ? e[3] : null;
       var lt = HLM[qk] ? (HLM[qk].t || 0) : (HLX[qk] || 0);
       if(ct <= lt) return;
       if(on){
-        var rec = HLM[qk] || recFromInfo(qk);
+        if(!Object.keys(g).length) return;           /* 예전 방식(구간 없음) 기록은 새 화면에 쓰지 않는다 */
+        var rec = HLM[qk];
         if(!rec){
-          var parts = qk.split("|");
-          rec = { t: ct, d: parts[0] || "", s: parts[1] || "", si: 99, n: parseInt(parts[2],10) || 0, pend: 1 };
+          if(rr && rr.q){
+            rec = { t:ct, d:rr.d||"", s:rr.s||"", si:(rr.si == null ? 99 : rr.si), n:rr.n||0,
+                    tag:rr.tag||"", type:rr.type||"ox", q:rr.q, a:rr.a||"", why:rr.why||"" };
+            if(rr.opts) rec.opts = rr.opts;
+            if(rr.detail) rec.detail = rr.detail;
+            if(rr.trap) rec.trap = rr.trap;
+          } else {
+            rec = recFromInfo(qk) || pendRec(qk);
+          }
         }
-        rec.t = ct;
+        rec.t = ct; rec.pend = 0; rec.g = g;
         HLM[qk] = rec;
         delete HLX[qk];
       } else {
@@ -507,7 +740,7 @@ a{color:var(--navy-l)}
         if(changed){
           fillPending();
           pruneArchive();
-          if(hlFilter) renderFilter(); else paintMarks();
+          if(hlFilter) renderFilter(); else paintAll();
           syncHLUI();
         }
         var doc = trimDoc(buildDoc());
@@ -519,7 +752,7 @@ a{color:var(--navy-l)}
         if(same){ setSync("ok", "동기화됨", "기기 간 기록이 같습니다."); return null; }
         return fetch(SYNC_URL, {
           method:"POST", headers:{"Content-Type":"application/json"},
-          body: JSON.stringify({v:1, raw: doc})
+          body: JSON.stringify({v:2, raw: doc})
         }).then(function(r2){
           if(!r2.ok) throw new Error("POST " + r2.status);
           setSync("ok", "동기화됨", "기기 간 형광펜 기록을 맞췄습니다.");
@@ -538,20 +771,6 @@ a{color:var(--navy-l)}
     syncTimer = setTimeout(function(){ syncTimer = 0; syncNow(); }, 1500);
   }
 
-  /* 저장된 기록에 본문이 비어 있으면 지금 불러온 문제들로 채운다 */
-  function fillPending(){
-    var changed = false;
-    Object.keys(HLM).forEach(function(qk){
-      var r = HLM[qk];
-      if(r && r.pend){
-        var full = recFromInfo(qk);
-        if(full){ full.t = r.t || Date.now(); HLM[qk] = full; changed = true; }
-      }
-    });
-    if(changed) hlSave();
-    return changed;
-  }
-
   /* ── 문항 카드 (본문 화면과 '칠한 것만' 화면이 같은 모양을 쓴다) ── */
   function cardHTML(it, shownNo, qk){
     var isMc = it.type === "mc";
@@ -562,30 +781,28 @@ a{color:var(--navy-l)}
 
     var h = '<article class="'+cls+'" data-qk="'+esc(qk)+'">';
     h += '<div class="qh"><span class="qn">'+pad(shownNo)+'</span>'
-       + (it.tag ? '<span class="qtag">'+esc(it.tag)+"</span>" : "")
-       + '<button type="button" class="qhl" data-hlq="1" aria-pressed="false" title="이 문항의 정답 부분을 형광펜으로 칠해 저장합니다">🖍️</button>'
-       + "</div>";
-    h += '<div class="qt">'+esc(it.q)+"</div>";
+       + (it.tag ? '<span class="qtag">'+esc(it.tag)+"</span>" : "") + "</div>";
+    h += '<div class="qt hlz" data-hl="stem">'+esc(it.q)+"</div>";
 
     if(isMc && it.opts && it.opts.length){
       h += '<ol class="opts">';
-      it.opts.forEach(function(o){
+      it.opts.forEach(function(o, oi){
         var pick = it.a && o.trim().charAt(0) === it.a.charAt(0) ? ' class="pick"' : "";
-        h += "<li"+pick+">"+esc(o)+"</li>";
+        h += "<li"+pick+'><span class="hlz" data-hl="opt-'+oi+'">'+esc(o)+"</span></li>";
       });
       h += "</ol>";
     }
 
-    h += '<div class="ans"><span class="ab '+abCls+'">'+esc(badge)+"</span>"
-       + '<span class="why">'+esc(it.why||"")+"</span></div>";
+    h += '<div class="ans"><span class="ab '+abCls+' hlz" data-hl="ans">'+esc(badge)+"</span>"
+       + '<span class="why hlz" data-hl="why">'+esc(it.why||"")+"</span></div>";
 
     if(it.detail && it.detail.length){
-      h += '<div class="det">' + it.detail.map(function(p){
-        return "<p>"+esc(p)+"</p>";
+      h += '<div class="det">' + it.detail.map(function(p, pi){
+        return '<p class="hlz" data-hl="det-'+pi+'">'+esc(p)+"</p>";
       }).join("") + "</div>";
     }
     if(it.trap){
-      h += '<div class="trap"><b>⚠ 함정 포인트</b> · '+esc(it.trap)+"</div>";
+      h += '<div class="trap"><b>⚠ 함정 포인트</b> · <span class="hlz" data-hl="trap">'+esc(it.trap)+"</span></div>";
     }
     h += "</article>";
     return h;
@@ -605,13 +822,14 @@ a{color:var(--navy-l)}
     $tabs.innerHTML = "";
     $sub.textContent = "🖍️ 칠한 것만 · " + qks.length + "문항";
     document.title = "🖍️ 칠한 것만 — 오늘의 43문제";
+    if($bar){
+      if(qks.length){
+        $bar.hidden = false;
+        $bar.innerHTML = '<b>🖍️ 칠한 것만</b> · 저장된 <b>' + qks.length + '문항</b> — 날짜가 지나 문제 목록에서 빠져도 여기서 칠해 둔 그대로 다시 볼 수 있습니다. 위의 <b>🖍️ 칠한 것만</b>을 다시 누르면 전체 문제로 돌아갑니다.';
+      } else { $bar.hidden = true; }
+    }
 
     var out = [];
-    if(qks.length){
-      out.push('<div class="lead"><div><b>🖍️ 칠한 것만</b> · 저장된 <b>' + qks.length + '문항</b></div>'
-        + '<div class="hint">정답 부분에 형광펜을 쳐 둔 문항만 모았습니다. 날짜가 지나 문제 목록에서 빠져도 여기서 그대로 다시 볼 수 있습니다. '
-        + '위의 <b>🖍️ 칠한 것만</b>을 다시 누르면 전체 문제로 돌아갑니다.</div></div>');
-    }
     var lastDate = "";
     var subsByDate = {};
     qks.forEach(function(qk){
@@ -630,27 +848,28 @@ a{color:var(--navy-l)}
         out.push('<div class="sechd"><span class="ic">🖍️</span><div><h2>' + esc(rec.d) + (wd ? " " + esc(wd) : "")
           + '</h2><span class="src">형광펜 칠한 문항 · ' + esc((subsByDate[rec.d] || []).join(" · ")) + '</span></div></div>');
       }
-      if(rec.pend){
+      if(rec.pend && !rec.q){
         out.push('<article class="q" data-qk="' + esc(qk) + '"><div class="qh"><span class="qn">' + pad(rec.n || 0) + '</span>'
-          + '<span class="qtag">' + esc(rec.s || "") + '</span>'
-          + '<button type="button" class="qhl on" data-hlq="1" aria-pressed="true">🖍️ 저장됨</button></div>'
-          + '<div class="qt">본문을 아직 불러오지 못한 기록입니다. 이 날짜가 문제 목록에 다시 들어오면 본문이 채워집니다.</div></article>');
+          + '<span class="qtag">' + esc(rec.s || "") + '</span></div>'
+          + '<div class="qt">다른 기기에서 칠한 문항입니다. 이 기기에는 본문이 없어 형광펜 위치만 맞춰 두었습니다. 이 날짜가 문제 목록에 다시 들어오면 본문과 함께 그대로 보입니다.</div></article>');
       } else {
         out.push(cardHTML(rec, rec.n, qk));
       }
     });
     if(!qks.length){
       out.push('<div class="msg"><b>아직 형광펜을 칠한 문항이 없습니다.</b><br>'
-        + '문제 카드 머리의 <b>🖍️</b>를 한 번 누르면 정답 부분에 형광펜이 쳐집니다.</div>');
+        + '위의 <b>🖍️ 형광펜</b>을 켜고 지문·선지·해설에서 원하는 글자를 길게 눌러 선택하면 그 부분만 칠해집니다.</div>');
     }
     $list.innerHTML = out.join("");
-    paintMarks();
+    paintAll();
+    syncHLUI();
   }
 
   /* ── 본문 렌더 ── */
   function render(){
     if(!DATA) return;
     if(hlFilter){ renderFilter(); return; }
+
     var d = DATA.days[curDay];
     var subjects = [], counts = {};
     d.sections.forEach(function(s){
@@ -682,10 +901,10 @@ a{color:var(--navy-l)}
     }
 
     /* 과목 탭 */
-    var tabs = ['<button type="button" class="tab'+(curSub==="전체"?" on":"")+'" data-sub="전체">전체 <span class="cnt">'+total+'</span></button>'];
+    var tabs = ['<button type="button" class="tab'+(curSub==="전체"?" on":"")+'" data-sub="전체">전체 <span class="cnt">'+total+"</span></button>"];
     subjects.forEach(function(s){
       tabs.push('<button type="button" class="tab'+(curSub===s?" on":"")+'" data-sub="'+esc(s)+'">'
-        + esc(s) + ' <span class="cnt">'+counts[s]+'</span></button>');
+        + esc(s) + ' <span class="cnt">'+counts[s]+"</span></button>");
     });
     $tabs.innerHTML = tabs.join("");
 
@@ -699,8 +918,8 @@ a{color:var(--navy-l)}
       '<div><b>'+esc(d.date)+' '+(d.weekday?esc(d.weekday):"")+'</b> · '
       + (d.headline?esc(d.headline):"")+' · 지금 <b>'+shown+'문항</b> 보기</div>'
       + '<div class="sum">'+chips+"</div>"
-      + '<div class="hint">채점·클릭 없이 <b>문제 → 정답 → 해설</b> 순서로 그대로 읽습니다. 과목 탭으로 한 과목만 골라 볼 수 있습니다.'
-      + ' 다시 볼 문항은 카드 머리의 <b>🖍️</b>를 누르면 정답 부분에 형광펜이 쳐집니다.</div>';
+      + '<div class="hint">채점 없이 <b>문제 → 정답 → 해설</b> 순서로 그대로 읽습니다. 과목 탭으로 한 과목만 골라 볼 수 있습니다. '
+      + '위의 <b>🖍️ 형광펜</b>을 켜면 지문·선지·해설에서 원하는 글자만 골라 칠할 수 있습니다.</div>';
 
     /* 본문 */
     var out = [], seq = 0;
@@ -725,9 +944,13 @@ a{color:var(--navy-l)}
     }
     $list.innerHTML = out.join("");
     fillPending();
-    paintMarks();
+    paintAll();
     syncHLUI();
   }
+
+  /* ── 단추·탭 ───────────────────────────────────────────────── */
+  if($btnHL) $btnHL.addEventListener("click", function(){ setHlMode(!hlOn); });
+  if($btnOnly) $btnOnly.addEventListener("click", function(){ setFilter(!hlFilter); });
 
   $tabs.addEventListener("click", function(e){
     var b = e.target.closest(".tab");
@@ -747,24 +970,80 @@ a{color:var(--navy-l)}
     window.scrollTo({top:0, behavior:"auto"});
   });
 
-  /* 형광펜 단추 */
+  /* ── 칠한 곳 다시 누르면 그 형광펜만 지우기 ───────────────────
+     · '톡 누르기'만 지우기로 본다. 글자를 드래그·선택하는 중(손가락이 6px 넘게 움직임)에는
+       지우지 않는다 — 칠해 둔 글자를 다시 골라 칠할 때 지워지던 문제를 막는다. */
+  var downPt = null, ptrMoved = false;
+  document.addEventListener("pointerdown", function(e){
+    ptrMoved = false;
+    downPt = ($list.contains(e.target)) ? { x: e.clientX, y: e.clientY } : null;
+  }, true);
+  document.addEventListener("pointermove", function(e){
+    if(!downPt) return;
+    if(Math.abs(e.clientX - downPt.x) > 6 || Math.abs(e.clientY - downPt.y) > 6) ptrMoved = true;
+  }, true);
+
+  function dropFromMark(mk){
+    if(!mk) return false;
+    var z = mk.closest("[data-hl]");
+    var art = z ? z.closest("article.q[data-qk]") : null;
+    if(!z || !art) return false;
+    var dr = String(mk.dataset.range || "").split("-");
+    if(dr.length !== 2) return false;
+    dropRange(art.getAttribute("data-qk"), z.getAttribute("data-hl"), Number(dr[0]), Number(dr[1]));
+    toast("형광펜을 지웠습니다.", 1000);
+    return true;
+  }
   $list.addEventListener("click", function(e){
-    var t = e.target;
-    var art = t.closest ? t.closest("article.q") : null;
-    if(!art) return;
-    if(t.closest(".qhl")) hlToggle(art.getAttribute("data-qk"));
+    if(!hlOn) return;                                  /* 꺼져 있으면 클릭을 건드리지 않는다 */
+    if(ptrMoved) return;                               /* 드래그·선택 중이면 지우지 않는다 */
+    if(Date.now() - lastPaint < 350) return;
+    var mk = e.target.closest ? e.target.closest("mark.user-hl") : null;
+    if(!mk) return;
+    e.preventDefault();
+    e.stopPropagation();
+    dropFromMark(mk);
+  });
+  $list.addEventListener("touchend", function(e){
+    if(!hlOn) return;
+    if(ptrMoved) return;                               /* 드래그·선택 중이면 지우지 않는다 */
+    var sel = window.getSelection();
+    if(sel && !sel.isCollapsed) return;                /* 글자를 선택하는 중이면 지우지 않는다 */
+    if(Date.now() - lastPaint < 400) return;
+    var mk = e.target.closest ? e.target.closest("mark.user-hl") : null;
+    if(!mk) return;
+    dropFromMark(mk);
+  }, {passive:true});
+
+  /* ── 선택 감시 (7개 CBT와 같은 방식) ───────────────────────── */
+  if($float){
+    /* 안드로이드: touchstart 기본동작을 막으면 click 이 오지 않는다 →
+       기본동작만 막아 '선택이 풀리는 것'을 막고, 칠하기는 touchend·click 양쪽에서 한 번만 */
+    $float.addEventListener("mousedown", function(e){ e.preventDefault(); });
+    $float.addEventListener("touchstart", function(e){ if(e.cancelable) e.preventDefault(); }, {passive:false});
+    $float.addEventListener("touchend", function(e){ if(e.cancelable) e.preventDefault(); tryApplyHL(); }, {passive:false});
+    $float.addEventListener("click", function(e){ e.preventDefault(); tryApplyHL(); });
+  }
+  document.addEventListener("pointerdown", function(e){ lastPointer = e.pointerType || "mouse"; }, true);
+  document.addEventListener("mouseup", function(){
+    if(!hlOn || lastPointer !== "mouse") return;
+    setTimeout(function(){ applyHLSelection(); }, 0);
+  }, true);
+  document.addEventListener("touchend", function(){ if(hlOn) setTimeout(updateFloat, 30); }, true);
+  document.addEventListener("selectionchange", function(){ if(hlOn) setTimeout(updateFloat, 120); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && hlOn) setHlMode(false);
   });
 
-  $btnOnly.addEventListener("click", function(){ setFilter(!hlFilter); });
-
-  /* 맨 위로 */
+  /* ── 맨 위로 ───────────────────────────────────────────────── */
   var $top = document.getElementById("top");
   $top.addEventListener("click", function(){ window.scrollTo({top:0, behavior:"smooth"}); });
   window.addEventListener("scroll", function(){
     if(window.scrollY > 700){ $top.hidden = false; } else { $top.hidden = true; }
   }, {passive:true});
 
-  /* 데이터: 캐시 회피용 쿼리 + 실패 시 안내 */
+  /* ── 데이터: 캐시 회피용 쿼리 + 실패 시 안내 ───────────────── */
+  normalizeHL();
   var stamp = Date.now();
   load("daily-data.json?t=" + stamp)
     .catch(function(){
@@ -778,7 +1057,6 @@ a{color:var(--navy-l)}
       pruneArchive();
       syncHLUI();
       render();
-      /* 보관본이 있으면 첫 화면부터 '칠한 것만' 개수를 보여 주고, 클라우드와 한 번 맞춘다 */
       setTimeout(syncNow, 600);
     })
     .catch(function(err){
@@ -787,12 +1065,6 @@ a{color:var(--navy-l)}
         + "주소: <a href=\"https://sinsh3379-cell.github.io/daily.html\">sinsh3379-cell.github.io/daily.html</a>"
         + '<br><span style="font-size:11.5px;color:#a3adbd">(' + esc(err && err.message ? err.message : "error") + ")</span></div>";
     });
-
-  /* 화면을 다시 열 때·가끔 한 번씩 다른 기기 기록을 확인 */
-  document.addEventListener("visibilitychange", function(){
-    if(!document.hidden && DATA) syncNow();
-  });
-  setInterval(function(){ if(!document.hidden && DATA) syncNow(); }, 120000);
 })();
 </script>
 </body>
