@@ -939,6 +939,30 @@ function save(){ writeJSON(LS, state) }
 
 state = load();
 
+/* [2026-12-03] pareto 단원 카드 연동 — URL의 ?part=&unit= 로 그 PART·단원을 바로 연다.
+   이 화면은 CHAPTER(교재 목차)가 기준이므로, 단원(unit)은 전용 필터로 좁힌다.
+   파라미터가 없으면 기존 저장 상태(localStorage) 동작을 그대로 쓴다. */
+let urlUnitSel = '';
+(function urlPartUnit(){
+  try{
+    const q = new URLSearchParams(location.search);
+    const p = q.get('part'), u = q.get('unit');
+    if (!p && !u) return;
+    if (p && (p === '전체' || META.parts.some(x => x.name === p))) state.part = p;
+    if (u) {
+      const hit = META.units.find(x => x.name === u);
+      if (hit && (state.part === '전체' || hit.part === state.part)) {
+        state.unit = u; state.part = hit.part; urlUnitSel = u;
+        const chs = chaptersOfUnit(u);
+        if (chs.length === 1) state.chapter = chs[0];
+      }
+    }
+    state.sub = '전체 세부'; state.idx = 0; state.view = 'all';
+    state.type = 'all'; state.star = 0;
+  }catch(e){}
+})();
+
+
 /* CHAPTER 선택값 보정 — CHAPTER가 없던 옛 저장값은 세부 단원에서 CHAPTER를 되살린다 */
 (function fixChapter(){
   const okCh = META.chapters.some(ch => ch.name === state.chapter &&
@@ -1454,6 +1478,7 @@ function unitsOfPart(){
 function matchBase(q){ return baseFilter(q); }
 function baseFilter(q){
   if (state.part !== '전체' && q.part !== state.part) return false;
+  if (urlUnitSel && q.unit !== urlUnitSel) return false;   /* [2026-12-03] URL ?unit= 지정 단원만 */
   if (state.chapter !== '전체 CHAPTER' && q.chapter !== state.chapter) return false;
   if (state.kind && state.kind !== '전체' && q.kind !== state.kind) return false;
   if (HAS_SUB && state.sub && state.sub !== '전체 세부' && q.sub !== state.sub) return false;

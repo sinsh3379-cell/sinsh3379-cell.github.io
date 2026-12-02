@@ -1004,6 +1004,26 @@ function load(){
 function save(){ writeJSON(LS, state) }
 
 state = load();
+
+/* [2026-12-03] pareto 단원 카드 연동 — URL의 ?part=&unit= 로 그 PART·단원을 바로 연다.
+   파라미터가 없으면 기존 저장 상태(localStorage) 동작을 그대로 쓴다. */
+(function urlPartUnit(){
+  try{
+    const q = new URLSearchParams(location.search);
+    const p = q.get('part'), u = q.get('unit');
+    if (!p && !u) return;
+    if (p && (p === '전체' || META.parts.some(x => x.name === p))) state.part = p;
+    if (u) {
+      const hit = META.units.find(x => x.name === u);
+      if (hit && (state.part === '전체' || hit.part === state.part)) {
+        state.unit = u; state.part = hit.part;
+      }
+    }
+    state.sub = '전체 세부'; state.idx = 0; state.view = 'all';
+    state.type = 'all'; state.star = 0;
+  }catch(e){}
+})();
+
 /* 옛 화면의 숫자 답(1~5)을 새 선지 기호(①~⑤)로 맞춘다 */
 (function fixOldAnswers(){
   const map = {};
