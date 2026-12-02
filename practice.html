@@ -131,12 +131,40 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 .cites .lab{font-size:14px;font-weight:800;color:var(--muted)}
 .chip{display:inline-block;border:1px solid #d7dfea;background:#f2f5fa;border-radius:8px;padding:5px 10px;
   font-size:15px;font-weight:700;color:#2a3a52}
+/* ══ 관련 조문 링크(국가법령정보센터) ══ */
+.chip.law{color:#1d4ed8;border-color:#c9d9f6;background:#eef4ff;cursor:pointer;text-decoration:none}
+.chip.law:hover,.chip.law:focus{background:#e2ecff;border-color:#9fbdf0;color:#1741a6}
+.chip.law .lk{font-size:12px;margin-left:4px;opacity:.72}
 .keybox{margin-top:14px;border:1px solid #e5d8b0;background:var(--goldbg);border-radius:12px;padding:12px 14px;
   font-size:18px;line-height:1.6;white-space:pre-line}
 .keybox b{color:#8a6100}
 .termbox{margin-top:12px;border:1px solid #dbe2ee;background:#f7f9fd;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.6}
 .termbox b{color:var(--navy2)}
 .termbox div + div{margin-top:4px}
+/* ══ 핵심 용어 클릭 펼침 (파레토 마스터북과 같은 방식) ══ */
+.termbox .trow{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.termbox .tag.term{margin:0;padding:0;background:none;border:0}
+.termbox .tag.term .tt{display:inline-flex;align-items:center;gap:5px;padding:5px 11px 6px;border-radius:8px;
+  border:1px solid var(--greenline);background:var(--greenbg);color:var(--green);font-family:inherit;
+  font-size:15px;font-weight:800;line-height:1.3;cursor:pointer;text-align:left;
+  transition:background .13s,border-color .13s,color .13s}
+.termbox .tag.term .tt .ar{font-style:normal;font-size:10px;line-height:1;color:#6aa585;
+  transition:transform .16s,color .13s}
+.termbox .tag.term .tt:hover{border-color:#a9d6bb;background:#e2f4e9}
+.termbox .tag.term.on .tt{background:var(--green);border-color:var(--green);color:#fff}
+.termbox .tag.term.on .tt .ar{color:#d3ecdd;transform:rotate(180deg)}
+.termbox .tag.term .tt:focus-visible{outline:2px solid #3f9c69;outline-offset:2px}
+.termbox .termd{margin-top:2px}
+.termbox .termd .ld{display:none}
+.termbox .termd .ld.on{display:block;margin:6px 0 2px;padding:10px 12px 11px;background:#f4fbf6;
+  border:1px solid #d5e9dd;border-left:4px solid var(--green);border-radius:10px;
+  font-size:16px;line-height:1.62;color:#22392c}
+.termbox .termd .ld b{display:block;font-size:15px;font-weight:900;color:var(--green);margin-bottom:2px}
+.termbox .termd .ld em{font-style:normal}
+.termbox .termd .dic{display:flex;width:max-content;align-items:center;gap:4px;margin-top:9px;padding:4px 10px 5px;
+  border:1px solid #cfe4d8;border-radius:8px;background:#fff;color:#1f6b41;text-decoration:none;
+  font-size:14px;font-weight:800}
+.termbox .termd .dic:hover{background:#eaf7ef;border-color:#a9d6bb}
 .addbox{margin-top:12px;border:1px solid #d9e2ef;background:#f4f8ff;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.6}
 .addbox .lab{font-weight:800;color:var(--navy2);margin-bottom:4px;display:block}
 .pdfbox{margin-top:12px;border:1px dashed #cfd6e2;background:#fbfcfe;border-radius:12px;padding:12px 14px;font-size:17px;line-height:1.6}
@@ -977,6 +1005,78 @@ const RC_MAL_N  = DATA.length - RC_CALC_N;
 function readJSON(k, d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; }catch(e){ return d } }
 function writeJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
+/* ═══ 🔗 관련 조문 → 국가법령정보센터(law.go.kr) 바로 열기 : 법령·조문으로 1:1 연결되는 태그만 링크 ═══ */
+const CITE_LAWS = {"환경친화적 자동차의 개발 및 보급 촉진에 관한 법률 시행령":"환경친화적 자동차의 개발 및 보급 촉진에 관한 법률 시행령","시설물의 안전 및 유지관리에 관한 특별법 시행령":"시설물의 안전 및 유지관리에 관한 특별법 시행령","남녀고용평등과 일·가정 양립 지원에 관한 법률":"남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률","남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률":"남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률","물의 재이용 촉진 및 지원에 관한 법률 시행령":"물의 재이용 촉진 및 지원에 관한 법률 시행령","신에너지 및 재생에너지 개발·이용·보급 촉진법":"재생에너지 개발ㆍ이용ㆍ보급 촉진법","공동주택 층간소음의 범위와 기준에 관한 규칙":"공동주택 층간소음의 범위와 기준에 관한 규칙","소방시설 설치 및 관리에 관한 법률 시행규칙":"소방시설 설치 및 관리에 관한 법률 시행규칙","화재의 예방 및 안전관리에 관한 법률 시행령":"화재의 예방 및 안전관리에 관한 법률 시행령","다중이용시설 등의 실내공기질관리법 시행규칙":"실내공기질 관리법 시행규칙","소방시설 설치 및 관리에 관한 법률 시행령":"소방시설 설치 및 관리에 관한 법률 시행령","먹는물 수질기준 및 검사 등에 관한 규칙":"먹는물 수질기준 및 검사 등에 관한 규칙","시설물의 안전 및 유지관리에 관한 특별법":"시설물의 안전 및 유지관리에 관한 특별법","물의 재이용 촉진 및 지원에 관한 법률":"물의 재이용 촉진 및 지원에 관한 법률","집합건물의 소유 및 관리에 관한 법률":"집합건물의 소유 및 관리에 관한 법률","화재의 예방 및 안전관리에 관한 법률":"화재의 예방 및 안전관리에 관한 법률","민간임대주택에 관한 특별법 시행규칙":"민간임대주택에 관한 특별법 시행규칙","소방시설 설치 및 관리에 관한 법률":"소방시설 설치 및 관리에 관한 법률","건축물의 설비기준 등에 관한 규칙":"건축물의 설비기준 등에 관한 규칙","국토의 계획 및 이용에 관한 법률":"국토의 계획 및 이용에 관한 법률","민간임대주택에 관한 특별법 시행령":"민간임대주택에 관한 특별법 시행령","어린이놀이시설 안전관리법 시행령":"어린이놀이시설 안전관리법 시행령","주택건설기준 등에 관한 규정":"주택건설기준 등에 관한 규정","주택건설기준 등에 관한 규칙":"주택건설기준 등에 관한 규칙","노동조합 및 노동관계조정법":"노동조합 및 노동관계조정법","민간임대주택에 관한 특별법":"민간임대주택에 관한 특별법","승강기 안전관리법 시행규칙":"승강기 안전관리법 시행규칙","실내공기질 관리법 시행규칙":"실내공기질 관리법 시행규칙","어린이놀이시설 안전관리법":"어린이놀이시설 안전관리법","공동주택관리법 시행규칙":"공동주택관리법 시행규칙","도시가스사업법 시행규칙":"도시가스사업법 시행규칙","공동주택관리법 시행령":"공동주택관리법 시행령","국민건강보험법 시행령":"국민건강보험법 시행령","근로자퇴직급여 보장법":"근로자퇴직급여 보장법","남녀고용평등법 시행령":"남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률 시행령","상가건물 임대차보호법":"상가건물 임대차보호법","전기사업법 시행규칙":"전기사업법 시행규칙","산업재해보상보험법":"산업재해보상보험법","승강기 안전관리법":"승강기 안전관리법","주차장법 시행규칙":"주차장법 시행규칙","수도법 시행규칙":"수도법 시행규칙","주택법 시행규칙":"주택법 시행규칙","주택임대차보호법":"주택임대차보호법","건축법 시행령":"건축법 시행령","공동주택관리법":"공동주택관리법","국민건강보험법":"국민건강보험법","남녀고용평등법":"남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률","주택법 시행령":"주택법 시행령","건축물관리법":"건축물관리법","고용보험법":"고용보험법","국민연금법":"국민연금법","근로기준법":"근로기준법","노인복지법":"노인복지법","집합건물법":"집합건물의 소유 및 관리에 관한 법률","최저임금법":"최저임금법","건축법":"건축법","주택법":"주택법","민법":"민법"};
+const CITE_LAW_KEYS = Object.keys(CITE_LAWS).sort(function(a, b){ return b.length - a.length; });
+function citeInfo(c){
+  const t = String(c == null ? '' : c).trim();
+  if (/\s·\s*법\s*제/.test(t)) return null;              /* '시행령 별표 8 · 법 제69조'처럼 대상이 섞인 태그 */
+  for (let i = 0; i < CITE_LAW_KEYS.length; i++){
+    const k = CITE_LAW_KEYS[i];
+    if (t.slice(0, k.length) !== k) continue;
+    const rest = t.slice(k.length);
+    if (rest === '') return { law: CITE_LAWS[k], art: '', byul: false };
+    if (!/^\s/.test(rest)) continue;
+    const m = /^\s*(제\s*\d+조(?:\s*의\s*\d+)?)/.exec(rest);
+    if (m) return { law: CITE_LAWS[k], art: m[1].replace(/\s+/g, ''), byul: false };
+    if (/^\s*별표/.test(rest)) return { law: CITE_LAWS[k], art: '', byul: true };
+    if (/^\s*\([^()]*\)\s*$/.test(rest)) return { law: CITE_LAWS[k], art: '', byul: false };
+  }
+  return null;
+}
+function citeHref(c){
+  const p = citeInfo(c);
+  if (!p) return '';
+  return 'https://www.law.go.kr/법령/' + encodeURIComponent(p.law) + (p.art ? '/' + encodeURIComponent(p.art) : '');
+}
+function citeChip(c){
+  const p = citeInfo(c);
+  if (!p) return '<span class="chip">' + esc(c) + '</span>';
+  const tip = p.byul
+    ? '국가법령정보센터에서 ' + p.law + ' 열기 (별표는 본문에서 확인)'
+    : '국가법령정보센터에서 ' + p.law + (p.art ? ' ' + p.art : '') + ' 열기';
+  return '<a class="chip law" href="' + citeHref(c) + '" target="_blank" rel="noopener" title="' + esc(tip) + '">' +
+    esc(c) + '<span class="lk" aria-hidden="true">🔗</span></a>';
+}
+
+/* ═══ 📖 핵심 용어 — 평소엔 용어 버튼만, 클릭하면 설명 + 사전 링크가 펼쳐지고 다시 누르면 접힌다 ═══ */
+function termDictUrl(t){
+  return 'https://dict.naver.com/search.dict?query=' + encodeURIComponent(String(t == null ? '' : t));
+}
+function termBoxHTML(q){
+  const ts = (q && q.terms) || [];
+  if (!ts.length) return '';
+  const btns = ts.map(function(t){
+    return '<span class="tag term"><button class="tt" type="button" aria-expanded="false">' +
+      esc(t.t) + '<i class="ar" aria-hidden="true">▾</i></button></span>';
+  }).join('');
+  const dets = ts.map(function(t){
+    return '<div class="ld"><b>' + esc(t.t) + '</b><em>' + esc(t.d) + '</em>' +
+      '<a class="dic" href="' + termDictUrl(t.t) + '" target="_blank" rel="noopener">사전 더보기 ↗</a></div>';
+  }).join('');
+  return '<div class="termbox"><div class="trow">' + btns + '</div><div class="termd">' + dets + '</div></div>';
+}
+document.addEventListener('click', function(e){
+  const btn = (e.target && e.target.closest) ? e.target.closest('.termbox .tt') : null;
+  if (!btn) return;
+  const box = btn.closest('.termbox');
+  if (!box) return;
+  const btns = Array.prototype.slice.call(box.querySelectorAll('.tt'));
+  const dets = box.querySelectorAll('.termd .ld');
+  const i = btns.indexOf(btn);
+  const tag = btn.closest('.tag');
+  const wasOn = !!(tag && tag.classList.contains('on'));
+  btns.forEach(function(b){
+    b.setAttribute('aria-expanded', 'false');
+    const tg = b.closest('.tag'); if (tg) tg.classList.remove('on');
+  });
+  Array.prototype.forEach.call(dets, function(d){ d.classList.remove('on'); });
+  if (!wasOn && tag){
+    tag.classList.add('on');
+    btn.setAttribute('aria-expanded', 'true');
+    if (dets[i]) dets[i].classList.add('on');
+  }
+});
 function toast(msg, ms){
   const t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
@@ -1967,7 +2067,7 @@ function render(){
   let exp = '';
   if (graded !== undefined && graded !== null) {
     const cites = (q.cites || []).length
-      ? `<div class="cites"><span class="lab">${esc(q.citeLabel || '관련 조문')}</span>${q.cites.map(c => `<span class="chip">${esc(c)}</span>`).join(' ')}</div>`
+      ? `<div class="cites"><span class="lab">${esc(q.citeLabel || '관련 조문')}</span>${q.cites.map(citeChip).join(' ')}</div>`
       : '';
     const cores = [];
     if (q.core) cores.push(`<div class="core hlz" data-hl="core">${esc(q.core)}</div>`);
@@ -1984,8 +2084,7 @@ function render(){
       `<span class="tx hlz" data-hl="${hlk}">${esc(c.note || c.text)} ${rdText(c, q.round)}</span></div>`;
     }).join('');
     const keybox = q.key ? `<div class="keybox hlz" data-hl="key"><b>[핵심]</b> ${esc(q.key)}</div>` : '';
-    const terms = (q.terms || []).length
-      ? `<div class="termbox">${q.terms.map(t => `<div><b>${esc(t.t)}</b> — ${esc(t.d)}</div>`).join('')}</div>` : '';
+    const terms = termBoxHTML(q);
     const extra = (q.extra || []).length
       ? `<div class="addbox"><span class="lab">추가학습</span>${q.extra.map((p, i) => `<div class="addbox-p" data-hl="extra-${i}">${esc(p)}</div>`).join('')}</div>` : '';
     const pdf = (q.pdf || []).length
@@ -2323,7 +2422,7 @@ function readAnsLine(q){
 function readExp(q){
   const cites = (q.cites || []).length
     ? '<div class="cites"><span class="lab">' + esc(q.citeLabel || '관련 조문') + '</span>' +
-      q.cites.map(c => '<span class="chip">' + esc(c) + '</span>').join(' ') + '</div>'
+      q.cites.map(citeChip).join(' ') + '</div>'
     : '';
   const cores = [];
   if (q.core) cores.push('<div class="core hlz" data-hl="core">' + esc(q.core) + '</div>');
@@ -2342,8 +2441,7 @@ function readExp(q){
   }).join('');
   const notesBox = notes ? '<div class="notes">' + notes + '</div>' : '';
   const keybox = q.key ? '<div class="keybox hlz" data-hl="key"><b>[핵심]</b> ' + esc(q.key) + '</div>' : '';
-  const terms = (q.terms || []).length
-    ? '<div class="termbox">' + q.terms.map(t => '<div><b>' + esc(t.t) + '</b> — ' + esc(t.d) + '</div>').join('') + '</div>' : '';
+  const terms = termBoxHTML(q);
   const extra = (q.extra || []).length
     ? '<div class="addbox"><span class="lab">추가학습</span>' + q.extra.map((p, i) =>
         '<div class="addbox-p" data-hl="extra-' + i + '">' + esc(p) + '</div>').join('') + '</div>' : '';
