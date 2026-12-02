@@ -190,7 +190,8 @@ a{color:var(--navy-l)}
 }
 .qhl:active{opacity:.82}
 .qhl.on{background:#ffe95c;border-color:#e0c400;color:#5a4200}
-.qt.hlstem{background:#fff3a3;box-shadow:0 0 0 5px #fff3a3;border-radius:3px}
+/* 형광펜은 정답 부분에만 — 지문(.qt)은 원래 바탕 그대로 둔다 */
+.q.is-hl .ans{background:#fff3a3;box-shadow:0 0 0 5px #fff3a3;border-radius:6px}
 #hltoast{
   position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));z-index:80;
   background:rgba(20,30,48,.94);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.2px;
@@ -220,7 +221,7 @@ a{color:var(--navy-l)}
   .hd{position:static;box-shadow:none}
   .tabs,.dateline,.hd-badge,.hd-links,.hltools,.qhl,#hltoast{display:none!important}
   .q{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
-  .qt.hlstem{background:#fff3a3!important;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .q.is-hl .ans{background:#fff3a3!important;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{background:#fff}
 }
 </style>
@@ -297,9 +298,9 @@ a{color:var(--navy-l)}
     });
   }
 
-  /* ══ 🖍️ 형광펜 — 지문 통째로 칠하기 ═══════════════════════════════════
-     · 문항 카드 머리의 🖍️ 단추를 한 번 누르면 그 문제 지문 전체가 노란 형광펜으로 칠해지고,
-       다시 누르면 지워집니다. (모드 켜기/끄기 같은 사전 동작이 없습니다)
+  /* ══ 🖍️ 형광펜 — 정답 부분만 칠해 두기 ═════════════════════════════
+     · 문항 카드 머리의 🖍️ 단추를 한 번 누르면 그 문항의 정답 부분(정답 O/X 배지·정답 문장)에만
+       노란 형광펜이 들어가고, 다시 누르면 지워집니다. 지문과 보기는 그대로 둡니다.
      · 칠한 문항은 날짜·과목·번호와 함께 문제 원문·선지·정답·해설을 통째로 localStorage 에 보관합니다.
        그래서 날짜가 daily-data.json 에서 빠져도 '칠한 것만' 화면에서 그대로 다시 펼쳐 볼 수 있습니다.
      · 기기 간 동기화는 7개 CBT 와 같은 무로그인 저장소(MantleDB)의 이 페이지 몫에 가볍게 올립니다.
@@ -369,7 +370,7 @@ a{color:var(--navy-l)}
       delete HLX[qk];
       hlSave(); hxSave();
       hlPaintCard(art, true);
-      toast("🖍️ 지문을 통째로 칠했습니다.", 1200);
+      toast("🖍️ 정답 부분을 칠해 저장했습니다.", 1200);
     }
     syncHLUI();
     scheduleSync();
@@ -385,14 +386,13 @@ a{color:var(--navy-l)}
   }
   function hlPaintCard(art, on){
     if(!art) return;
-    var qt = art.querySelector(".qt");
-    if(qt) qt.classList.toggle("hlstem", !!on);
+    art.classList.toggle("is-hl", !!on);
     var chip = art.querySelector(".qhl");
     if(chip){
       chip.classList.toggle("on", !!on);
       chip.setAttribute("aria-pressed", on ? "true" : "false");
-      chip.textContent = on ? "🖍️ 칠함" : "🖍️";
-      chip.title = on ? "이 지문의 형광펜을 지웁니다" : "이 지문 전체를 형광펜으로 칠합니다";
+      chip.textContent = on ? "🖍️ 저장됨" : "🖍️";
+      chip.title = on ? "이 문항의 형광펜을 지웁니다" : "이 문항의 정답 부분을 형광펜으로 칠해 저장합니다";
     }
   }
   function paintMarks(){
@@ -563,7 +563,7 @@ a{color:var(--navy-l)}
     var h = '<article class="'+cls+'" data-qk="'+esc(qk)+'">';
     h += '<div class="qh"><span class="qn">'+pad(shownNo)+'</span>'
        + (it.tag ? '<span class="qtag">'+esc(it.tag)+"</span>" : "")
-       + '<button type="button" class="qhl" data-hlq="1" aria-pressed="false" title="이 지문 전체를 형광펜으로 칠합니다">🖍️</button>'
+       + '<button type="button" class="qhl" data-hlq="1" aria-pressed="false" title="이 문항의 정답 부분을 형광펜으로 칠해 저장합니다">🖍️</button>'
        + "</div>";
     h += '<div class="qt">'+esc(it.q)+"</div>";
 
@@ -609,7 +609,7 @@ a{color:var(--navy-l)}
     var out = [];
     if(qks.length){
       out.push('<div class="lead"><div><b>🖍️ 칠한 것만</b> · 저장된 <b>' + qks.length + '문항</b></div>'
-        + '<div class="hint">지문을 통째로 칠해 둔 문항만 모았습니다. 날짜가 지나 문제 목록에서 빠져도 여기서 그대로 다시 볼 수 있습니다. '
+        + '<div class="hint">정답 부분에 형광펜을 쳐 둔 문항만 모았습니다. 날짜가 지나 문제 목록에서 빠져도 여기서 그대로 다시 볼 수 있습니다. '
         + '위의 <b>🖍️ 칠한 것만</b>을 다시 누르면 전체 문제로 돌아갑니다.</div></div>');
     }
     var lastDate = "";
@@ -633,7 +633,7 @@ a{color:var(--navy-l)}
       if(rec.pend){
         out.push('<article class="q" data-qk="' + esc(qk) + '"><div class="qh"><span class="qn">' + pad(rec.n || 0) + '</span>'
           + '<span class="qtag">' + esc(rec.s || "") + '</span>'
-          + '<button type="button" class="qhl on" data-hlq="1" aria-pressed="true">🖍️ 칠함</button></div>'
+          + '<button type="button" class="qhl on" data-hlq="1" aria-pressed="true">🖍️ 저장됨</button></div>'
           + '<div class="qt">본문을 아직 불러오지 못한 기록입니다. 이 날짜가 문제 목록에 다시 들어오면 본문이 채워집니다.</div></article>');
       } else {
         out.push(cardHTML(rec, rec.n, qk));
@@ -641,7 +641,7 @@ a{color:var(--navy-l)}
     });
     if(!qks.length){
       out.push('<div class="msg"><b>아직 형광펜을 칠한 문항이 없습니다.</b><br>'
-        + '문제 카드 머리의 <b>🖍️</b>를 한 번 누르면 그 지문이 통째로 칠해집니다.</div>');
+        + '문제 카드 머리의 <b>🖍️</b>를 한 번 누르면 정답 부분에 형광펜이 쳐집니다.</div>');
     }
     $list.innerHTML = out.join("");
     paintMarks();
@@ -700,7 +700,7 @@ a{color:var(--navy-l)}
       + (d.headline?esc(d.headline):"")+' · 지금 <b>'+shown+'문항</b> 보기</div>'
       + '<div class="sum">'+chips+"</div>"
       + '<div class="hint">채점·클릭 없이 <b>문제 → 정답 → 해설</b> 순서로 그대로 읽습니다. 과목 탭으로 한 과목만 골라 볼 수 있습니다.'
-      + ' 칠해 두고 싶은 문항은 카드 머리의 <b>🖍️</b>를 누르면 지문이 통째로 칠해집니다.</div>';
+      + ' 다시 볼 문항은 카드 머리의 <b>🖍️</b>를 누르면 정답 부분에 형광펜이 쳐집니다.</div>';
 
     /* 본문 */
     var out = [], seq = 0;
