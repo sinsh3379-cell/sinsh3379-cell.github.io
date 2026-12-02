@@ -844,6 +844,31 @@ html.hdrcollapsed .selrow{display:none}
 @media (max-width:430px){.topin{gap:4px !important}
   .brand{max-width:46vw !important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tbtn{white-space:nowrap}}
+/* ═══ [2026-12-03] 📖 회독 모드 맨 아래 — 이전/다음 단원 이동 바 ═══ */
+.runav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:30px 0 6px;padding-top:16px;border-top:1px dashed #d3dceb}
+.runav.one{grid-template-columns:1fr}
+.runav .rnsp{display:block}
+.runav .rnbtn{appearance:none;-webkit-appearance:none;display:flex;align-items:center;gap:10px;width:100%;min-width:0;box-sizing:border-box;
+  padding:12px 14px;border:1.5px solid #c9d6ea;border-radius:12px;background:#fbfcff;color:#1d3b66;
+  font-family:inherit;cursor:pointer;text-align:left;line-height:1.35;box-shadow:0 1px 2px rgba(16,38,70,.05);
+  transition:background .15s,border-color .15s}
+.runav .rnbtn:hover{background:#f2f7ff;border-color:#a9bfdd}
+.runav .rnbtn:active{background:#e9f1fc}
+.runav .rnbtn.next{justify-content:space-between;text-align:right;background:#f4f9ff;border-color:#b7cde6}
+.runav .rnbtn .rnt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.runav .rnbtn.next .rnt{align-items:flex-end}
+.runav .rnbtn .rnk{font-size:11px;font-weight:800;letter-spacing:.02em;color:#5b75a0}
+.runav .rnbtn .rnm{font-size:13.5px;font-weight:800;color:#123a63;word-break:keep-all;overflow-wrap:anywhere}
+.runav .rnbtn .rna{flex:0 0 auto;font-size:17px;font-weight:800;color:#2b5c96;line-height:1}
+@media (max-width:560px){
+  .runav{grid-template-columns:1fr;gap:8px;margin-top:22px}
+  .runav .rnbtn{padding:11px 12px}
+  .runav .rnbtn .rnm{font-size:12.5px}
+}
+@media (max-width:430px){
+  .runav .rnbtn .rnk{font-size:10.5px}
+  .runav .rnbtn .rnm{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -2418,14 +2443,16 @@ function renderRead(){
     card.innerHTML = '<div class="empty">' + (readCalcN
       ? '📖 회독 모드에서는 계산문제 <b>' + readCalcN + '개</b>를 빼고 말문제만 봅니다.<br>이 조건에는 남은 말문제가 없습니다.<br>위의 단원·보기 조건을 바꿔 보세요.'
       : '이 조건에 해당하는 문제가 없습니다.<br>위의 단원·보기 조건을 바꿔 보세요.') + '</div>';
+    card.innerHTML += readNavHtml(); bindReadNav();
     readLastSig = sig;
     updateProgress();
     return;
   }
   const out = [];
   for (let i = 0; i < list.length; i++) out.push(readCardOf(list[i], i));
-  card.innerHTML = out.join('');
+  card.innerHTML = out.join('') + readNavHtml();
   paintReadHL();
+  bindReadNav();
   readLastSig = sig;
   if (keepI >= 0) {
     const el2 = card.querySelectorAll('.rcard')[keepI];
@@ -2536,21 +2563,78 @@ function jumpUnit(dir){
   if (i < 0) return false;
   for (let j = i + dir; j >= 0 && j < seq.length; j += dir) {
     const u = seq[j];
-    if (!countInUnit(u)) continue;
+    if (!(readMode ? readUnitCount(u) : countInUnit(u))) continue;
     if (state.part !== '전체') state.part = u.part;
     state.unit = u.name; state.sub = '전체 세부'; state.idx = 0;
     buildSelectors(); rebuild();
-    if (dir < 0 && list.length) {              // 이전 단원은 그 단원의 마지막 문제로 들어간다
+    if (dir < 0 && list.length && !readMode) {  // 일반 풀이의 이전 단원은 그 단원의 마지막 문제로 들어간다
       cur = list.length - 1; state.idx = cur; save();
       render(); renderGrid(); updateProgress();
     } else save();
+    if (readMode) {                            /* 📖 회독 — 맨 위 첫 문제를 '지금 읽는 자리'로 맞춘다(묵은 위치 표시 방지) */
+      const k = readPosKey();
+      if (list[0] && list[0].id) { readPos[k] = list[0].id; readPosT[k] = Date.now(); writeJSON(LSRP, readPos); writeJSON(LSRT, readPosT); }
+      readPaintGrid();
+    }
     const crossed = seq[i].part !== u.part;
-    toast((crossed ? u.part + ' · ' : '') + u.name + (dir > 0 ? ' 첫 문제입니다' : ' 마지막 문제입니다'), 2000);
+    toast((crossed ? u.part + ' · ' : '') + u.name +
+      (readMode ? ' — 이 단원 회독으로 넘어갑니다' : (dir > 0 ? ' 첫 문제입니다' : ' 마지막 문제입니다')), 2000);
     window.scrollTo({top: 0, behavior: 'smooth'});
     return true;
   }
   return false;
 }
+/* ═══ 📖 회독 모드 단원 이동 바 (2026-12-03) ═══════════════════════════════
+   한 단원을 끝까지 읽은 뒤 회독 화면 맨 아래 버튼으로 다음/이전 단원으로 넘어간다.
+   순서는 일반 풀이의 jumpUnit과 같은 unitSeq()를 쓰고, 지금 보기(전체·핀 마킹·
+   오답 모음)에 읽을 문항이 있는 단원만 고른다. 이동하면 회독 상태 그대로 그
+   단원이 펼쳐지고, 위의 📖 회독 카운터·문제 목록이 갱신된다. */
+function readUnitCount(u){
+  const noCh = (typeof state.chapter === 'undefined') || state.chapter === '전체 CHAPTER';
+  const noTy = !HAS_SHORT || !state.type || state.type === 'all';
+  return DATA.filter(q => q.part === u.part && q.unit === u.name && matchView(q) &&
+    (noCh || q.chapter === state.chapter) &&
+    (noTy || q.type === state.type) &&
+    !(readMode && typeof isCalcQ === 'function' && isCalcQ(q))).length;
+}
+function readNavInfo(){
+  if (!readMode) return null;
+  if (state.unit === '전체 단원') return null;              /* 단원을 골랐을 때만 보인다 */
+  if (state.view !== 'all' && state.view !== 'wrong' && state.view !== 'mark') return null;
+  const seq = unitSeq();
+  const i = seq.findIndex(u => u.name === state.unit && (state.part === '전체' || u.part === state.part));
+  if (i < 0) return null;
+  const here = seq[i];
+  let prev = null, next = null;
+  for (let j = i - 1; j >= 0; j--) { if (readUnitCount(seq[j])) { prev = seq[j]; break; } }
+  for (let j = i + 1; j < seq.length; j++) { if (readUnitCount(seq[j])) { next = seq[j]; break; } }
+  if (!prev && !next) return null;
+  const label = u => (u.part !== here.part ? u.part + ' · ' : '') + u.name;
+  return { prev: prev, next: next, pl: prev ? label(prev) : '', nl: next ? label(next) : '' };
+}
+function readNavHtml(){
+  const nv = readNavInfo();
+  if (!nv) return '';
+  const btn = (dir, nm) => dir > 0
+    ? '<button type="button" class="rnbtn next" data-rnav="1" aria-label="다음 단원 ' + esc(nm) + '">' +
+        '<span class="rnt"><span class="rnk">다음 단원</span><span class="rnm">' + esc(nm) + '</span></span>' +
+        '<span class="rna" aria-hidden="true">→</span></button>'
+    : '<button type="button" class="rnbtn prev" data-rnav="-1" aria-label="이전 단원 ' + esc(nm) + '">' +
+        '<span class="rna" aria-hidden="true">←</span>' +
+        '<span class="rnt"><span class="rnk">이전 단원</span><span class="rnm">' + esc(nm) + '</span></span></button>';
+  const one = (!nv.prev || !nv.next);
+  return '<nav class="runav' + (one ? ' one' : '') + '" id="readNav" aria-label="단원 이동">' +
+    (nv.prev ? btn(-1, nv.pl) : (one ? '' : '<span class="rnsp" aria-hidden="true"></span>')) +
+    (nv.next ? btn(1, nv.nl) : (one ? '' : '<span class="rnsp" aria-hidden="true"></span>')) + '</nav>';
+}
+function bindReadNav(){
+  const bar = document.getElementById('readNav');
+  if (!bar) return;
+  bar.querySelectorAll('[data-rnav]').forEach(b => {
+    b.onclick = () => { jumpUnit(+b.dataset.rnav); };
+  });
+}
+
 function go(d){
   if (readMode) return;              // 📖 회독 모드에서는 1문제 이동 대신 화면을 그대로 둔다
   if (state.view === 'fp' || state.view === 'num') return;   // 목록 화면에서는 문항 이동 없음
