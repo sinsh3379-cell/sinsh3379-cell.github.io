@@ -1870,9 +1870,9 @@ function diffBadge(q){
 function amdBadge(q){
   const a = q && q.amd; if (!a) return '';
   const when = a.d ? (' · ' + esc(a.d) + ' ' + esc(a.k || '시행')) : ' · 현행 법령 기준';
-  const tip = a.d
-    ? '이 문항은 개정 법령이 반영된 문항입니다 — 채점 뒤 해설의 개정 전↔후 비교 박스를 보세요.'
-    : '이 문항은 기출 이후 법·기준이 바뀐 문항입니다 — 채점 뒤 해설의 개정 안내 박스를 보세요.';
+  const hasBox = !!(q.boxes && q.boxes.length);
+  const where = hasBox ? '개정 전↔후 비교 박스를' : '해설의 현행 기준 설명을';
+  const tip = '이 문항은 기출 이후 개정된 법·기준이 반영된 문항입니다 — 채점 뒤 ' + where + ' 보세요.';
   return '<span class="b amd" title="' + tip + '">⚖️ 개정 반영' + when + '</span>';
 }
 function tblHtml(rows){
