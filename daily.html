@@ -771,6 +771,137 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     syncTimer = setTimeout(function(){ syncTimer = 0; syncNow(); }, 1500);
   }
 
+  /* ══ 📌 마지막 보던 위치 (날짜·과목·문항·스크롤) ══════════════════════════
+     · 열 때마다 맨 마지막 날(12-06)로 튀지 않고, 보던 자리에서 이어 봅니다.
+     · 저장 값: {d:날짜, s:과목, k:화면 맨 위 문항의 data-qk, y:스크롤 위치, t:저장 시각}
+     · localStorage 'daily43_pos_v1' 에 남기고, 형광펜과 같은 방식(GET/POST)으로
+       MantleDB 'daily43pos' 에도 1.5초 디바운스로 조용히 올립니다(실패해도 화면은 그대로). */
+  var POS_KEY = "daily43_pos_v1";
+  var POS_URL = "https://mantledb.sh/v2/sin-cbt-8f63a95fe0dabf99ceeaf55a/s/daily43pos";
+  var posReady = false, posBusy = false, posScrollTimer = 0, posCloudTimer = 0;
+  var posUserTouched = false, posCloudDone = false;
+
+  /* 한국 시간(Asia/Seoul) 기준 오늘 날짜 */
+  function kstToday(){
+    var n = new Date(Date.now() + 9*3600*1000);
+    return n.getUTCFullYear() + "-" + pad(n.getUTCMonth()+1) + "-" + pad(n.getUTCDate());
+  }
+  function readPos(){
+    var v = lsJSON(POS_KEY, null);
+    return (v && typeof v === "object" && !Array.isArray(v) && typeof v.d === "string" && v.d) ? v : null;
+  }
+  /* 저장된 날짜가 없을 때 기본 날짜: 오늘 → 오늘보다 이전 중 가장 최근 → 0 */
+  function defaultDayIdx(){
+    var today = kstToday(), i, best = -1, bestDate = "";
+    for(i=0;i<DATA.days.length;i++){ if(DATA.days[i].date === today) return i; }
+    for(i=0;i<DATA.days.length;i++){
+      var dd = DATA.days[i].date;
+      if(dd < today && dd > bestDate){ bestDate = dd; best = i; }
+    }
+    return best >= 0 ? best : 0;
+  }
+  /* 고정 헤더(탭·형광펜 줄 포함) 아래 첫 줄의 y — 화면 폭에 따라 헤더 높이가 달라서 실제 높이를 쓴다 */
+  function headH(){
+    var hd = document.querySelector(".hd");
+    var h = hd ? Math.round(hd.getBoundingClientRect().height) : 0;
+    return Math.max(40, h + 8);
+  }
+  /* 화면 맨 위에 보이는 문항의 키: 헤더 바로 아래(top>=headH) 중 가장 가까운 것, 없으면 화면에 걸친 첫 문항
+     · 6px 여유를 둔다 — 복원할 때 스크롤 위치가 0.4px 정도 어긋나면 다음 저장에서
+       한 문항씩 밀리는 일이 생기기 때문이다. */
+  function topQkNow(){
+    var arts = $list.querySelectorAll("article.q[data-qk]");
+    var lim = headH() - 6;
+    var best = null, bestTop = Infinity, cross = null;
+    for(var i=0;i<arts.length;i++){
+      var r = arts[i].getBoundingClientRect();
+      if(r.top >= lim){
+        if(r.top < bestTop){ bestTop = r.top; best = arts[i].getAttribute("data-qk"); }
+      } else if(cross === null && r.bottom > lim){
+        cross = arts[i].getAttribute("data-qk");
+      }
+    }
+    if(best !== null) return best;
+    if(cross !== null) return cross;
+    return arts.length ? arts[0].getAttribute("data-qk") : "";
+  }
+  function samePos(a, b){
+    return !!(a && b && a.d === b.d && a.s === b.s && (a.k||"") === (b.k||"") && (a.y|0) === (b.y|0));
+  }
+  function savePos(force){
+    if(!posReady || posBusy || hlFilter || !DATA) return;
+    var d = DATA.days[curDay];
+    if(!d) return;
+    var pos = { d: d.date, s: curSub, k: topQkNow(), y: Math.max(0, Math.round(window.scrollY)), t: Date.now() };
+    if(!force && samePos(readPos(), pos)) return;       /* 같은 자리면 시각만 갱신하지 않는다 */
+    lsSet(POS_KEY, pos);
+    if(posCloudTimer) clearTimeout(posCloudTimer);
+    posCloudTimer = setTimeout(function(){
+      posCloudTimer = 0;
+      fetch(POS_URL, {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({ v:1, raw: pos })
+      }).catch(function(){});
+    }, 1500);
+  }
+  function applyScrollPos(pos){
+    var y = Math.max(0, Number(pos && pos.y) || 0);
+    var k = (pos && pos.k) ? String(pos.k) : "";
+    if(k){
+      var arts = $list.querySelectorAll("article.q[data-qk]");
+      for(var i=0;i<arts.length;i++){
+        if(arts[i].getAttribute("data-qk") === k){
+          y = Math.max(0, Math.round(arts[i].getBoundingClientRect().top + window.scrollY - headH()));
+          break;
+        }
+      }
+    }
+    posBusy = true;
+    requestAnimationFrame(function(){
+      window.scrollTo(0, y);
+      setTimeout(function(){ posBusy = false; posReady = true; }, 150);
+    });
+  }
+  function restorePos(pos){
+    if(!pos || !pos.d || !DATA) return false;
+    var idx = -1, i;
+    for(i=0;i<DATA.days.length;i++){ if(DATA.days[i].date === pos.d){ idx = i; break; } }
+    if(idx < 0) return false;
+    curDay = idx;
+    var subs = [];
+    DATA.days[idx].sections.forEach(function(s){ subs.push(s.subject); });
+    curSub = (pos.s === "전체" || subs.indexOf(pos.s) >= 0) ? pos.s : "전체";
+    hlFilter = false;
+    render();
+    applyScrollPos(pos);
+    return true;
+  }
+  /* 다른 기기에서 보던 자리(더 최신)가 있으면 한 번만 따라간다 */
+  function pullPos(localPos){
+    if(posCloudDone || posUserTouched) return;
+    posCloudDone = true;
+    fetch(POS_URL, {cache:"no-store"})
+      .then(function(r){ if(!r.ok) return null; return r.json(); })
+      .then(function(raw){
+        var cloud = (raw && raw.raw && typeof raw.raw === "object") ? raw.raw : (raw && raw.d ? raw : null);
+        if(!cloud || !cloud.d || !cloud.t) return;
+        if(Number(cloud.t) <= Number((localPos && localPos.t) || 0)) return;
+        if(posUserTouched) return;
+        if(restorePos(cloud)){
+          lsSet(POS_KEY, { d: cloud.d, s: cloud.s || "전체", k: cloud.k || "", y: Number(cloud.y) || 0, t: Number(cloud.t) });
+        }
+      })
+      .catch(function(){});
+  }
+  window.addEventListener("scroll", function(){
+    if(!posReady || posBusy || hlFilter) return;
+    if(posScrollTimer) clearTimeout(posScrollTimer);
+    posScrollTimer = setTimeout(function(){ posScrollTimer = 0; savePos(); }, 300);
+  }, {passive:true});
+  ["pointerdown","touchstart","wheel","keydown"].forEach(function(ev){
+    document.addEventListener(ev, function(){ posUserTouched = true; }, {passive:true, capture:true});
+  });
+
   /* ── 문항 카드 (본문 화면과 '칠한 것만' 화면이 같은 모양을 쓴다) ── */
   function cardHTML(it, shownNo, qk){
     var isMc = it.type === "mc";
@@ -960,6 +1091,8 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     hlFilter = false;
     render();
     window.scrollTo({top:0, behavior:"auto"});
+    posUserTouched = true;
+    setTimeout(function(){ savePos(true); }, 40);      /* 새 과목의 맨 위로 저장 */
   });
   $date.addEventListener("click", function(e){
     var b = e.target.closest(".dchip");
@@ -969,6 +1102,8 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     hlFilter = false;
     render();
     window.scrollTo({top:0, behavior:"auto"});
+    posUserTouched = true;
+    setTimeout(function(){ savePos(true); }, 40);      /* 새 날짜의 맨 위로 저장 */
   });
 
   /* ── 칠한 곳 다시 누르면 그 형광펜만 지우기 ───────────────────
@@ -1057,8 +1192,16 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
       if($msg) $msg.remove();
       pruneArchive();
       syncHLUI();
-      render();
+      /* 📌 보던 자리로 복원 — 저장된 날짜가 없으면 오늘 날짜 */
+      var pos0 = readPos();
+      if(!(pos0 && restorePos(pos0))){
+        curDay = defaultDayIdx();
+        curSub = "전체";
+        render();
+        posReady = true;
+      }
       setTimeout(syncNow, 600);
+      setTimeout(function(){ pullPos(pos0); }, 900);
     })
     .catch(function(err){
       $list.innerHTML = '<div class="msg"><b>문제 데이터를 불러오지 못했습니다.</b><br>'
