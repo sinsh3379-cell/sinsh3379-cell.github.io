@@ -841,6 +841,23 @@ html.hdrcollapsed .selrow{display:none}
   .goalbox .gbhead{font-size:12.5px}
   .goalbox .gbrr button{font-size:11.5px;padding:5px 0}
 }
+/* ═══ 🎯 오늘 목표 진도 1줄 배지 (2026-12-05) — 문제 화면 맨 위, 한 줄만 차지 ═══ */
+.goalbadge{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;
+  appearance:none;-webkit-appearance:none;text-align:left;font-family:inherit;line-height:1.25;
+  border:1px solid #cfe0f3;background:linear-gradient(180deg,#f3f9ff,#e9f2fd);border-radius:10px;
+  padding:5px 10px;margin:0 0 7px;font-size:12.5px;font-weight:800;color:#123a63;
+  font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goalbadge #goalBadgeTxt{overflow:hidden;text-overflow:ellipsis}
+.goalbadge .gbchev{color:#7a93b0;font-weight:800;flex:0 0 auto;font-size:14px;line-height:1}
+.goalbadge.done{border-color:#bfe3cd;background:linear-gradient(180deg,#f2fbf5,#e6f7ec);color:#0b6b3a}
+.goalbadge.done .gbchev{color:#5aa877}
+.goalbadge.rest{border-color:#dde5ee;background:#f7f9fc;color:#5d6b7c}
+.goalbadge.rest .gbchev{color:#9aa8b8}
+.goalbox .gbtoday{margin-top:2px}
+.goalbox .gbtoday.done{color:#0b6b3a}
+@media (max-width:520px){
+  .goalbadge{font-size:12px;padding:4px 9px;margin-bottom:6px;border-radius:9px}
+}
 </style>
 </head>
 <body>
@@ -906,6 +923,8 @@ html.hdrcollapsed .selrow{display:none}
 
 <div class="shell">
 <main class="wrap">
+<!-- 🎯 오늘 목표 진도 1줄 배지 (2026-12-05) — 누르면 ≡ 목록의 2월 말 목표판이 열린다 -->
+<button type="button" class="goalbadge" id="goalBadge" title="눌러서 ☰ 목록의 2월 말 회독 목표판을 봅니다"><span id="goalBadgeTxt">🎯 오늘 목표</span><span class="gbchev">›</span></button>
   <section class="card" id="card"></section>
 </main>
 
@@ -921,6 +940,7 @@ html.hdrcollapsed .selrow{display:none}
   <div class="gbbar"><i id="goalFill"></i></div>
   <div class="gbl1"><span><span id="goalSeenLbl">읽은</span> <b id="goalSeen">0</b> / <span id="goalTot">0</span></span><span id="goalRemain">남은 0</span></div>
   <div class="gbl2" id="goalPer">오늘 권장 0문항</div>
+  <div class="gbl2 gbtoday" id="goalToday">오늘 0 / 0문항</div>
   <div class="gbl3" id="goalDays">2월 말까지 0일</div>
   <div class="gbscore">합격 목표 <b id="goalScore">—</b><span id="goalStrat">—</span></div>
   <div class="gbnote" id="goalNote"></div>
@@ -1316,6 +1336,7 @@ function markDaily(id, ok){
   if (daily.day !== dayKey()) daily = freshDay();
   daily.ids[id] = ok ? 1 : 0;
   saveDaily(); renderDaily();
+  try { if (window.goalTouch) window.goalTouch('q', id); } catch(e) {}   /* 🎯 상단 오늘 목표 배지 */
 }
 function renderDaily(){
   const el = document.getElementById('todaybar'); if (!el) return;
@@ -2112,17 +2133,18 @@ function readTrimSeen(){                          /* 최근 12개 조건만 남�
 function readMarkSeen(i0, i1){
   if (!readMode || !list.length) return false;
   const k = readPosKey(), set = readSeenSet();
-  let added = false;
+  let added = false; const newIds = [];
   const a = Math.max(0, i0 | 0), b = Math.min(list.length - 1, i1 | 0);
   for (let i = a; i <= b; i++) {
     const id = list[i] && list[i].id;
-    if (id && !set[id]) { set[id] = 1; added = true; }
+    if (id && !set[id]) { set[id] = 1; added = true; newIds.push(id); }
   }
   if (!added) return false;
   readSeen[k] = Object.keys(set).slice(-600).join(',');
   readTrimSeen();
   writeJSON(LSRS, readSeen);
   readPaintGrid();                                 /* 오른쪽 목록에 바로 표시 */
+  try { if (window.goalTouch) window.goalTouch('r', newIds); } catch (e) {}   /* 🎯 오늘 읽은 문항 */
   try { if (window.goalRender) window.goalRender(); } catch (e) {}
   return true;
 }
@@ -4652,18 +4674,11 @@ window.__cbtFull = {
   function render(){
     try {
       var box = document.getElementById('goalBox');
-      if (!box) return;
-      var rr = readRR();
-      var goalTot = DATA.length * rr;                   /* 목표 = 전체 문항 × 회독 수 */
-      var readSeenN = collect();                        /* 📖 회독 모드에서 읽은 문항 */
-      var calcDone = (CALC > 0) ? countCalcDone() : 0;  /* 회독에서 빠지는 계산문제 중 풀이로 채운 문항 */
-      var seen = Math.min(goalTot, readSeenN + calcDone);
-      var remain = Math.max(0, goalTot - seen);
-      var work = (SUBJ.kind === 'work');
-      var days = countDays(work);
-      var per = (days > 0) ? Math.ceil(remain / days) : remain;
-      var todayMine = (isWork(todayMid()) === work);
-      var kindName = work ? '출근일' : '비번일';
+      var G = gear();
+      var rr = G.rr, goalTot = G.goalTot, readSeenN = G.readSeenN, calcDone = G.calcDone;
+      var seen = G.seen, remain = G.remain, days = G.days, per = G.per;
+      var todayMine = G.todayMine, kindName = G.kindName;
+      if (!box) { paintToday(G); return; }
 
       set('goalTitle', '🎯 2월 말 ' + rr + '회독 목표');
       set('goalKind', (todayMine ? '오늘 ' : '오늘은 ') + (isWork(todayMid()) ? '출근일' : '비번일'));
@@ -4696,8 +4711,90 @@ window.__cbtFull = {
         btns[i2].className = on ? 'on' : '';
         btns[i2].setAttribute('aria-pressed', on ? 'true' : 'false');
       }
+      paintToday(G);                                  /* 🎯 상단 1줄 배지 · 목표판 오늘 진도 */
     } catch(e) { try { console.warn('[goal] render', e); } catch(e2){} }
   }
+  /* 오늘 권장량·전체 진도 계산 — 목표판 그림과 상단 배지가 같은 값을 쓴다 */
+  function gear(){
+    var rr = readRR();
+    var goalTot = DATA.length * rr;                   /* 목표 = 전체 문항 × 회독 수 */
+    var readSeenN = collect();                        /* 📖 회독 모드에서 읽은 문항 */
+    var calcDone = (CALC > 0) ? countCalcDone() : 0;  /* 회독에서 빠지는 계산문제 중 풀이로 채운 문항 */
+    var seen = Math.min(goalTot, readSeenN + calcDone);
+    var remain = Math.max(0, goalTot - seen);
+    var work = (SUBJ.kind === 'work');
+    var days = countDays(work);
+    var per = (days > 0) ? Math.ceil(remain / days) : remain;
+    var todayMine = (isWork(todayMid()) === work);
+    return {rr:rr, goalTot:goalTot, readSeenN:readSeenN, calcDone:calcDone, seen:seen, remain:remain,
+            days:days, per:per, todayMine:todayMine, kindName: work ? '출근일' : '비번일'};
+  }
+
+  /* ── 🎯 오늘 목표 진도 ────────────────────────────────────────────────
+     · 오늘 = 풀기 모드에서 오늘 채점한 문항(기존 '오늘 푼 문제' daily, 새벽 6시 리셋)
+             ∪ 회독 모드에서 오늘 처음 읽음으로 남긴 문항(아래 전용 키).
+     · 같은 문항을 여러 번 풀거나 다시 읽어도 하루에 한 번만 센다.
+     · 목표 = 목표판의 '오늘 권장'(남은 문항 ÷ 남은 그 과목 요일 수)과 100% 같은 값. */
+  var RTK = LS + '_goaltoday';                     /* 오늘 회독으로 읽은 문항 id — 전용 키 */
+  var rdCache = null;
+  function readDay(){
+    var dk = '';
+    try { dk = dayKey(); } catch(e) { dk = new Date().toISOString().slice(0, 10); }
+    if (rdCache && rdCache.d === dk) return rdCache;
+    var o = null;
+    try { o = JSON.parse(localStorage.getItem(RTK) || 'null'); } catch(e) {}
+    if (!o || typeof o !== 'object' || o.d !== dk || !o.ids || typeof o.ids !== 'object') o = {d: dk, ids: {}};
+    rdCache = o;
+    return o;
+  }
+  function todayCount(){
+    var m = {}, k, n = 0, o = readDay();
+    for (k in o.ids) if (Object.prototype.hasOwnProperty.call(o.ids, k) && IDSET[k]) m[k] = 1;
+    try {
+      var dd = daily;                                /* 풀기 모드 오늘 푼 문제(6시 리셋)·기존 기록 그대로 읽기만 */
+      if (dd && dd.day === dayKey() && dd.ids) {
+        for (k in dd.ids) if (Object.prototype.hasOwnProperty.call(dd.ids, k) && IDSET[k]) m[k] = 1;
+      }
+    } catch(e) {}
+    for (k in m) if (Object.prototype.hasOwnProperty.call(m, k)) n++;
+    return n;
+  }
+  function todayText(G, n){
+    if (G.goalTot <= 0) return {t:'🎯 목표 회독을 먼저 골라 주세요', c:'goalbadge rest'};
+    if (G.per <= 0) return {t:'🎉 ' + G.rr + '회독 완료', c:'goalbadge done'};
+    if (!G.todayMine) {
+      return {t:'🎯 ' + G.kindName + ' 몫 ' + G.per + '문항 · 오늘 ' + n + '문항', c:'goalbadge rest'};
+    }
+    if (n >= G.per) return {t:'🎉 오늘 목표 완료! (' + n + '/' + G.per + '문항)', c:'goalbadge done'};
+    return {t:'🎯 오늘 ' + n + ' / ' + G.per + '문항 (' + Math.max(0, G.per - n) + '문항 남음)', c:'goalbadge'};
+  }
+  function paintToday(G){
+    try {
+      var n = todayCount(), x = todayText(G, n);
+      var b = document.getElementById('goalBadge');
+      if (b) b.className = x.c;
+      set('goalBadgeTxt', x.t);
+      var pt = document.getElementById('goalToday');
+      if (pt) {
+        pt.textContent = G.todayMine ? x.t : ('오늘 풀·읽음 ' + n + '문항');   /* 목표일이 아니면 오늘 손댄 문항만 */
+        pt.className = 'gbl2 gbtoday' + (x.c.indexOf('done') >= 0 ? ' done' : ((x.c.indexOf('rest') >= 0) ? ' rest' : ''));
+      }
+    } catch(e) { try { console.warn('[goal] today', e); } catch(e2){} }
+  }
+  /* 문제를 채점하거나(markDaily) 회독으로 읽으면(readMarkSeen) 바로 호출된다 */
+  window.goalTouch = function(kind, ids){
+    try {
+      if (kind === 'r' && ids && ids.length) {
+        var o = readDay(), ch = 0, i, id;
+        for (i = 0; i < ids.length; i++) {
+          id = ids[i];
+          if (id && IDSET[id] && !o.ids[id]) { o.ids[id] = 1; ch++; }
+        }
+        if (ch) { try { localStorage.setItem(RTK, JSON.stringify(o)); } catch(e) {} }
+      }
+      render();
+    } catch(e) { try { console.warn('[goal] touch', e); } catch(e2){} }
+  };
   window.goalRender = render;
 
   (function bind(){
@@ -4714,6 +4811,13 @@ window.__cbtFull = {
     });
   })();
 
+  (function bindBadge(){
+    var bb = document.getElementById('goalBadge');
+    if (!bb) return;
+    bb.addEventListener('click', function(){ try { openDrawer(); } catch(e){} });
+  })();
+  setInterval(function(){ try { render(); } catch(e){} }, 30000);          /* 새벽 6시 날짜 넘김·다른 기기 기록 반영 */
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) { try { render(); } catch(e){} } });
   render();
   document.addEventListener('DOMContentLoaded', render);
 })();
