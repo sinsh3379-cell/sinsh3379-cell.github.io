@@ -926,7 +926,7 @@ html.hdrcollapsed .selrow{display:none}
     <button type="button" data-rr="4" aria-pressed="false">4회독</button>
   </div>
   <div class="gbbar"><i id="goalFill"></i></div>
-  <div class="gbl1"><span>읽은 <b id="goalSeen">0</b> / <span id="goalTot">0</span></span><span id="goalRemain">남은 0</span></div>
+  <div class="gbl1"><span><span id="goalSeenLbl">읽은</span> <b id="goalSeen">0</b> / <span id="goalTot">0</span></span><span id="goalRemain">남은 0</span></div>
   <div class="gbl2" id="goalPer">오늘 권장 0문항</div>
   <div class="gbl3" id="goalDays">2월 말까지 0일</div>
   <div class="gbscore">합격 목표 <b id="goalScore">—</b><span id="goalStrat">—</span></div>
@@ -4756,9 +4756,9 @@ window.__cbtFull = {
   var ANCHOR = Date.UTC(2026, 10, 16);      /* 2026-11-16 = 출근일 */
   var IDSET = {};
   for (var i = 0; i < DATA.length; i++) if (DATA[i] && DATA[i].id) IDSET[DATA[i].id] = 1;
-  var CALC = 0;                             /* 회독 모드에서 빠지는 계산문제 수 */
-  try { if (typeof isCalcQ === 'function') CALC = DATA.filter(function(q){ return isCalcQ(q); }).length; } catch(e){ CALC = 0; }
-  var READTOT = DATA.length - CALC;         /* 실제로 회독할 수 있는 문항 수 */
+  var CALC = 0, ISCALC = {};                /* 회독 모드에서 빠지는 계산문제 */
+  try { if (typeof isCalcQ === 'function') DATA.forEach(function(q){ if (q && q.id && isCalcQ(q)) { ISCALC[q.id] = 1; CALC++; } }); } catch(e){ CALC = 0; ISCALC = {}; }
+  var READTOT = DATA.length - CALC;         /* 회독 모드에서 실제로 읽는 문항 수 */
 
   function dayNum(d){ return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - ANCHOR) / 86400000); }
   function isWork(d){ var n = dayNum(d); return (((n % 2) + 2) % 2) === 0; }
@@ -4800,6 +4800,19 @@ window.__cbtFull = {
     return n;
   }
 
+  /* 회독 모드에서 빠지는 계산문제 중 이미 한 번이라도 채점한 문항 수 */
+  function countCalcDone(){
+    try {
+      var g = state.graded || {}, n = 0;
+      for (var id in g) {
+        if (!Object.prototype.hasOwnProperty.call(g, id)) continue;
+        if (g[id] === undefined || g[id] === null) continue;
+        if (IDSET[id] && ISCALC[id]) n++;
+      }
+      return n;
+    } catch(e) { return 0; }
+  }
+
   function set(id, txt){ var el = document.getElementById(id); if (el) el.textContent = txt; }
 
   function render(){
@@ -4807,8 +4820,10 @@ window.__cbtFull = {
       var box = document.getElementById('goalBox');
       if (!box) return;
       var rr = readRR();
-      var goalTot = READTOT * rr;
-      var seen = collect();
+      var goalTot = DATA.length * rr;                   /* 목표 = 전체 문항 × 회독 수 */
+      var readSeenN = collect();                        /* 📖 회독 모드에서 읽은 문항 */
+      var calcDone = (CALC > 0) ? countCalcDone() : 0;  /* 회독에서 빠지는 계산문제 중 풀이로 채운 문항 */
+      var seen = Math.min(goalTot, readSeenN + calcDone);
       var remain = Math.max(0, goalTot - seen);
       var work = (SUBJ.kind === 'work');
       var days = countDays(work);
@@ -4819,14 +4834,15 @@ window.__cbtFull = {
       set('goalTitle', '🎯 2월 말 ' + rr + '회독 목표');
       set('goalKind', (todayMine ? '오늘 ' : '오늘은 ') + (isWork(todayMid()) ? '출근일' : '비번일'));
       set('goalSeen', String(seen));
+      set('goalSeenLbl', CALC > 0 ? '진도' : '읽은');
       set('goalTot', String(goalTot));
       set('goalRemain', remain > 0 ? ('남은 ' + remain) : '남은 0 ✓');
       set('goalDays', '2월 말까지 남은 ' + kindName + ' ' + days + '일' + (days <= 0 ? ' (지남)' : ''));
       set('goalScore', SUBJ.score);
       set('goalStrat', SUBJ.strat);
       set('goalNote', CALC > 0
-        ? ('회독 ' + READTOT + '문항 (계산 ' + CALC + '문항 제외 · 전체 ' + DATA.length + '문항)')
-        : ('회독 대상 ' + READTOT + '문항'));
+        ? ('계산 ' + CALC + '문항은 풀이로 채움 · 읽은 ' + readSeenN + ' · 푼 ' + calcDone)
+        : ('회독 대상 ' + DATA.length + '문항'));
 
       var perEl = document.getElementById('goalPer');
       if (perEl) {
