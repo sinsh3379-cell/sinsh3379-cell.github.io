@@ -899,6 +899,33 @@ html.hdrcollapsed .selrow{display:none}
   .runav .rnbtn .rnk{font-size:10.5px}
   .runav .rnbtn .rnm{font-size:12px}
 }
+/* ═══ 🎯 2월 말 회독 목표 패널 (2026-12-04) — ≡ 목록 서랍 안 상단 ═══ */
+.goalbox{flex:0 0 auto;border:1px solid #dbe7f5;border-radius:12px;padding:9px 10px 8px;margin:0 0 9px;
+  background:linear-gradient(180deg,#f6faff,#fff)}
+.goalbox .gbhead{display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:13px;font-weight:800;color:var(--navy)}
+.goalbox .gbk{font-size:10.5px;font-weight:800;color:#1a5fb4;background:#e8f1fd;border-radius:8px;padding:2px 7px;white-space:nowrap}
+.goalbox .gbrr{display:flex;gap:5px;margin:7px 0 6px}
+.goalbox .gbrr button{flex:1;appearance:none;border:1px solid #cfdcea;background:#fff;border-radius:8px;
+  padding:5px 0;font-size:12px;font-weight:800;color:#5a6b80;cursor:pointer;font-family:inherit;line-height:1.2}
+.goalbox .gbrr button.on{background:#123a63;border-color:#123a63;color:#fff}
+.goalbox .gbbar{height:6px;border-radius:99px;background:#e6eef8;overflow:hidden;margin:0 0 5px}
+.goalbox .gbbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f7de1,#123a63);border-radius:99px;transition:width .25s}
+.goalbox .gbl1{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:#41536b;font-weight:700;
+  font-variant-numeric:tabular-nums}
+.goalbox .gbl1 b{color:#123a63;font-size:13.5px}
+.goalbox .gbl2{margin-top:3px;font-size:12.5px;font-weight:800;color:#0b6b3a;font-variant-numeric:tabular-nums}
+.goalbox .gbl2.rest{color:#6b7787;font-weight:700}
+.goalbox .gbl3{margin-top:1px;font-size:11.5px;color:#6b7787;font-variant-numeric:tabular-nums}
+.goalbox .gbscore{margin-top:6px;padding-top:6px;border-top:1px dashed #d7e2f0;font-size:11.5px;color:#42566f;line-height:1.45}
+.goalbox .gbscore b{font-size:12.5px;color:#b3261e}
+.goalbox .gbscore span{display:block;color:#5a6b80}
+.goalbox .gbnote{margin-top:2px;font-size:10.5px;color:#8a94a6}
+@media (max-width:420px){
+  .goalbox{padding:8px 9px 7px;margin-bottom:8px}
+  .goalbox .gbhead{font-size:12.5px}
+  .goalbox .gbrr button{font-size:11.5px;padding:5px 0}
+}
 </style>
 </head>
 <body>
@@ -970,6 +997,22 @@ html.hdrcollapsed .selrow{display:none}
 </main>
 
 <aside class="drawer">
+<!-- 🎯 2월 말 회독 목표 패널 (2026-12-04) — ≡ 목록 서랍 안 상단 -->
+<div class="goalbox" id="goalBox" aria-label="2월 말 회독 목표">
+  <div class="gbhead"><span id="goalTitle">🎯 2월 말 2회독 목표</span><span class="gbk" id="goalKind">오늘</span></div>
+  <div class="gbrr" id="goalRRbtns" role="group" aria-label="목표 회독 수">
+    <button type="button" data-rr="2" aria-pressed="true">2회독</button>
+    <button type="button" data-rr="3" aria-pressed="false">3회독</button>
+    <button type="button" data-rr="4" aria-pressed="false">4회독</button>
+  </div>
+  <div class="gbbar"><i id="goalFill"></i></div>
+  <div class="gbl1"><span>읽은 <b id="goalSeen">0</b> / <span id="goalTot">0</span></span><span id="goalRemain">남은 0</span></div>
+  <div class="gbl2" id="goalPer">오늘 권장 0문항</div>
+  <div class="gbl3" id="goalDays">2월 말까지 0일</div>
+  <div class="gbscore">합격 목표 <b id="goalScore">—</b><span id="goalStrat">—</span></div>
+  <div class="gbnote" id="goalNote"></div>
+</div>
+
   <div class="dhead"><span class="t">문제 목록 <span id="sideCount" style="font-weight:600;color:#6b7787;font-size:13px"></span></span>
     <button class="dclose" id="btnClose">닫기</button></div>
   <div class="grid" id="grid"></div>
@@ -2434,6 +2477,7 @@ function readMarkSeen(i0, i1){
   readTrimSeen();
   writeJSON(LSRS, readSeen);
   readPaintGrid();                                 /* 오른쪽 목록에 바로 표시 */
+  try { if (window.goalRender) window.goalRender(); } catch (e) {}
   return true;
 }
 /* 읽은 표시만 목록에 바로 칠한다 — 스크롤마다 목록 전체를 다시 그리지 않는다 */
@@ -2935,7 +2979,7 @@ function renderScore(){
   }
   renderDaily();
 }
-function openDrawer(){ document.querySelector('.drawer').classList.add('open'); renderGrid(); }
+function openDrawer(){ document.querySelector('.drawer').classList.add('open'); renderGrid(); try{ if (window.goalRender) window.goalRender(); }catch(e){} }
 function closeDrawer(){ document.querySelector('.drawer').classList.remove('open'); }
 
 document.addEventListener('keydown', e => {
@@ -5069,6 +5113,133 @@ window.__cbtPic = {
   var ht = document.getElementById('btnHdrTgl'); if (ht) ht.addEventListener('click', close);
   var ox = document.getElementById('btnOX'); if (ox) ox.addEventListener('click', close);
   var pc = document.getElementById('btnPic'); if (pc) pc.addEventListener('click', close);
+})();
+</script>
+<script>
+/* ═══ 🎯 2월 말 회독 목표 · 오늘 권장 문항 · 합격 목표 점수 (2026-12-04) ═══════
+   · ≡ 목록 서랍 안에서만 보인다. 채점·오답·형광펜·회독 기록은 읽기만 하고 건드리지 않는다.
+   · 읽은 문항 = 회독 '읽은 문제' 기록(readSeen) 조건별 합집합 ∪ 누적 키(LS+'_goalread').
+     누적 키는 조건 기록이 오래돼 정리(trim)돼도 진도가 줄지 않게 하기 위한 것.
+   · 목표 회독 수(2·3·4)는 localStorage(cbt_goal_rr)에 저장해 7개 CBT가 함께 쓴다.
+   · 교대: 2026-11-16 출근일 기준 24시간 격일. 출근일=민법·회계원리, 비번일=시설·법규·실무. */
+(function(){
+  var SUBJ = {name:'시설개론',kind:'off',score:'60~65점 (24~26개)',strat:'35분 컷'};
+  var RRK = 'cbt_goal_rr';
+  var CUMK = LS + '_goalread';
+  var END = Date.UTC(2027, 1, 28);          /* 2027-02-28 (2월 말) */
+  var ANCHOR = Date.UTC(2026, 10, 16);      /* 2026-11-16 = 출근일 */
+  var IDSET = {};
+  for (var i = 0; i < DATA.length; i++) if (DATA[i] && DATA[i].id) IDSET[DATA[i].id] = 1;
+  var CALC = 0;                             /* 회독 모드에서 빠지는 계산문제 수 */
+  try { if (typeof isCalcQ === 'function') CALC = DATA.filter(function(q){ return isCalcQ(q); }).length; } catch(e){ CALC = 0; }
+  var READTOT = DATA.length - CALC;         /* 실제로 회독할 수 있는 문항 수 */
+
+  function dayNum(d){ return Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - ANCHOR) / 86400000); }
+  function isWork(d){ var n = dayNum(d); return (((n % 2) + 2) % 2) === 0; }
+  function todayMid(){ var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function countDays(work){
+    var d = todayMid(), c = 0, guard = 0;
+    while (Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) <= END && guard++ < 800){
+      if (isWork(d) === work) c++;
+      d.setDate(d.getDate() + 1);
+    }
+    return c;
+  }
+  function readRR(){ var v = 0; try { v = parseInt(localStorage.getItem(RRK), 10); } catch(e){} return (v === 3 || v === 4) ? v : 2; }
+  function saveRR(v){ try { localStorage.setItem(RRK, String(v)); } catch(e){} }
+
+  /* 읽은 문항 — 조건별 회독 기록 + 누적 키의 합집합(지금 DATA에 있는 문항만 센다) */
+  function collect(){
+    var m = {}, n = 0, ids = [], k, arr, j;
+    try {
+      var ks = Object.keys(readSeen || {});
+      for (k = 0; k < ks.length; k++){
+        var v = readSeen[ks[k]];
+        if (!v) continue;
+        arr = (Object.prototype.toString.call(v) === '[object Array]') ? v : String(v).split(',');
+        for (j = 0; j < arr.length; j++) if (arr[j]) m[arr[j]] = 1;
+      }
+    } catch(e){}
+    try {
+      var cum = localStorage.getItem(CUMK) || '';
+      arr = cum.split(',');
+      for (j = 0; j < arr.length; j++) if (arr[j]) m[arr[j]] = 1;
+    } catch(e){}
+    var all = Object.keys(m);
+    for (k = 0; k < all.length; k++) if (IDSET[all[k]]) { n++; ids.push(all[k]); }
+    try {
+      var nv = ids.join(',');
+      if (nv !== (localStorage.getItem(CUMK) || '')) localStorage.setItem(CUMK, nv);
+    } catch(e){}
+    return n;
+  }
+
+  function set(id, txt){ var el = document.getElementById(id); if (el) el.textContent = txt; }
+
+  function render(){
+    try {
+      var box = document.getElementById('goalBox');
+      if (!box) return;
+      var rr = readRR();
+      var goalTot = READTOT * rr;
+      var seen = collect();
+      var remain = Math.max(0, goalTot - seen);
+      var work = (SUBJ.kind === 'work');
+      var days = countDays(work);
+      var per = (days > 0) ? Math.ceil(remain / days) : remain;
+      var todayMine = (isWork(todayMid()) === work);
+      var kindName = work ? '출근일' : '비번일';
+
+      set('goalTitle', '🎯 2월 말 ' + rr + '회독 목표');
+      set('goalKind', (todayMine ? '오늘 ' : '오늘은 ') + (isWork(todayMid()) ? '출근일' : '비번일'));
+      set('goalSeen', String(seen));
+      set('goalTot', String(goalTot));
+      set('goalRemain', remain > 0 ? ('남은 ' + remain) : '남은 0 ✓');
+      set('goalDays', '2월 말까지 남은 ' + kindName + ' ' + days + '일' + (days <= 0 ? ' (지남)' : ''));
+      set('goalScore', SUBJ.score);
+      set('goalStrat', SUBJ.strat);
+      set('goalNote', CALC > 0
+        ? ('회독 ' + READTOT + '문항 (계산 ' + CALC + '문항 제외 · 전체 ' + DATA.length + '문항)')
+        : ('회독 대상 ' + READTOT + '문항'));
+
+      var perEl = document.getElementById('goalPer');
+      if (perEl) {
+        perEl.className = 'gbl2';
+        if (goalTot <= 0) perEl.textContent = '목표 회독을 먼저 골라 주세요';
+        else if (remain <= 0) perEl.textContent = '🎉 ' + rr + '회독 완료 — 다음 회독으로 올려 보세요';
+        else if (days <= 0) { perEl.textContent = '2월 말이 지났습니다 · 남은 ' + remain + '문항'; perEl.className = 'gbl2 rest'; }
+        else if (todayMine) perEl.textContent = '오늘 권장 ' + per + '문항 (' + kindName + ')';
+        else { perEl.textContent = '오늘은 ' + (isWork(todayMid()) ? '출근일' : '비번일') + ' — ' + kindName + '마다 ' + per + '문항'; perEl.className = 'gbl2 rest'; }
+      }
+      var fill = document.getElementById('goalFill');
+      if (fill) fill.style.width = (goalTot > 0 ? Math.min(100, Math.round(seen / goalTot * 100)) : 0) + '%';
+
+      var btns = document.querySelectorAll('#goalRRbtns button');
+      for (var i2 = 0; i2 < btns.length; i2++) {
+        var on = (+btns[i2].getAttribute('data-rr')) === rr;
+        btns[i2].className = on ? 'on' : '';
+        btns[i2].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    } catch(e) { try { console.warn('[goal] render', e); } catch(e2){} }
+  }
+  window.goalRender = render;
+
+  (function bind(){
+    var wrap = document.getElementById('goalRRbtns');
+    if (!wrap) return;
+    wrap.addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('button[data-rr]') : null;
+      if (!b) return;
+      var v = parseInt(b.getAttribute('data-rr'), 10);
+      if (v !== 2 && v !== 3 && v !== 4) return;
+      saveRR(v);
+      render();
+      try { if (typeof toast === 'function') toast('목표를 ' + v + '회독으로 바꿨습니다 — 오늘 권장량을 다시 계산했습니다.', 2000); } catch(e2){}
+    });
+  })();
+
+  render();
+  document.addEventListener('DOMContentLoaded', render);
 })();
 </script>
 </body>
