@@ -429,7 +429,7 @@ body.readmode .progtxt{font-size:11.5px}
   body.readmode .syn{display:none}                   /* 회독 중에는 ☁️ 칩을 숨겨 '📖 회독 N문항'이 잘리지 않게 */
 }
 #card.plain .rcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;
-  box-shadow:0 1px 2px rgba(18,58,99,.05);scroll-margin-top:calc(var(--headh, 110px) + 10px)}
+  box-shadow:0 1px 2px rgba(18,58,99,.05);scroll-margin-top:calc(var(--headh, 110px) + var(--goalh, 38px) + 10px)}
 #card.plain .rcard + .rcard{margin-top:14px}
 .rcard .rhead{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:8px}
 .rcard .rno{font-size:20px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.3}
@@ -880,6 +880,14 @@ html.hdrcollapsed .selrow{display:none}
   .goalbox .gbhead{font-size:12.5px}
   .goalbox .gbrr button{font-size:11.5px;padding:5px 0}
 }
+/* ═══ 🎯 오늘 목표 배지 상단 고정 (2026-12-05) — 스크롤해도 헤더 바로 아래에 붙어 따라온다 ═══
+   .goalstick 이 position:sticky 로 헤더 높이(--headh)만큼 내려와 고정되고,
+   그 안의 .goalbadge(1줄 진도)는 모양 그대로. 배경을 페이지색으로 깔아
+   아래로 지나가는 본문이 배지 옆·위로 비쳐 보이지 않게 한다. */
+.goalstick{position:sticky;top:var(--headh,52px);z-index:25;background:var(--bg);
+  margin:-16px -18px 0;padding:16px 18px 7px}
+@media (max-width:768px){.goalstick{margin:-6px -10px 0;padding:6px 10px 7px}}
+.goalstick .goalbadge{margin:0}
 /* ═══ 🎯 오늘 목표 진도 1줄 배지 (2026-12-05) — 문제 화면 맨 위, 한 줄만 차지 ═══ */
 .goalbadge{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;
   appearance:none;-webkit-appearance:none;text-align:left;font-family:inherit;line-height:1.25;
@@ -967,8 +975,11 @@ html.hdrcollapsed .selrow{display:none}
 
 <div class="shell">
 <main class="wrap">
-<!-- 🎯 오늘 목표 진도 1줄 배지 (2026-12-05) — 누르면 ≡ 목록의 2월 말 목표판이 열린다 -->
+<!-- 🎯 오늘 목표 진도 1줄 배지 (2026-12-05) — 누르면 ≡ 목록의 2월 말 목표판이 열린다.
+     스크롤해도 상단 헤더 바로 아래에 고정된다(.goalstick · sticky). -->
+<div class="goalstick">
 <button type="button" class="goalbadge" id="goalBadge" title="눌러서 ☰ 목록의 2월 말 회독 목표판을 봅니다"><span id="goalBadgeTxt">🎯 오늘 목표</span><span class="gbchev">›</span></button>
+</div>
   <section class="card" id="card"></section>
 </main>
 
@@ -2313,9 +2324,11 @@ function buildReadList(){
 }
 function headHeight(){
   const el = document.querySelector('.stickyhead');
-  if (el && el.offsetHeight) return el.offsetHeight;      /* 지금 실제 높이(회독 모드에서 줄어든 값 포함) */
+  const gk = document.querySelector('.goalstick');        /* 🎯 고정 배지 높이도 가림 높이에 포함 */
+  const gh = (gk && gk.offsetHeight) ? gk.offsetHeight : 0;
+  if (el && el.offsetHeight) return el.offsetHeight + gh;  /* 지금 실제 높이(회독 모드에서 줄어든 값 포함) */
   const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--headh'));
-  return (isFinite(v) && v > 0) ? v : 0;
+  return ((isFinite(v) && v > 0) ? v : 0) + gh;
 }
 /* 회독 화면에서 i번째 문제를 상단 고정줄 바로 아래로 가져온다 */
 function scrollToRead(i, smooth){
@@ -3680,7 +3693,11 @@ if (readMode) {
 (function headH(){
   var el = document.querySelector('.stickyhead');
   if (!el) return;
-  function set(){ document.documentElement.style.setProperty('--headh', el.offsetHeight + 'px'); }
+  function set(){
+    document.documentElement.style.setProperty('--headh', el.offsetHeight + 'px');
+    var gk = document.querySelector('.goalstick');          /* 🎯 고정 배지가 차지하는 높이 */
+    document.documentElement.style.setProperty('--goalh', (gk ? gk.offsetHeight : 0) + 'px');
+  }
   set();
   window.addEventListener('resize', set);
   window.addEventListener('orientationchange', function(){ setTimeout(set, 250); });
