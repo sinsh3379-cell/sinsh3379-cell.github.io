@@ -80,6 +80,20 @@ a{color:var(--navy-l)}
   background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;cursor:pointer;
 }
 .dchip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+/* 날짜 줄은 고정 헤더 안 — 제목·형광펜 줄과 함께 스크롤해도 상단에 남는다 */
+.hd .dateline{max-width:760px;margin:0 auto;padding:2px 0 10px;scroll-padding:0 14px}
+
+/* ── ▲ 숨김 / ▼ 메뉴 — 파레토·함정 줄과 과목 탭만 접는다 (형광펜·날짜 줄은 그대로 남는다) ── */
+.hdrtgl{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:29px;padding:0 11px;
+  font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.3px;line-height:1;
+  color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.42);
+  border-radius:999px;cursor:pointer;appearance:none;white-space:nowrap;
+}
+.hdrtgl:active{background:rgba(255,255,255,.24)}
+.hdrtgl .htg{font-size:9px;line-height:1;position:relative;top:-.5px}
+html.hdrcol .hd-links,html.hdrcol .tabs{display:none!important}
+html.hdrcol .hltools{margin-top:10px}
 
 .lead{
   background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;margin-bottom:12px;
@@ -248,6 +262,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 </style>
 </head>
 <body>
+<script>/* [2026-12-05] 상단 메뉴 접힘 상태를 첫 화면 전에 먼저 복원(깜빡임 방지) */try{if(localStorage.getItem('daily_hdr_collapsed')==='1')document.documentElement.classList.add('hdrcol')}catch(e){}</script>
 
 <header class="hd">
   <div class="hd-top">
@@ -255,10 +270,11 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
       <div class="hd-t">오늘의 43문제</div>
       <div class="hd-sub" id="hdSub">문제 · 정답 · 자세한 해설</div>
     </div>
+    <button type="button" class="hd-badge hdrtgl" id="btnHdrTgl" aria-expanded="true" aria-controls="hdLinks" title="상단 파레토·함정 줄과 과목 탭을 접어 문제 영역을 넓힙니다 (형광펜·날짜 줄은 그대로)"><span class="htg" id="htgIc">▲</span><span class="htl" id="htgLb"> 숨김</span></button>
     <button type="button" class="hd-badge reload" id="btnReload" title="새로고침" aria-label="새로고침">↻</button>
     <a class="hd-badge" href="index.html">CBT로 ↗</a>
   </div>
-  <nav class="hd-links" aria-label="특훈 도구">
+  <nav class="hd-links" id="hdLinks" aria-label="특훈 도구">
     <a class="hlnk pa" href="pareto.html">🏆 상위 20% 파레토</a>
     <a class="hlnk tr" href="traps50.html">⚠️ 함정 50선</a>
   </nav>
@@ -268,10 +284,10 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     <button type="button" class="hlbtn only" id="btnOnly" aria-pressed="false" title="형광펜을 칠해 둔 문항만 모아 봅니다 — 다시 누르면 전체 문제로 돌아갑니다">🖍️ 칠한 것만 <b class="hn zero" id="hlOnlyN">0</b></button>
     <span class="hlsyn" id="hlSync" title="기기 간 동기화"><span class="syni">☁️</span><span class="synt" id="hlSyncT">확인 중</span></span>
   </div>
+  <div class="dateline" id="dateline" hidden></div>
 </header>
 
 <main class="wrap">
-  <div class="dateline" id="dateline" hidden></div>
   <div class="lead" id="lead" hidden></div>
   <div class="hlbar" id="hlbar" hidden></div>
   <section id="list" aria-live="polite">
@@ -292,6 +308,39 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 
 <button type="button" class="hlfloat" id="hlfloat">🖍️ 칠하기</button>
 <div id="hltoast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   ▲ 숨김 · ▼ 메뉴   (2026-12-05)
+   ─ 제목 줄(↻ 옆) 버튼 하나로 파레토·함정 줄(.hd-links)과 과목 탭(#tabs)만 접고 편다.
+   ─ 형광펜 도구 줄(#hlTools)과 날짜 줄(#dateline)은 접지 않고 그대로 상단에 고정된다.
+   ─ 상태는 localStorage 'daily_hdr_collapsed' 에 저장 — 새로고침·다시 접속해도 그대로.
+   ─ 최초 방문(저장값 없음)은 펼친 상태. 문제·형광펜·위치 저장 동작은 건드리지 않는다. */
+(function(){
+  var KEY = 'daily_hdr_collapsed', CLS = 'hdrcol';
+  var btn = document.getElementById('btnHdrTgl');
+  if(!btn) return;
+  var root = document.documentElement;
+  var ic = document.getElementById('htgIc'), lb = document.getElementById('htgLb');
+  function render(){
+    var col = root.classList.contains(CLS);
+    btn.setAttribute('aria-expanded', col ? 'false' : 'true');
+    btn.title = col ? '상단 파레토·함정 줄과 과목 탭을 다시 펼칩니다'
+                    : '상단 파레토·함정 줄과 과목 탭을 접어 문제 영역을 넓힙니다 (형광펜·날짜 줄은 그대로)';
+    btn.setAttribute('aria-label', col ? '메뉴 펼치기' : '메뉴 숨기기');
+    if(ic) ic.textContent = col ? '▼' : '▲';
+    if(lb) lb.textContent = col ? ' 메뉴' : ' 숨김';
+  }
+  function set(col, save){
+    root.classList.toggle(CLS, !!col);
+    render();
+    if(save){ try{ localStorage.setItem(KEY, col ? '1' : '0'); }catch(e){} }
+    try{ window.dispatchEvent(new Event('resize')); }catch(e){}   /* 헤더 높이 재계산 */
+  }
+  try{ set(localStorage.getItem(KEY) === '1', false); }catch(e){ render(); }
+  btn.addEventListener('click', function(){ set(!root.classList.contains(CLS), true); });
+})();
+</script>
 
 <script>
 (function(){
@@ -1004,6 +1053,16 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     syncHLUI();
   }
 
+  /* 날짜 줄에서 선택된 날짜 칩이 화면 가운데에 오도록 가로 스크롤을 맞춘다 */
+  function centerDateChip(){
+    if(!$date || $date.hidden) return;
+    var on = $date.querySelector(".dchip.on");
+    if(!on) return;
+    var cr = $date.getBoundingClientRect(), r = on.getBoundingClientRect();
+    var delta = (r.left + r.width/2) - (cr.left + cr.width/2);
+    $date.scrollLeft = Math.max(0, Math.round($date.scrollLeft + delta));
+  }
+
   /* ── 본문 렌더 ── */
   function render(){
     if(!DATA) return;
@@ -1036,6 +1095,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
         return '<button type="button" class="dchip'+(i===curDay?" on":"")+'" data-day="'+i+'">'
           + esc(day.date.slice(5)) + " " + esc(day.weekday||"") + "</button>";
       }).join("");
+      requestAnimationFrame(centerDateChip);
     } else {
       $date.hidden = true;
     }
