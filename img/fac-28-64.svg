@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="168 12 424 254" role="img" aria-label="트랩 단면에서 (ㄱ)은 디프(봉수의 밑바닥), (ㄴ)은 웨어(물이 넘어가는 유출구 아래턱)">
+  <rect x="168" y="12" width="424" height="254" fill="#ffffff"/>
+  <!-- 배관(벽 두께 표현: 바깥 진한 선 + 안쪽 밝은 선) -->
+  <g fill="none" stroke-linejoin="round" stroke-linecap="butt">
+    <path d="M213 30 L213 170 A58 58 0 0 0 329 170 L329 118 L580 118" stroke="#5b6a80" stroke-width="54"/>
+    <path d="M213 30 L213 170 A58 58 0 0 0 329 170 L329 118 L580 118" stroke="#f4f7fc" stroke-width="44"/>
+  </g>
+  <!-- 봉수(고인 물): 웨어 높이(y=140)까지 U자 안쪽을 채움 -->
+  <path d="M191 140 H235 V170 A36 36 0 0 0 307 170 V140 H351 V170 A80 80 0 0 1 191 170 Z" fill="#cfe4f9"/>
+  <!-- 물 수면 -->
+  <g stroke="#7fb0dd" stroke-width="2.6" stroke-linecap="round">
+    <line x1="191" y1="140" x2="235" y2="140"/>
+    <line x1="307" y1="140" x2="351" y2="140"/>
+  </g>
+  <!-- 지시점: (ㄱ)=디프(봉수 밑바닥, U자 안쪽 최저점), (ㄴ)=웨어(유출구 아래턱) -->
+  <g fill="#a8382f">
+    <circle cx="271" cy="206" r="6"/>
+    <circle cx="351" cy="140" r="6"/>
+  </g>
+  <!-- 지시선 -->
+  <g stroke="#a8382f" stroke-width="2.4" fill="none">
+    <path d="M271 164 L271 199"/>
+    <path d="M424 190 L358 148"/>
+  </g>
+  <!-- 라벨 -->
+  <g font-family="'Noto Sans KR','Malgun Gothic',system-ui,sans-serif" font-weight="800" font-size="29" fill="#a8382f" text-anchor="middle">
+    <text x="271" y="152">(ㄱ)</text>
+    <text x="452" y="206">(ㄴ)</text>
+  </g>
+</svg>
