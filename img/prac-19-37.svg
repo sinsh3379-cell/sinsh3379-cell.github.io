@@ -5,22 +5,22 @@
     <path d="M213 30 L213 170 A58 58 0 0 0 329 170 L329 118 L580 118" stroke="#5b6a80" stroke-width="54"/>
     <path d="M213 30 L213 170 A58 58 0 0 0 329 170 L329 118 L580 118" stroke="#f4f7fc" stroke-width="44"/>
   </g>
-  <!-- 지시점 -->
+  <!-- 지시점: a=디프(봉수 최저부 안쪽 바닥), b=웨어(수평 배수관으로 넘치는 안쪽 하단 턱), c=크라운(유출측 꼭대기) -->
   <g fill="#a8382f">
-    <circle cx="213" cy="168" r="5"/>
-    <circle cx="329" cy="118" r="5"/>
-    <circle cx="271" cy="228" r="5"/>
+    <circle cx="271" cy="246" r="5"/>
+    <circle cx="349" cy="138" r="5"/>
+    <circle cx="340" cy="100" r="5"/>
   </g>
   <!-- 지시선 -->
   <g stroke="#a8382f" stroke-width="2.2" fill="none">
-    <path d="M120 120 L205 162"/>
-    <path d="M470 52 L336 112"/>
-    <path d="M271 300 L271 238"/>
+    <path d="M271 300 L271 254"/>
+    <path d="M472 216 L359 148"/>
+    <path d="M336 52 L339 94"/>
   </g>
   <!-- 라벨 -->
   <g font-family="'Noto Sans KR','Malgun Gothic',system-ui,sans-serif" font-weight="800" font-size="30" fill="#a8382f" text-anchor="middle">
-    <text x="96" y="112">c</text>
-    <text x="494" y="52">b</text>
-    <text x="271" y="320">a</text>
+    <text x="271" y="322">a</text>
+    <text x="492" y="232">b</text>
+    <text x="330" y="44">c</text>
   </g>
 </svg>
