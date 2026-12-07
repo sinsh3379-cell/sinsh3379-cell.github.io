@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" role="img" aria-label="철근 표면에 새겨진 기호의 예(가) 4의 위치">
+  <rect x="0" y="0" width="640" height="250" fill="#ffffff"/>
+  <!-- 철근 본체 -->
+  <rect x="40" y="70" width="560" height="66" rx="16" fill="#dfe3e8" stroke="#8d97a3" stroke-width="2"/>
+  <!-- 마디·리브 표현 -->
+  <g stroke="#b3bbc6" stroke-width="3" stroke-linecap="round">
+    <line x1="70" y1="73" x2="58" y2="133"/>
+    <line x1="120" y1="73" x2="108" y2="133"/>
+    <line x1="170" y1="73" x2="158" y2="133"/>
+    <line x1="420" y1="73" x2="408" y2="133"/>
+    <line x1="470" y1="73" x2="458" y2="133"/>
+    <line x1="520" y1="73" x2="508" y2="133"/>
+    <line x1="570" y1="73" x2="558" y2="133"/>
+  </g>
+  <!-- 각인 문자 -->
+  <g fill="#18212f" font-family="'Noto Sans KR','Malgun Gothic',system-ui,sans-serif" font-weight="800" text-anchor="middle">
+    <text x="232" y="116" font-size="42" letter-spacing="2">K</text>
+    <text x="330" y="116" font-size="42" letter-spacing="2">HS</text>
+    <text x="430" y="116" font-size="42" letter-spacing="2">35</text>
+    <text x="512" y="116" font-size="42" letter-spacing="2">4</text>
+  </g>
+  <!-- (가) 표시 -->
+  <line x1="512" y1="152" x2="512" y2="196" stroke="#a8382f" stroke-width="3"/>
+  <path d="M512 140 l-9 18 l18 0 z" fill="#a8382f"/>
+  <g font-family="'Noto Sans KR','Malgun Gothic',system-ui,sans-serif" font-weight="800" text-anchor="middle" fill="#a8382f">
+    <text x="512" y="228" font-size="30">(가)</text>
+  </g>
+</svg>

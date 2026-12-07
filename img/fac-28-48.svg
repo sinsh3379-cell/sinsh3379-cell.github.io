@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="모살용접 기호 12 50-200">
+  <rect x="0" y="0" width="640" height="300" fill="#ffffff"/>
+  <!-- 모재(수평판) -->
+  <rect x="40" y="204" width="330" height="48" fill="#e6eaf0" stroke="#3a4657" stroke-width="2.5"/>
+  <!-- 모재(수직판) -->
+  <rect x="150" y="46" width="46" height="158" fill="#eef1f5" stroke="#3a4657" stroke-width="2.5"/>
+  <!-- 지시선(화살표) -->
+  <line x1="330" y1="128" x2="204" y2="196" stroke="#1b2432" stroke-width="2.5"/>
+  <path d="M186 204 l20 -3 l-2 17 z" fill="#1b2432"/>
+  <!-- 기준선 -->
+  <line x1="330" y1="128" x2="600" y2="128" stroke="#1b2432" stroke-width="2.5"/>
+  <!-- 모살용접 기호(기준선 위·아래) -->
+  <path d="M392 128 L392 82 L448 128 Z" fill="#ffffff" stroke="#1b2432" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M392 128 L392 174 L448 128 Z" fill="#ffffff" stroke="#1b2432" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- 치수 -->
+  <g fill="#18212f" font-family="'Noto Sans KR','Malgun Gothic',system-ui,sans-serif" font-weight="800">
+    <text x="384" y="118" font-size="28" text-anchor="end">12</text>
+    <text x="458" y="118" font-size="28" text-anchor="start">50-200</text>
+  </g>
+</svg>
