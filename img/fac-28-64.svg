@@ -23,7 +23,7 @@
     <path d="M424 190 L358 148"/>
   </g>
   <!-- 라벨 -->
-  <g font-family="'Noto Sans KR','Malgun Gothic',system-ui,sans-serif" font-weight="800" font-size="29" fill="#a8382f" text-anchor="middle">
+  <g font-family="'Noto Sans KR','Malgun Gothic',system-ui,sans-serif" font-weight="800" font-size="27" fill="#a8382f" text-anchor="middle">
     <text x="271" y="152">(ㄱ)</text>
     <text x="452" y="206">(ㄴ)</text>
   </g>
