@@ -1902,7 +1902,7 @@ function render(){
     }).join('');
     const keybox = q.key ? `<div class="keybox hlz" data-hl="key"><b>[핵심]</b> ${esc(q.key)}</div>` : '';
     const terms = (q.terms || []).length
-      ? `<div class="termbox">${q.terms.map(t => `<div><b>${esc(t.t)}</b> — ${esc(t.d)}</div>`).join('')}</div>` : '';
+      ? `<div class="termbox">${q.terms.map((t, i) => `<div class="hlz" data-hl="term-${i}"><b>${esc(t.t)}</b> — ${esc(t.d)}</div>`).join('')}</div>` : '';
     const extra = (q.extra || []).length
       ? `<div class="addbox"><span class="lab">추가학습</span>${q.extra.map((p, i) => `<div class="addbox-p" data-hl="extra-${i}">${esc(p)}</div>`).join('')}</div>` : '';
     const pdf = (q.pdf || []).length
@@ -2265,7 +2265,7 @@ function readExp(q){
   const notesBox = notes ? '<div class="notes">' + notes + '</div>' : '';
   const keybox = q.key ? '<div class="keybox hlz" data-hl="key"><b>[핵심]</b> ' + esc(q.key) + '</div>' : '';
   const terms = (q.terms || []).length
-    ? '<div class="termbox">' + q.terms.map(t => '<div><b>' + esc(t.t) + '</b> — ' + esc(t.d) + '</div>').join('') + '</div>' : '';
+    ? '<div class="termbox">' + q.terms.map((t, i) => '<div class="hlz" data-hl="term-' + i + '"><b>' + esc(t.t) + '</b> — ' + esc(t.d) + '</div>').join('') + '</div>' : '';
   const extra = (q.extra || []).length
     ? '<div class="addbox"><span class="lab">추가학습</span>' + q.extra.map((p, i) =>
         '<div class="addbox-p" data-hl="extra-' + i + '">' + esc(p) + '</div>').join('') + '</div>' : '';
