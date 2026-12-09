@@ -847,7 +847,8 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
             rec = recFromInfo(qk) || pendRec(qk);
           }
         }
-        rec.t = ct; rec.pend = 0; rec.g = g;
+        rec.t = ct; rec.pend = 0;
+        try{ rec.g = JSON.parse(JSON.stringify(g)); }catch(e){ rec.g = g; }   /* 클라우드 기록과 같은 객체를 함께 쓰지 않게 */
         HLM[qk] = rec;
         delete HLX[qk];
       } else {
