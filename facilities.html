@@ -127,19 +127,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 .note .mk.O{color:var(--green)} .note .mk.X{color:var(--red)}
 .note .tx{flex:1;min-width:0}
 .note .rd{color:#7b8798;font-size:15px;font-weight:700;white-space:normal;margin-left:4px}
-/* 선지 카드 안쪽 해설 — 정답은 위에 한 번만, O/X와 해설은 선지 바로 아래에 */
-.opt{flex-wrap:wrap}
-.opt .txtcol{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:6px}
-.opt .onote{display:grid;grid-template-columns:auto 1fr;column-gap:7px;align-items:start;
-  border-top:1px dashed #e3e9f2;padding-top:7px;margin-top:1px;
-  font-size:16px;line-height:1.6;color:#42505f}
-.opt .onote .mk{font-weight:900;font-size:15px;min-width:14px;text-align:center;line-height:1.5}
-.opt .onote .mk.O{color:var(--green)}
-.opt .onote .mk.X{color:var(--red)}
-.opt .onote .otx{min-width:0}
-.opt .onote .rd{color:#7b8798;font-size:13.5px;font-weight:700;margin-left:4px}
-.opt.correct .onote{border-top-color:#bfe3c6}
-.opt .txtcol .txt{font-size:inherit}
+/* 선지 카드는 문장만 — O/X·해설은 정답 박스 아래 해설 영역의 선지별 목록에 한 번만 */
 .cites{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .cites .lab{font-size:14px;font-weight:800;color:var(--muted)}
 .chip{display:inline-block;border:1px solid #d7dfea;background:#f2f5fa;border-radius:8px;padding:5px 10px;
@@ -257,10 +245,6 @@ body.readmode .gi.rcur::after{content:'';position:absolute;left:3px;top:3px;widt
   .opt { padding: 8px 10px !important; border-radius: 10px !important; gap: 8px !important; }
   .opt .num { font-size: 15px !important; line-height: 1.2 !important; }
   .opt .txt { font-size: 14px !important; line-height: 1.35 !important; }
-  .opt .txtcol { gap: 4px !important; }
-  .opt .onote { font-size: 12.5px !important; line-height: 1.45 !important; padding-top: 5px !important; column-gap: 5px !important; }
-  .opt .onote .mk { font-size: 12px !important; min-width: 12px !important; }
-  .opt .onote .rd { font-size: 10.5px !important; margin-left: 3px !important; }
   .actions { margin-top: 10px !important; gap: 6px !important; }
   .actions .btn { padding: 8px 14px !important; font-size: 13px !important; border-radius: 8px !important; }
   .exp { margin-top: 10px !important; padding-top: 10px !important; }
@@ -2018,6 +2002,19 @@ function rdText(n, qr){
   const rtxt = rs.map(r => r + '회').join(', ');
   return `<span class="rd">(${n.art ? n.art + ' · ' : ''}${rtxt})</span>`;
 }
+/* 선지별 O/X 해설 목록 — 풀이 화면과 회독 화면이 같은 순서·같은 형광펜 키를 쓴다 */
+function noteListHtml(q){
+  const all = q.choices || [];
+  const notedIdx = {}; let k = 0;
+  all.forEach((c, ci) => { if ((c.note || '').trim()) notedIdx[ci] = k++; });
+  return all.map((c, ci) => {
+    if (!(c.note || '').trim()) return '';
+    const mk0 = c.mark || (c.ans ? 'O' : 'X');
+    return `<div class="note ${c.ans ? 'on' : ''}"><span class="no">${c.n}</span>` +
+      `<span class="mk ${mk0}">${mk0}</span>` +
+      `<span class="tx hlz" data-hl="note-${notedIdx[ci]}">${esc(c.note)} ${rdText(c, q.round)}</span></div>`;
+  }).join('');
+}
 function render(){
   lastValidHL = null;                                // 화면이 바뀌면 이전 선택 범위는 버린다
   const card = document.getElementById('card');
@@ -2060,8 +2057,6 @@ function render(){
   let opts = '';
   if (q.choices && q.choices.length) {
     const shown = (graded !== undefined && graded !== null);
-    const notedIdx = {}; let _nc = 0;
-    q.choices.forEach((c, ci) => { if (c.note) notedIdx[ci] = _nc++; });
     opts = `<div class="opts">` + q.choices.map((c, ci) => {
       let cls = 'opt';
       const isPick = picked === c.n;
@@ -2069,15 +2064,11 @@ function render(){
         if (c.ans) cls += ' correct';
         else if (isPick) cls += ' wrongpick';
       } else if (isPick) cls += ' selected';
-      const tag = (!shown && isPick) ? `<span class="tag" style="color:#1d4f80">내 선택</span>` : '';
-      const mk0 = c.mark || (c.ans ? 'O' : 'X');
-      const hlk = c.note ? 'note-' + notedIdx[ci] : 'note-x' + ci;
-      const onote = (shown && (c.note || '').trim())
-        ? `<span class="onote"><span class="mk ${mk0}">${mk0}</span>` +
-          `<span class="otx hlz" data-hl="${hlk}">${esc(c.note)} ${rdText(c, q.round)}</span></span>`
-        : '';
+      const tag = (shown && c.ans)
+        ? `<span class="tag">정답${isPick ? ' · 내 선택' : ''}</span>`
+        : (isPick ? `<span class="tag" style="color:#1d4f80">내 선택</span>` : '');
       return `<div class="${cls}" data-opt="${c.n}"><span class="num">${c.n}</span>` +
-        `<span class="txtcol"><span class="txt hlz" data-hl="opt-${ci}">${esc(c.text)}</span>${onote}</span>${tag}</div>`;
+        `<span class="txt hlz" data-hl="opt-${ci}">${esc(c.text)}</span>${tag}</div>`;
     }).join('') + `</div>`;
   } else if (q.short) {
     const vals = Array.isArray(picked) ? picked : (picked ? [picked] : []);
@@ -2108,9 +2099,9 @@ function render(){
     result = `<div class="result warn">이 문항은 현행 기준으로 정답이 없습니다.${stored ? '' : ''}<button class="retry" id="btnRetry">다시 풀기</button></div>`;
   } else if (graded === true) {
     const gline = stored > 0 ? (wcur.g ? ' 🎓 오답 졸업 완료.' : ` 오답 연속 정답 ${wcur.s}/2${wcur.s < 2 ? ' — 한 번 더 맞히면 졸업합니다.' : ''}`) : '';
-    result = `<div class="result ok">정답입니다.${gline}<button class="retry" id="btnRetry">다시 풀기</button></div>`;
+    result = `<div class="result ok">정답입니다.${gline}${ansLine ? ` (${esc(ansLine)})` : ''}<button class="retry" id="btnRetry">다시 풀기</button></div>`;
   } else if (graded === false) {
-    result = `<div class="result no">틀렸습니다. 정답은 위에 표시했습니다.<button class="retry" id="btnRetry">다시 풀기</button></div>`;
+    result = `<div class="result no">틀렸습니다. (정답 ${esc(ansLine)})<button class="retry" id="btnRetry">다시 풀기</button></div>`;
   }
 
   let exp = '';
@@ -2122,6 +2113,7 @@ function render(){
     if (q.core) cores.push(`<div class="core hlz" data-hl="core">${esc(q.core)}</div>`);
     (q.paras || []).forEach((p, i) => { if (p) cores.push(`<div class="core hlz" data-hl="para-${i}">${esc(p)}</div>`) });
     const core = cores.join('');
+    const notes = noteListHtml(q);
     const keybox = q.key ? `<div class="keybox hlz" data-hl="key"><b>[핵심]</b> ${esc(q.key)}</div>` : '';
     const terms = (q.terms || []).length
       ? `<div class="termbox">${q.terms.map(t => `<div><b>${esc(t.t)}</b> — ${esc(t.d)}</div>`).join('')}</div>` : '';
@@ -2131,8 +2123,10 @@ function render(){
       ? `<div class="pdfbox"><div class="h">교재 원문 해설</div>${q.pdf.map(p => `<div>${esc(p)}</div>`).join('')}</div>` : '';
     const boxes = (q.boxes || []).map(b =>
       `<div class="amendbox"><div class="h">${esc(b.head || '')}</div>${b.html ? b.body : esc(b.body)}</div>`).join('');
+    const notesBox = notes ? `<div class="notes">${notes}</div>` : '';
     exp = `<div class="exp">` +
-      (q.citeFirst ? cites + core : core + cites) +
+      (q.citeFirst ? cites + core : core + notesBox + cites) +
+      (q.citeFirst && notes ? notesBox : '') +
       keybox + terms + extra + pdf + boxes + `</div>`;
   }
 
@@ -2156,12 +2150,13 @@ function render(){
         <button class="star ${isM ? 'on' : ''}" id="btnStar" title="${isM ? '핀 마킹 끄기' : '이 문제에 핀 꽂기'}" aria-label="핀 마킹">📌</button>
       </div>
     </div>
-    ${intro}${bogi}${tables}${img}${ansbar}${opts}
+    ${intro}${bogi}${tables}${img}${opts}
     ${q.diff === '상' ? '<div class="sang-tip">💣 <b>[킬러 PASS]</b> 70점 목표면 시간 아껴 과감히 넘겨도 되는 고난이도 문제입니다.</div>' : ''}
     <div class="actions">
       <button class="btn" id="btnPrev">← 이전</button>
       <button class="btn" id="btnNext">다음 →</button>
     </div>
+    ${ansbar}
     ${result}
     ${exp}`;
 
@@ -2471,6 +2466,8 @@ function readExp(q){
   if (q.core) cores.push('<div class="core hlz" data-hl="core">' + esc(q.core) + '</div>');
   (q.paras || []).forEach((p, i) => { if (p) cores.push('<div class="core hlz" data-hl="para-' + i + '">' + esc(p) + '</div>'); });
   const core = cores.join('');
+  const notes = noteListHtml(q);
+  const notesBox = notes ? '<div class="notes">' + notes + '</div>' : '';
   const keybox = q.key ? '<div class="keybox hlz" data-hl="key"><b>[핵심]</b> ' + esc(q.key) + '</div>' : '';
   const terms = (q.terms || []).length
     ? '<div class="termbox">' + q.terms.map(t => '<div><b>' + esc(t.t) + '</b> — ' + esc(t.d) + '</div>').join('') + '</div>' : '';
@@ -2482,7 +2479,8 @@ function readExp(q){
   const boxes = (q.boxes || []).map(b =>
     '<div class="amendbox"><div class="h">' + esc(b.head || '') + '</div>' + (b.html ? b.body : esc(b.body)) + '</div>').join('');
   return '<div class="exp">' +
-    (q.citeFirst ? cites + core : core + cites) +
+    (q.citeFirst ? cites + core : core + notesBox + cites) +
+    (q.citeFirst && notes ? notesBox : '') +
     keybox + terms + extra + pdf + boxes + '</div>';
 }
 /* 회독 카드 1장 — 정답·해설이 처음부터 전부 펼쳐진 상태로 그린다 */
@@ -2519,18 +2517,11 @@ function readCardOf(q, i){
 
   let opts = '';
   if (q.choices && q.choices.length) {
-    const notedIdx = {}; let nc0 = 0;
-    q.choices.forEach((c, ci) => { if (c.note) notedIdx[ci] = nc0++; });
     opts = '<div class="opts">' + q.choices.map((c, ci) => {
       const cls = 'opt' + (c.ans ? ' correct' : '');
-      const mk0 = c.mark || (c.ans ? 'O' : 'X');
-      const hlk = c.note ? 'note-' + notedIdx[ci] : 'note-x' + ci;
-      const onote = (c.note || '').trim()
-        ? '<span class="onote"><span class="mk ' + mk0 + '">' + mk0 + '</span>' +
-          '<span class="otx hlz" data-hl="' + hlk + '">' + esc(c.note) + ' ' + rdText(c, q.round) + '</span></span>'
-        : '';
+      const tag = c.ans ? '<span class="tag">정답</span>' : '';
       return '<div class="' + cls + '"><span class="num">' + c.n +
-        '</span><span class="txtcol"><span class="txt hlz" data-hl="opt-' + ci + '">' + esc(c.text) + '</span>' + onote + '</span></div>';
+        '</span><span class="txt hlz" data-hl="opt-' + ci + '">' + esc(c.text) + '</span>' + tag + '</div>';
     }).join('') + '</div>';
   } else if (q.short) {
     opts = '<div class="shortbox">' + (q.blanks || ['']).map((b, bi) =>
@@ -2542,9 +2533,9 @@ function readCardOf(q, i){
     '<div class="rhead"><div class="rno">' + (i + 1) + '.</div><div class="rmeta">' + badges + '</div></div>' +
     '<div class="stem hlz" data-hl="stem">' +
       (q.stemBr ? esc(q.stem).replace(/○/g, '<br>○') : esc(q.stem)) + '</div>' +
-    intro + bogi + tables + img + readAnsLine(q) + opts +
+    intro + bogi + tables + img + opts +
     (q.diff === '상' ? '<div class="sang-tip">💣 <b>[킬러 PASS]</b> 70점 목표면 시간 아껴 과감히 넘겨도 되는 고난이도 문제입니다.</div>' : '') +
-    readExp(q) +
+    readAnsLine(q) + readExp(q) +
   '</section>';
 }
 /* 회독 화면 전체 — list의 모든 문제를 위아래로 이어 붙인다 */
