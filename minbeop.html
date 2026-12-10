@@ -1009,14 +1009,15 @@ html.hdrcollapsed .selrow{display:none}
    🖼️ 해설 밑 실종선고 도해 (2026-12-10)
    ─ 민법 제29조 제1항 단서(실종선고 후 취소 전의 선의 행위만 보호)를 시간 순서
      그림 한 장으로, 해당 문항 해설의 [핵심]·추가학습 아래에 붙인다.
-   ─ 대상 문항: r20-007 · r21-005 · r22-005 · r24-007 · r25-005 · r28-006 · r29-005
+   ─ 대상 문항: r22-005 (제22회 5번 — 제29조 실종선고 취소 효과) 1문항만.
+     나머지 6문항(r20-007·r21-005·r24-007·r25-005·r28-006·r29-005)은 2026-12-10 제거.
    ─ 그림을 누르면 화면 가득 확대 모달(100·150·200·250%)로 연다.
    ─ 오류가 나도 해설 그리기는 막지 않는다.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function(){
 'use strict';
-var IDS = {'r20-007':1,'r21-005':1,'r22-005':1,'r24-007':1,'r25-005':1,'r28-006':1,'r29-005':1};
-var SRC = 'img/min-disappearance.jpg';
+var IDS = {'r22-005':1};
+var SRC = 'img/min-disappearance.png';
 var ALT = '실종선고 취소와 보호 구간 시간 순서 도해 — ① 실종 발생, ② 실종기간 만료(보호 안 됨), ③ 법원의 실종선고, ④ 실종선고 취소. 민법 제29조 제1항 단서에 따라 실종선고 후 취소 전에 선의로 한 행위만 보호된다.';
 function attr(v){
   return String(v == null ? '' : v).replace(/[&<>"]/g, function(ch){
@@ -1031,7 +1032,7 @@ window.__MIN_PIC_BOX = function(q){
       '<div class="picref-h"><span>🖼️ 실종선고 취소와 보호 구간</span>' +
       '<span class="picref-sub">시간 순서 도해</span>' +
       '<span class="picref-go">크게 보기 🔍</span></div>' +
-      '<img src="' + SRC + '" alt="' + attr(ALT) + '" loading="lazy" decoding="async">' +
+      '<img src="' + SRC + '" alt="' + attr(ALT) + '" width="480" height="900" loading="lazy" decoding="async">' +
       '</div>';
   } catch(e) { return ''; }
 };
