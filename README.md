@@ -5,6 +5,7 @@
 ## 바로가기
 
 - **2차 3대법 (2027 개정반영) 단원별 CBT** — https://sinsh3379-cell.github.io/
+- **관계법규 9개 법령 CBT (20~29회 기출)** — https://sinsh3379-cell.github.io/2nd-9laws.html
 - 같은 화면의 이름표 주소 — https://sinsh3379-cell.github.io/2nd-3laws.html
 - **오늘의 43문제** (문제·정답·자세한 해설, 채점 없음) — https://sinsh3379-cell.github.io/daily.html
 - **🧠 5과목 뼈대 목차 마인드맵 60장** (전 단원 구조화 전용) — https://sinsh3379-cell.github.io/mindmap.html
