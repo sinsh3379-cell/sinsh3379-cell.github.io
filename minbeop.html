@@ -2083,7 +2083,7 @@ function render(){
     const picref = window.__MIN_PIC_BOX ? window.__MIN_PIC_BOX(q) : '';
     const ezHead = q.ezHead ? `<div class="ezhead"><span class="lab">초등학생도 이해하는 쉬운 설명</span>${esc(q.ezHead)}</div>` : '';
     const ezFoot = q.ezFoot ? `<div class="ezfoot">${esc(q.ezFoot)}</div>` : '';
-    const notesBlock = ezHead + (notes ? `<div class="notes">${notes}</div>` : '') + ezFoot;
+    const notesBlock = (notes ? `<div class="notes">${notes}</div>` : '') + ezHead + ezFoot;
     exp = `<div class="exp">` +
       (q.citeFirst ? cites + core + notesBlock : core + notesBlock + cites) +
       keybox + terms + extra + picref + pdf + boxes + `</div>`;
@@ -2427,8 +2427,8 @@ function readExp(q){
       '<span class="tx hlz" data-hl="' + hlk + '">' + esc(c.note || c.text) + ' ' + rdText(c, q.round) + '</span></div>' +
       (c.ez ? '<div class="ezbox">' + esc(c.ez).replace(/\n/g, '<br>') + '</div>' : '');
   }).join('');
-  const notesBox = (q.ezHead ? '<div class="ezhead"><span class="lab">초등학생도 이해하는 쉬운 설명</span>' + esc(q.ezHead) + '</div>' : '') +
-    (notes ? '<div class="notes">' + notes + '</div>' : '') +
+  const notesBox = (notes ? '<div class="notes">' + notes + '</div>' : '') +
+    (q.ezHead ? '<div class="ezhead"><span class="lab">초등학생도 이해하는 쉬운 설명</span>' + esc(q.ezHead) + '</div>' : '') +
     (q.ezFoot ? '<div class="ezfoot">' + esc(q.ezFoot) + '</div>' : '');
   const keybox = q.key ? '<div class="keybox hlz" data-hl="key"><b>[핵심]</b> ' + esc(q.key) + '</div>' : '';
   const terms = termBoxHTML(q);
