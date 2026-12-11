@@ -3088,6 +3088,93 @@ if (readMode) {
   if (!meta.push) meta.push = 0;
   function saveMeta(){ try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch(e){} }
 
+  /* ── 🧭 지금 보고 있는 위치(파트·단원·필터·문제 번호·회독 모드·최근 3개년) ──────
+     각 기기는 마지막으로 손댄 위치를 시각(posT)과 함께 올리고, 더 최근 위치만
+     내려받아 화면을 그 자리로 옮깁니다. 답안·오답 기록(doc.ans 등)과는 별개 항목. */
+  if (typeof meta.posT !== 'number') meta.posT = 0;
+  if (typeof meta.y3 !== 'number') meta.y3 = 0;
+  var posSig = '';
+  var OKVIEW = {all:1, mark:1, wrong:1, fp:1, rev:1};
+
+  function y3Now(){                       /* 🔥 최근 3개년 — 다른 블록(클로저)에 있으면 물어본다 */
+    try {
+      var full = window.__cbtFull;
+      if (full && typeof full.getY3 === 'function') { meta.y3 = full.getY3() ? 1 : 0; return meta.y3; }
+    } catch(e){}
+    return meta.y3 ? 1 : 0;
+  }
+  function normPos(p){
+    if (!p || typeof p !== 'object' || Array.isArray(p)) return null;
+    return { t: Math.max(0, Math.round(Number(p.t) || 0)),   /* 시각은 32비트로 자르면 안 된다 */
+             p: String(p.p == null ? '' : p.p),  u: String(p.u == null ? '' : p.u),
+             sb: String(p.sb == null ? '' : p.sb), v: String(p.v == null ? '' : p.v),
+             st: (p.st | 0), i: (p.i | 0), r: (p.r ? 1 : 0), y3: (p.y3 ? 1 : 0) };
+  }
+  function posEq(a, b){
+    if (!a || !b) return !a && !b;
+    var x = normPos(a), y = normPos(b);
+    if (!x || !y) return !x && !y;
+    return x.t === y.t && x.p === y.p && x.u === y.u && x.sb === y.sb && x.v === y.v &&
+           x.st === y.st && x.i === y.i && x.r === y.r && x.y3 === y.y3;
+  }
+  function posOf(){
+    return { t: meta.posT || 0,
+             p: String(state.part == null ? '' : state.part),
+             u: String(state.unit == null ? '' : state.unit),
+             sb: String(state.sub == null ? '' : state.sub),
+             v: String(state.view == null ? '' : state.view),
+             st: state.star | 0, i: state.idx | 0, r: readMode ? 1 : 0, y3: y3Now() };
+  }
+  function posSigOf(){ var p = posOf(); return [p.p, p.u, p.sb, p.v, p.st, p.i, p.r, p.y3].join('\u0001'); }
+  /* 위치가 실제로 바뀐 때만 시각을 새로 찍는다(답만 골랐을 때는 위치가 그대로 → 불필요한 업로드 없음) */
+  function markPos(quiet){
+    if (suppress) return;
+    var sig = posSigOf();
+    if (sig === posSig) return;
+    posSig = sig;
+    meta.posT = Date.now();
+    saveMeta();
+    dirty = true;
+    if (!quiet) scheduleSync();
+  }
+  /* 📖 회독 모드만 바뀐 경우 — 화면 클래스·버튼 상태까지 함께 맞춘다 */
+  function posReadMode(want){
+    var w = !!want;
+    if (!!readMode === w) return false;
+    readMode = w;
+    origWriteJSON(LSR, readMode);
+    document.body.classList.toggle('readmode', readMode);
+    readLastSig = '';
+    try { if (typeof syncReadBtn === 'function') syncReadBtn(); } catch(e){}
+    try { if (typeof syncHLBtn === 'function') syncHLBtn(); } catch(e){}
+    if (!readMode) { try { var cd = document.getElementById('card'); if (cd) cd.classList.remove('plain'); } catch(e){} }
+    return true;
+  }
+  /* 🔥 최근 3개년은 뒤 스크립트 블록(클로저) 안에 있어, 준비될 때까지 잠깐 기다렸다 적용한다 */
+  function posY3(want, tries){
+    var w = !!want, full = window.__cbtFull;
+    if (full && typeof full.getY3 === 'function' && typeof full.setY3 === 'function') {
+      var curY = false;
+      try { curY = !!full.getY3(); } catch(e){ return false; }
+      if (curY === w) { meta.y3 = w ? 1 : 0; return true; }
+      try { full.setY3(w); } catch(e){ return false; }
+      meta.y3 = w ? 1 : 0;
+      posSig = posSigOf();
+      return true;
+    }
+    if (tries > 0) setTimeout(function(){ try { posY3(w, tries - 1); } catch(e){} }, 200);
+    return false;
+  }
+  /* 이 기기가 지금 열려 있는 그대로는 '새로 손댄 위치'가 아니다 —
+     열기만 한 기기가 예전 위치를 최신이라고 우기지 않도록 시작 위치를 기억해 둔다. */
+  posSig = posSigOf();
+
+  /* 저장이 일어날 때마다 위치 변화를 확인(단원·필터·문제 번호 이동은 모두 save()를 지난다) */
+  var origSaveFn = save;
+  save = function(){ try { origSaveFn(); } catch(e){} try { markPos(); } catch(e){} };
+  /* 버튼(회독·3개년·이전/다음)으로만 바뀐 위치도 놓치지 않도록 클릭 직후 한 번 더 확인 */
+  document.addEventListener('click', function(){ setTimeout(function(){ try { markPos(); } catch(e){} }, 60); }, true);
+
   var snapAns = jclone(state.answers || {}), snapGraded = jclone(state.graded || {});
   var snapMis = jclone(mistakes), snapMarks = jclone(marks), snapHL = jclone(HLS);
   var snapW2 = jclone(wrong2);
@@ -3130,7 +3217,7 @@ if (readMode) {
 
   /* ── 로컬 상태 → 클라우드 문서 ─────────────────────────────────────── */
   function buildDoc(){
-    var doc = {v:1, u:Date.now(), ans:{}, mis:{}, mk:{}, hl:{}, day:{}, fp:{}, ws:{}, rr: readDocRR()};
+    var doc = {v:1, u:Date.now(), ans:{}, mis:{}, mk:{}, hl:{}, day:{}, fp:{}, ws:{}, rr: readDocRR(), pos: (meta.posT ? posOf() : null)};   /* 한 번도 손대지 않은 기기는 빈 위치(null)를 올린다 */
     var a = state.answers || {}, g = state.graded || {};
 
     var ids = {};
@@ -3199,7 +3286,7 @@ if (readMode) {
     return (ls >= cs) ? l : c;                          // 결정적 tie-break(두 기기 결과 동일)
   }
   function mergeDocs(L, C){
-    var out = {v:1, u:Math.max(L.u || 0, C.u || 0), ans:{}, mis:{}, mk:{}, hl:{}, day:{}, fp:{}, ws:{}, rr:{}};
+    var out = {v:1, u:Math.max(L.u || 0, C.u || 0), ans:{}, mis:{}, mk:{}, hl:{}, day:{}, fp:{}, ws:{}, rr:{}, pos:null};
     var set = {};
     keys(L.ans).forEach(function(k){ set[k] = 1; }); keys(C.ans).forEach(function(k){ set[k] = 1; });
     keys(set).forEach(function(k){
@@ -3279,6 +3366,11 @@ if (readMode) {
       var lt = l[0] | 0, ct = c[0] | 0;
       out.rr[k] = [ (lt >= ct ? lt : ct), (lt >= ct ? (l[1] || '') : (c[1] || '')), keys(set).join(',') ];
     });
+    /* 🧭 보던 위치 — 마지막으로 손댄 시각(t)이 더 큰 쪽 */
+    var lp = normPos(L.pos), cp = normPos(C.pos), pick = null;
+    if (lp && cp) pick = ((lp.t || 0) >= (cp.t || 0)) ? lp : cp;
+    else pick = lp || cp || null;
+    out.pos = pick ? normPos(pick) : null;
     return out;
   }
 
@@ -3384,6 +3476,25 @@ if (readMode) {
         origWriteJSON(LSRT, readPosT);
       }
 
+      /* 🧭 다른 기기의 '지금 보는 위치'가 이 기기 기록보다 최근이면 그 자리로 옮긴다 */
+      try {
+        var P = normPos(doc.pos);
+        if (P && P.t > (meta.posT || 0)) {
+          if (P.p) state.part = P.p;
+          if (P.u) state.unit = P.u;
+          state.sub = P.sb ? P.sb : '전체 세부';
+          if (P.v && OKVIEW[P.v]) state.view = P.v;
+          state.star = Math.max(0, Math.min(3, P.st | 0));
+          state.idx = Math.max(0, P.i | 0);
+          cur = state.idx;
+          if (P.y3) posY3(1, 3); else if (meta.y3) posY3(0, 3);
+          if (!!P.r !== !!readMode) posReadMode(P.r);
+          meta.posT = P.t;
+          saveMeta();
+          redraw = true;
+        }
+      } catch(e){ try { console.warn('[sync] pos 적용 실패', e); } catch(e2){} }
+
       origWriteJSON(LS, state);
       origWriteJSON(LSM, mistakes);
       origWriteJSON(LSW, wrong2);
@@ -3401,6 +3512,7 @@ if (readMode) {
       snapFP = jclone(firstPick);
       snapW2 = jclone(wrong2);
       snapRP = jclone(readPos); snapRS = jclone(readSeen); snapRT = jclone(readPosT);
+      posSig = posSigOf();            /* 방금 적용한 위치를 '이미 반영된 위치'로 기억 */
       dirty = false;
     }
     if (redraw) redrawView();
@@ -3508,6 +3620,7 @@ if (readMode) {
     d.fp  = (d.fp  && typeof d.fp  === 'object') ? d.fp  : {};
     d.ws  = (d.ws  && typeof d.ws  === 'object') ? d.ws  : {};
     d.rr  = (d.rr  && typeof d.rr  === 'object' && !Array.isArray(d.rr)) ? d.rr  : {};
+    d.pos = (d.pos && typeof d.pos === 'object' && !Array.isArray(d.pos)) ? d.pos : null;
     return d;
   }
   function unpack(obj){
@@ -3570,24 +3683,27 @@ if (readMode) {
   function performSync(reason){
     if (busy) { again = true; return; }
     busy = true;
+    markPos(true);                 /* 위치가 바뀌었으면 이번 올리기에 함께 담는다 */
     setChip('', '확인 중', '기록을 확인하는 중입니다.');
     if (absorbExternalEdits()) dirty = true;
     getCloud(2)
       .then(function(cloud){
         meta.pull = Date.now();
         var local = buildDoc();
-        var cloudHas = !!(cloud && !isEmptyDoc(cloud));
+        var cloudHas = !!(cloud && (!isEmptyDoc(cloud) || !!cloud.pos));   /* 🧭 위치만 담긴 저장소도 받아 적용 */
         var merged = cloudHas ? mergeDocs(local, cloud) : local;
         applyDoc(merged);
         var rebuilt = buildDoc();     /* 옛 오답 복원 등 화면에 반영된 결과까지 담아 비교·업로드 */
         rebuilt.day = merged.day;     /* 푼 날짜 버킷(지난 날 포함)은 병합 결과를 그대로 둔다 */
+        rebuilt.pos = merged.pos;     /* 🧭 위치도 병합 결과를 그대로 둔다 */
         merged = rebuilt;
         saveMeta();
         if (isEmptyDoc(merged)) { setChip('ok', '동기화됨', '아직 올릴 기록이 없습니다.'); return null; }
         if (!cloudHas) return pushDoc(merged);                       // 첫 올리기(빈 저장소 채우기)
         var localNew = !jEq(merged.ans, cloud.ans) || !jEq(merged.mis, cloud.mis) ||
                        !jEq(merged.mk, cloud.mk) || !jEq(merged.hl, cloud.hl) || !jEq(merged.day, cloud.day) ||
-                       !jEq(merged.ws, cloud.ws) || !jEq(merged.rr, cloud.rr);
+                       !jEq(merged.ws, cloud.ws) || !jEq(merged.rr, cloud.rr) ||
+                       !posEq(merged.pos, cloud.pos);
         var beat = (Date.now() - (meta.push || 0)) > HEARTBEAT;      // 저장소 유지용 되살리기
         if (localNew || beat || reason === 'user') return pushDoc(merged);
         setChip('ok', '동기화됨', '마지막 확인 ' + timeLabel());
@@ -3727,7 +3843,8 @@ if (readMode) {
     });
   }
 
-  window.__syncDebug = {build: buildDoc, merge: mergeDocs, apply: applyDoc, url: URL_, meta: function(){ return meta; }, rr: function(){ return readDocRR(); }};
+  window.__syncDebug = {build: buildDoc, merge: mergeDocs, apply: applyDoc, url: URL_, meta: function(){ return meta; }, rr: function(){ return readDocRR(); }, pos: posOf, posEq: posEq,
+    state: function(){ return {p: state.part, u: state.unit, sb: state.sub, v: state.view, star: state.star, i: state.idx, cur: cur, read: readMode, y3: y3Now()}; }};
 
   setChip('', '확인 중', '기록을 확인하는 중입니다.');
   performSync('load');
