@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c2542">
-<meta name="description" content="매일 아침 44문항 — 문제·정답·자세한 해설을 한 화면에서">
-<title>오늘의 44문제 — 주택관리사</title>
+<meta name="description" content="매일 아침 갱신 — 문제·정답·자세한 해설을 한 화면에서">
+<title>오늘의 문제 — 주택관리사</title>
 <style>
 :root{
   --navy:#123a63;--navy-d:#0c2542;--navy-l:#1d4f80;
@@ -304,7 +304,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 <header class="hd">
   <div class="hd-top">
     <div>
-      <div class="hd-t">오늘의 44문제</div>
+      <div class="hd-t">오늘의 문제</div>
       <div class="hd-sub" id="hdSub">문제 · 정답 · 자세한 해설</div>
     </div>
     <button type="button" class="hd-badge hdrtgl" id="btnHdrTgl" aria-expanded="true" aria-controls="hdLinks tabs" title="상단 파레토·함정 줄과 과목 탭을 접어 문제 영역을 넓힙니다 (형광펜·날짜 줄은 그대로)"><span class="htg" id="htgIc">▲</span><span class="htl" id="htgLb"> 숨김</span></button>
@@ -338,7 +338,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
   <button type="button" class="top" id="top" aria-label="맨 위로" hidden>↑</button>
 
   <p class="foot">
-    매일 아침 <b>44문항</b> · 문제 바로 밑에 정답과 해설 · 채점 없이 읽기 전용
+    매일 아침 <b>갱신</b> · 문제 바로 밑에 정답과 해설 · 채점 없이 읽기 전용
     <br><a href="pareto.html">🏆 상위 20% 파레토</a> · <a href="traps50.html">⚠️ 함정 50선</a>
     <br><a href="index.html">2차 3대법 CBT</a> · <a href="minbeop.html">민법</a> · <a href="my-accounting.html">회계</a> ·
     <a href="facilities.html">시설</a> · <a href="practice.html">실무</a> · <a href="numbers.html">계산공식·숫자</a> ·
@@ -1321,7 +1321,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     if($doneBar) $doneBar.hidden = true;
     $tabs.innerHTML = "";
     $sub.textContent = "🖍️ 칠한 것만 · " + qks.length + "문항";
-    document.title = "🖍️ 칠한 것만 — 오늘의 44문제";
+    document.title = "🖍️ 칠한 것만 — 오늘의 문제";
     if($bar){
       if(qks.length){
         $bar.hidden = false;
@@ -1398,7 +1398,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     });
 
     $sub.textContent = d.date + " " + (d.weekday||"") + " · 총 " + total + "문항";
-    document.title = "오늘의 " + total + "문제 — " + d.date + " (" + (d.weekday||"") + ")";
+    document.title = "오늘의 문제 — " + d.date + " (" + (d.weekday||"") + ")";
 
     /* 날짜 아카이브 — 완료한 날짜는 ✓·청록으로 */
     renderDateChips();
