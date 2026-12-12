@@ -2279,8 +2279,44 @@ function scrollToRead(i, smooth){
 /* ── 📖 읽던 자리 저장 — 조건(단원·필터)별로 마지막에 보던 문제 id만 따로 남긴다 ──
    풀이 화면의 cur·state.idx·채점·형광펜·동기화 기록은 건드리지 않고 이 키 하나만 쓴다. */
 function readPosKey(){
-  return [state.part, state.unit, state.sub, state.view, state.star].join('|');
+  return [state.unit, state.sub, state.view, state.star].join('|');   /* 파트는 키에서 뺀다 — 같은 단원이면 파트를 바꿔도 같은 회독 기록 */
 }
+/* 회독 기록 키 정리 — 예전에는 파트(PART)까지 키에 넣어 같은 단원을 파트마다 따로 셌다.
+   지금은 파트를 뗀 단원|세부|보기|별표 키를 쓰고, 예전 키는 이 기준으로 모아 하나도 잃지 않는다. */
+function readCanonKey(k){
+  var a = String(k == null ? '' : k).split('|');
+  if (a.length > 4) a = a.slice(a.length - 4);
+  if (!a[1]) a[1] = '전체 세부';
+  if (a[2] !== 'all' && a[2] !== 'mark' && a[2] !== 'wrong' && a[2] !== 'fp' && a[2] !== 'rev') a[2] = 'all';
+  a[3] = String(Math.max(0, Math.min(3, parseInt(a[3], 10) || 0)));
+  return a.join('|');
+}
+/* 예전 초 단위(10자리) 시각은 밀리초로 맞춘다 — 13자리 시각은 그대로 둔다 */
+function readTimeMs(v){
+  var t = Math.max(0, Math.round(Number(v) || 0));
+  if (t > 0 && t < 10000000000) t = t * 1000;
+  return t;
+}
+/* 기기에 이미 쌓인 예전 키(파트 포함)를 파트를 뗀 키로 옮긴다 — 읽은 문제는 합집합으로 보존 */
+(function migrateReadKeys(){
+  var ch = 0, ks = Object.keys(readSeen), i, k, ck, set;
+  for (i = 0; i < ks.length; i++) {
+    k = ks[i]; ck = readCanonKey(k);
+    if (ck === k) continue;
+    set = {};
+    String(readSeen[k] || '').split(',').forEach(function(x){ if (x) set[x] = 1; });
+    String(readSeen[ck] || '').split(',').forEach(function(x){ if (x) set[x] = 1; });
+    readSeen[ck] = Object.keys(set).slice(-2000).join(',');
+    delete readSeen[k];
+    var tk = readTimeMs(readPosT[k]);
+    if (readPos[k] && tk >= readTimeMs(readPosT[ck])) { readPos[ck] = readPos[k]; readPosT[ck] = tk; }
+    delete readPos[k]; delete readPosT[k];
+    ch++;
+  }
+  var kt = Object.keys(readPosT);
+  for (i = 0; i < kt.length; i++) { var m = readTimeMs(readPosT[kt[i]]); if (m !== readPosT[kt[i]]) { readPosT[kt[i]] = m; ch++; } }
+  if (ch) { try { writeJSON(LSRS, readSeen); writeJSON(LSRP, readPos); writeJSON(LSRT, readPosT); } catch(e){} }
+})();
 function readTrimPos(){
   const ks = Object.keys(readPos);
   for (let i = 0; i < ks.length - 60; i++) {                        /* 오래된 조건부터 버린다 */
@@ -2313,7 +2349,7 @@ function readVisibleRange(){
    조건(단원·필터)별로 화면에 들어왔던 문제 id만 모은다. 풀이 기록
    (state·mistakes·marks·HLS)과 섞이지 않는 전용 키(LSRS)만 쓴다. */
 function readSeenIds(key){
-  const v = readSeen[(key == null) ? readPosKey() : key];
+  const v = readSeen[readCanonKey((key == null) ? readPosKey() : key)];
   return v ? String(v).split(',') : [];
 }
 function readSeenSet(key){
@@ -2321,11 +2357,11 @@ function readSeenSet(key){
   for (let i = 0; i < arr.length; i++) if (arr[i]) m[arr[i]] = 1;
   return m;
 }
-function readTrimSeen(){                          /* 최근 12개 조건만 남긴다 */
+function readTrimSeen(){                          /* 최근 24개 조건만 남긴다(파트 통일로 조건이 줄어 여유를 둔다) */
   const ks = Object.keys(readSeen);
-  if (ks.length <= 12) return;
+  if (ks.length <= 24) return;
   ks.sort((a, b) => (readPosT[a] || 0) - (readPosT[b] || 0));
-  for (let i = 0; i < ks.length - 12; i++) { delete readSeen[ks[i]]; delete readPosT[ks[i]]; }
+  for (let i = 0; i < ks.length - 24; i++) { delete readSeen[ks[i]]; delete readPosT[ks[i]]; }
 }
 function readMarkSeen(i0, i1){
   if (!readMode || !list.length) return false;
@@ -2337,7 +2373,7 @@ function readMarkSeen(i0, i1){
     if (id && !set[id]) { set[id] = 1; added = true; newIds.push(id); }
   }
   if (!added) return false;
-  readSeen[k] = Object.keys(set).slice(-600).join(',');
+  readSeen[k] = Object.keys(set).slice(-2000).join(',');
   readTrimSeen();
   writeJSON(LSRS, readSeen);
   readPaintGrid();                                 /* 오른쪽 목록에 바로 표시 */
@@ -2960,6 +2996,7 @@ window.addEventListener('pagehide', function(){
   var URL_ = 'https://mantledb.sh/v2/' + NS + '/s/' + SID;
   var META_KEY = LS + '_syncv1';
   var DEBOUNCE = 1200;        // 변경 후 1.2초 뒤 업로드
+  var READ_DEBOUNCE = 3500;   // 📖 회독 읽은 기록만 바뀐 경우 — 스크롤 중 왕복을 줄인다
   var PULL_EVERY = 90000;     // 화면을 보고 있는 동안 90초마다 새 기록 확인
   var HEARTBEAT = 2 * 86400000; // 2일 이상 기록이 없으면 한 번 더 올려 저장소를 살려 둠
 
@@ -3060,7 +3097,12 @@ window.addEventListener('pagehide', function(){
   var origSaveFn = save;
   save = function(){ try { origSaveFn(); } catch(e){} try { markPos(); } catch(e){} };
   /* 버튼(회독·3개년·이전/다음)으로만 바뀐 위치도 놓치지 않도록 클릭 직후 한 번 더 확인 */
-  document.addEventListener('click', function(){ setTimeout(function(){ try { markPos(); } catch(e){} }, 60); }, true);
+  var posRaf = 0;
+  document.addEventListener('click', function(){
+    if (posRaf) return;                                      /* 연속 클릭은 한 번으로 묶는다 */
+    var run = function(){ posRaf = 0; try { markPos(); } catch(e){} };
+    posRaf = (window.requestAnimationFrame ? requestAnimationFrame(run) : setTimeout(run, 16));
+  }, true);
 
   var snapAns = jclone(state.answers || {}), snapGraded = jclone(state.graded || {});
   var snapMis = jclone(mistakes), snapMarks = jclone(marks), snapHL = jclone(HLS);
@@ -3094,10 +3136,10 @@ window.addEventListener('pagehide', function(){
     var out = {}, ks = [];
     keys(readSeen).forEach(function(k){ if (readSeen[k]) ks.push(k); });
     ks.sort(function(a, b){ return (readPosT[b] || 0) - (readPosT[a] || 0); });   /* 최근 조건부터 */
-    ks.slice(0, 8).forEach(function(k){
+    ks.slice(0, 24).forEach(function(k){
       var arr = String(readSeen[k] || '').split(',');
-      if (arr.length > 600) arr = arr.slice(arr.length - 600);   /* 오래된 문제부터 버림 */
-      out[k] = [ readPosT[k] || 0, readPos[k] || '', arr.join(',') ];
+      if (arr.length > 2000) arr = arr.slice(arr.length - 2000);   /* 오래된 문제부터 버림 */
+      out[k] = [ readTimeMs(readPosT[k]), readPos[k] || '', arr.join(',') ];   /* 13자리 시각은 그대로 */
     });
     return out;
   }
@@ -3241,17 +3283,31 @@ window.addEventListener('pagehide', function(){
     var dks = keys(out.day).sort();
     while (dks.length > 2) delete out.day[dks.shift()];     // 날짜 버킷은 최근 2일만 유지
     /* 📖 회독 — 읽은 문제는 합집합, 현재 읽는 자리는 더 최근 기록을 쓴다 */
-    var sr = {};
-    keys(L.rr).forEach(function(k){ sr[k] = 1; }); keys(C.rr).forEach(function(k){ sr[k] = 1; });
+    function rrCanon(src){
+      var o = {};
+      keys(src).forEach(function(k){
+        var e = src[k]; if (!e || !k) return;
+        var ck = readCanonKey(k); if (!ck) return;
+        var t = readTimeMs(e[0]), cid = e[1] || '', set = {};
+        String(e[2] || '').split(',').forEach(function(x){ if (x) set[x] = 1; });
+        var cur = o[ck];
+        if (!cur) { o[ck] = [t, cid, keys(set).slice(-2000).join(',')]; return; }
+        String(cur[2] || '').split(',').forEach(function(x){ if (x) set[x] = 1; });
+        o[ck] = [ Math.max(cur[0], t), (t > cur[0]) ? (cid || cur[1]) : (cur[1] || cid), keys(set).slice(-2000).join(',') ];
+      });
+      return o;
+    }
+    var LR = rrCanon(L.rr), CR = rrCanon(C.rr), sr = {};
+    keys(LR).forEach(function(k){ sr[k] = 1; }); keys(CR).forEach(function(k){ sr[k] = 1; });
     keys(sr).forEach(function(k){
-      var l = L.rr[k], c = C.rr[k];
+      var l = LR[k], c = CR[k];
       if (!l) { out.rr[k] = c; return; }
       if (!c) { out.rr[k] = l; return; }
       var set = {};
       String(l[2] || '').split(',').forEach(function(x){ if (x) set[x] = 1; });
       String(c[2] || '').split(',').forEach(function(x){ if (x) set[x] = 1; });
-      var lt = l[0] | 0, ct = c[0] | 0;
-      out.rr[k] = [ (lt >= ct ? lt : ct), (lt >= ct ? (l[1] || '') : (c[1] || '')), keys(set).join(',') ];
+      var lt = l[0], ct = c[0];
+      out.rr[k] = [ (lt >= ct ? lt : ct), (lt >= ct ? (l[1] || c[1] || '') : (c[1] || l[1] || '')), keys(set).slice(-2000).join(',') ];
     });
     /* 🧭 보던 위치 — 마지막으로 손댄 시각(t)이 더 큰 쪽 */
     var lp = normPos(L.pos), cp = normPos(C.pos), pick = null;
@@ -3264,7 +3320,7 @@ window.addEventListener('pagehide', function(){
   /* ── 병합 결과를 화면·저장소에 반영 ───────────────────────────────── */
   function applyDoc(doc){
     suppress = true;
-    var redraw = false;
+    var redraw = false, rrChanged = false, rrCur = false;
     try {
       var a = {}, g = {};
       keys(doc.ans).forEach(function(k){
@@ -3339,25 +3395,29 @@ window.addEventListener('pagehide', function(){
         });
       }
 
-      /* 📖 회독 읽은 자리·읽은 문제 — 전용 키(rr)만 병합한다 */
+      /* 📖 회독 읽은 자리·읽은 문제 — 전용 키(rr)만 병합한다(파트를 뗀 단원 키로 통일) */
       var rr = doc.rr || {}, curKey = readPosKey(), movedKey = '';
       keys(rr).forEach(function(k){
         var e = rr[k];
         if (!e || !k) return;
-        var t = e[0] | 0, cid = e[1] || '', s = e[2] || '';
-        var loc = readSeen[k] ? String(readSeen[k]) : '';
+        var ck = readCanonKey(k); if (!ck) return;
+        var t = readTimeMs(e[0]), cid = e[1] || '', s = e[2] || '';
+        var loc = readSeen[ck] ? String(readSeen[ck]) : '';
         var set = {};
         loc.split(',').forEach(function(x){ if (x) set[x] = 1; });
         String(s).split(',').forEach(function(x){ if (x) set[x] = 1; });
         var uni = keys(set).join(',');
-        if (uni !== loc) { readSeen[k] = uni; redraw = true; }
-        if (cid && t >= (readPosT[k] || 0)) {
-          if (readPos[k] !== cid) redraw = true;
-          readPos[k] = cid; readPosT[k] = t;
-          if (k === curKey) movedKey = cid;
+        if (uni !== loc) { readSeen[ck] = uni; rrChanged = true; if (ck === curKey) rrCur = true; }
+        var prevT = readTimeMs(readPosT[ck]);
+        if (cid && t >= prevT) {
+          if (readPos[ck] !== cid) {
+            rrChanged = true;
+            if (ck === curKey) { rrCur = true; movedKey = cid; }
+          }
+          readPos[ck] = cid; readPosT[ck] = t;
         }
       });
-      if (keys(rr).length) {
+      if (rrChanged) {
         origWriteJSON(LSRS, readSeen);
         origWriteJSON(LSRP, readPos);
         origWriteJSON(LSRT, readPosT);
@@ -3403,6 +3463,8 @@ window.addEventListener('pagehide', function(){
       dirty = false;
     }
     if (redraw) redrawView();
+    /* 회독 기록(rr)만 바뀐 경우 — 400문항 전체를 다시 그리지 않고 목록 표시만 갱신한다 */
+    else if (rrCur && readMode) { try { readPaintGrid(); } catch(e){} }
     /* 다른 기기가 남긴 읽던 자리로 옮겨 왔으면 그 자리로 스크롤한다(사용자가 만지기 전에만) */
     if (movedKey && readMode && !readTouched) {
       try {
@@ -3410,6 +3472,7 @@ window.addEventListener('pagehide', function(){
         setTimeout(function(){ try { if (readMode && !readTouched) restoreReadPos(); } catch(e){} }, 80);
       } catch(e){}
     }
+    return {changed: redraw || rrChanged};
   }
 
   function redrawView(){
@@ -3579,8 +3642,8 @@ window.addEventListener('pagehide', function(){
         var local = buildDoc();
         var cloudHas = !!(cloud && (!isEmptyDoc(cloud) || !!cloud.pos));   /* 🧭 위치만 담긴 저장소도 받아 적용 */
         var merged = cloudHas ? mergeDocs(local, cloud) : local;
-        applyDoc(merged);
-        var rebuilt = buildDoc();     /* 옛 오답 복원 등 화면에 반영된 결과까지 담아 비교·업로드 */
+        var applied = applyDoc(merged);
+        var rebuilt = (applied && applied.changed) ? buildDoc() : local;   /* 실제로 반영된 것이 있을 때만 다시 만든다 */
         rebuilt.day = merged.day;     /* 푼 날짜 버킷(지난 날 포함)은 병합 결과를 그대로 둔다 */
         rebuilt.pos = merged.pos;     /* 🧭 위치도 병합 결과를 그대로 둔다 */
         merged = rebuilt;
@@ -3642,11 +3705,11 @@ window.addEventListener('pagehide', function(){
     return p(d.getHours()) + ':' + p(d.getMinutes());
   }
 
-  function scheduleSync(){
+  function scheduleSync(soft){
     if (suppress) return;
     setChip('wait', '저장중', '곧 올립니다.');
     clearTimeout(timer);
-    timer = setTimeout(function(){ performSync('debounce'); }, DEBOUNCE);
+    timer = setTimeout(function(){ performSync('debounce'); }, soft ? READ_DEBOUNCE : DEBOUNCE);
   }
 
   /* ── 로컬 저장을 감시해 바뀐 문항에 시각을 찍는다 ─────────────────── */
@@ -3702,7 +3765,7 @@ window.addEventListener('pagehide', function(){
         snapHL = jclone(v) || {};
       }
     } catch(e){}
-    if (touched) { saveMeta(); dirty = true; scheduleSync(); }
+    if (touched) { saveMeta(); dirty = true; scheduleSync(k === LSRS || k === LSRP || k === LSRT); }
   };
 
   saveDaily = function(){
