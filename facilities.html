@@ -965,6 +965,77 @@ html.hdrcollapsed .selrow{display:none}
 @media (max-width:520px){
   .goalbadge{font-size:12px;padding:4px 9px;margin-bottom:6px;border-radius:9px}
 }
+
+/* ═══ 2026-12-13 상단 정리 — 필터(전체·오답·핀) + 모드(회독·모의고사) + 📚 도구, 맨 위 두 줄 ═══ */
+.selin.moderow{gap:6px !important;padding:7px 18px 8px !important}
+.selin.moderow .modetabs{display:flex;flex-wrap:wrap;gap:5px;width:auto;flex:1 1 auto;min-width:0}
+.readtab.tooltab{border-color:#c7b8e8;color:#4a2f86;background:#f7f4ff}
+.readtab.tooltab:active{background:#efe8fd}
+.readtab .car{font-size:8px;line-height:1;margin-left:1px;opacity:.85;position:relative;top:.5px}
+.selin.moderow .nfb.hlrd{flex:0 0 auto}
+.toolpop .tpdiv{border-top:1px solid #eef1f6;margin:5px 4px}
+.toolpop .tpi.on{background:#fbf8ff}
+.toolpop .tpi.on b{color:#4a2f86}
+@media (max-width:560px){
+  .selin.moderow{gap:5px !important;padding:6px 12px 7px !important}
+  .selin.moderow .readtab{margin-left:0;margin-top:0;flex:1 1 0;min-width:0;padding:5px 9px;font-size:11.5px;justify-content:center}
+  .selin.moderow .readtab .ric{font-size:12.5px}
+  .selin.moderow .modetabs{flex:1 1 100%;flex-wrap:nowrap;gap:4px}
+  .selin.moderow .mtab{flex:1 1 0;min-width:0;justify-content:center;padding:5px 4px;font-size:11.5px;gap:3px}
+  .selin.moderow .mtab .ic{display:none}
+  .selin.moderow .mtab .cnt{font-size:10.5px}
+}
+/* 드롭다운은 글자를 줄여 한 줄에 두 개씩 — PART·단원이 한 줄에 들어간다 */
+@media (max-width:560px){
+  .selrow>.selin.selcat{gap:6px !important;padding:7px 12px 8px !important}
+  .selrow>.selin.selcat>select{flex:1 1 calc(50% - 3px);width:calc(50% - 3px);min-width:0;font-size:12px;height:32px;
+    padding:0 22px 0 9px;background-position:right 7px center;text-overflow:ellipsis}
+}
+/* 회독 중에는 보기 칩을 한 줄로 옆으로 넘기고 버튼만 오른쪽에 고정한다 */
+@media (max-width:560px){
+  body.readmode .selin.moderow{flex-wrap:nowrap}
+  body.readmode .selin.moderow .modetabs{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  body.readmode .selin.moderow .modetabs::-webkit-scrollbar{display:none}
+  body.readmode .selin.moderow .mtab{flex:0 0 auto;padding:5px 7px;font-size:11px}
+  body.readmode .selin.moderow .mtab .cnt{display:none}
+  body.readmode .selin.moderow .readtab{flex:0 0 auto;padding:5px 8px;font-size:11.5px}
+  body.readmode .readtab.tooltab .rlbl,body.readmode .readtab.examtab .rlbl{display:none}
+}
+/* ═══ 🗓️ 회차별 모의고사 선택 (2026-12-13) ═══ */
+.mockback{position:fixed;inset:0;background:rgba(10,18,32,.48);z-index:70;display:none}
+body.mockopen .mockback{display:block}
+body.mockopen{overflow:hidden}
+.mockpanel{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(820px,100%);
+  max-height:88vh;background:#fff;border-radius:18px 18px 0 0;z-index:71;display:none;
+  flex-direction:column;box-shadow:0 -10px 34px rgba(0,0,0,.32);overflow:hidden}
+body.mockopen .mockpanel{display:flex}
+.mkwrap{padding:12px 14px 18px;overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto}
+.mkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.mkround{appearance:none;display:flex;align-items:center;gap:8px;border:1px solid #dfe4ec;background:#f8fafd;
+  border-radius:12px;padding:12px 14px;cursor:pointer;font-family:inherit;text-align:left;line-height:1.2}
+.mkround:active{background:#eef2fb}
+.mkround .mkr{font-size:16px;font-weight:900;color:var(--navy);font-variant-numeric:tabular-nums}
+.mkround .mkn{margin-left:auto;font-size:12px;font-weight:800;color:#6b7787;font-variant-numeric:tabular-nums}
+.mkrand{appearance:none;width:100%;margin-top:10px;border:1px dashed #c8d3e2;background:#fbfcfe;border-radius:12px;
+  padding:11px 14px;font-size:13.5px;font-weight:800;color:#33405a;cursor:pointer;font-family:inherit;text-align:left}
+.mkrand:active{background:#f0f4fb}
+.mkrand i{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:#8a94a6;margin-top:2px}
+.mkmeta{margin-top:11px;font-size:12.5px;font-weight:800;color:#33405a}
+.mknf{margin-top:6px;font-size:11.5px;font-weight:600;color:#8a94a6;line-height:1.5}
+@media (max-width:430px){
+  .mkwrap{padding:10px 12px 16px}
+  .mkgrid{gap:7px}
+  .mkround{padding:11px 12px}
+  .mkround .mkr{font-size:15px}
+}
+/* 주관식 입력(모의고사) */
+.exshort{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.exshort .srow{display:flex;gap:10px;align-items:center}
+.exshort .lab{flex:0 0 auto;font-size:12.5px;font-weight:800;color:#4a5a72;min-width:52px}
+.exshort .exsin{flex:1;min-width:0;border:1.5px solid #cfd6e2;border-radius:12px;padding:11px 13px;
+  font-size:18px;font-family:inherit;background:#fff;color:#151c28}
+.exshort .exsin:focus{outline:none;border-color:var(--navy2);background:#f6f9ff}
 </style>
 </head>
 <body>
@@ -991,14 +1062,8 @@ html.hdrcollapsed .selrow{display:none}
     <select id="selSub" title="세부" style="display:none"></select>
     <select id="selView" title="보기 범위" style="display:none"></select>
   </div>
-  <div class="selin moderow"><div class="modetabs" id="modeTabs"></div><button type="button" class="readtab" id="btnRead" aria-pressed="false" title="이 단원의 모든 문제를 정답·해설까지 한 번에 펼쳐 봅니다">📖 회독 모드</button><button type="button" class="readtab radartab" id="btnRadar" title="단원별 정답률·남은 오답을 한눈에 보고 취약 단원으로 바로 이동합니다"><span class="ric">📊</span><span class="rlbl">약점 레이더</span></button><button type="button" class="readtab examtab" id="btnExam" title="객관식 40문항 · 50분 실전 모의고사 (단원 학습 기록은 건드리지 않습니다)"><span class="ric">⏱️</span><span class="rlbl">모의고사</span></button></div>
+  <div class="selin moderow"><div class="modetabs" id="modeTabs"></div><button type="button" class="readtab" id="btnRead" aria-pressed="false" title="이 단원의 모든 문제를 정답·해설까지 한 번에 펼쳐 봅니다">📖 회독 모드</button><button type="button" class="readtab examtab" id="btnExam" title="회차별 모의고사 — 제20~29회 중 한 회차를 골라 기출 문항 번호 순서대로 풉니다"><span class="ric">⏱️</span><span class="rlbl">모의고사</span></button><button type="button" class="readtab tooltab" id="btnTools" aria-haspopup="dialog" aria-expanded="false" aria-controls="toolPop" title="학습 도구 — 약점 레이더·최근 3개년·오답 PDF·숫자 전용을 한 메뉴에 모았습니다"><span class="ric">📚</span><span class="rlbl">도구</span><span class="car">▼</span></button><button type="button" class="nfb hlrd" id="btnReadHL" aria-pressed="false" title="회독 모드에서 형광펜 모드를 켜고 끕니다 — 글자를 드래그해 선택하면 칠해지고, 칠한 곳을 누르면 지워집니다"><span class="nic">🖍️</span><span class="nlbl">형광펜</span><span class="ns">형광</span></button></div>
 
-<div class="selin newrow" id="newRow">
-  <button type="button" class="nfb y3" id="btnY3" aria-pressed="false" title="27·28·29회에 나온 문항(선지 출처 포함)만 모아 봅니다"><span class="nic">🔥</span><span class="nlbl">최근 3개년</span><span class="ns">3개년</span></button>
-  <button type="button" class="nfb tool" id="btnTools" aria-haspopup="dialog" aria-expanded="false" aria-controls="toolPop" title="학습 도구를 한 메뉴에 모았습니다 — 상위 20%·함정 50선·공식 숫자·5초컷·O/X·마인드맵·오늘의 43문제"><span class="nic">📚</span><span class="nlbl">특훈 도구</span><span class="ns">도구</span><span class="car">▼</span></button>
-  <button type="button" class="nfb pdf" id="btnPDF" title="지금 남아 있는 오답과 내 메모를 A4로 인쇄·PDF 저장"><span class="nic">📄</span><span class="nlbl">오답 PDF</span><span class="ns">PDF</span></button>
-  <button type="button" class="nfb hlrd" id="btnReadHL" aria-pressed="false" title="회독 모드에서 형광펜 모드를 켜고 끕니다 — 글자를 드래그해 선택하면 칠해지고, 칠한 곳을 누르면 지워집니다"><span class="nic">🖍️</span><span class="nlbl">형광펜</span><span class="ns">형광</span></button>
-</div>
 </div>
 
 <div class="examrow" id="examBar">
@@ -1015,9 +1080,14 @@ html.hdrcollapsed .selrow{display:none}
 </div>
 
 <!-- 📚 특훈 도구 — 상단에 흩어져 있던 학습 도구 버튼을 한 메뉴로 모았다 (2026-12-01 패키지2) -->
-<div class="toolpop" id="toolPop" role="dialog" aria-label="특훈 도구" aria-hidden="true">
-  <div class="tph"><span class="tpt">📚 특훈 도구</span><button type="button" class="tpx" id="toolPopX" aria-label="도구 메뉴 닫기">✕</button></div>
+<div class="toolpop" id="toolPop" role="dialog" aria-label="학습 도구" aria-hidden="true">
+  <div class="tph"><span class="tpt">📚 도구</span><button type="button" class="tpx" id="toolPopX" aria-label="도구 메뉴 닫기">✕</button></div>
   <div class="tpl">
+    <button type="button" class="tpi" id="btnRadar"><span class="tpic">📊</span><span class="tptx"><b>약점 레이더</b><i>단원별 정답률·남은 오답을 보고 그 단원으로 바로 이동</i></span></button>
+    <button type="button" class="tpi" id="btnY3" aria-pressed="false"><span class="tpic">🔥</span><span class="tptx"><b>최근 3개년</b><i>27·28·29회에 나온 문항만 모아 봅니다</i></span></button>
+    <button type="button" class="tpi" id="btnPDF"><span class="tpic">📄</span><span class="tptx"><b>오답 PDF</b><i>남은 오답과 내 메모를 A4로 인쇄·PDF 저장</i></span></button>
+    <button type="button" class="tpi" id="btnNum" aria-pressed="false"><span class="tpic">🔢</span><span class="tptx"><b>숫자 전용</b><i>핵심 숫자가 들어 있는 지문만 모아 봅니다</i></span></button>
+    <div class="tpdiv"></div>
     <a class="tpi hi" href="pareto.html"><span class="tpic">🏆</span><span class="tptx"><b>상위 20% 파레토</b><i>출제 빈도 상위 20% 단원·키워드·숫자 압축</i></span></a>
     <a class="tpi hi" href="traps50.html"><span class="tpic">⚠️</span><span class="tptx"><b>함정 50선</b><i>출제위원 말장난·함정 패턴 50개</i></span></a>
     <a class="tpi" href="numbers.html"><span class="tpic">📐</span><span class="tptx"><b>공식·숫자</b><i>계산공식 51 · 5과목 숫자 770</i></span></a>
@@ -1876,17 +1946,17 @@ function rebuild(){
 /* ── 상단 보기 탭 (전체 / 핀 마킹 / 틀린 문제 / 내가 고른 오답 / 숫자 전용) ── */
 const VIEWS = [
   {v:'all',   ic:'📚', lb:'전체',          cls:''},
-  {v:'mark',  ic:'📌', lb:'핀 마킹',        cls:''},
-  {v:'wrong', ic:'✗',  lb:'오답 모음',      cls:''},
-  {v:'rev',   ic:'🔁', lb:'복습',          cls:'viewrev '},
-  {v:'num',   ic:'🔢', lb:'숫자 전용',      cls:'viewnum '}
+  {v:'wrong', ic:'✗',  lb:'오답',          cls:''},
+  {v:'mark',  ic:'📌', lb:'핀 마킹',        cls:''}
 ];
+/* 🔁 복습은 ✗ 오답 안쪽 탭으로, 🔢 숫자 전용은 📚 도구 메뉴로 옮겼다 (2026-12-13).
+   state.view 값(all·wrong·fp·rev·num)과 저장 키는 예전 그대로여서 기록은 손대지 않는다. */
 function renderModeTabs(){
   const box = document.getElementById('modeTabs');
   if (!box) return;
   const c = counts();
   const num = {all: DATA.filter(matchBase).length, mark: c.mark, wrong: c.wrong + c.fp, fp: c.fp, rev: c.rev, num: c.num};
-  const isWrongTab = state.view === 'wrong' || state.view === 'fp';   /* ✗ 오답 모음 = 틀린 문제 + 내가 고른 오답 */
+  const isWrongTab = state.view === 'wrong' || state.view === 'fp' || state.view === 'rev';   /* ✗ 오답 = 틀린 문제 + 내가 고른 오답 + 복습 */
   box.innerHTML = VIEWS.map(o =>
     `<button type="button" class="mtab ${o.cls}${(o.v === 'wrong' ? isWrongTab : state.view === o.v) ? 'on' : ''}" data-view="${o.v}">` +
     `<span class="ic">${o.ic}</span><span class="lb">${o.lb}</span><span class="cnt">${num[o.v]}</span></button>`).join('');
@@ -1901,6 +1971,20 @@ function renderModeTabs(){
     };
   });
   renderStarTabs();
+  const bn = document.getElementById('btnNum');
+  if (bn){
+    const bnOn = state.view === 'num';
+    bn.classList.toggle('on', bnOn);
+    bn.setAttribute('aria-pressed', bnOn ? 'true' : 'false');
+    bn.innerHTML = '<span class="tpic">🔢</span><span class="tptx"><b>숫자 전용' + (bnOn ? ' ✓' : '') +
+      '</b><i>핵심 숫자가 들어 있는 지문만 모아 봅니다</i></span>';
+    bn.onclick = () => {
+      if (state.view === 'num') return;
+      state.view = 'num'; state.star = 0; state.idx = 0; save();
+      buildSelectors(); rebuild();
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    };
+  }
 }
 
 /* ✗ 오답 모음 — 안쪽 토글(틀린 문제 / 내가 고른 오답)과 자동 별표 개수 필터 칩 */
@@ -1908,7 +1992,7 @@ function renderStarTabs(){
   const box = document.getElementById('modeTabs');
   if (!box) return;
   let el = document.getElementById('starTabs');
-  if (state.view !== 'wrong' && state.view !== 'fp') { if (el && el.parentNode) el.parentNode.removeChild(el); return; }
+  if (state.view !== 'wrong' && state.view !== 'fp' && state.view !== 'rev') { if (el && el.parentNode) el.parentNode.removeChild(el); return; }
   const c = counts();
   if (!el) {
     el = document.createElement('div');
@@ -1916,7 +2000,7 @@ function renderStarTabs(){
     const host = (box.closest && box.closest('.moderow')) || box;
     host.parentNode.insertBefore(el, host.nextSibling);
   }
-  const modes = [{v:'wrong', lb:'✗ 틀린 문제', n:c.wrong}, {v:'fp', lb:'⚠ 내가 고른 오답', n:c.fp}];
+  const modes = [{v:'wrong', lb:'✗ 틀린 문제', n:c.wrong}, {v:'fp', lb:'⚠ 내가 고른 오답', n:c.fp}, {v:'rev', lb:'🔁 복습', n:c.rev}];
   const opts = [{v:0, lb:'전체', n:c.wrong}, {v:1, lb:'★ 1회', n:c.s1}, {v:2, lb:'★★ 2회', n:c.s2}, {v:3, lb:'★★★ 3회+', n:c.s3}];
   let html = modes.map(o => `<button type="button" class="stab${state.view === o.v ? ' on' : ''}" data-mode="${o.v}">` +
     `<span class="sl">${o.lb}</span><span class="sn">${o.n}</span></button>`).join('');
@@ -4009,6 +4093,8 @@ if (readMode) {
 
 <div class="radarback" id="radarBack"></div>
 <div class="radarpanel" id="radarPanel"></div>
+<div class="mockback" id="mockBack"></div>
+<div class="mockpanel" id="mockPanel" role="dialog" aria-label="회차별 모의고사"></div>
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
    📊 단원별 약점 레이더 · ⏱️ 실전 모의고사   (2026-11-25 추가)
@@ -4242,7 +4328,8 @@ function jumpTo(r){
    ② ⏱️ 실전 모의고사
    ═══════════════════════════════════════════════════════════════════════════ */
 var EX = {on: false, qs: [], pick: {}, i: 0, left: EXAM_SEC, endAt: 0, paused: false,
-          timer: 0, submitted: false, res: null, prevRead: false, arm: 0, armT: 0, showGrid: false};
+          timer: 0, submitted: false, res: null, prevRead: false, arm: 0, armT: 0, showGrid: false,
+          round: null};   /* null = 랜덤 40문항, 20~29 = 그 회차 기출 */
 
 function examPool(){
   return DATA.filter(function(q){
@@ -4257,8 +4344,110 @@ function shuffle(a){
 }
 function pickedN(){ return Object.keys(EX.pick).length; }
 
-function startExam(){
+/* ── 🗓️ 회차별 모의고사 — 제20~29회를 기출 문항 번호(num) 순서로 낸다 ──────────
+   · 회차를 고르면 그 회차의 모든 문항(객관식·주관식)을 num 오름차순으로 그대로 쓴다.
+   · 타이머·채점·결과 화면은 기존 모의고사와 같은 코드를 그대로 지난다.
+   · 단원 학습 기록(state·mistakes·marks)은 기존 모의고사와 똑같이 건드리지 않는다. */
+function examRounds(){
+  var seen = {}, out = [], i;
+  for (i = 0; i < DATA.length; i++){
+    var r = DATA[i].round;
+    if (typeof r === 'number' && r >= 20 && !seen[r]){ seen[r] = 1; out.push(r); }
+  }
+  out.sort(function(a, b){ return b - a; });
+  return out.map(function(r){
+    var n = 0;
+    for (var k = 0; k < DATA.length; k++) if (DATA[k].round === r) n++;
+    return {r: r, n: n};
+  });
+}
+function roundQs(r){
+  var qs = DATA.filter(function(q){ return q.round === r; });
+  qs.sort(function(a, b){ return (a.num - b.num) || String(a.id).localeCompare(String(b.id)); });
+  return qs;
+}
+function mockHtml(){
+  var rs = examRounds();
+  var last = null;
+  try { last = readJSON(LS + '_examlast', null); } catch (e){ last = null; }
+  var btns = rs.map(function(x){
+    return '<button type="button" class="mkround" data-round="' + x.r + '">' +
+      '<span class="mkr">제' + x.r + '회</span><span class="mkn">' + x.n + '문항</span></button>';
+  }).join('');
+  return '<div class="rhd"><span class="rt">⏱️ 회차별 모의고사</span>' +
+      '<span class="rsub">회차를 고르면 그 회차 기출이 번호 순서대로 나옵니다</span>' +
+      '<button type="button" class="rx" id="mockX" aria-label="회차 선택 닫기">✕</button></div>' +
+    '<div class="mkwrap"><div class="mkgrid">' + btns + '</div>' +
+      '<button type="button" class="mkrand" data-round="random">🎲 랜덤 40문항<i>회차와 상관없이 무작위로 뽑아 풉니다</i></button>' +
+      (last ? '<div class="mkmeta">최근 모의고사 <b>' + (Math.round((last.score || 0) * 10) / 10) + '점</b> · ' +
+        (last.right || 0) + '/' + (last.total || 0) + (last.round ? ' · 제' + last.round + '회' : '') + '</div>' : '') +
+      '<div class="mknf">회차를 고르면 50분 타이머로 시작합니다. 제출하면 100점 환산으로 채점하고 틀린 문항 해설을 모아 보여 줍니다.</div>' +
+    '</div>';
+}
+function openMock(){
   if (EX.on) return;
+  var p = $('mockPanel');
+  if (!p) return;
+  p.innerHTML = mockHtml();
+  var x = $('mockX'); if (x) x.onclick = closeMock;
+  var bs = p.querySelectorAll('[data-round]');
+  for (var i = 0; i < bs.length; i++){
+    bs[i].onclick = function(){
+      var v = this.getAttribute('data-round');
+      closeMock();
+      startExam(v === 'random' ? null : +v);
+    };
+  }
+  document.body.classList.add('mockopen');
+  var w = p.querySelector('.mkwrap'); if (w) w.scrollTop = 0;
+}
+function closeMock(){ document.body.classList.remove('mockopen'); }
+
+/* 주관식 문항(빈칸 입력) — 모의고사에서도 기존 채점과 같은 규칙으로 본다 */
+function isShortQ(q){ return !!(q && (q.short || ((q.blanks || []).length && !(q.choices || []).length))); }
+function exNorm(s){
+  return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '').replace(/[,，·]/g, '').replace(/[()]/g, '');
+}
+function exShortOk(q, vals){
+  var blanks = q.blanks || [];
+  if (!vals.length || vals.length !== blanks.length) return false;
+  for (var i = 0; i < vals.length; i++){
+    var a = exNorm(vals[i]);
+    if (!a) return false;
+    var alts = String(blanks[i] == null ? '' : blanks[i]).split('|');
+    var hit = false;
+    for (var j = 0; j < alts.length; j++){
+      var b = exNorm(alts[j]);
+      if (!b) continue;
+      if (a === b || (a.length >= 2 && b.indexOf(a) >= 0) ||
+          (b.length >= 2 && a.indexOf(b) === 0 && a.length - b.length <= 4)){ hit = true; break; }
+    }
+    if (!hit) return false;
+  }
+  return true;
+}
+function exShortAns(q){
+  var bs = (q.blanks || []).map(function(b){ return String(b == null ? '' : b).split('|')[0]; });
+  return bs.join(' / ') || String(q.ansText || '');
+}
+function exShortInput(card){
+  var q = EX.qs[EX.i];
+  if (!q || EX.submitted || EX.paused) return;
+  var ins = card.querySelectorAll('.exsin'), vals = [], any = false;
+  for (var i = 0; i < ins.length; i++){
+    var v = String(ins[i].value == null ? '' : ins[i].value);
+    vals.push(v);
+    if (v.trim()) any = true;
+  }
+  if (any) EX.pick[q.id] = vals; else delete EX.pick[q.id];
+  exBar();
+}
+
+function startExam(round){
+  if (EX.on) return;
+  var isR = (typeof round === 'number');
+  var rqs = isR ? roundQs(round) : null;
+  if (isR && (!rqs || !rqs.length)){ toast('제' + round + '회 문항이 없습니다.', 2200); return; }
   EX.prevRead = !!readMode;
   /* 회독 모드·형광펜은 깔끔하게 끄고 들어간다 */
   if (readMode){
@@ -4272,7 +4461,10 @@ function startExam(){
 
   var pool = shuffle(examPool().slice());
   var n = Math.min(EXAM_N, pool.length);
-  EX.on = true; EX.qs = pool.slice(0, n); EX.pick = {}; EX.i = 0;
+  EX.on = true;
+  EX.round = isR ? round : null;
+  EX.qs = isR ? rqs : pool.slice(0, n);
+  EX.pick = {}; EX.i = 0;
   EX.paused = false; EX.submitted = false; EX.res = null; EX.left = EXAM_SEC;
   EX.arm = 0; EX.showGrid = false;
   document.body.classList.add('exammode');
@@ -4281,7 +4473,8 @@ function startExam(){
   exTickStart();
   exRender();
   window.scrollTo({top: 0, behavior: 'auto'});
-  toast('⏱️ 실전 모의고사 — ' + n + '문항 · 50분. 고른 답은 표시만 되고, 제출해야 채점됩니다.', 3200);
+  toast((isR ? '⏱️ 제' + round + '회 모의고사 — ' : '⏱️ 실전 모의고사 — ') + EX.qs.length +
+        '문항 · 50분. 고른 답은 표시만 되고, 제출해야 채점됩니다.', 3200);
 }
 function exTickStart(){
   clearInterval(EX.timer);
@@ -4374,10 +4567,21 @@ function exRender(){
              '<span>' + esc(p.tx) + '</span></div>';
     }).join('') + '</div>';
   }
-  var opts = (q.choices || []).map(function(c){
-    return '<div class="opt exopt' + (pick === c.n ? ' selected' : '') + '" data-exopt="' + c.n + '">' +
-      '<span class="num">' + c.n + '</span><span class="txt">' + esc(c.text) + '</span></div>';
-  }).join('');
+  var opts;
+  if (isShortQ(q)){
+    var sv = Array.isArray(pick) ? pick : [];
+    var manyB = (q.blanks || []).length > 1;
+    opts = '<div class="exshort">' + (q.blanks || ['']).map(function(b, i){
+      return '<div class="srow"><span class="lab">' + (manyB ? '빈칸 ' + (i + 1) : '답') + '</span>' +
+        '<input class="exsin" data-exb="' + i + '" type="text" autocomplete="off" value="' + esc(sv[i] || '') +
+        '" placeholder="답을 입력하세요"' + (EX.submitted ? ' readonly' : '') + '></div>';
+    }).join('') + '</div>';
+  } else {
+    opts = (q.choices || []).map(function(c){
+      return '<div class="opt exopt' + (pick === c.n ? ' selected' : '') + '" data-exopt="' + c.n + '">' +
+        '<span class="num">' + c.n + '</span><span class="txt">' + esc(c.text) + '</span></div>';
+    }).join('');
+  }
 
   var nav = '<div class="exnav">' +
     '<button type="button" class="btn" id="exPrev"' + (EX.i === 0 ? ' disabled' : '') + '>← 이전</button>' +
@@ -4401,19 +4605,24 @@ function exRender(){
     '<div class="qhead">' +
       '<div class="qno">' + (EX.i + 1) + '.</div>' +
       '<div class="qmain">' +
-        '<div class="qmeta"><span class="b round">⏱️ 실전 모의고사</span>' +
-          '<span class="b diff d-jung">' + (q.choices || []).length + '지선다</span>' +
+        '<div class="qmeta"><span class="b round">' + (EX.round ? '⏱️ 제' + EX.round + '회 모의고사' : '⏱️ 실전 모의고사') + '</span>' +
+          '<span class="b diff d-jung">' + (isShortQ(q) ? '주관식' : (q.choices || []).length + '지선다') + '</span>' +
           (pick ? '<span class="b streak">내 답 ' + esc(pick) + '</span>' : '') + '</div>' +
         '<div class="stem">' + esc(q.stem) + '</div>' +
       '</div>' +
     '</div>' +
     intro + bogi + tables + img +
-    '<div class="opts">' + opts + '</div>' +
+    (isShortQ(q) ? opts : '<div class="opts">' + opts + '</div>') +
     nav + grid + pause;
 
   var ops = card.querySelectorAll('.exopt');
   for (var i = 0; i < ops.length; i++){
     ops[i].onclick = function(){ exPick(this.dataset.exopt); };
+  }
+  var sins = card.querySelectorAll('.exsin');
+  for (var si = 0; si < sins.length; si++){
+    sins[si].oninput = function(){ exShortInput(card); };
+    sins[si].onchange = function(){ exShortInput(card); };
   }
   var b1 = $('exPrev'), b2 = $('exNext'), b3 = $('exGridBtn');
   if (b1) b1.onclick = function(){ exGo(-1); };
@@ -4455,6 +4664,15 @@ function submitExam(auto){
   var right = 0, miss = [], blank = [];
   for (var i = 0; i < EX.qs.length; i++){
     var q = EX.qs[i], p = EX.pick[q.id];
+    if (isShortQ(q)){
+      var sv2 = Array.isArray(p) ? p : [];
+      var heard = false;
+      for (var h = 0; h < sv2.length; h++){ if (String(sv2[h] == null ? '' : sv2[h]).trim()){ heard = true; break; } }
+      if (!heard){ blank.push({i: i, q: q}); continue; }
+      if (exShortOk(q, sv2)) right++;
+      else miss.push({i: i, q: q, pick: sv2.map(function(v){ return String(v == null ? '' : v).trim(); }).join(' / ')});
+      continue;
+    }
     if (!p){ blank.push({i: i, q: q}); continue; }
     var c = null, cs = q.choices || [];
     for (var j = 0; j < cs.length; j++){ if (cs[j].n === p){ c = cs[j]; break; } }
@@ -4467,7 +4685,7 @@ function submitExam(auto){
   EX.submitted = true;
   clearInterval(EX.timer);
   try {
-    writeJSON(LS + '_examlast', {at: EX.res.at, score: score, right: right, total: total, used: used, auto: !!auto});
+    writeJSON(LS + '_examlast', {at: EX.res.at, score: score, right: right, total: total, used: used, auto: !!auto, round: EX.round});
   } catch (e){}
   exRender();
   window.scrollTo({top: 0, behavior: 'auto'});
@@ -4505,7 +4723,8 @@ function exResultHtml(){
         '<span style="font-size:12px;font-weight:800;color:#6b7787">' + esc(q.roundLabel || '') + '</span>' +
       '</div>' +
       '<div class="exwstem">' + esc(q.stem) + '</div>' +
-      (keyC ? '<div class="exwans">정답 ' + keyC.n + ' — ' + esc(keyC.text) + '</div>' : '') +
+      (keyC ? '<div class="exwans">정답 ' + keyC.n + ' — ' + esc(keyC.text) + '</div>'
+            : (isShortQ(q) ? '<div class="exwans">정답 ' + esc(exShortAns(q)) + '</div>' : '')) +
       (q.core ? '<div class="exwcore">' + esc(q.core) + '</div>' : '') +
       (keyC && keyC.note ? '<div class="exwnote">[' + keyC.n + '] ' + esc(keyC.note) + '</div>' : '') +
       (q.key ? '<div class="exwnote" style="color:#8a6100">[핵심] ' + esc(q.key) + '</div>' : '') +
@@ -4516,6 +4735,7 @@ function exResultHtml(){
     '<div class="exscore"><span class="big">' + r.score + '<span>점</span></span>' +
       '<span class="verdict ' + verdict[0] + '">' + verdict[1] + '</span></div>' +
     '<div class="exmeta">' +
+      (EX.round ? '제' + EX.round + '회 모의고사 · ' : '') +
       '정답 <b>' + r.right + '</b> / ' + r.total + '문항 · 틀림 <b>' + r.miss.length + '</b> · 미답 <b>' + r.blank.length + '</b><br>' +
       '소요 시간 <b>' + fmtT(r.used) + '</b>' + (r.auto ? ' · 시간 종료로 자동 제출' : '') +
     '</div>' +
@@ -4527,7 +4747,10 @@ function exResultHtml(){
       ? '<div class="exwlist"><div class="fphead"><span class="t">틀린 문제 해설 ' + rows.length + '문항</span></div>' + lost + '</div>'
       : '<div class="exallok">전 문항 정답입니다. 🎉</div>') +
     '<div class="exbtns">' +
-      '<button type="button" class="btn primary" id="exAgain">새 모의고사</button>' +
+      (EX.round
+        ? '<button type="button" class="btn primary" id="exAgain">같은 회차 다시 풀기</button>' +
+          '<button type="button" class="btn" id="exOther">다른 회차 고르기</button>'
+        : '<button type="button" class="btn primary" id="exAgain">새 모의고사</button>') +
       '<button type="button" class="btn" id="exOut">나가기</button>' +
     '</div>' +
   '</div>';
@@ -4545,7 +4768,8 @@ function hookResult(){
       }
     };
   }
-  var a = $('exAgain'); if (a) a.onclick = function(){ exitExam(true); startExam(); };
+  var a = $('exAgain'); if (a) a.onclick = function(){ var r0 = EX.round; exitExam(true); startExam(r0); };
+  var o2 = $('exOther'); if (o2) o2.onclick = function(){ exitExam(true); openMock(); };
   var o = $('exOut');   if (o) o.onclick = function(){ exitExam(false); };
 }
 
@@ -4596,7 +4820,8 @@ if (typeof _updateProgress === 'function') window.updateProgress = function(){
    버튼·이벤트 연결
    ═══════════════════════════════════════════════════════════════════════════ */
 var br = $('btnRadar'); if (br) br.onclick = openRadar;
-var be = $('btnExam');  if (be) be.onclick = startExam;
+var be = $('btnExam');  if (be) be.onclick = openMock;
+var mb = $('mockBack'); if (mb) mb.onclick = closeMock;
 var bk = $('radarBack'); if (bk) bk.onclick = closeRadar;
 var exPause = $('exPause');   if (exPause) exPause.onclick = exTogglePause;
 var exSubmit = $('exSubmit'); if (exSubmit) exSubmit.onclick = function(){ submitExam(false); };
@@ -4619,12 +4844,18 @@ document.addEventListener('keydown', function(e){
   }
 }, true);
 
+/* 회차 선택 창은 Esc로 닫는다 */
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && document.body.classList.contains('mockopen')) closeMock();
+});
+
 /* 새로고침·다른 탭 이동으로 모의고사 화면이 남아 있지 않게 정리 */
 window.addEventListener('beforeunload', function(){ if (EX.on) clearInterval(EX.timer); });
 
 /* 점검용 손잡이 */
 window.__radarExam = {radarRows: radarRows, openRadar: openRadar, closeRadar: closeRadar,
   startExam: startExam, submitExam: submitExam, exitExam: exitExam, EX: EX,
+  openMock: openMock, closeMock: closeMock, examRounds: examRounds, roundQs: roundQs, mockHtml: mockHtml,
   state: function(){ return {level: RLEVEL, sort: RSORT, hasCh: HAS_CH}; }};
 })();
 
@@ -5044,8 +5275,8 @@ function syncBtns(){
   if (by){
     by.classList.toggle('on', Y3);
     by.setAttribute('aria-pressed', Y3 ? 'true' : 'false');
-    by.innerHTML = '<span class="nic">🔥</span><span class="nlbl">최근 3개년' + (Y3 ? ' ✓' : '') +
-      '</span><span class="ns">3개년</span>';
+    by.innerHTML = '<span class="tpic">🔥</span><span class="tptx"><b>최근 3개년' + (Y3 ? ' ✓' : '') +
+      '</b><i>27·28·29회에 나온 문항만 모아 봅니다</i></span>';
   }
   var bo = $('btnOX');
   if (bo){
@@ -5058,8 +5289,8 @@ function syncBtns(){
   if (bp){
     var n = 0;
     try { n = activeWrongs().length; } catch(e){ n = 0; }
-    bp.innerHTML = '<span class="nic">📄</span><span class="nlbl">오답 PDF' + (n ? ' · ' + n : '') +
-      '</span><span class="ns">PDF' + (n ? ' ' + n : '') + '</span>';
+    bp.innerHTML = '<span class="tpic">📄</span><span class="tptx"><b>오답 PDF' + (n ? ' · ' + n : '') +
+      '</b><i>남은 오답과 내 메모를 A4로 인쇄·PDF 저장</i></span>';
   }
 }
 function setY3(v){
@@ -5329,6 +5560,8 @@ window.__cbtPic = {
   window.addEventListener('scroll', function(){ if (pop.classList.contains('open')) place(); }, true);
   var ht = document.getElementById('btnHdrTgl'); if (ht) ht.addEventListener('click', close);
   var ox = document.getElementById('btnOX'); if (ox) ox.addEventListener('click', close);
+  /* 메뉴 항목(약점 레이더·3개년·PDF·숫자 전용 등)을 누르면 창을 닫고 그 도구로 넘어간다 */
+  pop.querySelectorAll('.tpi').forEach(function(it){ it.addEventListener('click', function(){ setTimeout(close, 0); }); });
   var pc = document.getElementById('btnPic'); if (pc) pc.addEventListener('click', close);
 })();
 </script>
