@@ -2097,7 +2097,7 @@ function tblHtml(rows){
     '<tr>' + r.map(c => `<${i === 0 ? 'th' : 'td'}>${esc(c)}</${i === 0 ? 'th' : 'td'}>`).join('') + '</tr>').join('') + '</table></div>';
 }
 function rdText(n, qr){
-  /* 표기 규칙(2026-12-09 확정): 기출 회차가 먼저, 조문(제○조 제○항)은 맨 뒤, 괄호는 따로 분리 */
+  /* 표기 규칙: 기출 회차만 보여 준다(2026-12-12 — 선지 뒤 법령명·조문(n.art) 괄호 표기는 화면에서 제거). */
   let rs = [];
   (n.rnd || []).forEach(r => { const v = Number(r); if (Number.isInteger(v) && v > 0) rs.push(v); });
   const qn = Number(qr);
@@ -2105,7 +2105,6 @@ function rdText(n, qr){
   rs = rs.filter((v, i) => rs.indexOf(v) === i).sort((a, b) => a - b);
   let s = '';
   if (rs.length) s += `<span class="rd">(${rs.map(r => r + '회').join(', ')})</span>`;
-  if (n.art) s += `${rs.length ? ' ' : ''}<span class="rd">(${n.art})</span>`;
   return s;
 }
 /* 📖 긴 전체 해설 접기/펼치기 — core가 120자를 넘으면 기본으로 접어 두고 버튼으로 펼친다 (2026-12-12) */
