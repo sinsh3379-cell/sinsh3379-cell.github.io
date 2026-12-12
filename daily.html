@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c2542">
-<meta name="description" content="매일 아침 43문항 — 문제·정답·자세한 해설을 한 화면에서">
-<title>오늘의 43문제 — 주택관리사</title>
+<meta name="description" content="매일 아침 44문항 — 문제·정답·자세한 해설을 한 화면에서">
+<title>오늘의 44문제 — 주택관리사</title>
 <style>
 :root{
   --navy:#123a63;--navy-d:#0c2542;--navy-l:#1d4f80;
@@ -137,6 +137,13 @@ html.hdrcol .hltools{margin-top:10px}
   padding:1px 6px;letter-spacing:-.2px;font-variant-numeric:tabular-nums;
 }
 .qtag{font-size:11px;font-weight:700;color:var(--grey2);letter-spacing:-.2px}
+/* 🎯 제29회 실전 약점 배지 — 문제 제목 줄(qh)에만 붙는다 (2026-12-13) */
+.qbdg{font-size:10.5px;font-weight:800;letter-spacing:-.2px;border-radius:999px;padding:2px 7px;
+  white-space:nowrap;line-height:1.6;border:1px solid transparent}
+.qbdg.zero{background:#c62828;color:#fff;border-color:#a91f1f}
+.qbdg.part{background:#ff9e1b;color:#3f2500;border-color:#e08500}
+.qbdg.unit{background:#f4ecff;color:#5a2ba6;border-color:#d2bcf5}
+@media(max-width:620px){.qbdg{font-size:10px;padding:2px 6px}}
 .qt{
   font-size:15px;font-weight:700;color:var(--ink);line-height:1.6;letter-spacing:-.3px;
   overflow-wrap:anywhere;word-break:keep-all;
@@ -297,7 +304,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 <header class="hd">
   <div class="hd-top">
     <div>
-      <div class="hd-t">오늘의 43문제</div>
+      <div class="hd-t">오늘의 44문제</div>
       <div class="hd-sub" id="hdSub">문제 · 정답 · 자세한 해설</div>
     </div>
     <button type="button" class="hd-badge hdrtgl" id="btnHdrTgl" aria-expanded="true" aria-controls="hdLinks tabs" title="상단 파레토·함정 줄과 과목 탭을 접어 문제 영역을 넓힙니다 (형광펜·날짜 줄은 그대로)"><span class="htg" id="htgIc">▲</span><span class="htl" id="htgLb"> 숨김</span></button>
@@ -331,7 +338,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
   <button type="button" class="top" id="top" aria-label="맨 위로" hidden>↑</button>
 
   <p class="foot">
-    매일 아침 <b>43문항</b> · 문제 바로 밑에 정답과 해설 · 채점 없이 읽기 전용
+    매일 아침 <b>44문항</b> · 문제 바로 밑에 정답과 해설 · 채점 없이 읽기 전용
     <br><a href="pareto.html">🏆 상위 20% 파레토</a> · <a href="traps50.html">⚠️ 함정 50선</a>
     <br><a href="index.html">2차 3대법 CBT</a> · <a href="minbeop.html">민법</a> · <a href="my-accounting.html">회계</a> ·
     <a href="facilities.html">시설</a> · <a href="practice.html">실무</a> · <a href="numbers.html">계산공식·숫자</a> ·
@@ -1239,6 +1246,31 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     return esc(stem) + (bg ? bogiHTML(bg) : "");
   }
 
+  /* ══ 🎯 제29회 2차 약점 배지 (2026-12-13) ══════════════════════════════════
+     문제 카드 제목 줄에만 붙는다. 문항 원문·정답·해설은 건드리지 않는다.
+     · 🎯 29회 약점단원 — 29회 실전에서 감점이 몰린 단원(2차 3대법 6 · 실무 5)
+     · 💥 29회 실전 0점 / ⚠️ 29회 부분 점수 — 29회 주관식 실제 득점 문항(bid)
+     매핑은 2nd-3laws.html·practice.html 의 weak29Badge 기준과 같다. */
+  var W29_UNITS = [
+    '주택법 총칙과 주택의 건설기준', '주택의 공급', '입주자대표회의와 관리규약',
+    '건축물의 대지·도로와 건축밀도', '건축물의 구조·피난·설비', '건축 절차와 위반 건축물 조치',
+    '인사·노무관리', '장기수선계획', '전기·가스·승강기·에너지설비', '난방·냉동·환기설비', '안전관리'
+  ];
+  var W29_DIRECT = {
+    'r29-049': 'zero', 'r29-051': 'zero', 'r29-052': 'zero', 'r29-055': 'zero', 'r29-056': 'part', 'r29-057': 'part',
+    'r29-067': 'zero', 'r29-070': 'zero', 'r29-072': 'zero', 'r29-079': 'zero', 'r29-080': 'zero',
+    'r29-065': 'part', 'r29-071': 'part', 'r29-073': 'part', 'r29-076': 'part'
+  };
+  function w29Badge(it){
+    if(!it) return '';
+    var d = it.bid ? W29_DIRECT[it.bid] : '';
+    if(d === 'zero') return '<span class="qbdg zero" title="제29회 2차 주관식 실전에서 0점을 받은 문항입니다.">💥 29회 실전 0점</span>';
+    if(d === 'part') return '<span class="qbdg part" title="제29회 2차 주관식 실전에서 부분 점수를 받은 문항입니다.">⚠️ 29회 부분 점수</span>';
+    if(it.unit && W29_UNITS.indexOf(it.unit) >= 0)
+      return '<span class="qbdg unit" title="제29회 실전에서 감점이 몰린 약점 단원(' + esc(it.unit) + ')입니다.">🎯 29회 약점단원</span>';
+    return '';
+  }
+
   function cardHTML(it, shownNo, qk){
     var isMc = it.type === "mc";
     var cls = "q" + (isMc ? " is-mc" : "");
@@ -1248,7 +1280,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 
     var h = '<article class="'+cls+'" data-qk="'+esc(qk)+'">';
     h += '<div class="qh"><span class="qn">'+pad(shownNo)+'</span>'
-       + (it.tag ? '<span class="qtag">'+esc(it.tag)+"</span>" : "") + "</div>";
+       + (it.tag ? '<span class="qtag">'+esc(it.tag)+"</span>" : "") + w29Badge(it) + "</div>";
     h += '<div class="qt hlz" data-hl="stem">'+qtInner(it)+"</div>";
 
     if(isMc && it.opts && it.opts.length){
@@ -1289,7 +1321,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     if($doneBar) $doneBar.hidden = true;
     $tabs.innerHTML = "";
     $sub.textContent = "🖍️ 칠한 것만 · " + qks.length + "문항";
-    document.title = "🖍️ 칠한 것만 — 오늘의 43문제";
+    document.title = "🖍️ 칠한 것만 — 오늘의 44문제";
     if($bar){
       if(qks.length){
         $bar.hidden = false;
