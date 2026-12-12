@@ -2296,8 +2296,7 @@ function render(){
     const notesBox = notes ? `<div class="notes">${notes}</div>` : '';
     const picref = window.__FAC_PIC_BOX ? window.__FAC_PIC_BOX(q) : '';
     exp = `<div class="exp">` +
-      (q.citeFirst ? cites + core : core + notesBox + cites) +
-      (q.citeFirst && notes ? notesBox : '') +
+      (q.citeFirst ? cites : '') + notesBox + core + (q.citeFirst ? '' : cites) +
       keybox + terms + extra + picref + pdf + boxes + `</div>`;
   }
 
@@ -2651,8 +2650,7 @@ function readExp(q){
     '<div class="amendbox"><div class="h">' + esc(b.head || '') + '</div>' + (b.html ? b.body : esc(b.body)) + '</div>').join('');
   const picref = window.__FAC_PIC_BOX ? window.__FAC_PIC_BOX(q) : '';
   return '<div class="exp">' +
-    (q.citeFirst ? cites + core : core + notesBox + cites) +
-    (q.citeFirst && notes ? notesBox : '') +
+    (q.citeFirst ? cites : '') + notesBox + core + (q.citeFirst ? '' : cites) +
     keybox + terms + extra + picref + pdf + boxes + '</div>';
 }
 /* 회독 카드 1장 — 정답·해설이 처음부터 전부 펼쳐진 상태로 그린다 */
