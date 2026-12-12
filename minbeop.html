@@ -118,6 +118,16 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
   border-radius:9px;padding:6px 12px;font-size:14px;font-weight:700;cursor:pointer;opacity:.85}
 .exp{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
 .core{font-size:20px;line-height:1.68;color:#1b2536;margin:8px 0}
+/* 📖 긴 전체 해설 접기/펼치기 (2026-12-12) */
+.corefold{margin:8px 0}
+.coreToggle{appearance:none;border:1px solid #c6d6ee;background:#f5f9ff;color:#1d4f80;min-height:44px;
+  padding:0 15px;border-radius:12px;font-size:15.5px;font-weight:800;cursor:pointer;line-height:1.2;
+  display:inline-flex;align-items:center;gap:6px;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.coreToggle:hover{background:#eaf3ff}
+.coreToggle:active{background:#dceafa;border-color:#9dc0e8}
+.coreToggle:focus-visible{outline:2px solid #1d4f80;outline-offset:2px}
+.coreToggle+.core{margin-top:10px}
+@media (max-width:430px){.coreToggle{font-size:14.5px;padding:0 13px;min-height:44px}}
 .notes{margin-top:16px;display:flex;flex-direction:column;gap:9px}
 .note{display:flex;gap:10px;align-items:flex-start;font-size:19px;line-height:1.6;padding:10px 12px;
   border-radius:10px;background:#f8fafd;border:1px solid #e6ecf5}
@@ -1979,6 +1989,28 @@ function rdText(n, qr){
   const rtxt = rs.map(r => r + '회').join(', ');
   return `<span class="rd">(${rtxt})</span>`;
 }
+/* 📖 긴 전체 해설 접기/펼치기 — core가 120자를 넘으면 기본으로 접어 두고 버튼으로 펼친다 (2026-12-12) */
+var CORE_FOLD_LIMIT = 120;
+function coreFoldHtml(q){
+  var t = (q && q.core) ? String(q.core) : '';
+  if (!t) return '';
+  if (t.trim().length <= CORE_FOLD_LIMIT) return '<div class="core hlz" data-hl="core">' + esc(t) + '</div>';
+  return '<div class="corefold">' +
+    '<button class="coreToggle" type="button" aria-expanded="false">📖 자세한 해설 보기 ▾</button>' +
+    '<div class="core hlz" data-hl="core" hidden>' + esc(t) + '</div>' +
+    '</div>';
+}
+document.addEventListener('click', function(e){
+  var b = (e.target && e.target.closest) ? e.target.closest('.coreToggle') : null;
+  if (!b) return;
+  var box = b.parentNode ? b.parentNode.querySelector('.core[data-hl="core"]') : null;
+  if (!box) return;
+  var open = box.hasAttribute('hidden');
+  if (open) box.removeAttribute('hidden'); else box.setAttribute('hidden', '');
+  b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  b.textContent = open ? '📖 자세한 해설 접기 ▴' : '📖 자세한 해설 보기 ▾';
+  e.preventDefault();
+});
 function render(){
   lastValidHL = null;                                // 화면이 바뀌면 이전 선택 범위는 버린다
   const card = document.getElementById('card');
@@ -2058,7 +2090,7 @@ function render(){
       ? `<div class="cites"><span class="lab">${esc(q.citeLabel || '관련 조문')}</span>${q.cites.map(citeChip).join(' ')}</div>`
       : '';
     const cores = [];
-    if (q.core) cores.push(`<div class="core hlz" data-hl="core">${esc(q.core)}</div>`);
+    if (q.core) cores.push(coreFoldHtml(q));
     (q.paras || []).forEach((p, i) => { if (p) cores.push(`<div class="core hlz" data-hl="para-${i}">${esc(p)}</div>`) });
     const core = cores.join('');
     const choicesAll = q.choices || [];
@@ -2412,7 +2444,7 @@ function readExp(q){
       q.cites.map(citeChip).join(' ') + '</div>'
     : '';
   const cores = [];
-  if (q.core) cores.push('<div class="core hlz" data-hl="core">' + esc(q.core) + '</div>');
+  if (q.core) cores.push(coreFoldHtml(q));
   (q.paras || []).forEach((p, i) => { if (p) cores.push('<div class="core hlz" data-hl="para-' + i + '">' + esc(p) + '</div>'); });
   const core = cores.join('');
   const choicesAll = q.choices || [];
