@@ -3404,11 +3404,15 @@ if (readMode) {
       String(l[2] || '').split(',').forEach(function(x){ if (x) set[x] = 1; });
       String(c[2] || '').split(',').forEach(function(x){ if (x) set[x] = 1; });
       var lt = l[0], ct = c[0];
-      out.rr[k] = [ (lt >= ct ? lt : ct), (lt >= ct ? (l[1] || c[1] || '') : (c[1] || l[1] || '')), keys(set).slice(-2000).join(',') ];
+      var ltWin = (lt > ct) || (lt === ct && String(l[1] || '') >= String(c[1] || ''));   /* 같은 시각이면 어느 기기에서나 같은 쪽(결정적) */
+      out.rr[k] = [ (ltWin ? lt : ct), (ltWin ? (l[1] || c[1] || '') : (c[1] || l[1] || '')), keys(set).slice(-2000).join(',') ];
     });
     /* 🧭 보던 위치 — 마지막으로 손댄 시각(t)이 더 큰 쪽 */
     var lp = normPos(L.pos), cp = normPos(C.pos), pick = null;
-    if (lp && cp) pick = ((lp.t || 0) >= (cp.t || 0)) ? lp : cp;
+    if (lp && cp) {
+      if ((lp.t || 0) !== (cp.t || 0)) pick = ((lp.t || 0) > (cp.t || 0)) ? lp : cp;
+      else pick = ((lp.p + '\u0001' + lp.u + '\u0001' + lp.sb + '\u0001' + lp.i) >= (cp.p + '\u0001' + cp.u + '\u0001' + cp.sb + '\u0001' + cp.i)) ? lp : cp;
+    }
     else pick = lp || cp || null;
     out.pos = pick ? normPos(pick) : null;
     return out;
@@ -3506,7 +3510,7 @@ if (readMode) {
         var uni = keys(set).join(',');
         if (uni !== loc) { readSeen[ck] = uni; rrChanged = true; if (ck === curKey) rrCur = true; }
         var prevT = readTimeMs(readPosT[ck]);
-        if (cid && t >= prevT) {
+        if (cid && (t > prevT || (t === prevT && String(cid) > String(readPos[ck] || '')))) {
           if (readPos[ck] !== cid) {
             rrChanged = true;
             if (ck === curKey) { rrCur = true; movedKey = cid; }
