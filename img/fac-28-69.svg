@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="압축식 냉동기 냉동사이클: 위 압축기, 왼쪽 (ㄱ), 아래 (ㄴ), 오른쪽 (ㄷ)을 반시계 방향 화살표로 연결한 도식">
+  <rect x="0" y="0" width="640" height="420" fill="#ffffff"/>
+
+  <!-- 반시계 방향 순환 화살표: 압축기 → (ㄱ) → (ㄴ) → (ㄷ) → 압축기 -->
+  <g fill="none" stroke="#1f6fd0" stroke-width="12" stroke-linecap="butt" stroke-linejoin="round">
+    <!-- 압축기 왼쪽 → 아래로 꺾여 (ㄱ) 위 -->
+    <path d="M245 61 H153 Q125 61 125 89 V150"/>
+    <!-- (ㄱ) 아래 → 오른쪽으로 꺾여 (ㄴ) 왼쪽 -->
+    <path d="M125 234 V325 Q125 353 153 353 H236"/>
+    <!-- (ㄴ) 오른쪽 → 위로 꺾여 (ㄷ) 아래 -->
+    <path d="M394 353 H487 Q515 353 515 325 V252"/>
+    <!-- (ㄷ) 위 → 왼쪽으로 꺾여 압축기 오른쪽 -->
+    <path d="M515 168 V89 Q515 61 487 61 H404"/>
+  </g>
+
+  <!-- 화살촉 -->
+  <g fill="#1f6fd0">
+    <path d="M125 168 L113 149 L137 149 Z"/>
+    <path d="M250 353 L231 342 L231 364 Z"/>
+    <path d="M515 234 L503 253 L527 253 Z"/>
+    <path d="M395 61 L414 50 L414 72 Z"/>
+  </g>
+
+  <!-- 박스 -->
+  <g fill="#ffffff" stroke="#3a4657" stroke-width="2.6">
+    <rect x="245" y="28" width="150" height="66" rx="6"/>
+    <rect x="55" y="168" width="140" height="66" rx="6"/>
+    <rect x="250" y="320" width="140" height="66" rx="6"/>
+    <rect x="445" y="168" width="140" height="66" rx="6"/>
+  </g>
+
+  <!-- 박스 글자 -->
+  <g fill="#18212f" font-family="'Noto Sans KR','Malgun Gothic',system-ui,sans-serif" font-weight="800" text-anchor="middle">
+    <text x="320" y="71" font-size="30">압축기</text>
+    <text x="125" y="211" font-size="28" letter-spacing="2">( ㄱ )</text>
+    <text x="320" y="363" font-size="28" letter-spacing="2">( ㄴ )</text>
+    <text x="515" y="211" font-size="28" letter-spacing="2">( ㄷ )</text>
+  </g>
+</svg>
