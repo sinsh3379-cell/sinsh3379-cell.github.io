@@ -50,9 +50,10 @@ select{appearance:none;border:1px solid #cfd6e2;background:#fff;border-radius:10
 .b.round{background:#123a63;color:#fff}
 .b.new{background:#7a3d00;color:#fff}
 .b.diff{border:1px solid}
-.b.d-sang{color:var(--sang);background:#fdeeec;border-color:#f0c8c3}
-.b.d-jung{color:var(--jung);background:#fff6dd;border-color:#ecd9a3}
-.b.d-ha{color:var(--ha);background:#eaf7ef;border-color:#bfe3cc}
+.b.d-sang{background:transparent;color:var(--muted);border-color:var(--line)}
+.b.d-jung{background:#1d63dc;color:#fff;border-color:#1d63dc}
+.b.d-ha{background:#d93829;color:#fff;border-color:#d93829}
+.b.d-form{background:transparent;color:var(--muted);border-color:var(--line)}
 .b.miss{color:var(--red);background:#fdeeec;border-color:#f0c8c3}
 .b.streak{color:#8a5a00;background:#fff6dd;border-color:#ecd9a3}
 .b.grad{color:#1f7a48;background:#eaf7ef;border-color:#bfe3cc}
@@ -4246,7 +4247,7 @@ function exRender(){
       '<div class="qno">' + (EX.i + 1) + '.</div>' +
       '<div class="qmain">' +
         '<div class="qmeta"><span class="b round">' + (EX.round ? '⏱️ 제' + EX.round + '회 모의고사' : '⏱️ 실전 모의고사') + '</span>' +
-          '<span class="b diff d-jung">' + (isShortQ(q) ? '주관식' : (q.choices || []).length + '지선다') + '</span>' +
+          '<span class="b diff d-form">' + (isShortQ(q) ? '주관식' : (q.choices || []).length + '지선다') + '</span>' +
           (pick ? '<span class="b streak">내 답 ' + esc(pick) + '</span>' : '') + '</div>' +
         '<div class="stem">' + esc(q.stem) + '</div>' +
       '</div>' +
