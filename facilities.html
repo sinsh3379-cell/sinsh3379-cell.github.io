@@ -2239,20 +2239,25 @@ function rdText(n, qr){
   return `<span class="rd">(${n.art ? n.art + ' · ' : ''}${rtxt})</span>`;
 }
 /* 선지별 O/X 해설 목록 — 풀이 화면과 회독 화면이 같은 순서·같은 형광펜 키를 쓴다 */
-function noteListHtml(q){
+function noteListHtml(q, figHtml){
   const all = q.choices || [];
   const notedIdx = {}; let k = 0;
   all.forEach((c, ci) => { if ((c.note || '').trim()) notedIdx[ci] = k++; });
-  return all.map((c, ci) => {
-    if (!(c.note || '').trim()) return '';
+  /* 🖼️ 정답 도해(answerImg)는 정답 선지(①) 해설 바로 아래에 붙인다 (2026-12-14 세현 님 지시) */
+  let figAt = all.findIndex(c => c.ans);
+  if (figAt < 0) figAt = all.findIndex(c => c.n === '①');
+  const html = all.map((c, ci) => {
+    const fig = (figHtml && ci === figAt) ? figHtml : '';
+    if (!(c.note || '').trim()) return fig;
     const mk0 = c.mark || (c.ans ? 'O' : 'X');
     return `<div class="note ${c.ans ? 'on' : ''}"><span class="no">${c.n}</span>` +
       `<span class="mk ${mk0}">${mk0}</span>` +
-      `<span class="tx hlz" data-hl="note-${notedIdx[ci]}">${esc(c.note)} ${rdText(c, q.round)}</span></div>` +
+      `<span class="tx hlz" data-hl="note-${notedIdx[ci]}">${esc(c.note)} ${rdText(c, q.round)}</span></div>` + fig +
       (c.ezHead ? `<div class="ezhead"><span class="lab">${esc(c.ezLab || '초등학생도 이해하는 쉬운 설명')}</span>${esc(c.ezHead)}</div>` : '') +
       (c.ez ? `<div class="ezbox">${esc(c.ez)}</div>` : '') +
       (c.ezFoot ? `<div class="ezfoot">${esc(c.ezFoot)}</div>` : '');
   }).join('');
+  return (figHtml && figAt < 0) ? figHtml + html : html;
 }
 /* 📖 긴 전체 해설 접기/펼치기 — core가 120자를 넘으면 기본으로 접어 두고 버튼으로 펼친다 (2026-12-12) */
 var CORE_FOLD_LIMIT = 120;
@@ -2374,7 +2379,7 @@ function render(){
     if (q.core) cores.push(coreFoldHtml(q));
     (q.paras || []).forEach((p, i) => { if (p) cores.push(`<div class="core hlz" data-hl="para-${i}">${esc(p)}</div>`) });
     const core = cores.join('');
-    const notes = noteListHtml(q);
+    const notes = noteListHtml(q, ansImgHtml(q));
     const keybox = q.key ? `<div class="keybox hlz" data-hl="key"><b>[핵심]</b> ${esc(q.key)}</div>` : '';
     const terms = (q.terms || []).length
       ? `<div class="termbox">${q.terms.map(t => `<div><b>${esc(t.t)}</b> — ${esc(t.d)}</div>`).join('')}</div>` : '';
@@ -2386,7 +2391,7 @@ function render(){
       `<div class="amendbox"><div class="h">${esc(b.head || '')}</div>${b.html ? b.body : esc(b.body)}</div>`).join('');
     const notesBox = notes ? `<div class="notes">${notes}</div>` : '';
     const picref = window.__FAC_PIC_BOX ? window.__FAC_PIC_BOX(q) : '';
-    exp = `<div class="exp">` + ansImgHtml(q) +
+    exp = `<div class="exp">` +
       (q.citeFirst ? cites : '') + notesBox + core + (q.citeFirst ? '' : cites) +
       keybox + terms + extra + picref + pdf + boxes + `</div>`;
   }
@@ -2773,7 +2778,7 @@ function readExp(q){
   if (q.core) cores.push(coreFoldHtml(q));
   (q.paras || []).forEach((p, i) => { if (p) cores.push('<div class="core hlz" data-hl="para-' + i + '">' + esc(p) + '</div>'); });
   const core = cores.join('');
-  const notes = noteListHtml(q);
+  const notes = noteListHtml(q, ansImgHtml(q));
   const notesBox = notes ? '<div class="notes">' + notes + '</div>' : '';
   const keybox = q.key ? '<div class="keybox hlz" data-hl="key"><b>[핵심]</b> ' + esc(q.key) + '</div>' : '';
   const terms = (q.terms || []).length
@@ -2786,7 +2791,7 @@ function readExp(q){
   const boxes = (q.boxes || []).map(b =>
     '<div class="amendbox"><div class="h">' + esc(b.head || '') + '</div>' + (b.html ? b.body : esc(b.body)) + '</div>').join('');
   const picref = window.__FAC_PIC_BOX ? window.__FAC_PIC_BOX(q) : '';
-  return '<div class="exp">' + ansImgHtml(q) +
+  return '<div class="exp">' +
     (q.citeFirst ? cites : '') + notesBox + core + (q.citeFirst ? '' : cites) +
     keybox + terms + extra + picref + pdf + boxes + '</div>';
 }
