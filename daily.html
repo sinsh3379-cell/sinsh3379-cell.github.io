@@ -37,6 +37,9 @@ a{color:var(--navy-l)}
 .hd-top{display:flex;align-items:flex-start;gap:10px;max-width:760px;margin:0 auto}
 .hd-t{font-size:19px;font-weight:800;letter-spacing:-.5px;line-height:1.25}
 .hd-sub{font-size:11.5px;color:#c9d8ec;margin-top:3px;font-weight:600;letter-spacing:-.2px}
+/* ⏩ 자동 연장된 날짜 옆에 작게 붙는 '(원래 MM-DD)' */
+.vorig{font-size:10.5px;font-weight:600;color:var(--grey2);letter-spacing:-.2px;white-space:nowrap}
+.hd-sub .vorig{color:#a8bdd8;font-weight:600}
 .hd-badge{
   margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;color:#fff;text-decoration:none;
   border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:5px 11px;white-space:nowrap;
@@ -994,16 +997,46 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     var n = new Date(Date.now() + 9*3600*1000);
     return n.getUTCFullYear() + "-" + pad(n.getUTCMonth()+1) + "-" + pad(n.getUTCDate());
   }
+  /* ── 날짜 문자열("YYYY-MM-DD") 계산 도구 — 자동 연장(순연)에 쓴다 ── */
+  function dnum(s){                              /* 1970-01-01 부터 지난 일수 */
+    var p = String(s == null ? "" : s).split("-");
+    if(p.length !== 3) return NaN;
+    var y = +p[0], m = +p[1], d = +p[2];
+    if(!isFinite(y) || !isFinite(m) || !isFinite(d)) return NaN;
+    return Math.round(Date.UTC(y, m-1, d) / 86400000);
+  }
+  function addDaysStr(s, n){                     /* 날짜에 일수 더하기 */
+    var t = dnum(s);
+    if(!isFinite(t)) return s;
+    var d = new Date((t + n) * 86400000);
+    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth()+1) + "-" + pad(d.getUTCDate());
+  }
+  function wdOf(s){                              /* 그 날짜 문자열의 실제 요일 */
+    var t = dnum(s);
+    if(!isFinite(t)) return "";
+    return "일월화수목금토".charAt(new Date(t * 86400000).getUTCDay());
+  }
+  function diffDays(a, b){                       /* a - b (일수) */
+    var x = dnum(a), y = dnum(b);
+    if(!isFinite(x) || !isFinite(y)) return 0;
+    return Math.round(x - y);
+  }
   function readPos(){
     var v = lsJSON(POS_KEY, null);
     return (v && typeof v === "object" && !Array.isArray(v) && typeof v.d === "string" && v.d) ? v : null;
   }
-  /* 저장된 날짜가 없을 때 기본 날짜: 오늘 → 오늘보다 이전 중 가장 최근 → 0 */
+  /* 저장된 날짜가 없을 때 기본 날짜: 오늘 → 오늘보다 이전 중 가장 최근 → 0
+     · ⏩ 자동 연장된 뒤에는 화면 날짜(viewDate) 기준으로 고른다 */
   function defaultDayIdx(){
     var today = kstToday(), i, best = -1, bestDate = "";
-    for(i=0;i<DATA.days.length;i++){ if(DATA.days[i].date === today) return i; }
+    ensureView();
     for(i=0;i<DATA.days.length;i++){
-      var dd = DATA.days[i].date;
+      var v0 = VIEW[DATA.days[i].date];
+      if(v0 && v0.vd === today) return i;
+    }
+    for(i=0;i<DATA.days.length;i++){
+      var v1 = VIEW[DATA.days[i].date];
+      var dd = v1 ? v1.vd : DATA.days[i].date;
       if(dd < today && dd > bestDate){ bestDate = dd; best = i; }
     }
     return best >= 0 ? best : 0;
@@ -1127,14 +1160,19 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
   function renderDateChips(){
     if(!DATA || DATA.days.length <= 1){ $date.hidden = true; return; }
     $date.hidden = false;
+    ensureView();
     $date.innerHTML = DATA.days.map(function(day,i){
       var dn = isDone(day.date);
       var ps = isPaused(day.date);                       /* ⏸ 중지한 날짜는 호박색으로 구분 */
+      var v = viewOf(day);                               /* ⏩ 자동 연장된 화면 날짜 */
+      var lbl = String(v.vd).slice(5) + " " + (v.wd||"");
+      var ttl = esc(day.date) + (day.weekday ? " " + esc(day.weekday) : "")
+              + (v.shift ? " → 화면 " + esc(v.vd) + " " + esc(v.wd||"") : "");
       return '<button type="button" class="dchip'+(i===curDay?" on":"")+(dn?" done":"")+(ps?" paused":"")+'" data-day="'+i+'"'
-        + (dn ? ' title="'+esc(day.date)+" "+esc(day.weekday||"")+' 완료"'
-              : (ps ? ' title="'+esc(day.date)+" "+esc(day.weekday||"")+' 중지됨 — 끝까지 봐도 자동 완료하지 않습니다"' : "")) + '>'
+        + (dn ? ' title="'+ttl+' 완료"'
+              : (ps ? ' title="'+ttl+' 중지됨 — 끝까지 봐도 자동 완료하지 않습니다"' : (v.shift ? ' title="'+ttl+'"' : ""))) + '>'
         + (dn ? '<span class="dk">✓</span> ' : (ps ? '<span class="pk">⏸</span> ' : ""))
-        + esc(day.date.slice(5)) + " " + esc(day.weekday||"") + "</button>";
+        + esc(lbl) + "</button>";
     }).join("");
     requestAnimationFrame(centerDateChip);
   }
@@ -1149,7 +1187,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     $btnDone.classList.toggle("on", dn);
     $btnDone.setAttribute("aria-pressed", dn ? "true" : "false");
     $btnDone.innerHTML = dn
-      ? "✓ 완료됨 — " + esc(d.date) + " · 누르면 해제"
+      ? "✓ 완료됨 — " + esc(viewLabelFor(d.date)) + " · 누르면 해제"
       : "✓ 오늘 문제 완료 표시";
   }
 
@@ -1159,15 +1197,17 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     if(!DATA || hlFilter || !d){ $btnPause.hidden = true; return; }   /* 모아보기·날짜 없음 → 숨김 */
     $btnPause.hidden = false;
     var ps = isPaused(d.date);
+    var vl = viewLabelFor(d.date);                          /* ⏩ 화면 날짜 기준 */
     $btnPause.classList.toggle("on", ps);
     $btnPause.setAttribute("aria-pressed", ps ? "true" : "false");
     $btnPause.innerHTML = ps ? "⏸ 중지됨" : "⏸ 중지";
     $btnPause.title = ps
-      ? d.date + " 중지됨 — 끝까지 봐도 자동 완료하지 않습니다. 누르면 해제합니다."
-      : d.date + (d.weekday ? " " + d.weekday : "") + " — 이 날짜를 중지하면 끝까지 봐도 자동 완료하지 않습니다.";
+      ? vl + " 중지됨 — 끝까지 봐도 자동 완료하지 않습니다. 누르면 해제합니다."
+      : vl + " — 이 날짜를 중지하면 끝까지 봐도 자동 완료하지 않습니다.";
   }
 
   function syncDoneUI(){
+    computeViewDays();                                    /* ⏩ 중지·완료가 바뀌면 날짜 밀림을 다시 계산 */
     if(DATA && !hlFilter) renderDateChips();
     syncDoneBtn();
     syncPauseBtn();
@@ -1183,7 +1223,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     syncDoneUI();
     if(donePushTimer) clearTimeout(donePushTimer);
     donePushTimer = setTimeout(function(){ donePushTimer = 0; pushDone(); }, 1500);
-    if(!quiet) toast(on ? "✓ " + date + " — 완료로 표시했습니다." : "완료 표시를 해제했습니다.", 1800);
+    if(!quiet) toast(on ? "✓ " + viewLabelFor(date) + " — 완료로 표시했습니다." : "완료 표시를 해제했습니다.", 1800);
   }
 
   function pushDone(){
@@ -1235,24 +1275,40 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
   function isPaused(date){ var e = date && PAUSE[date]; return !!(e && e.on); }
   function pauseSave(){ lsSet(PAUSE_KEY, PAUSE); }
 
+  /* 중지 누른 KST 날짜(pd) — 자동 연장(순연)의 기준점
+     · 새 기록은 pd 를 함께 저장하고, 예전 기록(pd 없음)은 누른 시각 t 를 KST 날짜로 환산해 쓴다. */
+  function pauseDayOf(rawDate){
+    var e = rawDate && PAUSE[rawDate];
+    if(!e || !e.on) return "";
+    var pd = e.pd ? String(e.pd) : "";
+    if(!pd && e.t){
+      var n = new Date(Number(e.t) + 9*3600*1000);
+      if(isFinite(n.getTime())) pd = n.getUTCFullYear() + "-" + pad(n.getUTCMonth()+1) + "-" + pad(n.getUTCDate());
+    }
+    return pd || "";
+  }
+
   function setPause(date, on, quiet){
     if(!date) return;
     if(on && isDone(date)) setDone(date, false, true);     /* 중지하면 그 날짜의 완료는 자동 해제 */
-    PAUSE[date] = { t: Date.now(), on: on ? 1 : 0 };
+    var prev = PAUSE[date] || {};
+    PAUSE[date] = { t: Date.now(), on: on ? 1 : 0, pd: on ? kstToday() : (prev.pd || "") };
     pauseSave();
     syncDoneUI();
     if(pausePushTimer) clearTimeout(pausePushTimer);
     pausePushTimer = setTimeout(function(){ pausePushTimer = 0; pushPause(); }, 1500);
     if(!quiet) toast(on
-      ? "⏸ " + date + " — 이 날짜를 중지로 표시했습니다. 끝까지 봐도 자동으로 완료되지 않습니다."
-      : "⏸ " + date + " 중지를 해제했습니다.", on ? 2600 : 1800);
+      ? "⏸ " + viewLabelFor(date) + " — 이 날짜를 중지로 표시했습니다. 끝까지 봐도 자동으로 완료되지 않습니다. 자정이 지나면 날짜가 하루씩 자동으로 밀립니다."
+      : "⏸ " + viewLabelFor(date) + " 중지를 해제했습니다.", on ? 2800 : 1800);
   }
 
   function pushPause(){
     var m = {};
     Object.keys(PAUSE).forEach(function(d){
       var e = PAUSE[d];
-      if(e && typeof e === "object") m[d] = [Number(e.t) || 1, e.on ? 1 : 0];
+      if(!e || typeof e !== "object") return;
+      var t = Number(e.t) || 1, on = e.on ? 1 : 0, pd = e.pd ? String(e.pd) : "";
+      m[d] = pd ? [t, on, pd] : [t, on];          /* pd(중지 누른 날)도 함께 올린다 */
     });
     fetch(PAUSE_URL, {
       method:"POST", headers:{"Content-Type":"application/json"},
@@ -1272,9 +1328,10 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
           var e = cloud.m[d];
           if(!e || e.length < 2) return;
           var t = Number(e[0]) || 0, on = !!e[1];
+          var pd = (e.length > 2 && e[2]) ? String(e[2]) : "";   /* [t, on, pd] — 구형은 pd 없음 */
           var lt = PAUSE[d] ? (Number(PAUSE[d].t) || 0) : 0;
           if(t <= lt) return;
-          PAUSE[d] = { t:t, on: on ? 1 : 0 };
+          PAUSE[d] = pd ? { t:t, on: on ? 1 : 0, pd:pd } : { t:t, on: on ? 1 : 0 };
           changed = true;
         });
         if(changed){ pauseSave(); syncDoneUI(); }
@@ -1288,13 +1345,81 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
       return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0);
     });
   }
-  function dayLabel(d){ return String(d.date).slice(5) + (d.weekday ? " " + d.weekday : ""); }
-  /* 오늘 이하 날짜 중 아직 완료하지 않은 ‘가장 앞선’ 날짜 — 차례대로 풀기의 목표 */
+  function dayLabel(d){
+    var v = viewOf(d);
+    return String(v.vd).slice(5) + (v.wd ? " " + v.wd : "") + (v.shift ? " (원래 " + String(d.date).slice(5) + ")" : "");
+  }
+
+  /* ══ ⏩ 날짜 자동 연장(순연) — 중지한 날을 못 풀면 자정마다 하루씩 뒤로 밀린다 (2026-12-14) ══
+     · DATA.days[i].date 는 끝까지 그대로 '원본 날짜(rawDate)'로 두고, 저장소 키
+       (형광펜 HL · 완료 DONE · 중지 PAUSE · 위치 POS)는 전부 rawDate 를 쓴다
+       → 날짜가 밀려도 기존 형광펜·완료 기록이 하나도 유실되지 않는다.
+     · 화면에 보이는 날짜만 viewDate 로 계산한다: 중지한 날 + 그 뒤 날짜들이 같이 하루씩 뒤로 밀한다.
+       - 중지 누른 날(pd)로부터 자정이 지난 일수만큼 민다 — 당일 0, 다음 날 +1, 다다음 날 +2.
+       - 그 앞(이미 지나간) 날짜는 shift 0 이므로 원래 날짜 그대로다.
+     · 중지가 해제되거나 그 날짜를 완료하면 그 날은 밀림 계산에서 빠지고 날짜가 원래대로 돌아온다. */
+  var VIEW = {};            /* rawDate → { vd:화면 날짜, wd:요일, shift:밀린 일수, pd:중지 누른 날 } */
+  var VIEW_DAY = "";        /* 위 계산을 한 기준 날짜(KST) — 자정을 넘기면 다시 계산한다 */
+
+  function computeViewDays(){
+    var out = {};
+    var today = kstToday();
+    if(DATA && DATA.days && DATA.days.length){
+      var arr = daysAsc(), shift = 0;
+      for(var i=0;i<arr.length;i++){
+        var d = arr[i], raw = d.date;
+        if(!raw) continue;
+        var pd = (isPaused(raw) && !isDone(raw)) ? pauseDayOf(raw) : "";
+        if(pd){
+          var lag = Math.max(0, diffDays(today, pd));
+          if(lag > shift) shift = lag;          /* 지난 일수만큼 그 날 이후 날짜가 모두 같이 밀린다 */
+        }
+        var vd = shift ? addDaysStr(raw, shift) : raw;
+        out[raw] = {
+          vd: vd,
+          wd: shift ? wdOf(vd) : (d.weekday || wdOf(raw)),
+          shift: shift,
+          pd: pd,
+          raw: raw
+        };
+      }
+    }
+    VIEW = out;
+    VIEW_DAY = today;
+    return VIEW;
+  }
+  function ensureView(){
+    if(!VIEW || !VIEW_DAY || VIEW_DAY !== kstToday()) computeViewDays();
+    return VIEW;
+  }
+  function viewOf(d){
+    if(!d) return { vd:"", wd:"", shift:0, pd:"", raw:"" };
+    ensureView();
+    return VIEW[d.date] || { vd: d.date, wd: (d.weekday||""), shift: 0, pd:"", raw: d.date };
+  }
+  function dayOf(rawDate){
+    if(!DATA || !DATA.days) return null;
+    for(var i=0;i<DATA.days.length;i++){ if(DATA.days[i].date === rawDate) return DATA.days[i]; }
+    return null;
+  }
+  /* 화면·토스트용 날짜 이름 — 밀렸으면 "YYYY-MM-DD 요일 (원래 MM-DD)" */
+  function viewLabelFor(rawDate){
+    var d = dayOf(rawDate);
+    if(!d) return String(rawDate == null ? "" : rawDate);
+    var v = viewOf(d);
+    if(!v.shift) return v.vd + (v.wd ? " " + v.wd : "");
+    return v.vd + (v.wd ? " " + v.wd : "") + " (원래 " + String(rawDate).slice(5) + ")";
+  }
+  /* 오늘 이하 날짜 중 아직 완료하지 않은 ‘가장 앞선’ 날짜 — 차례대로 풀기의 목표
+     · ⏩ 자동 연장된 뒤에는 화면 날짜(viewDate)가 오늘 이하인 것을 기준으로 한다 */
   function nextSeqDay(){
     if(!DATA) return null;
     var today = kstToday(), arr = daysAsc();
+    ensureView();
     for(var i=0;i<arr.length;i++){
-      if(arr[i].date > today) continue;
+      var v = VIEW[arr[i].date];
+      var vd = v ? v.vd : arr[i].date;
+      if(vd > today) continue;
       if(isDone(arr[i].date)) continue;
       return arr[i];
     }
@@ -1386,7 +1511,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     var atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 260;
     if(last.bottom <= window.innerHeight - 2 && atEnd && window.scrollY > 0){
       setDone(d.date, true, true);
-      toast("✓ " + d.date + " 문제를 끝까지 봤습니다 — 완료로 표시했습니다.", 2600);
+      toast("✓ " + viewLabelFor(d.date) + " 문제를 끝까지 봤습니다 — 완료로 표시했습니다.", 2600);
     }
   }
   window.addEventListener("scroll", function(){
@@ -1624,8 +1749,13 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
       });
     });
 
-    $sub.textContent = d.date + " " + (d.weekday||"") + " · 총 " + total + "문항";
-    document.title = "오늘의 문제 — " + d.date + " (" + (d.weekday||"") + ")";
+    /* ⏩ 화면에 보이는 날짜는 자동 연장된 viewDate — 저장 키는 rawDate(d.date) 그대로
+       · 연장된 날짜에는 바로 아래 .lead 에 '(원래 MM-DD)' 를 작게 붙인다(헤더는 한 줄 유지) */
+    var vw = viewOf(d);
+    var vwNote = vw.shift ? ' <span class="vorig">(원래 ' + esc(String(d.date).slice(5)) + ')</span>' : "";
+
+    $sub.textContent = vw.vd + " " + (vw.wd||"") + " · 총 " + total + "문항";
+    document.title = "오늘의 문제 — " + vw.vd + " (" + (vw.wd||"") + ")";
 
     /* 날짜 아카이브 — 완료한 날짜는 ✓·청록으로 */
     renderDateChips();
@@ -1645,7 +1775,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     }).join("");
     $lead.hidden = false;
     $lead.innerHTML =
-      '<div><b>'+esc(d.date)+' '+(d.weekday?esc(d.weekday):"")+'</b> · '
+      '<div><b>'+esc(vw.vd)+' '+(vw.wd?esc(vw.wd):"")+'</b>'+vwNote+' · '
       + (d.headline?esc(d.headline):"")+' · 지금 <b>'+shown+'문항</b> 보기</div>'
       + '<div class="sum">'+chips+"</div>"
       + '<div class="hint">채점 없이 <b>문제 → 정답 → 해설</b> 순서로 그대로 읽습니다. 과목 탭으로 한 과목만 골라 볼 수 있습니다. '
