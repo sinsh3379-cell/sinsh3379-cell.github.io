@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 470" role="img" aria-label="계단 각부 명칭 도식 — 디딤판·챌판·논슬립은 계단 각부이고, 코너비드는 미장 철물, 엔드탭은 철골 용접 보강재">
+  <rect x="0" y="0" width="360" height="470" fill="#ffffff"/>
+  <g font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif">
+
+    <text x="180" y="22" text-anchor="middle" font-size="15.5" font-weight="800" fill="#10365f">계단 각부의 명칭</text>
+    <text x="180" y="41" text-anchor="middle" font-size="10.4" font-weight="700" fill="#5a6879">디딤판 · 챌판 · 논슬립 = 계단 각부</text>
+
+    <!-- ── 계단 단면 (오른쪽 위로 올라가는 4단) ── -->
+    <path d="M60 330 H330 V210 H270 V240 H210 V270 H150 V300 H60 Z"
+          fill="#dbe3ee" stroke="#2b3f56" stroke-width="2" stroke-linejoin="miter"/>
+
+    <!-- 디딤판(수평면) -->
+    <line x1="150" y1="270" x2="210" y2="270" stroke="#0b6b52" stroke-width="4.5"/>
+    <line x1="210" y1="240" x2="270" y2="240" stroke="#0b6b52" stroke-width="4.5"/>
+    <line x1="270" y1="210" x2="330" y2="210" stroke="#0b6b52" stroke-width="4.5"/>
+    <!-- 논슬립(디딤판 끝의 미끄럼 방지 철물) -->
+    <rect x="150" y="265" width="15" height="6" fill="#a34a00"/>
+    <rect x="210" y="235" width="15" height="6" fill="#a34a00"/>
+    <rect x="270" y="205" width="15" height="6" fill="#a34a00"/>
+
+    <!-- 지시선: 디딤판 -->
+    <line x1="238" y1="240" x2="238" y2="120" stroke="#0b6b52" stroke-width="1.2"/>
+    <circle cx="238" cy="240" r="2.6" fill="#0b6b52"/>
+    <text x="238" y="106" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0b6b52">디딤판</text>
+    <text x="238" y="90" text-anchor="middle" font-size="9.8" font-weight="700" fill="#42566e">발을 디디는 수평면</text>
+
+    <!-- 지시선: 챌판 -->
+    <line x1="210" y1="255" x2="120" y2="255" stroke="#12467d" stroke-width="1.2"/>
+    <line x1="120" y1="255" x2="120" y2="150" stroke="#12467d" stroke-width="1.2"/>
+    <circle cx="210" cy="255" r="2.6" fill="#12467d"/>
+    <text x="120" y="136" text-anchor="middle" font-size="12.5" font-weight="800" fill="#12467d">챌판</text>
+    <text x="120" y="120" text-anchor="middle" font-size="9.8" font-weight="700" fill="#42566e">디딤판 사이의 수직면</text>
+
+    <!-- 지시선: 논슬립 -->
+    <line x1="288" y1="205" x2="310" y2="178" stroke="#a34a00" stroke-width="1.2"/>
+    <circle cx="288" cy="205" r="2.6" fill="#a34a00"/>
+    <text x="310" y="166" text-anchor="middle" font-size="12.5" font-weight="800" fill="#a34a00">논슬립</text>
+    <text x="310" y="150" text-anchor="middle" font-size="9.8" font-weight="700" fill="#42566e">디딤판 끝의</text>
+    <text x="310" y="136" text-anchor="middle" font-size="9.8" font-weight="700" fill="#42566e">미끄럼 방지 철물</text>
+
+    <!-- ── 범례 ── -->
+    <line x1="16" y1="352" x2="344" y2="352" stroke="#dbe3ee" stroke-width="1.2"/>
+
+    <circle cx="22" cy="373" r="4" fill="#0b6b52"/>
+    <text x="34" y="377" font-size="10.6" font-weight="800" fill="#33465c">디딤판</text>
+    <text x="96" y="377" font-size="10.4" font-weight="700" fill="#5a6879">발을 디디는 수평 부재(단너비)</text>
+
+    <circle cx="22" cy="395" r="4" fill="#12467d"/>
+    <text x="34" y="399" font-size="10.6" font-weight="800" fill="#33465c">챌판</text>
+    <text x="96" y="399" font-size="10.4" font-weight="700" fill="#5a6879">디딤판 사이의 수직면(단높이)</text>
+
+    <circle cx="22" cy="417" r="4" fill="#a34a00"/>
+    <text x="34" y="421" font-size="10.6" font-weight="800" fill="#33465c">논슬립</text>
+    <text x="96" y="421" font-size="10.4" font-weight="700" fill="#5a6879">디딤판 끝에 붙이는 미끄럼 방지 철물</text>
+
+    <line x1="16" y1="434" x2="344" y2="434" stroke="#dbe3ee" stroke-width="1.2"/>
+    <text x="16" y="452" font-size="10.6" font-weight="800" fill="#a0161c">계단 각부가 아님 : 코너비드(미장 모서리 보강) · 엔드탭(용접 보강재)</text>
+    <text x="16" y="466" font-size="9.6" font-weight="700" fill="#5a6879">※ 계단참 · 코싱글도 계단 각부에 해당한다.</text>
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 430" role="img" aria-label="라멘 구조와 트러스 구조의 접합 비교 도식 — 라멘은 기둥과 보를 강접합하여 휨모멘트가 전달되고, 트러스는 절점을 핀접합하여 축방향력만 작용한다">
+  <rect x="0" y="0" width="360" height="430" fill="#ffffff"/>
+  <g font-family="'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif">
+
+    <text x="180" y="22" text-anchor="middle" font-size="15.5" font-weight="800" fill="#10365f">라멘 구조 vs 트러스 구조</text>
+    <text x="180" y="41" text-anchor="middle" font-size="10.4" font-weight="700" fill="#5a6879">접합 방식이 부재에 생기는 힘을 바꾼다</text>
+
+    <!-- ── 왼쪽: 라멘 구조 ── -->
+    <rect x="12" y="54" width="160" height="214" rx="10" fill="#f5f8fc" stroke="#dbe3ee"/>
+    <text x="92" y="74" text-anchor="middle" font-size="12" font-weight="800" fill="#12467d">라멘 구조</text>
+
+    <!-- 하중 P -->
+    <line x1="92" y1="92" x2="92" y2="108" stroke="#a0161c" stroke-width="1.8"/>
+    <path d="M92 118 l-4.6 -8 h9.2 z" fill="#a0161c"/>
+    <text x="102" y="106" font-size="10" font-weight="800" fill="#a0161c">P</text>
+
+    <!-- 보·기둥 -->
+    <g stroke="#2b3f56" stroke-width="4" stroke-linecap="square">
+      <line x1="60" y1="120" x2="124" y2="120"/>
+      <line x1="60" y1="120" x2="60" y2="224"/>
+      <line x1="124" y1="120" x2="124" y2="224"/>
+    </g>
+    <rect x="54" y="114" width="12" height="12" fill="#12467d"/>
+    <rect x="118" y="114" width="12" height="12" fill="#12467d"/>
+
+    <!-- 고정 지점 -->
+    <g stroke="#2b3f56" stroke-width="2" fill="none">
+      <line x1="46" y1="224" x2="74" y2="224"/>
+      <line x1="48" y1="224" x2="44" y2="234"/>
+      <line x1="56" y1="224" x2="52" y2="234"/>
+      <line x1="64" y1="224" x2="60" y2="234"/>
+      <line x1="72" y1="224" x2="68" y2="234"/>
+      <line x1="110" y1="224" x2="138" y2="224"/>
+      <line x1="112" y1="224" x2="108" y2="234"/>
+      <line x1="120" y1="224" x2="116" y2="234"/>
+      <line x1="128" y1="224" x2="124" y2="234"/>
+      <line x1="136" y1="224" x2="132" y2="234"/>
+    </g>
+
+    <!-- 모멘트 회전 -->
+    <g stroke="#a34a00" stroke-width="1.4" fill="none">
+      <path d="M70 112 a10 10 0 1 1 8 5"/>
+      <path d="M114 112 a10 10 0 1 0 -8 5"/>
+    </g>
+    <text x="92" y="152" text-anchor="middle" font-size="9.6" font-weight="800" fill="#a34a00">접합부에</text>
+    <text x="92" y="166" text-anchor="middle" font-size="9.6" font-weight="800" fill="#a34a00">휨모멘트 발생</text>
+
+    <rect x="54" y="184" width="10" height="10" fill="#12467d"/>
+    <text x="70" y="193" font-size="9.8" font-weight="700" fill="#33465c">강접합</text>
+    <text x="54" y="212" font-size="9.8" font-weight="700" fill="#33465c">(회전 구속)</text>
+
+    <!-- ── 오른쪽: 트러스 구조 ── -->
+    <rect x="188" y="54" width="160" height="214" rx="10" fill="#f5f8fc" stroke="#dbe3ee"/>
+    <text x="268" y="74" text-anchor="middle" font-size="12" font-weight="800" fill="#0b6b52">트러스 구조</text>
+
+    <!-- 하중 -->
+    <g stroke="#a0161c" stroke-width="1.7" fill="#a0161c">
+      <line x1="212" y1="96" x2="212" y2="112"/><path d="M212 120 l-4 -7 h8 z"/>
+      <line x1="324" y1="96" x2="324" y2="112"/><path d="M324 120 l-4 -7 h8 z"/>
+    </g>
+    <text x="268" y="108" text-anchor="middle" font-size="9.4" font-weight="800" fill="#a0161c">축방향력만</text>
+
+    <!-- 상·하현재 -->
+    <line x1="212" y1="128" x2="324" y2="128" stroke="#2b3f56" stroke-width="3.2"/>
+    <line x1="212" y1="202" x2="324" y2="202" stroke="#2b3f56" stroke-width="3.2"/>
+    <!-- 사재·수직재 -->
+    <g stroke="#2b3f56" stroke-width="3.2" stroke-linecap="round">
+      <line x1="212" y1="202" x2="240" y2="128"/>
+      <line x1="240" y1="128" x2="268" y2="202"/>
+      <line x1="268" y1="202" x2="296" y2="128"/>
+      <line x1="296" y1="128" x2="324" y2="202"/>
+      <line x1="240" y1="128" x2="240" y2="202"/>
+      <line x1="296" y1="128" x2="296" y2="202"/>
+    </g>
+    <!-- 핀접합 -->
+    <g fill="#ffffff" stroke="#0b6b52" stroke-width="1.9">
+      <circle cx="212" cy="128" r="4.2"/><circle cx="240" cy="128" r="4.2"/>
+      <circle cx="296" cy="128" r="4.2"/><circle cx="324" cy="128" r="4.2"/>
+      <circle cx="212" cy="202" r="4.2"/><circle cx="240" cy="202" r="4.2"/>
+      <circle cx="268" cy="202" r="4.2"/><circle cx="296" cy="202" r="4.2"/>
+      <circle cx="324" cy="202" r="4.2"/>
+    </g>
+
+    <circle cx="210" cy="226" r="4.2" fill="#ffffff" stroke="#0b6b52" stroke-width="1.9"/>
+    <text x="222" y="230" font-size="9.8" font-weight="700" fill="#33465c">핀접합(힌지)</text>
+    <text x="222" y="246" font-size="9.8" font-weight="700" fill="#33465c">절점 모멘트 없음</text>
+
+    <!-- 결론 -->
+    <line x1="16" y1="286" x2="344" y2="286" stroke="#dbe3ee" stroke-width="1.2"/>
+    <text x="16" y="308" font-size="10.8" font-weight="800" fill="#a0161c">"가늘고 긴 부재를 강접합해 삼각형으로 만든 구조" → 틀린 설명</text>
+    <text x="16" y="332" font-size="10.2" font-weight="700" fill="#33465c">트러스 : 절점을 핀접합(힌지)하여 각 부재에 축방향력(인장·압축)만 작용한다.</text>
+    <text x="16" y="354" font-size="10.2" font-weight="700" fill="#33465c">라멘 : 기둥과 보를 강접합하여 접합부가 회전을 구속하고 휨모멘트를 전달한다.</text>
+    <text x="16" y="376" font-size="10.2" font-weight="700" fill="#33465c">따라서 정답 선지에서 틀린 부분은 "강접합"이다.</text>
+    <text x="16" y="400" font-size="9.6" font-weight="700" fill="#8a94a3">※ 트러스 부재는 절점에서 모멘트가 생기지 않는 것을 전제로 한다.</text>
+  </g>
+</svg>
