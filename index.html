@@ -1369,7 +1369,7 @@ if (typeof wrong2 !== 'object' || wrong2 === null || Array.isArray(wrong2)) wron
     const g = Array.isArray(e) ? e[1] : e.g;
     const t = Array.isArray(e) ? e[2] : e.t;
     if (!s && !g && !t) return;
-    out[k] = {s: Math.max(0, Math.min(2, s | 0)), g: g ? 1 : 0, t: t | 0};
+    out[k] = {s: Math.max(0, Math.min(2, s | 0)), g: g ? 1 : 0, t: readTimeMs(t)};
   });
   wrong2 = out;
 })();
@@ -3727,7 +3727,7 @@ if (readMode) {
     /* 🎓 오답 졸업 상태 — [연속 정답 수, 졸업 여부, 시각] */
     keys(wrong2).forEach(function(k){
       var e = wrong2[k];
-      if (e && (e.s || e.g || e.t)) doc.ws[k] = [e.s | 0, e.g ? 1 : 0, e.t | 0];
+      if (e && (e.s || e.g || e.t)) doc.ws[k] = [e.s | 0, e.g ? 1 : 0, readTimeMs(e.t)];
     });
 
     /* ⚠ 처음 고른 오답 선지 — [선지기호, 시각]  (자동 별표는 mis에서 계산) */
@@ -3904,11 +3904,11 @@ if (readMode) {
       var wso = {};
       keys(doc.ws).forEach(function(k){
         var e = doc.ws[k] || [];
-        wso[k] = {s: Math.max(0, Math.min(2, e[0] | 0)), g: e[1] ? 1 : 0, t: e[2] | 0};
+        wso[k] = {s: Math.max(0, Math.min(2, e[0] | 0)), g: e[1] ? 1 : 0, t: readTimeMs(e[2])};
       });
       keys(wrong2).forEach(function(k){                       /* 내 기록이 더 최신이면 그대로 둔다 */
         var cur = wrong2[k], old = wso[k];
-        if (!old || (cur.t || 0) > (old.t || 0)) wso[k] = {s: cur.s | 0, g: cur.g ? 1 : 0, t: cur.t | 0};
+        if (!old || (cur.t || 0) > (old.t || 0)) wso[k] = {s: cur.s | 0, g: cur.g ? 1 : 0, t: readTimeMs(cur.t)};
       });
       if (!jEq(wso, wrong2)) redraw = true;
       wrong2 = wso;
@@ -4071,7 +4071,7 @@ if (readMode) {
       keys(wsl).forEach(function(k){
         var e = wsl[k], cur = wrong2[k];
         if (!e || typeof e !== 'object') return;
-        if (!cur || (e.t || 0) > (cur.t || 0)) { wrong2[k] = {s: Math.max(0, Math.min(2, e.s | 0)), g: e.g ? 1 : 0, t: e.t | 0}; changed = true; }
+        if (!cur || (e.t || 0) > (cur.t || 0)) { wrong2[k] = {s: Math.max(0, Math.min(2, e.s | 0)), g: e.g ? 1 : 0, t: readTimeMs(e.t)}; changed = true; }
       });
       var mk = readJSON(LSK, {}) || {};
       keys(mk).forEach(function(k){ if (!meta.wm[k] && mk[k] && !marks[k]) { marks[k] = 1; changed = true; } });
