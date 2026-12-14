@@ -252,8 +252,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 .msg b{color:var(--navy)}
 .msg a{font-weight:800}
 
-/* ✓ 날짜 완료 표시 · ⏸ 날짜 중지 — 마지막 문항 아래
-   (390px 폭에서 두 단추가 겹치지 않게 flex-wrap + gap) */
+/* ✓ 날짜 완료 표시 — 마지막 문항 아래 */
 .donebar{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .donebtn{
   appearance:none;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.3px;line-height:1.3;
@@ -262,13 +261,17 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 }
 .donebtn:active{background:#d3eef2}
 .donebtn.on{color:#fff;background:#0f6b6f;border-color:#0f6b6f}
-.pausebtn{
-  appearance:none;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.3px;line-height:1.3;
-  color:var(--amber);background:var(--amber-bg);border:1.5px solid var(--amber-ln);border-radius:999px;padding:10px 18px;
-  cursor:pointer;white-space:normal;
+/* ⏸ 날짜 중지 — 형광펜 줄(.hltools) 오른쪽, 스크롤해도 상단에 남는다
+   · 390px: 형광펜·칠한 것만·☁️ 줄에 한 줄로 들어가고 넘치면 다음 줄 오른쪽 */
+.hltools .pausebtn{
+  appearance:none;font-family:inherit;margin-left:auto;flex:0 0 auto;align-self:center;
+  font-size:12px;font-weight:800;letter-spacing:-.3px;line-height:1;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:4px;
+  color:#ffe9b0;background:rgba(255,255,255,.12);border:1px solid rgba(255,233,176,.55);
+  border-radius:999px;padding:7px 12px;cursor:pointer;
 }
-.pausebtn:active{background:#f7edd2}
-.pausebtn.on{color:#fff;background:#b87d00;border-color:#b87d00}
+.hltools .pausebtn:active{background:rgba(255,255,255,.26)}
+.hltools .pausebtn.on{color:#3d2c00;background:#ffd24a;border-color:#ffd24a;box-shadow:0 0 0 2px rgba(255,210,74,.32)}
 
 /* ── ▶ 차례대로 풀기 안내 줄 (날짜 안내 배너) ───────────────── */
 .seqbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 10px}
@@ -359,6 +362,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     <button type="button" class="hlbtn" id="btnHL" aria-pressed="false" title="형광펜 모드 — 켜면 원하는 글자를 선택해 칠할 수 있습니다. 다시 누르면 꺼집니다">🖍️ 형광펜</button>
     <button type="button" class="hlbtn only" id="btnOnly" aria-pressed="false" title="형광펜을 칠해 둔 문항만 모아 봅니다 — 다시 누르면 전체 문제로 돌아갑니다">🖍️ 칠한 것만 <b class="hn zero" id="hlOnlyN">0</b></button>
     <span class="hlsyn" id="hlSync" title="기기 간 동기화"><span class="syni">☁️</span><span class="synt" id="hlSyncT">확인 중</span></span>
+    <button type="button" class="pausebtn" id="btnPause" aria-pressed="false" hidden>⏸ 중지</button>
   </div>
   <div class="dateline" id="dateline" hidden></div>
 </header>
@@ -373,7 +377,6 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 
   <div class="donebar" id="doneBar" hidden>
     <button type="button" class="donebtn" id="btnDone" aria-pressed="false">✓ 오늘 문제 완료 표시</button>
-    <button type="button" class="pausebtn" id="btnPause" aria-pressed="false">⏸ 이 날짜 중지</button>
   </div>
 
   <div class="nextdaybar" id="nextBar" hidden></div>
@@ -1153,13 +1156,15 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
   function syncPauseBtn(){
     if(!$btnPause) return;
     var d = DATA && DATA.days[curDay];
-    if(!d) return;
+    if(!DATA || hlFilter || !d){ $btnPause.hidden = true; return; }   /* 모아보기·날짜 없음 → 숨김 */
+    $btnPause.hidden = false;
     var ps = isPaused(d.date);
     $btnPause.classList.toggle("on", ps);
     $btnPause.setAttribute("aria-pressed", ps ? "true" : "false");
-    $btnPause.innerHTML = ps
-      ? "⏸ 중지됨 — " + esc(d.date) + " · 누르면 해제"
-      : "⏸ 이 날짜 중지";
+    $btnPause.innerHTML = ps ? "⏸ 중지됨" : "⏸ 중지";
+    $btnPause.title = ps
+      ? d.date + " 중지됨 — 끝까지 봐도 자동 완료하지 않습니다. 누르면 해제합니다."
+      : d.date + (d.weekday ? " " + d.weekday : "") + " — 이 날짜를 중지하면 끝까지 봐도 자동 완료하지 않습니다.";
   }
 
   function syncDoneUI(){
@@ -1538,6 +1543,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     $date.hidden = true;
     $lead.hidden = true;
     if($doneBar) $doneBar.hidden = true;
+    if($btnPause) $btnPause.hidden = true;   /* 모아보기에서는 날짜 중지 버튼을 숨긴다 */
     if($seqBar){ $seqBar.hidden = true; $seqBar.innerHTML = ""; }
     if($nextBar){ $nextBar.hidden = true; $nextBar.innerHTML = ""; }
     $tabs.innerHTML = "";
