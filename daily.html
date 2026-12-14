@@ -85,6 +85,11 @@ a{color:var(--navy-l)}
 .dchip.done .dk{font-weight:900;color:#0b8a8f}
 .dchip.done.on{background:#0f6b6f;border-color:#0f6b6f;color:#fff;box-shadow:0 0 0 2px rgba(110,215,205,.55)}
 .dchip.done.on .dk{color:#8ff0e4}
+/* ⏸ 중지한 날짜 — 완료(청록 ✓)와 구분되는 호박색, 선택 중에는 진한 호박색 */
+.dchip.paused{background:#fdf7e8;border-color:#ecd39b;color:#8a6100}
+.dchip.paused .pk{font-weight:900;color:#b87d00}
+.dchip.paused.on{background:#b87d00;border-color:#b87d00;color:#fff;box-shadow:0 0 0 2px rgba(236,211,155,.6)}
+.dchip.paused.on .pk{color:#ffe9b0}
 /* 날짜 줄은 고정 헤더 안 — 제목·형광펜 줄과 함께 스크롤해도 상단에 남는다 */
 .hd .dateline{max-width:760px;margin:0 auto;padding:2px 0 10px;scroll-padding:0 14px}
 
@@ -247,8 +252,9 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 .msg b{color:var(--navy)}
 .msg a{font-weight:800}
 
-/* ✓ 날짜 완료 표시 — 마지막 문항 아래 */
-.donebar{display:flex;justify-content:center;margin:14px 0 4px}
+/* ✓ 날짜 완료 표시 · ⏸ 날짜 중지 — 마지막 문항 아래
+   (390px 폭에서 두 단추가 겹치지 않게 flex-wrap + gap) */
+.donebar{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
 .donebtn{
   appearance:none;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.3px;line-height:1.3;
   color:#0b6a78;background:#e6f6f8;border:1.5px solid #9ed6df;border-radius:999px;padding:10px 18px;
@@ -256,6 +262,39 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 }
 .donebtn:active{background:#d3eef2}
 .donebtn.on{color:#fff;background:#0f6b6f;border-color:#0f6b6f}
+.pausebtn{
+  appearance:none;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.3px;line-height:1.3;
+  color:var(--amber);background:var(--amber-bg);border:1.5px solid var(--amber-ln);border-radius:999px;padding:10px 18px;
+  cursor:pointer;white-space:normal;
+}
+.pausebtn:active{background:#f7edd2}
+.pausebtn.on{color:#fff;background:#b87d00;border-color:#b87d00}
+
+/* ── ▶ 차례대로 풀기 안내 줄 (날짜 안내 배너) ───────────────── */
+.seqbar{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 10px}
+.seqbtn{
+  appearance:none;font-family:inherit;display:inline-flex;align-items:center;gap:5px;
+  font-size:12.5px;font-weight:800;letter-spacing:-.3px;line-height:1.3;text-align:left;
+  color:#fff;background:var(--navy);border:1px solid var(--navy);border-radius:999px;
+  padding:8px 13px;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.07);
+}
+.seqbtn:active{opacity:.86}
+.seqchip{
+  appearance:none;font-family:inherit;display:inline-flex;align-items:center;gap:5px;
+  font-size:12.5px;font-weight:800;letter-spacing:-.3px;line-height:1.3;text-align:left;
+  color:var(--amber);background:var(--amber-bg);border:1px solid var(--amber-ln);border-radius:999px;
+  padding:8px 13px;cursor:pointer;
+}
+.seqchip:active{background:#f7edd2}
+
+/* ── ▶ 다음 날짜 풀러 가기 (완료 뒤) ────────────────────────── */
+.nextdaybar{display:flex;justify-content:center;margin:8px 0 4px}
+.nextbtn{
+  appearance:none;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.3px;line-height:1.35;
+  color:#fff;background:var(--ok);border:1.5px solid var(--ok);border-radius:999px;padding:10px 18px;
+  cursor:pointer;white-space:normal;box-shadow:0 1px 2px rgba(15,23,42,.07);
+}
+.nextbtn:active{opacity:.86}
 
 .top{
   position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;
@@ -291,7 +330,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 }
 @media print{
   .hd{position:static;box-shadow:none}
-  .tabs,.dateline,.hd-badge,.hd-links,.hltools,.hlfloat,#hltoast,.hlbar,.donebar{display:none!important}
+  .tabs,.dateline,.hd-badge,.hd-links,.hltools,.hlfloat,#hltoast,.hlbar,.donebar,.seqbar,.nextdaybar{display:none!important}
   .q{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
   body{background:#fff}
   mark.user-hl{background:#ffe95c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -325,6 +364,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 </header>
 
 <main class="wrap">
+  <div class="seqbar" id="seqBar" hidden></div>
   <div class="lead" id="lead" hidden></div>
   <div class="hlbar" id="hlbar" hidden></div>
   <section id="list" aria-live="polite">
@@ -333,7 +373,10 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 
   <div class="donebar" id="doneBar" hidden>
     <button type="button" class="donebtn" id="btnDone" aria-pressed="false">✓ 오늘 문제 완료 표시</button>
+    <button type="button" class="pausebtn" id="btnPause" aria-pressed="false">⏸ 이 날짜 중지</button>
   </div>
+
+  <div class="nextdaybar" id="nextBar" hidden></div>
 
   <button type="button" class="top" id="top" aria-label="맨 위로" hidden>↑</button>
 
@@ -405,6 +448,9 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
   var $float = document.getElementById("hlfloat");
   var $doneBar = document.getElementById("doneBar");
   var $btnDone = document.getElementById("btnDone");
+  var $btnPause = document.getElementById("btnPause");
+  var $seqBar = document.getElementById("seqBar");
+  var $nextBar = document.getElementById("nextBar");
 
   function esc(s){
     return String(s).replace(/[&<>\"]/g, function(c){
@@ -1080,9 +1126,11 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     $date.hidden = false;
     $date.innerHTML = DATA.days.map(function(day,i){
       var dn = isDone(day.date);
-      return '<button type="button" class="dchip'+(i===curDay?" on":"")+(dn?" done":"")+'" data-day="'+i+'"'
-        + (dn ? ' title="'+esc(day.date)+" "+esc(day.weekday||"")+' 완료"' : "") + '>'
-        + (dn ? '<span class="dk">✓</span> ' : "")
+      var ps = isPaused(day.date);                       /* ⏸ 중지한 날짜는 호박색으로 구분 */
+      return '<button type="button" class="dchip'+(i===curDay?" on":"")+(dn?" done":"")+(ps?" paused":"")+'" data-day="'+i+'"'
+        + (dn ? ' title="'+esc(day.date)+" "+esc(day.weekday||"")+' 완료"'
+              : (ps ? ' title="'+esc(day.date)+" "+esc(day.weekday||"")+' 중지됨 — 끝까지 봐도 자동 완료하지 않습니다"' : "")) + '>'
+        + (dn ? '<span class="dk">✓</span> ' : (ps ? '<span class="pk">⏸</span> ' : ""))
         + esc(day.date.slice(5)) + " " + esc(day.weekday||"") + "</button>";
     }).join("");
     requestAnimationFrame(centerDateChip);
@@ -1102,13 +1150,29 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
       : "✓ 오늘 문제 완료 표시";
   }
 
+  function syncPauseBtn(){
+    if(!$btnPause) return;
+    var d = DATA && DATA.days[curDay];
+    if(!d) return;
+    var ps = isPaused(d.date);
+    $btnPause.classList.toggle("on", ps);
+    $btnPause.setAttribute("aria-pressed", ps ? "true" : "false");
+    $btnPause.innerHTML = ps
+      ? "⏸ 중지됨 — " + esc(d.date) + " · 누르면 해제"
+      : "⏸ 이 날짜 중지";
+  }
+
   function syncDoneUI(){
     if(DATA && !hlFilter) renderDateChips();
     syncDoneBtn();
+    syncPauseBtn();
+    renderSeqBar();
+    renderNextBar();
   }
 
   function setDone(date, on, quiet){
     if(!date) return;
+    if(on && isPaused(date)) setPause(date, false, true);   /* 완료로 바꾸면 ⏸ 중지는 자동 해제 */
     DONE[date] = { t: Date.now(), on: on ? 1 : 0 };
     doneSave();
     syncDoneUI();
@@ -1151,11 +1215,166 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
       .catch(function(){});
   }
 
+  /* ══ ⏸ 날짜 중지 + ▶ 차례대로 풀기 (2026-12-14) ══════════════════════════
+     · 밀린 날짜를 차례대로 풀어 가기 위한 기능이다.
+     · ⏸ 중지 : 특정 날짜를 “중지”로 표시해 둔다 → 완료(청록 ✓)와 구분되는 호박색,
+       그 날짜는 끝까지 스크롤해도 자동 완료되지 않는다. 완료를 켜면 중지는 자동 해제된다.
+     · 기록: localStorage 'daily43_pause_v1' = {날짜:{t:시각,on:0|1}}
+       (기존 'daily43_done_v1' 기록은 건드리지 않는다)
+     · 기기 간에는 완료와 같은 방식으로 MantleDB 'daily43pause' 에 맞춘다. */
+  var PAUSE_KEY = "daily43_pause_v1";
+  var PAUSE_URL = "https://mantledb.sh/v2/sin-cbt-8f63a95fe0dabf99ceeaf55a/s/daily43pause";
+  var PAUSE = lsJSON(PAUSE_KEY, {});
+  var pausePushTimer = 0;
+
+  function isPaused(date){ var e = date && PAUSE[date]; return !!(e && e.on); }
+  function pauseSave(){ lsSet(PAUSE_KEY, PAUSE); }
+
+  function setPause(date, on, quiet){
+    if(!date) return;
+    if(on && isDone(date)) setDone(date, false, true);     /* 중지하면 그 날짜의 완료는 자동 해제 */
+    PAUSE[date] = { t: Date.now(), on: on ? 1 : 0 };
+    pauseSave();
+    syncDoneUI();
+    if(pausePushTimer) clearTimeout(pausePushTimer);
+    pausePushTimer = setTimeout(function(){ pausePushTimer = 0; pushPause(); }, 1500);
+    if(!quiet) toast(on
+      ? "⏸ " + date + " — 이 날짜를 중지로 표시했습니다. 끝까지 봐도 자동으로 완료되지 않습니다."
+      : "⏸ " + date + " 중지를 해제했습니다.", on ? 2600 : 1800);
+  }
+
+  function pushPause(){
+    var m = {};
+    Object.keys(PAUSE).forEach(function(d){
+      var e = PAUSE[d];
+      if(e && typeof e === "object") m[d] = [Number(e.t) || 1, e.on ? 1 : 0];
+    });
+    fetch(PAUSE_URL, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ v:1, raw: { v:1, u:Date.now(), m:m } })
+    }).catch(function(){});
+  }
+
+  /* 다른 기기의 중지 기록을 한 번 받아 합친다(더 새 기록만) */
+  function pullPause(){
+    fetch(PAUSE_URL, {cache:"no-store"})
+      .then(function(r){ if(!r.ok) return null; return r.json(); })
+      .then(function(raw){
+        var cloud = (raw && raw.raw && typeof raw.raw === "object") ? raw.raw : (raw && raw.m ? raw : null);
+        if(!cloud || !cloud.m || typeof cloud.m !== "object") return;
+        var changed = false;
+        Object.keys(cloud.m).forEach(function(d){
+          var e = cloud.m[d];
+          if(!e || e.length < 2) return;
+          var t = Number(e[0]) || 0, on = !!e[1];
+          var lt = PAUSE[d] ? (Number(PAUSE[d].t) || 0) : 0;
+          if(t <= lt) return;
+          PAUSE[d] = { t:t, on: on ? 1 : 0 };
+          changed = true;
+        });
+        if(changed){ pauseSave(); syncDoneUI(); }
+      })
+      .catch(function(){});
+  }
+
+  /* ── 날짜 계산 — DATA.days 는 최신순이므로 오름차순 복사본으로 본다 ── */
+  function daysAsc(){
+    return (DATA && DATA.days ? DATA.days.slice() : []).sort(function(a, b){
+      return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0);
+    });
+  }
+  function dayLabel(d){ return String(d.date).slice(5) + (d.weekday ? " " + d.weekday : ""); }
+  /* 오늘 이하 날짜 중 아직 완료하지 않은 ‘가장 앞선’ 날짜 — 차례대로 풀기의 목표 */
+  function nextSeqDay(){
+    if(!DATA) return null;
+    var today = kstToday(), arr = daysAsc();
+    for(var i=0;i<arr.length;i++){
+      if(arr[i].date > today) continue;
+      if(isDone(arr[i].date)) continue;
+      return arr[i];
+    }
+    return null;
+  }
+  function pausedDayList(){
+    var out = [], arr = daysAsc();
+    for(var i=0;i<arr.length;i++){ if(isPaused(arr[i].date)) out.push(arr[i]); }
+    return out;
+  }
+  /* 완료한 날짜의 바로 다음 날짜(날짜가 한 칸 뒤인 것) */
+  function nextDayAfter(date){
+    var arr = daysAsc();
+    for(var i=0;i<arr.length;i++){ if(arr[i].date > date) return arr[i]; }
+    return null;
+  }
+
+  /* 상단 ▶ 차례대로 풀기 안내 — 좋은 자리에만 나오고, 할 일이 없으면 슬다 */
+  function renderSeqBar(){
+    if(!$seqBar) return;
+    if(!DATA || hlFilter){ $seqBar.hidden = true; $seqBar.innerHTML = ""; return; }
+    var cur = DATA.days[curDay];
+    var nd = nextSeqDay();
+    var ps = pausedDayList();
+    var out = [];
+    if(nd && (!cur || nd.date !== cur.date)){
+      out.push('<button type="button" class="seqbtn" data-go="' + esc(nd.date) + '" title="아직 풀지 않은 가장 앞선 날짜로 이동합니다">'
+        + '▶ 차례대로 풀기: ' + esc(dayLabel(nd)) + ' →</button>');
+    }
+    ps.forEach(function(d){
+      if(cur && d.date === cur.date) return;                 /* 지금 보고 있는 날짜는 단추로 보여 준다 */
+      if(nd && d.date === nd.date) return;                   /* 위의 차례대로 풀기와 같은 날짜는 한 번만 */
+      out.push('<button type="button" class="seqchip" data-go="' + esc(d.date) + '" title="⏸ 중지해 둔 날짜로 이동합니다">'
+        + '⏸ 중지 중: ' + esc(dayLabel(d)) + ' →</button>');
+    });
+    if(!out.length){ $seqBar.hidden = true; $seqBar.innerHTML = ""; return; }
+    $seqBar.innerHTML = out.join("");
+    $seqBar.hidden = false;
+  }
+
+  /* 완료한 뒤 맨 아래 — 바로 다음 날짜로 넘어가기 */
+  function renderNextBar(){
+    if(!$nextBar) return;
+    if(!DATA || hlFilter){ $nextBar.hidden = true; $nextBar.innerHTML = ""; return; }
+    var cur = DATA.days[curDay];
+    if(!cur || !isDone(cur.date)){ $nextBar.hidden = true; $nextBar.innerHTML = ""; return; }
+    var nx = nextDayAfter(cur.date);
+    if(!nx || isDone(nx.date)){ $nextBar.hidden = true; $nextBar.innerHTML = ""; return; }
+    $nextBar.innerHTML = '<button type="button" class="nextbtn" data-go="' + esc(nx.date) + '" title="완료한 날짜의 바로 다음 날짜로 이동합니다">'
+      + '▶ 다음 날짜(' + esc(dayLabel(nx)) + ') 풀러 가기 →</button>';
+    $nextBar.hidden = false;
+  }
+
+  /* 날짜 이동 — 그 날짜의 맨 위부터 */
+  function goDay(date){
+    if(!DATA || !date) return;
+    for(var i=0;i<DATA.days.length;i++){
+      if(DATA.days[i].date !== date) continue;
+      curDay = i; curSub = "전체"; hlFilter = false;
+      render();
+      window.scrollTo({top:0, behavior:"auto"});
+      posUserTouched = true;
+      setTimeout(function(){ savePos(true); }, 40);
+      return;
+    }
+  }
+  function onGoClick(e){
+    var b = e.target.closest ? e.target.closest("[data-go]") : null;
+    if(!b) return;
+    goDay(b.getAttribute("data-go"));
+  }
+  if($seqBar) $seqBar.addEventListener("click", onGoClick);
+  if($nextBar) $nextBar.addEventListener("click", onGoClick);
+  if($btnPause) $btnPause.addEventListener("click", function(){
+    if(!DATA || hlFilter) return;
+    var d = DATA.days[curDay];
+    if(!d) return;
+    setPause(d.date, !isPaused(d.date));
+  });
+
   /* 마지막 문항이 화면 안에 다 들어오고 페이지 끝까지 내려왔으면 그 날짜를 완료로 */
   function checkAutoDone(){
     if(!DATA || hlFilter || !posReady) return;
     var d = DATA.days[curDay];
-    if(!d || isDone(d.date)) return;
+    if(!d || isDone(d.date) || isPaused(d.date)) return;    /* ⏸ 중지한 날짜는 자동 완료하지 않는다 */
     var arts = $list.querySelectorAll("article.q[data-qk]");
     if(!arts.length) return;
     var last = arts[arts.length-1].getBoundingClientRect();
@@ -1319,6 +1538,8 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     $date.hidden = true;
     $lead.hidden = true;
     if($doneBar) $doneBar.hidden = true;
+    if($seqBar){ $seqBar.hidden = true; $seqBar.innerHTML = ""; }
+    if($nextBar){ $nextBar.hidden = true; $nextBar.innerHTML = ""; }
     $tabs.innerHTML = "";
     $sub.textContent = "🖍️ 칠한 것만 · " + qks.length + "문항";
     document.title = "🖍️ 칠한 것만 — 오늘의 문제";
@@ -1450,6 +1671,9 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     paintAll();
     syncHLUI();
     syncDoneBtn();
+    syncPauseBtn();
+    renderSeqBar();
+    renderNextBar();
   }
 
   /* ── 단추·탭 ───────────────────────────────────────────────── */
@@ -1598,6 +1822,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
       setTimeout(syncNow, 600);
       setTimeout(function(){ pullPos(pos0); }, 900);
       setTimeout(pullDone, 1000);
+      setTimeout(pullPause, 1100);
       setTimeout(checkAutoDone, 900);
     })
     .catch(function(err){
