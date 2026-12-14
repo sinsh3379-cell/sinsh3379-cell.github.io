@@ -1207,7 +1207,20 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
   }
 
   function syncDoneUI(){
-    computeViewDays();                                    /* ⏩ 중지·완료가 바뀌면 날짜 밀림을 다시 계산 */
+    /* ⏩ 중지·완료가 바뀌면 날짜 밀림을 다시 계산하고, 지금 보는 날짜의 화면 날짜가 달라졌으면
+       제목·리드 카드(.hd-sub·.lead)·날짜 칩까지 함께 다시 그린다
+       (다른 기기의 중지 기록이 화면을 그린 뒤에 도착하는 경우가 있다) */
+    var before = "";
+    if(DATA && DATA.days[curDay]){
+      var vb = VIEW[DATA.days[curDay].date];
+      before = vb ? (vb.vd + "|" + vb.shift) : "";
+    }
+    computeViewDays();
+    if(DATA && DATA.days[curDay]){
+      var va = VIEW[DATA.days[curDay].date];
+      var after = va ? (va.vd + "|" + va.shift) : "";
+      if(before !== after && !hlFilter){ render(); return; }
+    }
     if(DATA && !hlFilter) renderDateChips();
     syncDoneBtn();
     syncPauseBtn();
