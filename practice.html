@@ -1002,6 +1002,100 @@ body.mockopen .mockpanel{display:flex}
   font-size:18px;font-family:inherit;background:#fff;color:#151c28}
 .exshort .exsin:focus{outline:none;border-color:var(--navy2);background:#f6f9ff}
 </style>
+<style id="t123css">
+/* ═══ [2026-12-15] 1·2·3번 도구 — 단계별 풀이 · 간이 계산기 · 3초 퀴즈 · 판례 결론 훈련 ═══
+   · 기존 화면 위에 얹기만 한다. 채점·오답·형광펜·회독·동기화 기록은 읽지도 쓰지도 않는다. */
+/* ── ① 단계별 풀이 (해설 안에 붙는다) ─────────────────────────────── */
+.t123stp{margin:9px 0 2px}
+.t123sbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;
+  border:1.5px solid #b9c9e2;background:#f2f7ff;color:#123a63;border-radius:11px;
+  padding:10px 12px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.t123sbtn:active{transform:scale(.99)}
+.t123sbody{margin-top:8px;border:1.5px solid #d5e0f0;border-radius:12px;background:#fbfcff;padding:4px 2px}
+.t123srow{display:flex;gap:8px;padding:9px 11px;border-bottom:1px dashed #e2e9f4;font-size:14px;line-height:1.62}
+.t123srow:last-child{border-bottom:0}
+.t123sn{flex:0 0 auto;font-weight:900;color:#fff;background:#123a63;border-radius:8px;
+  width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12.5px;margin-top:1px}
+.t123srow.r1 .t123sn{background:#1b62b3}
+.t123srow.r2 .t123sn{background:#0f7a6c}
+.t123srow.r3 .t123sn{background:#a2431f}
+.t123sl{font-weight:900;color:#22344c;margin-right:2px}
+.t123sv{color:#22344c}
+.t123sv b{color:#a2431f}
+/* ── ② 간이 계산기 ───────────────────────────────────────────────── */
+.t123cfab{position:fixed;right:12px;bottom:14px;z-index:78;width:48px;height:48px;border-radius:50%;
+  border:none;background:#123a63;color:#fff;font-size:21px;line-height:1;
+  box-shadow:0 4px 14px rgba(12,28,50,.35);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.t123cfab.on{background:#a2431f}
+.t123calc{position:fixed;right:10px;bottom:70px;z-index:79;width:min(292px,calc(100vw - 20px));
+  background:#fff;border:1px solid #c9d6e8;border-radius:16px;box-shadow:0 10px 30px rgba(12,28,50,.28);
+  padding:10px;display:none}
+body.t123calcopen .t123calc{display:block}
+.t123cdisp{background:#0f1e33;color:#fff;border-radius:11px;padding:9px 11px;text-align:right;
+  font-variant-numeric:tabular-nums;margin-bottom:8px}
+.t123csmall{font-size:11.5px;color:#9fb6d4;min-height:15px;letter-spacing:.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t123cbig{font-size:27px;font-weight:900;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t123cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.t123ck{appearance:none;border:1px solid #d3dceb;background:#f7f9fd;border-radius:10px;
+  font:inherit;font-size:17px;font-weight:800;color:#16304f;padding:12px 0;cursor:pointer}
+.t123ck:active{background:#e6eefb}
+.t123ck.op{background:#eef3fb;color:#123a63}
+.t123ck.eq{background:#123a63;color:#fff;border-color:#123a63}
+.t123ck.fn{background:#f2f4f8;color:#5a6a80;font-size:14.5px}
+.t123ck.w2{grid-column:span 2}
+.t123cfoot{margin-top:7px;font-size:11.5px;color:#6b7787;text-align:center;line-height:1.45}
+/* ── ③④ 오버레이 (3초 퀴즈 · 판례 결론 훈련) ─────────────────────── */
+.t123back{position:fixed;inset:0;background:rgba(10,18,32,.5);z-index:90;display:none}
+.t123panel{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:91;
+  width:min(560px,100%);height:100%;background:#eef1f6;display:none;flex-direction:column}
+body.t123open{overflow:hidden}
+body.t123open .t123back{display:block}
+body.t123open .t123panel{display:flex}
+.t123hd{background:#fff;border-bottom:1px solid #dbe3ef;padding:11px 13px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.t123ttl{font-size:15.5px;font-weight:900;color:#123a63}
+.t123prog{font-size:12.5px;font-weight:800;color:#5b6b80;background:#eef3fb;border-radius:8px;padding:3px 8px}
+.t123sc{font-size:12.5px;font-weight:800;color:#a2431f}
+.t123x{margin-left:auto;appearance:none;border:none;background:#f1f4f9;color:#46586e;
+  width:32px;height:32px;border-radius:9px;font-size:16px;font-weight:900;cursor:pointer}
+.t123chips{display:flex;gap:6px;padding:9px 13px 0;flex-wrap:wrap}
+.t123chip{appearance:none;border:1.5px solid #cdd8e8;background:#fff;color:#41536b;border-radius:999px;
+  padding:6px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.t123chip[aria-pressed="true"]{background:#123a63;border-color:#123a63;color:#fff}
+.t123body{flex:1;overflow:auto;padding:11px 13px 26px;-webkit-overflow-scrolling:touch}
+.t123q{background:#fff;border:1px solid #dbe3ef;border-radius:14px;padding:15px 15px 16px;margin-bottom:11px}
+.t123qk{font-size:11.5px;font-weight:900;color:#1b62b3;letter-spacing:.4px;margin-bottom:6px}
+.t123qt{font-size:16.5px;font-weight:800;color:#152238;line-height:1.55}
+.t123qs{font-size:13px;color:#5b6b80;margin-top:6px;line-height:1.5}
+.t123opts{display:flex;flex-direction:column;gap:8px}
+.t123opt{appearance:none;border:1.6px solid #cdd8e8;background:#fff;border-radius:12px;padding:13px 14px;
+  font:inherit;font-size:15.5px;font-weight:800;color:#1d3149;text-align:left;cursor:pointer}
+.t123opt:active{background:#f2f6fd}
+.t123opt.right{border-color:#0f7a6c;background:#e8f7f3;color:#0b5c51}
+.t123opt.wrong{border-color:#c0392b;background:#fdeceb;color:#a02a1e}
+.t123opt.dim{opacity:.55}
+.t123fb{margin-top:11px;border-radius:13px;padding:13px 14px;font-size:14px;line-height:1.65;display:none}
+.t123fb.show{display:block}
+.t123fb.ok{background:#e8f7f3;border:1.5px solid #9ad7ca;color:#0b5c51}
+.t123fb.no{background:#fdeceb;border:1.5px solid #f0b4ae;color:#8f2418}
+.t123fbt{font-weight:900;margin-bottom:5px;font-size:15px}
+.t123fbn{color:#22344c;background:#fff;border-radius:10px;padding:9px 11px;margin-top:7px;border:1px solid #e3e9f3}
+.t123fb .ar{color:#5b6b80;font-size:12.5px;margin-top:6px}
+.t123next{width:100%;margin-top:11px;appearance:none;border:none;background:#123a63;color:#fff;
+  border-radius:12px;padding:14px;font:inherit;font-size:16px;font-weight:900;cursor:pointer}
+.t123next:disabled{background:#9fb0c6}
+.t123done{background:#fff;border:1px solid #dbe3ef;border-radius:14px;padding:22px 16px;text-align:center}
+.t123done b{display:block;font-size:19px;color:#123a63;margin-bottom:7px}
+.t123done .sc{font-size:14px;color:#46586e;line-height:1.7}
+.t123done button{margin-top:14px;appearance:none;border:none;background:#123a63;color:#fff;border-radius:11px;
+  padding:12px 20px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+/* 메뉴 항목 강조 */
+.toolpop .tpi.t123menu .tpic{background:#eef3fb}
+@media (max-width:420px){
+  .t123qt{font-size:16px}
+  .t123srow{font-size:13.5px}
+}
+
+</style>
 </head>
 <body>
 <script>/* [2026-12-01] 상단 메뉴 접힘 상태를 첫 화면 전에 먼저 복원(깜빡임 방지) */try{if(localStorage.getItem('cbt_hdr_collapsed')==='1')document.documentElement.classList.add('hdrcollapsed')}catch(e){}</script>
@@ -1063,6 +1157,7 @@ body.mockopen .mockpanel{display:flex}
     <a class="tpi" href="numbers.html"><span class="tpic">📐</span><span class="tptx"><b>공식·숫자</b><i>계산공식 51 · 5과목 숫자 770</i></span></a>
     <a class="tpi" href="mindmap.html"><span class="tpic">🧠</span><span class="tptx"><b>마인드맵</b><i>5과목 뼈대 목차 60장</i></span></a>
   </div>
+  <button type="button" class="tpi t123menu" id="btnT123Quiz"><span class="tpic">⚡</span><span class="tptx"><b>주체·정족수 3초 퀴즈</b><i>누가·얼마 — 3초 안에 찍고 바로 해설을 봅니다</i></span></button><a class="tpi" href="export-notes.html"><span class="tpic">🖨️</span><span class="tptx"><b>5과목 오답·형광펜</b><i>전과목 오답·형광펜 모아 A4 인쇄·PDF 저장</i></span></a>
   <div class="tpf">메뉴 밖을 누르거나 Esc를 누르면 닫힙니다.</div>
 </div>
 
@@ -5593,6 +5688,565 @@ window.__cbtFull = {
   render();
   document.addEventListener('DOMContentLoaded', render);
 })();
+</script>
+
+<script>
+window.T123CFG = {quiz:true, case:false, steps:false, calc:false, quizTitle:'⚡ 주체·정족수 3초 퀴즈'};
+</script>
+<script>
+/* ═══ [2026-12-15] 2차 법규·실무 「주체·승인·정족수」 3초 퀴즈 데이터 (56문답) ═══
+   · 근거는 모두 이 CBT의 검수된 해설(2차 3대법 418문항 · 관리실무 400문항)에서 뽑았다.
+   · 조문은 확실한 것만 적고, 나머지는 출처 회차를 적는다(틀린 조문을 외우지 않게). */
+window.T123 = window.T123 || {};
+window.T123.QUIZ = [
+/* ── 주체 : 누가 하는가 ─────────────────────────────────────────────── */
+ {c:'주체', k:'누가 하는가', q:'자치관리기구의 관리사무소장을 선임하는 주체는?',
+  o:['입주자대표회의','시장·군수·구청장','사업주체'], a:0,
+  n:'자치관리기구 관리사무소장은 입주자대표회의가 선임한다. 구성원(관리규약 정원, 3분의 2 이상 선출 시 선출 인원) 과반수 찬성으로 의결한다.',
+  src:'2차 3대법 r21-008 · r24-006 / 시행령 제4조 제3항'},
+ {c:'주체', k:'누가 하는가', q:'의무관리대상 공동주택을 위탁관리할 때 주택관리업자를 선정하는 주체는?',
+  o:['관리사무소장','입주자대표회의','입주자등 총회'], a:1,
+  n:'위탁관리하면 입주자대표회의가 주택관리업자를 선정한다. 경쟁입찰의 중요사항과 수의계약의 중요사항은 전체 입주자등 과반수의 동의를 얻어야 한다.',
+  src:'2차 3대법 r28-052 / 법 제7조 제1항'},
+ {c:'주체', k:'누가 하는가', q:'공동주택 분양 후 최초의 관리규약 내용을 제안하는 주체는?',
+  o:['입주자대표회의','사업주체','관리주체'], a:1,
+  n:'최초의 관리규약은 사업주체가 제안한 내용을 해당 입주예정자의 과반수가 서면으로 동의하는 방법으로 결정한다.',
+  src:'2차 3대법 r21-011 · r26-008'},
+ {c:'주체', k:'누가 하는가', q:'의무관리대상으로 전환된 공동주택의 관리규약 제정안을 제안하는 자는?',
+  o:['관리인','시장·군수·구청장','입주자대표회의'], a:0,
+  n:'의무관리대상 전환 공동주택의 관리규약 제정안은 관리인이 제안하고, 그 내용을 전체 입주자등 과반수의 서면동의로 결정한다.',
+  src:'2차 3대법 r26-008'},
+ {c:'주체', k:'누가 하는가', q:'의무관리대상 공동주택을 입주예정자의 과반수가 입주할 때까지 관리하여야 하는 자는?',
+  o:['입주자대표회의','관리주체','사업주체'], a:2,
+  n:'공동주택을 건설한 사업주체가 입주예정자의 과반수가 입주할 때까지 그 공동주택을 관리하여야 한다.',
+  src:'2차 3대법 r20-007 · r22-006 / 법 제11조 제1항'},
+ {c:'주체', k:'누가 하는가', q:'안전관리계획을 3년마다 조정하는 자는?',
+  o:['관리사무소장','입주자대표회의','시장·군수·구청장'], a:0,
+  n:'관리사무소장이 안전관리계획을 3년마다 조정한다. 관리여건상 필요하여 입주자대표회의 구성원 과반수의 서면동의를 받으면 3년이 지나기 전에도 조정할 수 있다.',
+  src:'관리실무 23-32 · 27-65'},
+ {c:'주체', k:'누가 하는가', q:'입주자가 전유부분 안의 창틀 등 구조물을 교체하려 할 때 동의를 받아야 하는 자는?',
+  o:['입주자대표회의','관리주체','시장·군수·구청장'], a:1,
+  n:'입주자가 전유부분 내부의 창틀을 교체하는 등 구조물을 교체하는 행위는 관리주체의 동의를 받아야 한다.',
+  src:'관리실무 27-28'},
+ {c:'주체', k:'누가 하는가', q:'장기수선충당금을 징수·적립할 때 그 부담 주체는?',
+  o:['입주자','소유자','관리주체'], a:1,
+  n:'장기수선충당금은 소유자로부터 징수·적립한다. 관리주체는 징수·관리하는 자이고 부담자는 소유자다.',
+  src:'관리실무 21-36 / 법 제30조'},
+ {c:'주체', k:'누가 하는가', q:'분양되지 않은 세대의 장기수선충당금은 누가 부담하는가?',
+  o:['사업주체','관리주체','입주자대표회의'], a:0,
+  n:'분양되지 않은 세대의 장기수선충당금은 사업주체가 부담한다.',
+  src:'관리실무 21-36'},
+ {c:'주체', k:'누가 하는가', q:'공동주택의 관리방법을 결정·변경하는 주체는?',
+  o:['입주자대표회의','관리주체','입주자등'], a:2,
+  n:'관리방법은 입주자대표회의의 의결로 제안하거나 전체 입주자등의 10분의 1 이상이 서면으로 제안하여, 전체 입주자등의 과반수가 찬성하는 방법으로 정한다. 결정권자는 입주자등이다.',
+  src:'2차 3대법 r28-006 · r23-008'},
+ {c:'주체', k:'누가 하는가', q:'입주자대표회의를 구성할 때 그 구성원은 몇 명 이상이어야 하는가?',
+  o:['3명 이상','4명 이상','5명 이상'], a:1,
+  n:'입주자대표회의는 4명 이상의 구성원으로 구성한다.',
+  src:'관리실무 24-33'},
+ {c:'주체', k:'누가 하는가', q:'건설임대주택 단지에서 공동주택관리법상 관리주체가 될 수 있는 자는?',
+  o:['임대사업자','임차인대표회의','시장·군수·구청장'], a:0,
+  n:'관리주체는 자치관리기구의 관리사무소장, 주택관리업자, 사업주체, 임대사업자 등이 될 수 있다. 임대사업자도 관리주체가 될 수 있다.',
+  src:'관리실무 27-28'},
+
+/* ── 승인·동의 : 누구의 동의를 받는가 ───────────────────────────────── */
+ {c:'승인·동의', k:'누구의 동의', q:'장기수선충당금을 장기수선계획과 다른 용도로 사용하려면 누구의 동의가 필요한가?',
+  o:['입주자 과반수의 서면동의','입주자대표회의 의결','관리주체의 승인'], a:0,
+  n:'충당금 사용은 장기수선계획에 따르되, 입주자 과반수의 서면동의가 있으면 조정·하자진단·감정 비용 등 다른 용도로도 사용할 수 있다.',
+  src:'관리실무 r29-067 / 법 제30조 제2항'},
+ {c:'승인·동의', k:'누구의 동의', q:'장기수선계획을 3년이 지나기 전에 조정하려면 누구의 동의가 필요한가?',
+  o:['전체 입주자 과반수의 서면동의','입주자대표회의 구성원 3분의 2의 찬성','관리주체의 요청'], a:0,
+  n:'주요시설을 신설하는 등 관리여건상 필요하여 전체 입주자 과반수의 서면동의를 받으면 3년이 지나기 전에도 장기수선계획을 조정할 수 있다(3분의 2는 2020.6.9. 개정 전 기준).',
+  src:'관리실무 26-27 / 법 제29조 제3항'},
+ {c:'승인·동의', k:'누구의 동의', q:'500세대 미만 공동주택에서 그해 회계감사를 받지 않으려면?',
+  o:['입주자등 과반수의 서면동의','입주자등 3분의 1의 서면동의','동의로도 면제되지 않는다'], a:0,
+  n:'회계감사 면제는 500세대 미만 단지에서 입주자등 과반수의 서면동의가 있을 때만 인정된다. 500세대 이상은 동의가 있어도 면제되지 않는다.',
+  src:'관리실무 23-36 · 27-29'},
+ {c:'승인·동의', k:'누구의 동의', q:'기존 주택관리업자의 입찰 참가를 제한하도록 요구하려면?',
+  o:['전체 입주자등 3분의 2의 서면동의','전체 입주자등 과반수의 서면동의','입주자대표회의 의결만으로 가능'], a:1,
+  n:'기존 주택관리업자의 관리 서비스가 만족스럽지 못하면 전체 입주자등 과반수의 서면동의로 입찰 참가 제한을 요구할 수 있다(3분의 2 아님).',
+  src:'관리실무 24-32 · 28-32'},
+ {c:'승인·동의', k:'누구의 동의', q:'공동주택을 공동관리하려면?',
+  o:['단지별 입주자등 과반수의 서면동의','시장·군수·구청장의 지정','입주자대표회의 의결'], a:0,
+  n:'공동관리는 단지별로 입주자등 과반수의 서면동의를 받아 정한다. 시장·군수·구청장이 공동관리하게 할 수 있다는 근거는 없다.',
+  src:'2차 3대법 r22-006 · r28-006'},
+ {c:'승인·동의', k:'누구의 동의', q:'사용자인 동별 대표자가 입주자대표회의 회장이 되려면?',
+  o:['전체 입주자 과반수의 서면동의','입주자등 과반수의 동의','동의를 받아도 될 수 없다'], a:0,
+  n:'입주자인 동별 대표자 중 회장 후보자가 없는 경우, 선출 전에 전체 입주자(소유자) 과반수의 서면동의를 얻으면 사용자인 동별 대표자도 회장이 될 수 있다. "입주자등 과반수"로 쓴 지문은 틀린다.',
+  src:'관리실무 23-29 · 24-33'},
+ {c:'승인·동의', k:'누구의 동의', q:'공동주택 분양 후 최초의 관리규약을 결정하려면?',
+  o:['해당 입주예정자 과반수의 서면동의','전체 입주자등 과반수의 찬성','입주자대표회의 의결'], a:0,
+  n:'최초의 관리규약은 사업주체가 제안한 내용을 해당 입주예정자의 과반수가 서면으로 동의하는 방법으로 결정한다.',
+  src:'2차 3대법 r21-011 · r26-008'},
+ {c:'승인·동의', k:'누구의 동의', q:'의무관리대상 전환 공동주택의 관리규약을 결정하려면?',
+  o:['전체 입주자등 과반수의 서면동의','입주예정자 과반수의 서면동의','관리인의 결정'], a:0,
+  n:'의무관리대상 전환 공동주택의 관리규약 제정안은 관리인이 제안하고, 전체 입주자등 과반수의 서면동의로 결정한다.',
+  src:'2차 3대법 r26-008'},
+ {c:'승인·동의', k:'누구의 동의', q:'입주자대표회의 구성 전에 시장·군수·구청장이 어린이집·다함께돌봄센터 임대계약을 사업주체에게 체결하게 하려면?',
+  o:['입주예정자 10분의 3 이상의 서면동의','입주예정자 과반수의 서면동의','입주자등 10분의 1 이상의 동의'], a:0,
+  n:'2025.4.15. 개정으로 종전 "과반수"에서 "입주예정자 10분의 3 이상"의 서면동의로 완화됐다.',
+  src:'관리실무 25-67'},
+ {c:'승인·동의', k:'누구의 동의', q:'건설임대주택에서 주민공동시설을 위탁하려면?',
+  o:['임대사업자 요청 또는 임차인 10분의 1 이상 요청 + 임차인 과반수 동의','임차인 3분의 1 요청 + 임차인 3분의 2 동의','임대사업자 단독 결정'], a:0,
+  n:'임대사업자의 요청 또는 임차인 10분의 1 이상의 요청으로 제안하고, 임차인 과반수의 동의를 받아 위탁한다.',
+  src:'관리실무 27-66'},
+ {c:'승인·동의', k:'누구의 동의', q:'지방자치단체의 장에게 공동주택 감사를 요청하려면?',
+  o:['전체 입주자등 10분의 2 이상의 동의','전체 입주자등 과반수의 동의','전체 입주자등 10분의 3 이상의 동의'], a:0,
+  n:'2024.4.25. 시행 개정으로 요청 동의율이 10분의 3 이상에서 10분의 2 이상으로 낮아졌다(기출 당시 기준은 10분의 3).',
+  src:'관리실무 26-35'},
+ {c:'승인·동의', k:'누구의 동의', q:'입주자등이 회계감사인 선정을 요구(추천)하려면?',
+  o:['입주자등 10분의 1 이상의 연서','입주자등 과반수의 동의','입주자대표회의 의결'], a:0,
+  n:'입주자등은 10분의 1 이상의 연서로 회계감사인 선정을 요구(추천)할 수 있고, 관리주체는 그 요구에 따라야 한다.',
+  src:'관리실무 27-29'},
+
+/* ── 정족수 : 얼마나 ────────────────────────────────────────────────── */
+ {c:'정족수', k:'의결정족수', q:'입주자대표회의의 의결 정족수는?',
+  o:['구성원 과반수의 찬성','구성원 3분의 2의 찬성','구성원 4분의 3의 찬성'], a:0,
+  n:'입주자대표회의는 구성원 과반수의 찬성으로 의결한다. 3분의 2로 적은 지문이 기출의 함정이다.',
+  src:'관리실무 25-26'},
+ {c:'정족수', k:'의결정족수', q:'자치관리기구 관리사무소장 선임·해임의 의결 정족수는?',
+  o:['구성원 3분의 2 이상의 찬성','구성원 과반수의 찬성','구성원 전원의 찬성'], a:1,
+  n:'관리사무소장의 선임과 해임 모두 입주자대표회의 구성원 과반수의 찬성으로 의결한다(3분의 2 아님).',
+  src:'관리실무 28-28 / 시행령 제4조 제3항'},
+ {c:'정족수', k:'의결정족수', q:'입주자대표회의 이사를 선출하는 방법은?',
+  o:['구성원 과반수의 찬성, 최다득표자가 2인 이상이면 추첨','전체 입주자등의 투표로 최다득표','구성원 3분의 2의 찬성'], a:0,
+  n:'이사는 입주자대표회의 구성원 과반수의 찬성으로 선출하고, 과반수 찬성으로 선출할 수 없으면서 최다득표자가 2인 이상이면 추첨한다.',
+  src:'2차 3대법 r25-008'},
+ {c:'정족수', k:'의결정족수', q:'입주자대표회의 회장을 원칙대로 선출하는 방법은?',
+  o:['전체 입주자등의 보통·평등·직접·비밀선거, 10분의 1 이상 투표 + 최다득표','구성원 과반수 찬성','전체 입주자등 과반수 투표 + 투표자 과반수 찬성'], a:0,
+  n:'세대수 구분 없이 전체 입주자등의 보통·평등·직접·비밀선거로 선출하고, 후보자가 2명 이상이면 전체 입주자등의 10분의 1 이상이 투표해 최다득표자를 뽑는다.',
+  src:'관리실무 21-67'},
+ {c:'정족수', k:'의결정족수', q:'500세대 미만 단지에서 관리규약으로 정한 경우, 회장을 선출하는 방법은?',
+  o:['구성원 과반수의 찬성, 득표수가 같으면 추첨','전체 입주자등 과반수의 투표','구성원 3분의 2의 찬성'], a:0,
+  n:'500세대 미만 단지에서 관리규약으로 정하는 경우에는 입주자대표회의 구성원 과반수의 찬성으로 선출하고, 후보자별 득표수가 같으면 추첨한다.',
+  src:'2차 3대법 r24-007 / 시행령 제12조'},
+ {c:'정족수', k:'의결정족수', q:'동별 대표자 선거에 후보자가 1명뿐일 때 선출 요건은?',
+  o:['해당 선거구 전체 입주자등 과반수 투표 + 투표자 과반수 찬성','전체 입주자등 10분의 1 투표 + 최다득표','입주자대표회의 구성원 과반수 찬성'], a:0,
+  n:'후보자가 1명이면 해당 선거구 전체 입주자등의 과반수가 투표하고 투표자 과반수의 찬성으로 선출한다.',
+  src:'관리실무 25-26 · 27-31'},
+ {c:'정족수', k:'제안·찬성', q:'공동주택의 관리방법을 결정·변경하는 요건은?',
+  o:['전체 입주자등 10분의 1 이상 제안 + 전체 입주자등 과반수 찬성','전체 입주자등 5분의 1 이상 제안 + 3분의 1 이상 찬성','전체 입주자등 3분의 2 이상 찬성'], a:0,
+  n:'입주자대표회의 의결로 제안하거나 전체 입주자등의 10분의 1 이상이 서면으로 제안해, 전체 입주자등의 과반수가 찬성하면 된다. 3분의 2도, 5분의 1 제안도 아니다.',
+  src:'2차 3대법 r20-007 · r28-006 / 시행령 제3조'},
+ {c:'정족수', k:'제안·찬성', q:'관리규약을 개정하는 요건은?',
+  o:['전체 입주자등 10분의 1 이상 제안 + 전체 입주자등 과반수 찬성','전체 입주자등 10분의 1 이상 제안 + 투표자 과반수 찬성','입주자대표회의 구성원 3분의 2 찬성'], a:0,
+  n:'개정은 10분의 1 이상의 제안은 맞지만 찬성 요건은 "투표자의 과반수"가 아니라 전체 입주자등의 과반수다.',
+  src:'관리실무 22-26'},
+ {c:'정족수', k:'제안·찬성', q:'입주자대표회의가 공동주택 관리방법의 제안을 의결하는 정족수는?',
+  o:['구성원 과반수의 찬성','구성원 3분의 2의 찬성','전체 입주자등 과반수'], a:0,
+  n:'관리방법의 제안에 관한 입주자대표회의 의결은 구성원 과반수의 찬성으로 한다.',
+  src:'2차 3대법 r27-006'},
+ {c:'정족수', k:'제안·찬성', q:'입주자대표회의가 공동체 생활의 활성화 및 질서유지에 관한 사항을 의결하는 정족수는?',
+  o:['구성원 과반수의 찬성','구성원 3분의 2의 찬성','전체 입주자등 10분의 1의 동의'], a:0,
+  n:'공동체 생활의 활성화 및 질서유지에 관한 사항은 입주자대표회의 구성원 과반수의 찬성으로 의결한다.',
+  src:'관리실무 24-33'},
+ {c:'정족수', k:'숫자', q:'민간임대주택에서 임차인대표회의를 구성할 수 있는 단지는?',
+  o:['20세대 이상','50세대 이상','150세대 이상'], a:0,
+  n:'임대사업자가 20세대 이상 범위에서 대통령령으로 정하는 세대 이상의 민간임대주택을 공급하는 단지의 임차인은 임차인대표회의를 구성할 수 있다(150세대 이상 승강기 설치 단지 등은 의무).',
+  src:'관리실무 20-68 / 민간임대주택법 제52조'},
+ {c:'정족수', k:'숫자', q:'임대사업자가 입주현황과 임차인대표회의 구성 가능 사실을 통지해야 하는 시점은?',
+  o:['입주예정자 과반수가 입주한 때부터 30일 이내','입주예정자 3분의 1이 입주한 때부터 60일 이내','입주 완료 후 3개월 이내'], a:0,
+  n:'입주예정자의 과반수가 입주한 때부터 30일 이내에 통지한다. 3분의 1·60일로 적은 지문이 기출 함정이다.',
+  src:'관리실무 r29-032 / 민간임대주택법 제52조 제2항'},
+ {c:'정족수', k:'숫자', q:'쟁의행위를 결정하는 데 필요한 조합원 찬성 요건은?',
+  o:['조합원 과반수의 찬성(직접·비밀·무기명투표)','조합원 3분의 2 이상의 찬성','조합원 4분의 3 이상의 찬성'], a:0,
+  n:'쟁의행위는 조합원의 직접·비밀·무기명투표에 의한 조합원 과반수의 찬성으로 결정한다. 3분의 2는 단체협약에 의한 유니언숍 예외에서 나오는 숫자다.',
+  src:'관리실무 23-27 · 26-69'},
+ {c:'정족수', k:'숫자', q:'노동조합이 사업장 근로자를 대표해 단체협약으로 유니언숍 예외를 정할 수 있는 기준은?',
+  o:['근로자의 3분의 2 이상 대표','근로자의 과반수 대표','근로자 전원 대표'], a:0,
+  n:'노동조합이 사업장 근로자의 3분의 2 이상을 대표할 때에는 단체협약으로 정한 경우 조합원이 아닌 근로자도 조합원 자격을 얻을 수 있다.',
+  src:'관리실무 26-69'},
+ {c:'정족수', k:'숫자', q:'주택법상 사용검사 후 매도청구 소송을 제기하는 대표자를 선정하는 동의율은?',
+  o:['소유자 4분의 3 이상의 동의','소유자 3분의 2 이상의 동의','소유자 과반수의 동의'], a:0,
+  n:'주택 소유자들이 4분의 3 이상의 동의로 선정한 대표자가 소송을 제기한다. 매도청구는 해당 토지가 대지면적의 5퍼센트 미만일 때 할 수 있다.',
+  src:'2차 3대법 r20-002 / 주택법 제62조'},
+ {c:'정족수', k:'숫자', q:'주택조합이 조합설립인가를 받지 못해 사업 종결 여부를 정하는 총회의 의결 요건은?',
+  o:['가입 신청자 3분의 2 이상 찬성 + 100분의 20 이상 직접 출석','가입 신청자 과반수 찬성 + 100분의 10 이상 직접 출석','가입 신청자 4분의 3 이상 찬성'], a:0,
+  n:'조합원 모집 신고 수리일부터 2년이 되는 날까지 조합설립인가를 받지 못하면 발기인이 가입 신청자 전원의 총회 의결로 사업 종결 여부를 정하도록 해야 하고, 그 총회는 3분의 2 이상 찬성과 100분의 20 이상의 직접 출석으로 의결한다.',
+  src:'2차 3대법 r23-051 / 주택법 제14조의2 · 시행령 제25조의2'},
+ {c:'정족수', k:'숫자', q:'의무관리대상으로 전환된 공동주택은 언제까지 입주자대표회의를 구성해야 하는가?',
+  o:['관리규약 제정 신고가 수리된 날부터 3개월 이내','전환 신고일부터 30일 이내','전환일부터 6개월 이내'], a:0,
+  n:'의무관리대상 전환 공동주택의 입주자등은 관리규약 제정 신고가 수리된 날부터 3개월 이내에 입주자대표회의를 구성해야 한다(전환 신고는 동의를 받은 날부터 30일 이내).',
+  src:'관리실무 27-26 / 시행령 제7조의2'},
+ {c:'정족수', k:'숫자', q:'자치관리기구의 관리사무소장이 결원되면 언제까지 새로 선임해야 하는가?',
+  o:['30일 이내','15일 이내','60일 이내'], a:0,
+  n:'관리사무소장이 결원되면 30일 이내에 새로 선임해야 한다.',
+  src:'관리실무 27-65'},
+ {c:'정족수', k:'숫자', q:'관리주체가 관리사무소장에게 제출하는 사업실적서·결산서의 제출 기한은?',
+  o:['회계연도 종료 후 2개월 이내','회계연도 종료 후 1개월 이내','회계연도 종료 후 3개월 이내'], a:0,
+  n:'사업실적서와 결산서는 회계연도 종료 후 2개월 이내에 제출한다(1개월 아님).',
+  src:'관리실무 27-28'},
+ {c:'정족수', k:'숫자', q:'안전관리계획의 정기 조정 주기는?',
+  o:['3년','2년','5년'], a:0,
+  n:'안전관리계획은 3년마다 조정하고, 입주자대표회의 구성원 과반수 서면동의가 있으면 3년이 되기 전에 조정할 수 있다.',
+  src:'관리실무 23-32 · 27-65'},
+ {c:'정족수', k:'숫자', q:'500세대 미만 단지에서 관리사무소장으로 배치할 수 있는 자는?',
+  o:['주택관리사보','주택관리사만 가능','관리사무원'], a:0,
+  n:'500세대 미만 단지에는 주택관리사보를 관리사무소장으로 배치할 수 있다.',
+  src:'관리실무 27-65'},
+ {c:'정족수', k:'숫자', q:'회계감사를 받지 않을 수 있는 단지 규모의 상한은?',
+  o:['500세대 미만','300세대 미만','1,000세대 미만'], a:0,
+  n:'회계감사 면제는 500세대 미만 단지에서만 인정된다. 500세대 이상은 입주자등 동의가 있어도 면제되지 않는다.',
+  src:'관리실무 23-36 · 27-29'},
+ {c:'정족수', k:'숫자', q:'입주자대표회의 구성원의 회장 자격 — 사용자인 동별 대표자가 회장이 될 수 있는 경우는?',
+  o:['입주자인 동별 대표자 중 회장 후보자가 없는 경우','관리규약에 정하면 언제든지','전체 입주자등 과반수 찬성이면'], a:0,
+  n:'사용자인 동별 대표자는 원칙적으로 회장이 될 수 없고, 입주자인 동별 대표자 중 회장 후보자가 없을 때 선출 전 전체 입주자 과반수 서면동의를 얻어야 한다.',
+  src:'2차 3대법 r27-006 / 관리실무 24-33'},
+ {c:'정족수', k:'숫자', q:'하나의 단지를 여러 공구로 순차 건설할 때, 먼저 입주한 공구의 입주자등이 다시 입주자대표회의를 구성해야 하는 시점은?',
+  o:['다음 공구 입주예정자의 과반수가 입주한 때','다음 공구 입주예정자의 3분의 1이 입주한 때','다음 공구 사용검사 때'], a:0,
+  n:'먼저 입주한 공구의 입주자등은 입주자대표회의를 구성할 수 있고, 다음 공구 입주예정자의 과반수가 입주한 때에는 다시 구성해야 한다.',
+  src:'관리실무 20-32 · 21-26 · 27-31'},
+
+/* ── 함정 : 같은 숫자·다른 자리 (2지선다) ──────────────────────────── */
+ {c:'함정', k:'짝 맞추기', q:'[과반수] 입주자등이 요구하는 기존 주택관리업자 입찰참가 제한 — 요건은 과반수일까, 3분의 2일까?',
+  o:['과반수','3분의 2'], a:0,
+  n:'전체 입주자등 과반수의 서면동의다. 3분의 2로 기억하면 함정에 걸린다.',
+  src:'관리실무 24-32'},
+ {c:'함정', k:'짝 맞추기', q:'[3분의 2] 노동조합 쟁의행위 찬성 — 과반수일까, 3분의 2일까?',
+  o:['과반수','3분의 2'], a:0,
+  n:'쟁의행위는 조합원 과반수 찬성이다. 3분의 2는 사업장 근로자의 3분의 2 이상을 대표할 때의 유니언숍 예외에서 나오는 숫자다.',
+  src:'관리실무 23-27 · 26-69'},
+ {c:'함정', k:'짝 맞추기', q:'[장기수선] 장기수선계획 3년 전 조정 동의 — 전체 입주자 과반수일까, 3분의 2일까?',
+  o:['전체 입주자 과반수 서면동의','전체 입주자 3분의 2 서면동의'], a:0,
+  n:'과반수다. 3분의 2는 2020.6.9. 개정 전 기준이라 지금은 틀린다.',
+  src:'관리실무 26-27 / 법 제29조 제3항'},
+ {c:'함정', k:'짝 맞추기', q:'[관리규약] 개정 찬성 요건 — 전체 입주자등 과반수일까, 투표자 과반수일까?',
+  o:['전체 입주자등 과반수','투표자 과반수'], a:0,
+  n:'전체 입주자등의 과반수 찬성이어야 한다. 투표자 과반수로 적으면 틀린 지문이 된다.',
+  src:'관리실무 22-26'},
+ {c:'함정', k:'짝 맞추기', q:'[감사 요청] 지자체 감사 요청 동의율 — 10분의 2일까, 10분의 3일까?',
+  o:['10분의 2 이상','10분의 3 이상'], a:0,
+  n:'2024.4.25. 시행 개정으로 10분의 2 이상이 현행이다(기출 당시는 10분의 3).',
+  src:'관리실무 26-35'},
+ {c:'함정', k:'짝 맞추기', q:'[의결] 입주자대표회의 의결 — 구성원 과반수일까, 3분의 2일까?',
+  o:['구성원 과반수','구성원 3분의 2'], a:0,
+  n:'구성원 과반수 찬성이다. 3분의 2는 함정이며, 자치관리 관리사무소장 선임도 과반수로 한다.',
+  src:'관리실무 25-26 · 28-28'},
+ {c:'함정', k:'짝 맞추기', q:'[회장] 회장 원칙 선출 — 전체 입주자등 10분의 1 투표일까, 과반수 투표일까?',
+  o:['전체 입주자등의 10분의 1 이상 투표','전체 입주자등 과반수 투표'], a:0,
+  n:'10분의 1 이상 투표로 최다득표자를 뽑는다. 과반수 투표는 동별 대표자 단수 후보 선출에서 쓰는 요건이다.',
+  src:'관리실무 21-67 · 25-26'},
+ {c:'함정', k:'짝 맞추기', q:'[관리방법] 결정·변경 찬성 — 과반수일까, 3분의 2일까?',
+  o:['전체 입주자등 과반수','전체 입주자등 3분의 2'], a:0,
+  n:'과반수다. "3분의 2 이상이 찬성하는 방법으로 결정한다"는 지문은 틀린다.',
+  src:'2차 3대법 r22-006'},
+ {c:'함정', k:'짝 맞추기', q:'[회계감사] 면제 동의 — 과반수 서면동의일까, 10분의 1 연서일까?',
+  o:['입주자등 과반수의 서면동의','입주자등 10분의 1의 연서'], a:0,
+  n:'면제는 "500세대 미만 + 입주자등 과반수 서면동의"다. 10분의 1 연서는 감사인 선정 요구(추천)에서 쓰는 요건이다.',
+  src:'관리실무 23-36 · 27-29'},
+ {c:'함정', k:'짝 맞추기', q:'[매도청구] 사용검사 후 매도청구 소송 대표자 선정 동의율 — 3분의 2일까, 4분의 3일까?',
+  o:['4분의 3 이상','3분의 2 이상'], a:0,
+  n:'소유자 4분의 3 이상의 동의다.',
+  src:'2차 3대법 r20-002 / 주택법 제62조'},
+ {c:'함정', k:'짝 맞추기', q:'[임차인대표] 민간임대 임차인대표회의 구성 가능 세대수 — 20세대일까, 50세대일까?',
+  o:['20세대 이상','50세대 이상'], a:0,
+  n:'20세대 이상이다. 150세대 이상이면서 승강기가 설치된 단지 등은 구성이 의무다.',
+  src:'관리실무 20-68'},
+ {c:'함정', k:'짝 맞추기', q:'[통지] 임대사업자의 임차인대표회의 통지 — 30일 이내일까, 60일 이내일까?',
+  o:['30일 이내','60일 이내'], a:0,
+  n:'입주예정자 과반수가 입주한 때부터 30일 이내다.',
+  src:'관리실무 r29-032'}
+];
+
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   [2026-12-15] 1·2·3번 도구 엔진 — 단계별 풀이 · 간이 계산기 · 3초 퀴즈 · 판례 결론 훈련
+   ─ 기존 채점·오답·형광펜·회독·동기화 기록은 읽기만 하고 쓰지 않는다.
+   ─ 페이지마다 필요한 것만 켠다(window.T123CFG). 데이터는 각 파일의 T123.STEPS/QUIZ/CASE.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+var CFG = window.T123CFG || {};
+var T = window.T123 = window.T123 || {};
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function $(id){ return document.getElementById(id); }
+
+/* ═══ ① 단계별 풀이 ═════════════════════════════════════════════════════════
+   coreFoldHtml()가 만든 해설 블록 바로 뒤에 붙인다. 풀이 데이터가 있는 문항만 버튼이 보인다. */
+function stepHtml(q){
+  var d = (T.STEPS || {})[q && q.id];
+  if (!d) return '';
+  function row(n, cls, lab, val){
+    return '<div class="t123srow ' + cls + '" data-r="' + n + '" hidden>' +
+      '<span class="t123sn">' + ['①','②','③'][n-1] + '</span>' +
+      '<span class="t123sv"><span class="t123sl">' + lab + '</span> ' + esc(val) + '</span></div>';
+  }
+  return '<div class="t123stp" data-t123step="0">' +
+    '<button class="t123sbtn" type="button" aria-expanded="false">🧮 단계별 풀이 펼치기 ▾</button>' +
+    '<div class="t123sbody" hidden>' +
+      row(1, 'r1', '적용 공식', d.f) +
+      row(2, 'r2', '수치 대입', d.s) +
+      row(3, 'r3', '최종 결과', d.r) +
+    '</div></div>';
+}
+T.stepHtml = stepHtml;
+window.__T123STEP = stepHtml;
+
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('.t123sbtn') : null;
+  if (b) {
+    var box = b.closest('.t123stp'), body = box.querySelector('.t123sbody'), n = +(box.dataset.t123step || 0);
+    n = n >= 3 ? 0 : n + 1;                       /* 0 → ① → ② → ③ → 접기 */
+    box.dataset.t123step = n;
+    body.hidden = n === 0;
+    Array.prototype.forEach.call(box.querySelectorAll('.t123srow'), function(r){
+      r.hidden = (+r.dataset.r) > n;
+    });
+    if (n === 0)      b.textContent = '🧮 단계별 풀이 펼치기 ▾';
+    else if (n === 1) b.textContent = '① 적용 공식 · 다음 단계 ② 수치 대입 ▸';
+    else if (n === 2) b.textContent = '② 수치 대입 · 다음 단계 ③ 최종 결과 ▸';
+    else              b.textContent = '③ 최종 결과 — 풀이 접기 ▴';
+    b.setAttribute('aria-expanded', n ? 'true' : 'false');
+    e.preventDefault();
+    return;
+  }
+  /* 회독 카드처럼 coreFoldHtml을 거치지 않는 자리도 한 번 더 훑는다 */
+  var t = e.target && e.target.closest ? e.target.closest('.coreToggle') : null;
+  if (t) return;
+});
+
+/* ═══ ② 간이 계산기 ═════════════════════════════════════════════════════════ */
+var CALC = {a: null, op: null, cur: '0', fresh: true, hist: ''};
+function calcRender(){
+  var big = $('t123cBig'), small = $('t123cSmall');
+  if (big) big.textContent = CALC.cur;
+  if (small) small.textContent = CALC.hist;
+}
+function calcNum(v){
+  if (CALC.fresh){ CALC.cur = v; CALC.fresh = false; return; }
+  if (v === '.' && CALC.cur.indexOf('.') >= 0) return;
+  if (CALC.cur === '0' && v !== '.') CALC.cur = v;
+  else if (CALC.cur.length < 14) CALC.cur += v;
+}
+function calcVal(){ var n = parseFloat(CALC.cur); return isNaN(n) ? 0 : n; }
+function calcRound(n){
+  if (!isFinite(n)) return 0;
+  var r = Math.round(n * 1e10) / 1e10;
+  var s = String(r);
+  return s.length > 14 ? String(Math.round(n * 1e6) / 1e6) : s;
+}
+function calcOp(op){
+  if (CALC.op && !CALC.fresh) calcEq(true);
+  CALC.a = calcVal(); CALC.op = op; CALC.fresh = true;
+  CALC.hist = calcRound(CALC.a) + ' ' + op;
+  calcRender();
+}
+function calcEq(chain){
+  if (CALC.op == null){ CALC.fresh = true; return; }
+  var b = calcVal(), r;
+  switch (CALC.op){
+    case '+': r = CALC.a + b; break;
+    case '-': r = CALC.a - b; break;
+    case '×': r = CALC.a * b; break;
+    case '÷': r = b === 0 ? NaN : CALC.a / b; break;
+    default: r = b;
+  }
+  CALC.hist = calcRound(CALC.a) + ' ' + CALC.op + ' ' + calcRound(b) + ' =';
+  if (isNaN(r)){ CALC.cur = '0으로 나눌 수 없음'; CALC.a = 0; CALC.op = null; CALC.fresh = true; calcRender(); return; }
+  CALC.cur = calcRound(r);
+  CALC.a = r; CALC.op = null; CALC.fresh = !chain;
+  calcRender();
+}
+function calcBuild(){
+  var box = document.createElement('div');
+  box.className = 't123calc'; box.id = 't123calc'; box.setAttribute('role','dialog');
+  box.setAttribute('aria-label','간이 계산기');
+  var keys = [
+    ['C','fn'],['⌫','fn'],['%','fn'],['÷','op'],
+    ['7',''],['8',''],['9',''],['×','op'],
+    ['4',''],['5',''],['6',''],['-','op'],
+    ['1',''],['2',''],['3',''],['+','op'],
+    ['0','w2'],['.',''],['=','eq']
+  ];
+  box.innerHTML =
+    '<div class="t123cdisp"><div class="t123csmall" id="t123cSmall"></div>' +
+    '<div class="t123cbig" id="t123cBig">0</div></div>' +
+    '<div class="t123cgrid">' + keys.map(function(k){
+      var lbl = k[0], cls = k[1];
+      var dl = lbl === '⌫' ? '한 글자 지우기' : (lbl === 'C' ? '전체 지우기' : lbl);
+      return '<button type="button" class="t123ck ' + cls + '" data-k="' + esc(lbl) + '" aria-label="' + esc(dl) + '">' + esc(lbl) + '</button>';
+    }).join('') + '</div>' +
+    '<div class="t123cfoot">계산만 합니다 — 정답·기록과는 상관없습니다.</div>';
+  document.body.appendChild(box);
+
+  var fab = document.createElement('button');
+  fab.type = 'button'; fab.className = 't123cfab'; fab.id = 't123cfab';
+  fab.setAttribute('aria-label','간이 계산기 열기'); fab.title = '간이 계산기';
+  fab.textContent = '🧮';
+  fab.addEventListener('click', function(e){
+    e.preventDefault();
+    var open = document.body.classList.toggle('t123calcopen');
+    fab.classList.toggle('on', open);
+    fab.setAttribute('aria-label', open ? '간이 계산기 닫기' : '간이 계산기 열기');
+    if (open) calcRender();
+  });
+  document.body.appendChild(fab);
+
+  box.addEventListener('click', function(e){
+    var k = e.target.closest('.t123ck'); if (!k) return;
+    var v = k.getAttribute('data-k');
+    e.preventDefault();
+    if (/^[0-9.]$/.test(v)) calcNum(v);
+    else if (v === 'C'){ CALC.a = null; CALC.op = null; CALC.cur = '0'; CALC.fresh = true; CALC.hist = ''; }
+    else if (v === '⌫'){
+      if (CALC.fresh) { CALC.cur = '0'; }
+      else { CALC.cur = CALC.cur.length > 1 ? CALC.cur.slice(0, -1) : '0'; if (CALC.cur === '-') CALC.cur = '0'; }
+    }
+    else if (v === '%'){ CALC.cur = calcRound(calcVal() / 100); CALC.fresh = true; }
+    else if (v === '='){ calcEq(false); }
+    else calcOp(v);
+    calcRender();
+  });
+  calcRender();
+}
+
+/* ═══ ③④ 퀴즈 오버레이 (3초 퀴즈 · 판례 결론 훈련) ══════════════════════════ */
+var Q = {list: [], i: 0, cat: '전체', right: 0, done: 0, answered: false, kind: 'quiz', started: 0};
+
+function pool(kind, cat){
+  var src = kind === 'case' ? (T.CASE || []) : (T.QUIZ || []);
+  if (!cat || cat === '전체') return src.slice();
+  return src.filter(function(x){ return x.c === cat; });
+}
+function catsOf(kind){
+  var src = kind === 'case' ? (T.CASE || []) : (T.QUIZ || []);
+  var seen = {}, out = [];
+  src.forEach(function(x){ if (x.c && !seen[x.c]){ seen[x.c] = 1; out.push(x.c); } });
+  return out;
+}
+function buildPanel(){
+  if ($('t123Panel')) return;
+  var back = document.createElement('div');
+  back.className = 't123back'; back.id = 't123Back';
+  back.addEventListener('click', closeQuiz);
+  document.body.appendChild(back);
+  var p = document.createElement('div');
+  p.className = 't123panel'; p.id = 't123Panel';
+  p.setAttribute('role','dialog'); p.setAttribute('aria-modal','true');
+  document.body.appendChild(p);
+  p.addEventListener('click', function(e){
+    var x = e.target.closest('.t123x'); if (x){ closeQuiz(); return; }
+    var c = e.target.closest('.t123chip');
+    if (c){
+      Q.cat = c.getAttribute('data-cat');
+      Q.list = pool(Q.kind, Q.cat); Q.i = 0; Q.right = 0; Q.done = 0;
+      renderQuiz(); return;
+    }
+    var o = e.target.closest('.t123opt');
+    if (o && !Q.answered){
+      var idx = +o.getAttribute('data-i');
+      answer(idx); return;
+    }
+    var n = e.target.closest('.t123next');
+    if (n){ Q.i++; renderQuiz(); return; }
+    var rs = e.target.closest('[data-restart]');
+    if (rs){
+      Q.list = pool(Q.kind, Q.cat); Q.i = 0; Q.right = 0; Q.done = 0; renderQuiz(); return;
+    }
+  });
+}
+function openQuiz(kind, cat){
+  buildPanel();
+  Q.kind = kind; Q.cat = cat || '전체';
+  Q.list = pool(kind, Q.cat);
+  if (!Q.list.length) return;
+  Q.i = 0; Q.right = 0; Q.done = 0; Q.started = Date.now();
+  document.body.classList.add('t123open');
+  $('t123Panel').scrollTop = 0;
+  renderQuiz();
+}
+function closeQuiz(){
+  document.body.classList.remove('t123open');
+}
+function renderQuiz(){
+  var p = $('t123Panel'); if (!p) return;
+  var title = Q.kind === 'case' ? '⚖️ 판례 결론 훈련' : (CFG.quizTitle || '⚡ 3초 퀴즈');
+  var cats = catsOf(Q.kind);
+  var head = '<div class="t123hd"><span class="t123ttl">' + title + '</span>' +
+    '<span class="t123prog">' + (Q.list.length ? (Q.i + 1) : 0) + ' / ' + Q.list.length + '</span>' +
+    '<span class="t123sc">✓ ' + Q.right + '</span>' +
+    '<button type="button" class="t123x" aria-label="닫기">✕</button></div>' +
+    '<div class="t123chips">' + ['전체'].concat(cats).map(function(c){
+      return '<button type="button" class="t123chip" data-cat="' + esc(c) + '" aria-pressed="' + (Q.cat === c ? 'true' : 'false') + '">' + esc(c) + '</button>';
+    }).join('') + '</div>';
+
+  var q = Q.list[Q.i];
+  if (!q){
+    p.innerHTML = head + '<div class="t123body"><div class="t123done">' +
+      '<b>🎉 ' + Q.list.length + '문항 끝까지 봤습니다</b>' +
+      '<div class="sc">맞힌 문항 <b>' + Q.right + ' / ' + Q.list.length + '</b>' +
+      (Q.list.length ? ' · 정답률 ' + Math.round(Q.right / Q.list.length * 100) + '%' : '') + '</div>' +
+      (Q.right < Q.list.length ? '<div class="sc" style="margin-top:8px;color:#a2431f">틀린 문항은 과목 CBT에서 같은 조문·판례를 다시 확인하세요.</div>' : '') +
+      '<button type="button" data-restart="1">🔄 처음부터 다시</button>' +
+      '</div></div>';
+    return;
+  }
+  Q.answered = false;
+  p.innerHTML = head + '<div class="t123body">' +
+    '<div class="t123q">' +
+      (q.k ? '<div class="t123qk">' + esc(q.k) + '</div>' : '') +
+      '<div class="t123qt">' + esc(q.q) + '</div>' +
+      (q.s ? '<div class="t123qs">' + esc(q.s) + '</div>' : '') +
+    '</div>' +
+    '<div class="t123opts">' + q.o.map(function(o, i){
+      return '<button type="button" class="t123opt" data-i="' + i + '">' + esc(o) + '</button>';
+    }).join('') + '</div>' +
+    '<div class="t123fb" id="t123Fb"></div>' +
+    '<button type="button" class="t123next" id="t123Next" disabled>' +
+      (Q.i + 1 >= Q.list.length ? '결과 보기 ▸' : '다음 문항 ▸') + '</button>' +
+    '</div>';
+}
+function answer(idx){
+  var q = Q.list[Q.i]; if (!q || Q.answered) return;
+  Q.answered = true;
+  var ok = idx === q.a;
+  if (ok) Q.right++;
+  var opts = document.querySelectorAll('#t123Panel .t123opt');
+  Array.prototype.forEach.call(opts, function(b, i){
+    b.classList.add(i === q.a ? 'right' : (i === idx ? 'wrong' : 'dim'));
+  });
+  var fb = $('t123Fb');
+  fb.className = 't123fb show ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = '<div class="t123fbt">' + (ok ? '⭕ 정답' : '❌ 오답 — 정답은 ' + esc(q.o[q.a])) + '</div>' +
+    '<div class="t123fbn">' + esc(q.n || q.why || '') + '</div>' +
+    (q.art ? '<div class="ar">근거 : ' + esc(q.art) + '</div>' : '') +
+    (q.src ? '<div class="ar">출처 : ' + esc(q.src) + '</div>' : '');
+  var nx = $('t123Next'); if (nx) nx.disabled = false;
+  fb.scrollIntoView({block: 'nearest'});
+}
+document.addEventListener('keydown', function(e){
+  if (!document.body.classList.contains('t123open')) return;
+  if (e.key === 'Escape'){ closeQuiz(); }
+});
+
+/* ═══ 연결 ═══════════════════════════════════════════════════════════════════ */
+function wire(){
+  var bq = $('btnT123Quiz'), bc = $('btnT123Case'), bk = $('btnT123Calc');
+  if (bq) bq.addEventListener('click', function(e){ e.preventDefault(); openQuiz('quiz'); });
+  if (bc) bc.addEventListener('click', function(e){ e.preventDefault(); openQuiz('case'); });
+  if (bk) bk.addEventListener('click', function(e){
+    e.preventDefault();
+    document.body.classList.add('t123calcopen');
+    var f = $('t123cfab'); if (f) f.classList.add('on');
+    calcRender();
+  });
+  if (CFG.calc) calcBuild();
+  T.openQuiz = openQuiz; T.openCase = function(){ openQuiz('case'); }; T.closeQuiz = closeQuiz;
+  T.calc = function(open){
+    var on = open === undefined ? !document.body.classList.contains('t123calcopen') : !!open;
+    document.body.classList.toggle('t123calcopen', on);
+    var f = $('t123cfab'); if (f) f.classList.toggle('on', on);
+  };
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+else wire();
+})();
+
 </script>
 </body>
 </html>

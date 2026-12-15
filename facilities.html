@@ -1046,6 +1046,100 @@ body.mockopen .mockpanel{display:flex}
   font-size:18px;font-family:inherit;background:#fff;color:#151c28}
 .exshort .exsin:focus{outline:none;border-color:var(--navy2);background:#f6f9ff}
 </style>
+<style id="t123css">
+/* ═══ [2026-12-15] 1·2·3번 도구 — 단계별 풀이 · 간이 계산기 · 3초 퀴즈 · 판례 결론 훈련 ═══
+   · 기존 화면 위에 얹기만 한다. 채점·오답·형광펜·회독·동기화 기록은 읽지도 쓰지도 않는다. */
+/* ── ① 단계별 풀이 (해설 안에 붙는다) ─────────────────────────────── */
+.t123stp{margin:9px 0 2px}
+.t123sbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;
+  border:1.5px solid #b9c9e2;background:#f2f7ff;color:#123a63;border-radius:11px;
+  padding:10px 12px;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.t123sbtn:active{transform:scale(.99)}
+.t123sbody{margin-top:8px;border:1.5px solid #d5e0f0;border-radius:12px;background:#fbfcff;padding:4px 2px}
+.t123srow{display:flex;gap:8px;padding:9px 11px;border-bottom:1px dashed #e2e9f4;font-size:14px;line-height:1.62}
+.t123srow:last-child{border-bottom:0}
+.t123sn{flex:0 0 auto;font-weight:900;color:#fff;background:#123a63;border-radius:8px;
+  width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12.5px;margin-top:1px}
+.t123srow.r1 .t123sn{background:#1b62b3}
+.t123srow.r2 .t123sn{background:#0f7a6c}
+.t123srow.r3 .t123sn{background:#a2431f}
+.t123sl{font-weight:900;color:#22344c;margin-right:2px}
+.t123sv{color:#22344c}
+.t123sv b{color:#a2431f}
+/* ── ② 간이 계산기 ───────────────────────────────────────────────── */
+.t123cfab{position:fixed;right:12px;bottom:14px;z-index:78;width:48px;height:48px;border-radius:50%;
+  border:none;background:#123a63;color:#fff;font-size:21px;line-height:1;
+  box-shadow:0 4px 14px rgba(12,28,50,.35);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.t123cfab.on{background:#a2431f}
+.t123calc{position:fixed;right:10px;bottom:70px;z-index:79;width:min(292px,calc(100vw - 20px));
+  background:#fff;border:1px solid #c9d6e8;border-radius:16px;box-shadow:0 10px 30px rgba(12,28,50,.28);
+  padding:10px;display:none}
+body.t123calcopen .t123calc{display:block}
+.t123cdisp{background:#0f1e33;color:#fff;border-radius:11px;padding:9px 11px;text-align:right;
+  font-variant-numeric:tabular-nums;margin-bottom:8px}
+.t123csmall{font-size:11.5px;color:#9fb6d4;min-height:15px;letter-spacing:.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t123cbig{font-size:27px;font-weight:900;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t123cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.t123ck{appearance:none;border:1px solid #d3dceb;background:#f7f9fd;border-radius:10px;
+  font:inherit;font-size:17px;font-weight:800;color:#16304f;padding:12px 0;cursor:pointer}
+.t123ck:active{background:#e6eefb}
+.t123ck.op{background:#eef3fb;color:#123a63}
+.t123ck.eq{background:#123a63;color:#fff;border-color:#123a63}
+.t123ck.fn{background:#f2f4f8;color:#5a6a80;font-size:14.5px}
+.t123ck.w2{grid-column:span 2}
+.t123cfoot{margin-top:7px;font-size:11.5px;color:#6b7787;text-align:center;line-height:1.45}
+/* ── ③④ 오버레이 (3초 퀴즈 · 판례 결론 훈련) ─────────────────────── */
+.t123back{position:fixed;inset:0;background:rgba(10,18,32,.5);z-index:90;display:none}
+.t123panel{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:91;
+  width:min(560px,100%);height:100%;background:#eef1f6;display:none;flex-direction:column}
+body.t123open{overflow:hidden}
+body.t123open .t123back{display:block}
+body.t123open .t123panel{display:flex}
+.t123hd{background:#fff;border-bottom:1px solid #dbe3ef;padding:11px 13px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.t123ttl{font-size:15.5px;font-weight:900;color:#123a63}
+.t123prog{font-size:12.5px;font-weight:800;color:#5b6b80;background:#eef3fb;border-radius:8px;padding:3px 8px}
+.t123sc{font-size:12.5px;font-weight:800;color:#a2431f}
+.t123x{margin-left:auto;appearance:none;border:none;background:#f1f4f9;color:#46586e;
+  width:32px;height:32px;border-radius:9px;font-size:16px;font-weight:900;cursor:pointer}
+.t123chips{display:flex;gap:6px;padding:9px 13px 0;flex-wrap:wrap}
+.t123chip{appearance:none;border:1.5px solid #cdd8e8;background:#fff;color:#41536b;border-radius:999px;
+  padding:6px 12px;font:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.t123chip[aria-pressed="true"]{background:#123a63;border-color:#123a63;color:#fff}
+.t123body{flex:1;overflow:auto;padding:11px 13px 26px;-webkit-overflow-scrolling:touch}
+.t123q{background:#fff;border:1px solid #dbe3ef;border-radius:14px;padding:15px 15px 16px;margin-bottom:11px}
+.t123qk{font-size:11.5px;font-weight:900;color:#1b62b3;letter-spacing:.4px;margin-bottom:6px}
+.t123qt{font-size:16.5px;font-weight:800;color:#152238;line-height:1.55}
+.t123qs{font-size:13px;color:#5b6b80;margin-top:6px;line-height:1.5}
+.t123opts{display:flex;flex-direction:column;gap:8px}
+.t123opt{appearance:none;border:1.6px solid #cdd8e8;background:#fff;border-radius:12px;padding:13px 14px;
+  font:inherit;font-size:15.5px;font-weight:800;color:#1d3149;text-align:left;cursor:pointer}
+.t123opt:active{background:#f2f6fd}
+.t123opt.right{border-color:#0f7a6c;background:#e8f7f3;color:#0b5c51}
+.t123opt.wrong{border-color:#c0392b;background:#fdeceb;color:#a02a1e}
+.t123opt.dim{opacity:.55}
+.t123fb{margin-top:11px;border-radius:13px;padding:13px 14px;font-size:14px;line-height:1.65;display:none}
+.t123fb.show{display:block}
+.t123fb.ok{background:#e8f7f3;border:1.5px solid #9ad7ca;color:#0b5c51}
+.t123fb.no{background:#fdeceb;border:1.5px solid #f0b4ae;color:#8f2418}
+.t123fbt{font-weight:900;margin-bottom:5px;font-size:15px}
+.t123fbn{color:#22344c;background:#fff;border-radius:10px;padding:9px 11px;margin-top:7px;border:1px solid #e3e9f3}
+.t123fb .ar{color:#5b6b80;font-size:12.5px;margin-top:6px}
+.t123next{width:100%;margin-top:11px;appearance:none;border:none;background:#123a63;color:#fff;
+  border-radius:12px;padding:14px;font:inherit;font-size:16px;font-weight:900;cursor:pointer}
+.t123next:disabled{background:#9fb0c6}
+.t123done{background:#fff;border:1px solid #dbe3ef;border-radius:14px;padding:22px 16px;text-align:center}
+.t123done b{display:block;font-size:19px;color:#123a63;margin-bottom:7px}
+.t123done .sc{font-size:14px;color:#46586e;line-height:1.7}
+.t123done button{margin-top:14px;appearance:none;border:none;background:#123a63;color:#fff;border-radius:11px;
+  padding:12px 20px;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+/* 메뉴 항목 강조 */
+.toolpop .tpi.t123menu .tpic{background:#eef3fb}
+@media (max-width:420px){
+  .t123qt{font-size:16px}
+  .t123srow{font-size:13.5px}
+}
+
+</style>
 </head>
 <body>
 <script>/* [2026-12-01] 상단 메뉴 접힘 상태를 첫 화면 전에 먼저 복원(깜빡임 방지) */try{if(localStorage.getItem('cbt_hdr_collapsed')==='1')document.documentElement.classList.add('hdrcollapsed')}catch(e){}</script>
@@ -1103,6 +1197,7 @@ body.mockopen .mockpanel{display:flex}
     <button type="button" class="tpi" id="btnPic"><span class="tpic">🖼️</span><span class="tptx"><b>그림 암기장</b><i>지금 보는 단원의 그림·표 암기장 01~08</i></span></button>
     <a class="tpi" href="mindmap.html"><span class="tpic">🧠</span><span class="tptx"><b>마인드맵</b><i>5과목 뼈대 목차 60장</i></span></a>
   </div>
+  <button type="button" class="tpi t123menu" id="btnT123Calc"><span class="tpic">🧮</span><span class="tptx"><b>간이 계산기</b><i>사칙연산·C·⌫ — 화면을 벗어나지 않고 계산</i></span></button><a class="tpi" href="export-notes.html"><span class="tpic">🖨️</span><span class="tptx"><b>5과목 오답·형광펜</b><i>전과목 오답·형광펜 모아 A4 인쇄·PDF 저장</i></span></a>
   <div class="tpf">메뉴 밖을 누르거나 Esc를 누르면 닫힙니다.</div>
 </div>
 
@@ -5809,6 +5904,389 @@ window.__cbtPic = {
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) { try { render(); } catch(e){} } });
   render();
   document.addEventListener('DOMContentLoaded', render);
+})();
+</script>
+
+<script>
+window.T123CFG = {quiz:false, case:false, steps:true, calc:true};
+</script>
+<script>
+/* ═══ [2026-12-15] 1차 시설개론 「단계별 풀이」 데이터 (7문항) ═══
+   · 시설 400문항 가운데 조건을 주고 수치를 계산하는 문항은 이 7문항이 전부다(400문항 전수 확인).
+   · 계산 결과는 선택지·정답표와 대조해 확인했다. */
+window.T123 = window.T123 || {};
+window.T123.STEPS = {
+ '26-54':{f:'타일 정미수량 = (바닥면적 ÷ (타일 + 줄눈)²) × 개소',
+  s:'11.2m × 6.4m = 71.68㎡ / (0.15 + 0.01)² = 0.16 × 0.16 = 0.0256㎡ → 2,800매/개소',
+  r:'2,800매 × 2개소 = 5,600매 (④)'},
+ '22-63':{f:'펌프 축동력 P = 9.8 × 유량 Q × 전양정 H ÷ 효율 η (kW)',
+  s:'Q = 30㎥/h ÷ 3,600 = 1/120 ㎥/s, H = 50m, η = 0.6 → 9.8 × (1/120) × 50 = 4.083',
+  r:'4.083 ÷ 0.6 ≒ 6.8 kW (②)'},
+ '28-60':{f:'벽체타일 정미량 = 벽면적 ÷ ((타일가로 + 줄눈) × (타일세로 + 줄눈))',
+  s:'6.3m × 3.1m = 19.53㎡ / (0.31 × 0.21) = 0.0651㎡ → 300매/개소',
+  r:'300매 × 3개소 = 900매 (⑤)'},
+ '20-118':{f:'유속 v = 유량 Q ÷ 단면적 A, A = πD²/4',
+  s:'Q 한 시간 3,000kg ÷ 3,600 = 0.000833m³/s / A = 3.14 × 0.05² ÷ 4 = 0.00196㎡',
+  r:'0.000833 ÷ 0.00196 ≒ 0.42 m/s (②)'},
+ '23-69':{f:'열관류율 U = 1 ÷ 총열관류저항 / 단열재저항 R = 두께 ÷ 열전도율',
+  s:'R = 0.04m ÷ 0.04W/m·K = 1.0 / 총저항 3.0 + 1.0 = 4.0',
+  r:'U = 1 ÷ 4.0 = 0.25 W/㎡·K (④)'},
+ '26-65':{f:'필요저항 = 1 ÷ 목표 열관류율 / 추가 두께 = (필요저항 − 기존저항) × 열전도율',
+  s:'1 ÷ 0.25 = 4.0 → 1 ÷ 0.16 = 6.25 / (6.25 − 4.0) × 0.04m',
+  r:'0.09m = 90mm (④)'},
+ '28-65':{f:'실내측 표면온도 = 실내온도 − (열관류율 ÷ 실내측 표면열전달률) × (실내온도 − 외기온도)',
+  s:'23 − (0.5 ÷ 8.0) × (23 − (−5)) = 23 − 1.75',
+  r:'21.25 → 21.3℃ (④)'},
+ '23-77':{f:'급탕가열장치 용량 = 1일 열량(kWh) ÷ 가열시간(1일의 1/7 → 7시간)',
+  s:'500인 × 100L/d = 50,000kg/day / 50,000 × 4.2 × (65 − 5) = 12,600,000kJ = 3,500kWh',
+  r:'가열능력 = 3,500kWh ÷ 7 = 500 kW (③)'}
+};
+
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   [2026-12-15] 1·2·3번 도구 엔진 — 단계별 풀이 · 간이 계산기 · 3초 퀴즈 · 판례 결론 훈련
+   ─ 기존 채점·오답·형광펜·회독·동기화 기록은 읽기만 하고 쓰지 않는다.
+   ─ 페이지마다 필요한 것만 켠다(window.T123CFG). 데이터는 각 파일의 T123.STEPS/QUIZ/CASE.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){
+'use strict';
+var CFG = window.T123CFG || {};
+var T = window.T123 = window.T123 || {};
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function $(id){ return document.getElementById(id); }
+
+/* ═══ ① 단계별 풀이 ═════════════════════════════════════════════════════════
+   coreFoldHtml()가 만든 해설 블록 바로 뒤에 붙인다. 풀이 데이터가 있는 문항만 버튼이 보인다. */
+function stepHtml(q){
+  var d = (T.STEPS || {})[q && q.id];
+  if (!d) return '';
+  function row(n, cls, lab, val){
+    return '<div class="t123srow ' + cls + '" data-r="' + n + '" hidden>' +
+      '<span class="t123sn">' + ['①','②','③'][n-1] + '</span>' +
+      '<span class="t123sv"><span class="t123sl">' + lab + '</span> ' + esc(val) + '</span></div>';
+  }
+  return '<div class="t123stp" data-t123step="0">' +
+    '<button class="t123sbtn" type="button" aria-expanded="false">🧮 단계별 풀이 펼치기 ▾</button>' +
+    '<div class="t123sbody" hidden>' +
+      row(1, 'r1', '적용 공식', d.f) +
+      row(2, 'r2', '수치 대입', d.s) +
+      row(3, 'r3', '최종 결과', d.r) +
+    '</div></div>';
+}
+T.stepHtml = stepHtml;
+window.__T123STEP = stepHtml;
+
+document.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('.t123sbtn') : null;
+  if (b) {
+    var box = b.closest('.t123stp'), body = box.querySelector('.t123sbody'), n = +(box.dataset.t123step || 0);
+    n = n >= 3 ? 0 : n + 1;                       /* 0 → ① → ② → ③ → 접기 */
+    box.dataset.t123step = n;
+    body.hidden = n === 0;
+    Array.prototype.forEach.call(box.querySelectorAll('.t123srow'), function(r){
+      r.hidden = (+r.dataset.r) > n;
+    });
+    if (n === 0)      b.textContent = '🧮 단계별 풀이 펼치기 ▾';
+    else if (n === 1) b.textContent = '① 적용 공식 · 다음 단계 ② 수치 대입 ▸';
+    else if (n === 2) b.textContent = '② 수치 대입 · 다음 단계 ③ 최종 결과 ▸';
+    else              b.textContent = '③ 최종 결과 — 풀이 접기 ▴';
+    b.setAttribute('aria-expanded', n ? 'true' : 'false');
+    e.preventDefault();
+    return;
+  }
+  /* 회독 카드처럼 coreFoldHtml을 거치지 않는 자리도 한 번 더 훑는다 */
+  var t = e.target && e.target.closest ? e.target.closest('.coreToggle') : null;
+  if (t) return;
+});
+
+/* ═══ ② 간이 계산기 ═════════════════════════════════════════════════════════ */
+var CALC = {a: null, op: null, cur: '0', fresh: true, hist: ''};
+function calcRender(){
+  var big = $('t123cBig'), small = $('t123cSmall');
+  if (big) big.textContent = CALC.cur;
+  if (small) small.textContent = CALC.hist;
+}
+function calcNum(v){
+  if (CALC.fresh){ CALC.cur = v; CALC.fresh = false; return; }
+  if (v === '.' && CALC.cur.indexOf('.') >= 0) return;
+  if (CALC.cur === '0' && v !== '.') CALC.cur = v;
+  else if (CALC.cur.length < 14) CALC.cur += v;
+}
+function calcVal(){ var n = parseFloat(CALC.cur); return isNaN(n) ? 0 : n; }
+function calcRound(n){
+  if (!isFinite(n)) return 0;
+  var r = Math.round(n * 1e10) / 1e10;
+  var s = String(r);
+  return s.length > 14 ? String(Math.round(n * 1e6) / 1e6) : s;
+}
+function calcOp(op){
+  if (CALC.op && !CALC.fresh) calcEq(true);
+  CALC.a = calcVal(); CALC.op = op; CALC.fresh = true;
+  CALC.hist = calcRound(CALC.a) + ' ' + op;
+  calcRender();
+}
+function calcEq(chain){
+  if (CALC.op == null){ CALC.fresh = true; return; }
+  var b = calcVal(), r;
+  switch (CALC.op){
+    case '+': r = CALC.a + b; break;
+    case '-': r = CALC.a - b; break;
+    case '×': r = CALC.a * b; break;
+    case '÷': r = b === 0 ? NaN : CALC.a / b; break;
+    default: r = b;
+  }
+  CALC.hist = calcRound(CALC.a) + ' ' + CALC.op + ' ' + calcRound(b) + ' =';
+  if (isNaN(r)){ CALC.cur = '0으로 나눌 수 없음'; CALC.a = 0; CALC.op = null; CALC.fresh = true; calcRender(); return; }
+  CALC.cur = calcRound(r);
+  CALC.a = r; CALC.op = null; CALC.fresh = !chain;
+  calcRender();
+}
+function calcBuild(){
+  var box = document.createElement('div');
+  box.className = 't123calc'; box.id = 't123calc'; box.setAttribute('role','dialog');
+  box.setAttribute('aria-label','간이 계산기');
+  var keys = [
+    ['C','fn'],['⌫','fn'],['%','fn'],['÷','op'],
+    ['7',''],['8',''],['9',''],['×','op'],
+    ['4',''],['5',''],['6',''],['-','op'],
+    ['1',''],['2',''],['3',''],['+','op'],
+    ['0','w2'],['.',''],['=','eq']
+  ];
+  box.innerHTML =
+    '<div class="t123cdisp"><div class="t123csmall" id="t123cSmall"></div>' +
+    '<div class="t123cbig" id="t123cBig">0</div></div>' +
+    '<div class="t123cgrid">' + keys.map(function(k){
+      var lbl = k[0], cls = k[1];
+      var dl = lbl === '⌫' ? '한 글자 지우기' : (lbl === 'C' ? '전체 지우기' : lbl);
+      return '<button type="button" class="t123ck ' + cls + '" data-k="' + esc(lbl) + '" aria-label="' + esc(dl) + '">' + esc(lbl) + '</button>';
+    }).join('') + '</div>' +
+    '<div class="t123cfoot">계산만 합니다 — 정답·기록과는 상관없습니다.</div>';
+  document.body.appendChild(box);
+
+  var fab = document.createElement('button');
+  fab.type = 'button'; fab.className = 't123cfab'; fab.id = 't123cfab';
+  fab.setAttribute('aria-label','간이 계산기 열기'); fab.title = '간이 계산기';
+  fab.textContent = '🧮';
+  fab.addEventListener('click', function(e){
+    e.preventDefault();
+    var open = document.body.classList.toggle('t123calcopen');
+    fab.classList.toggle('on', open);
+    fab.setAttribute('aria-label', open ? '간이 계산기 닫기' : '간이 계산기 열기');
+    if (open) calcRender();
+  });
+  document.body.appendChild(fab);
+
+  box.addEventListener('click', function(e){
+    var k = e.target.closest('.t123ck'); if (!k) return;
+    var v = k.getAttribute('data-k');
+    e.preventDefault();
+    if (/^[0-9.]$/.test(v)) calcNum(v);
+    else if (v === 'C'){ CALC.a = null; CALC.op = null; CALC.cur = '0'; CALC.fresh = true; CALC.hist = ''; }
+    else if (v === '⌫'){
+      if (CALC.fresh) { CALC.cur = '0'; }
+      else { CALC.cur = CALC.cur.length > 1 ? CALC.cur.slice(0, -1) : '0'; if (CALC.cur === '-') CALC.cur = '0'; }
+    }
+    else if (v === '%'){ CALC.cur = calcRound(calcVal() / 100); CALC.fresh = true; }
+    else if (v === '='){ calcEq(false); }
+    else calcOp(v);
+    calcRender();
+  });
+  calcRender();
+}
+
+/* ═══ ③④ 퀴즈 오버레이 (3초 퀴즈 · 판례 결론 훈련) ══════════════════════════ */
+var Q = {list: [], i: 0, cat: '전체', right: 0, done: 0, answered: false, kind: 'quiz', started: 0};
+
+function pool(kind, cat){
+  var src = kind === 'case' ? (T.CASE || []) : (T.QUIZ || []);
+  if (!cat || cat === '전체') return src.slice();
+  return src.filter(function(x){ return x.c === cat; });
+}
+function catsOf(kind){
+  var src = kind === 'case' ? (T.CASE || []) : (T.QUIZ || []);
+  var seen = {}, out = [];
+  src.forEach(function(x){ if (x.c && !seen[x.c]){ seen[x.c] = 1; out.push(x.c); } });
+  return out;
+}
+function buildPanel(){
+  if ($('t123Panel')) return;
+  var back = document.createElement('div');
+  back.className = 't123back'; back.id = 't123Back';
+  back.addEventListener('click', closeQuiz);
+  document.body.appendChild(back);
+  var p = document.createElement('div');
+  p.className = 't123panel'; p.id = 't123Panel';
+  p.setAttribute('role','dialog'); p.setAttribute('aria-modal','true');
+  document.body.appendChild(p);
+  p.addEventListener('click', function(e){
+    var x = e.target.closest('.t123x'); if (x){ closeQuiz(); return; }
+    var c = e.target.closest('.t123chip');
+    if (c){
+      Q.cat = c.getAttribute('data-cat');
+      Q.list = pool(Q.kind, Q.cat); Q.i = 0; Q.right = 0; Q.done = 0;
+      renderQuiz(); return;
+    }
+    var o = e.target.closest('.t123opt');
+    if (o && !Q.answered){
+      var idx = +o.getAttribute('data-i');
+      answer(idx); return;
+    }
+    var n = e.target.closest('.t123next');
+    if (n){ Q.i++; renderQuiz(); return; }
+    var rs = e.target.closest('[data-restart]');
+    if (rs){
+      Q.list = pool(Q.kind, Q.cat); Q.i = 0; Q.right = 0; Q.done = 0; renderQuiz(); return;
+    }
+  });
+}
+function openQuiz(kind, cat){
+  buildPanel();
+  Q.kind = kind; Q.cat = cat || '전체';
+  Q.list = pool(kind, Q.cat);
+  if (!Q.list.length) return;
+  Q.i = 0; Q.right = 0; Q.done = 0; Q.started = Date.now();
+  document.body.classList.add('t123open');
+  $('t123Panel').scrollTop = 0;
+  renderQuiz();
+}
+function closeQuiz(){
+  document.body.classList.remove('t123open');
+}
+function renderQuiz(){
+  var p = $('t123Panel'); if (!p) return;
+  var title = Q.kind === 'case' ? '⚖️ 판례 결론 훈련' : (CFG.quizTitle || '⚡ 3초 퀴즈');
+  var cats = catsOf(Q.kind);
+  var head = '<div class="t123hd"><span class="t123ttl">' + title + '</span>' +
+    '<span class="t123prog">' + (Q.list.length ? (Q.i + 1) : 0) + ' / ' + Q.list.length + '</span>' +
+    '<span class="t123sc">✓ ' + Q.right + '</span>' +
+    '<button type="button" class="t123x" aria-label="닫기">✕</button></div>' +
+    '<div class="t123chips">' + ['전체'].concat(cats).map(function(c){
+      return '<button type="button" class="t123chip" data-cat="' + esc(c) + '" aria-pressed="' + (Q.cat === c ? 'true' : 'false') + '">' + esc(c) + '</button>';
+    }).join('') + '</div>';
+
+  var q = Q.list[Q.i];
+  if (!q){
+    p.innerHTML = head + '<div class="t123body"><div class="t123done">' +
+      '<b>🎉 ' + Q.list.length + '문항 끝까지 봤습니다</b>' +
+      '<div class="sc">맞힌 문항 <b>' + Q.right + ' / ' + Q.list.length + '</b>' +
+      (Q.list.length ? ' · 정답률 ' + Math.round(Q.right / Q.list.length * 100) + '%' : '') + '</div>' +
+      (Q.right < Q.list.length ? '<div class="sc" style="margin-top:8px;color:#a2431f">틀린 문항은 과목 CBT에서 같은 조문·판례를 다시 확인하세요.</div>' : '') +
+      '<button type="button" data-restart="1">🔄 처음부터 다시</button>' +
+      '</div></div>';
+    return;
+  }
+  Q.answered = false;
+  p.innerHTML = head + '<div class="t123body">' +
+    '<div class="t123q">' +
+      (q.k ? '<div class="t123qk">' + esc(q.k) + '</div>' : '') +
+      '<div class="t123qt">' + esc(q.q) + '</div>' +
+      (q.s ? '<div class="t123qs">' + esc(q.s) + '</div>' : '') +
+    '</div>' +
+    '<div class="t123opts">' + q.o.map(function(o, i){
+      return '<button type="button" class="t123opt" data-i="' + i + '">' + esc(o) + '</button>';
+    }).join('') + '</div>' +
+    '<div class="t123fb" id="t123Fb"></div>' +
+    '<button type="button" class="t123next" id="t123Next" disabled>' +
+      (Q.i + 1 >= Q.list.length ? '결과 보기 ▸' : '다음 문항 ▸') + '</button>' +
+    '</div>';
+}
+function answer(idx){
+  var q = Q.list[Q.i]; if (!q || Q.answered) return;
+  Q.answered = true;
+  var ok = idx === q.a;
+  if (ok) Q.right++;
+  var opts = document.querySelectorAll('#t123Panel .t123opt');
+  Array.prototype.forEach.call(opts, function(b, i){
+    b.classList.add(i === q.a ? 'right' : (i === idx ? 'wrong' : 'dim'));
+  });
+  var fb = $('t123Fb');
+  fb.className = 't123fb show ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = '<div class="t123fbt">' + (ok ? '⭕ 정답' : '❌ 오답 — 정답은 ' + esc(q.o[q.a])) + '</div>' +
+    '<div class="t123fbn">' + esc(q.n || q.why || '') + '</div>' +
+    (q.art ? '<div class="ar">근거 : ' + esc(q.art) + '</div>' : '') +
+    (q.src ? '<div class="ar">출처 : ' + esc(q.src) + '</div>' : '');
+  var nx = $('t123Next'); if (nx) nx.disabled = false;
+  fb.scrollIntoView({block: 'nearest'});
+}
+document.addEventListener('keydown', function(e){
+  if (!document.body.classList.contains('t123open')) return;
+  if (e.key === 'Escape'){ closeQuiz(); }
+});
+
+/* ═══ 연결 ═══════════════════════════════════════════════════════════════════ */
+function wire(){
+  var bq = $('btnT123Quiz'), bc = $('btnT123Case'), bk = $('btnT123Calc');
+  if (bq) bq.addEventListener('click', function(e){ e.preventDefault(); openQuiz('quiz'); });
+  if (bc) bc.addEventListener('click', function(e){ e.preventDefault(); openQuiz('case'); });
+  if (bk) bk.addEventListener('click', function(e){
+    e.preventDefault();
+    document.body.classList.add('t123calcopen');
+    var f = $('t123cfab'); if (f) f.classList.add('on');
+    calcRender();
+  });
+  if (CFG.calc) calcBuild();
+  T.openQuiz = openQuiz; T.openCase = function(){ openQuiz('case'); }; T.closeQuiz = closeQuiz;
+  T.calc = function(open){
+    var on = open === undefined ? !document.body.classList.contains('t123calcopen') : !!open;
+    document.body.classList.toggle('t123calcopen', on);
+    var f = $('t123cfab'); if (f) f.classList.toggle('on', on);
+  };
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+else wire();
+})();
+
+</script>
+
+<script>
+/* ═══ [2026-12-15] 단계별 풀이 자동 부착 — 그린 뒤 해설 영역 끝에 [🧮 단계별 풀이]를 붙인다.
+   · 1문제 화면은 #card .exp 끝, 회독 화면은 .rcard[data-qid] 끝에 붙는다(해설이 비어 있는 문항도 붙는다).
+   · 풀이 데이터가 있는 문항만 버튼이 생기고, 없는 문항은 화면이 전혀 바뀌지 않는다. */
+(function(){
+  if (typeof T123 === 'undefined' || !T123.STEPS) return;
+  var BY = null, t = null;
+  function byId(id){
+    if (!BY && typeof DATA !== 'undefined'){ BY = {}; for (var i = 0; i < DATA.length; i++) BY[DATA[i].id] = DATA[i]; }
+    return BY ? BY[id] : null;
+  }
+  function stepsFor(q){ return (window.__T123STEP && q) ? (window.__T123STEP(q) || '') : ''; }
+  function inject(){
+    var card = document.getElementById('card'); if (!card) return;
+    var cards = card.querySelectorAll('.rcard[data-qid]');
+    for (var i = 0; i < cards.length; i++){
+      var c = cards[i];
+      if (c.querySelector('.t123stp')) continue;
+      var q0 = byId(c.getAttribute('data-qid')); if (!q0) continue;
+      var h = stepsFor(q0); if (h) c.insertAdjacentHTML('beforeend', h);
+    }
+    var exp = cards.length ? null : card.querySelector('.exp');
+    if (exp && !exp.closest('.rcard') && !exp.querySelector('.t123stp') && typeof list !== 'undefined' && list && list[cur]){
+      var h2 = stepsFor(list[cur]);
+      if (h2) exp.insertAdjacentHTML('beforeend', h2);
+    }
+  }
+  function soon(){ if (t) clearTimeout(t); t = setTimeout(inject, 30); }
+  function hook(){
+    if (typeof render === 'function' && !render.__t123){
+      var _r = render;
+      var _r2 = function(){ var r = _r.apply(this, arguments); soon(); return r; };
+      _r2.__t123 = 1; try { render = _r2; } catch(e) {}
+    }
+    if (typeof renderRead === 'function' && !renderRead.__t123){
+      var _rr = renderRead;
+      var _rr2 = function(){ var r = _rr.apply(this, arguments); soon(); return r; };
+      _rr2.__t123 = 1; try { renderRead = _rr2; } catch(e) {}
+    }
+    var card = document.getElementById('card');
+    if (card && window.MutationObserver) new MutationObserver(soon).observe(card, {childList: true});
+    soon();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
 })();
 </script>
 </body>
