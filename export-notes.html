@@ -60,7 +60,7 @@ button,a{font-family:inherit}
 .chip:active{transform:translateY(1px)}
 
 /* ─────────────── 상태 안내 ─────────────── */
-.statebar{margin:12px 12px 0;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;
+.statebar{max-width:836px;margin:12px auto 0;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;
   background:#fff;border:1px solid var(--line);color:var(--ink2)}
 .statebar.warn{background:#fff8f0;border-color:#f0d8b8;color:#7a4a08}
 .statebar.ok{background:#f4fbf7;border-color:#cfe8da;color:#1c5c3c}
@@ -614,7 +614,7 @@ function cardHTML(q, rec){
   var cls = [], badges = [];
   if (M.misN > 0){ cls.push('wrong'); badges.push('<span class="bd w">오답 ' + M.misN + '회</span>'); }
   if (marks > 0){ cls.push('hl'); badges.push('<span class="bd h">형광펜 ' + marks + '곳</span>'); }
-  if (M.memo){ cls.push('hl'); badges.push('<span class="bd m">📝 메모</span>'); }
+  if (M.memo){ if (cls.indexOf('hl') < 0) cls.push('hl'); badges.push('<span class="bd m">📝 메모</span>'); }
   /* 머리 줄의 배지는 회차·단원 뒤에 붙인다 */
   body = body.replace('</div>', badges.join('') + '</div>');
   return '<article class="qc" data-subj="' + s.id + '" data-types="' + cls.join(' ') + '">' + body + '</article>';
