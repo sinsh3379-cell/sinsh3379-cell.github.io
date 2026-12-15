@@ -991,6 +991,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
   var POS_URL = "https://mantledb.sh/v2/sin-cbt-8f63a95fe0dabf99ceeaf55a/s/daily43pos";
   var posReady = false, posBusy = false, posScrollTimer = 0, posCloudTimer = 0;
   var posUserTouched = false, posCloudDone = false;
+  var resumeScrolled = false;         /* 지금 화면이 ‘저장한 문항 위치’까지 맞춰졌는지 (2026-12-15) */
 
   /* 한국 시간(Asia/Seoul) 기준 오늘 날짜 */
   function kstToday(){
@@ -1117,6 +1118,56 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
     applyScrollPos(pos);
     return true;
   }
+  /* ══ 📌 열 때 ‘마지막으로 풀던 미완료 날짜·문제 위치’에서 이어서 시작 (2026-12-15) ══════
+     · ① 저장 위치(POS)의 날짜가 아직 완료 전(!isDone)이면 그 날짜로 가서 저장한 문항 위치(k)·스크롤(y)로 바로
+     · ② 그 날짜가 이미 완료됐거나 문제 목록에 없으면 아직 안 푼 가장 앞선 날짜(nextSeqDay)
+     · ③ 오늘까지 전부 완료했을 때만 오늘(없으면 가장 최근) 날짜
+     · 사용자가 날짜 칩·과목 탭·스크롤을 직접 건드린 뒤(posUserTouched)에는 절대 옮기지 않는다.
+     · ⏸ 날짜 중지·자정 밀림(순연) 계산에는 손대지 않는다 — 저장 키는 지금처럼 원본 날짜(rawDate). */
+  function resumeIndex(pos){
+    if(!DATA || !DATA.days || !DATA.days.length) return { idx: 0, at: false };
+    var i;
+    if(pos && pos.d && dayOf(pos.d) && !isDone(pos.d)){
+      for(i=0;i<DATA.days.length;i++){ if(DATA.days[i].date === pos.d) return { idx: i, at: true }; }
+    }
+    var nd = nextSeqDay();
+    if(nd){
+      for(i=0;i<DATA.days.length;i++){ if(DATA.days[i].date === nd.date) return { idx: i, at: false }; }
+    }
+    return { idx: defaultDayIdx(), at: false };
+  }
+  /* 지금 화면이 이어서 시작할 자리와 다른가 */
+  function resumeNeedsOpen(pos){
+    if(!DATA || !DATA.days || !DATA.days.length) return false;
+    var t = resumeIndex(pos), cur = DATA.days[curDay], tgt = DATA.days[t.idx];
+    if(!tgt) return false;
+    if(!cur || cur.date !== tgt.date) return true;
+    return !!(t.at && !resumeScrolled);          /* 같은 날짜라도 저장한 문항 위치로 아직 안 옮겼으면 */
+  }
+  function openResume(pos){
+    if(!DATA || !DATA.days || !DATA.days.length) return false;
+    var t = resumeIndex(pos);
+    if(t.at && restorePos(pos)){ resumeScrolled = true; return true; }   /* ① 날짜 + 문항 위치(k·y) */
+    if(!DATA.days[t.idx]) return false;
+    curDay = t.idx;
+    curSub = "전체";
+    hlFilter = false;
+    resumeScrolled = false;
+    render();
+    window.scrollTo({top: 0, behavior: "auto"});
+    posReady = true;
+    return true;
+  }
+  /* 구름 위치·완료 기록을 받은 직후 — 사용자가 아직 직접 건드리지 않았고,
+     지금 보는 날짜가 이미 완료된 날짜면 안 푼 가장 앞선 날짜로 옮긴다. */
+  function resumeAfterSync(){
+    if(!DATA || hlFilter || posUserTouched) return false;
+    var cur = DATA.days[curDay];
+    if(cur && !isDone(cur.date)) return false;          /* 지금 날짜가 아직 안 끝났으면 그대로 둔다 */
+    if(!resumeNeedsOpen(readPos())) return false;
+    return openResume(readPos());
+  }
+
   /* 다른 기기에서 보던 자리(더 최신)가 있으면 한 번만 따라간다 */
   function pullPos(localPos){
     if(posCloudDone || posUserTouched) return;
@@ -1126,11 +1177,17 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
       .then(function(raw){
         var cloud = (raw && raw.raw && typeof raw.raw === "object") ? raw.raw : (raw && raw.d ? raw : null);
         if(!cloud || !cloud.d || !cloud.t) return;
-        if(Number(cloud.t) <= Number((localPos && localPos.t) || 0)) return;
         if(posUserTouched) return;
-        if(restorePos(cloud)){
+        var mine = readPos();
+        var newer = Number(cloud.t) > Number((mine && mine.t) || 0);
+        if(newer){
+          /* 다른 기기에서 더 최근에 보던 자리 → 이 기기 저장값도 그것으로 바꾼다 */
           lsSet(POS_KEY, { d: cloud.d, s: cloud.s || "전체", k: cloud.k || "", y: Number(cloud.y) || 0, t: Number(cloud.t) });
         }
+        var pos = readPos();
+        if(!pos) return;
+        var moved = !!(newer && mine && mine.d === pos.d && String(mine.k || "") !== String(pos.k || ""));
+        if(moved || resumeNeedsOpen(pos)) openResume(pos);
       })
       .catch(function(){});
   }
@@ -1270,6 +1327,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
         });
         if(changed){ doneSave(); syncDoneUI(); }
       })
+      .then(function(){ resumeAfterSync(); })        /* 중지·완료 동기화 뒤 — 안 끝난 날짜면 그대로, 끝난 날짜면 안 푼 가장 앞선 날짜로 */
       .catch(function(){});
   }
 
@@ -1960,18 +2018,16 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
       if($msg) $msg.remove();
       pruneArchive();
       syncHLUI();
-      /* 📌 보던 자리로 복원 — 저장된 날짜가 없으면 오늘 날짜 */
+      /* 📌 이어서 시작 — 마지막으로 풀던 ‘미완료’ 날짜·문제 위치 (2026-12-15)
+         · 저장한 날짜가 아직 안 끝났으면 그 날짜 + 저장한 문항 위치로 바로
+         · 그 날짜가 이미 완료됐거나 목록에 없으면 아직 안 푼 가장 앞선 날짜
+         · 전부 완료했을 때만 오늘(없으면 가장 최근) 날짜 */
       var pos0 = readPos();
-      if(!(pos0 && restorePos(pos0))){
-        curDay = defaultDayIdx();
-        curSub = "전체";
-        render();
-        posReady = true;
-      }
+      openResume(pos0);
       setTimeout(syncNow, 600);
-      setTimeout(function(){ pullPos(pos0); }, 900);
-      setTimeout(pullDone, 1000);
-      setTimeout(pullPause, 1100);
+      setTimeout(function(){ pullPos(pos0); }, 250);      /* 화면을 건드리기 전에 다른 기기 자리까지 빨리 맞춘다 */
+      setTimeout(pullDone, 300);
+      setTimeout(pullPause, 350);
       setTimeout(checkAutoDone, 900);
     })
     .catch(function(err){
