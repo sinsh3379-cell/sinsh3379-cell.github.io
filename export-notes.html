@@ -875,6 +875,16 @@ function applyFilter(){
     shown += vis;
   });
   var none = $('noneBox');
+  /* 아직 받는 중이거나 실패한 과목이 있으면 '문항 없음' 대신 그 사실을 보여 준다 */
+  var pending = plannedSubjects().some(function(s){
+    var r = REC[s.id];
+    return !r || !r.done || r.pageErr;
+  });
+  if (shown === 0 && pending){
+    if (none) none.remove();
+    updatePrintMeta();
+    return;
+  }
   if (shown === 0){
     if (!none){
       var d = document.createElement('div');
