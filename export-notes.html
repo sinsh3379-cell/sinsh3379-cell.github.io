@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>주택관리사 5과목 오답 · 형광펜 핵심 요약집</title>
+<meta name="description" content="5과목 CBT의 오답 문항과 형광펜 지문을 한데 모아 A4로 인쇄·PDF 저장하는 통합 요약집">
+<style>
+:root{
+  --ink:#16233a; --ink2:#33405a; --muted:#6b7787; --line:#dbe2ec; --bg:#f3f5fa;
+  --navy:#12233b; --navy2:#1e3a5f; --amber:#f2c200; --amberdk:#c99a00;
+  --warn:#b4232a; --hl:#fff3a8;
+  --acc:#1d4ed8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+  font-size:15px; line-height:1.55; -webkit-text-size-adjust:100%;
+  padding-bottom:60px;
+}
+button,a{font-family:inherit}
+
+/* ─────────────── 상단 바 ─────────────── */
+.stickytop{position:sticky; top:0; z-index:40}
+.topbar{
+  background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);
+  color:#fff; padding:11px 14px 10px; box-shadow:0 3px 14px rgba(12,25,45,.22);
+}
+.topbar .row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ttl{font-size:16px;font-weight:900;letter-spacing:-.2px;line-height:1.3;margin:0;flex:1 1 240px;min-width:0}
+.ttl small{display:block;font-size:11.5px;font-weight:600;color:#b9c8dd;letter-spacing:0;margin-top:2px}
+.printbtn{
+  appearance:none;border:0;border-radius:10px;background:var(--amber);color:#3a2b00;
+  font-size:13.5px;font-weight:900;padding:9px 13px;cursor:pointer;white-space:nowrap;
+  box-shadow:0 2px 0 #b89000;
+}
+.printbtn:active{transform:translateY(1px);box-shadow:none}
+.row2{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:9px;font-size:12px;color:#c8d5e6}
+.syn{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.12);font-weight:700}
+.syn.ok{background:rgba(52,199,123,.22);color:#c8f5dc}
+.syn.wait{background:rgba(255,255,255,.14);color:#dbe6f5}
+.syn.err{background:rgba(255,120,120,.25);color:#ffdada}
+
+/* ─────────────── 필터 ─────────────── */
+.filters{background:#fff;border-bottom:1px solid var(--line);padding:9px 12px 10px}
+.frow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.frow + .frow{margin-top:7px}
+.flab{font-size:11.5px;font-weight:900;color:var(--muted);letter-spacing:.3px;margin-right:2px;flex:0 0 auto}
+.chip{
+  appearance:none;border:1px solid #cfd8e6;background:#fff;color:var(--ink2);
+  border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:800;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;line-height:1.35;
+}
+.chip .n{font-size:11px;font-weight:800;color:var(--muted);background:#eef2f8;border-radius:999px;padding:0 6px;min-width:18px;text-align:center}
+.chip[aria-pressed="true"]{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.chip[aria-pressed="true"] .n{background:rgba(255,255,255,.22);color:#fff}
+.chip.subj[aria-pressed="true"]{background:var(--sc,var(--navy2));border-color:var(--sc,var(--navy2))}
+.chip:active{transform:translateY(1px)}
+
+/* ─────────────── 상태 안내 ─────────────── */
+.statebar{margin:12px 12px 0;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;
+  background:#fff;border:1px solid var(--line);color:var(--ink2)}
+.statebar.warn{background:#fff8f0;border-color:#f0d8b8;color:#7a4a08}
+.statebar.ok{background:#f4fbf7;border-color:#cfe8da;color:#1c5c3c}
+.statebar b{font-weight:900}
+.statebar .x{float:right;font-weight:900;cursor:pointer;color:var(--muted);padding:0 4px}
+
+/* ─────────────── 본문 ─────────────── */
+main{max-width:860px;margin:0 auto;padding:0 12px}
+.subj{margin:16px 0 4px}
+.subhead{
+  display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;
+  font-size:15px;font-weight:900;color:var(--ink);
+  border-left:4px solid var(--sc,var(--navy2));padding:2px 0 2px 9px;margin:0 0 8px;
+}
+.subhead .cnt{font-size:11.5px;font-weight:800;color:var(--muted)}
+.subhead .empty{font-size:12.5px;font-weight:700;color:var(--muted)}
+
+.qc{
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  padding:11px 13px 12px;margin:0 0 10px;
+  box-shadow:0 1px 2px rgba(20,35,60,.05);
+}
+.qh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px;font-size:11.5px}
+.rnd{font-weight:900;color:#fff;background:var(--sc,var(--navy2));border-radius:6px;padding:2px 7px;letter-spacing:-.2px}
+.unit{font-weight:800;color:var(--ink2);background:#eef2f8;border-radius:6px;padding:2px 7px}
+.unit.sub{background:#f6f8fc;color:var(--muted);font-weight:700}
+.bd{font-weight:900;border-radius:6px;padding:2px 7px;border:1px solid transparent}
+.bd.w{color:var(--warn);background:#fdf0f0;border-color:#f3d3d5}
+.bd.h{color:#7a5b00;background:#fffbe6;border-color:#efdfa2}
+.bd.m{color:#0f5132;background:#eefaf3;border-color:#c9e8d6}
+.bd.g{color:#4b5563;background:#f2f4f7;border-color:#dde2ea}
+.stem{font-size:14.5px;font-weight:700;color:var(--ink);line-height:1.62;margin:2px 0 6px}
+.intro{font-size:12.5px;color:var(--ink2);margin:0 0 5px}
+.bogi{font-size:13px;margin:0 0 6px;padding-left:2px}
+.bogi div{margin:1px 0;display:flex;gap:6px}
+.bogi .bmk{flex:0 0 auto;font-weight:900;color:var(--ink2);min-width:12px}
+.ch{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.ch li{display:flex;gap:7px;font-size:13.5px;line-height:1.5;color:var(--ink2);padding:2px 5px;border-radius:7px}
+.ch li .cn{flex:0 0 auto;font-weight:900;color:var(--muted)}
+.ch li.on{background:#eefaf3;color:#14432c}
+.ch li.on .cn{color:#127a45}
+.ch li.my{background:#fdf2f2}
+.ch li .tag{flex:0 0 auto;font-size:10.5px;font-weight:900;border-radius:5px;padding:0 5px;margin-left:2px;align-self:center}
+.ch li.on .tag{background:#127a45;color:#fff}
+.ch li.my .tag{background:var(--warn);color:#fff}
+.ans{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;font-size:13.5px;margin-top:8px;
+  background:#f7f9fd;border:1px solid #e3e9f3;border-radius:8px;padding:6px 9px}
+.ans b{font-size:11px;font-weight:900;color:#fff;background:var(--navy2);border-radius:5px;padding:1px 6px;letter-spacing:.2px}
+.ans .av{font-weight:900;color:#0f5132;font-size:14.5px}
+.ans .mypick{color:#8a2b2b;font-weight:800}
+.ans.short .av{font-size:14px;color:#0f5132}
+.kbox{margin-top:7px;font-size:13px;line-height:1.55;background:#fffdf3;border:1px solid #f0e2b3;border-radius:8px;padding:6px 9px;color:#4a3a06}
+.kbox b{font-size:11px;font-weight:900;color:#6b4f00;background:#ffe98a;border-radius:5px;padding:1px 6px;margin-right:4px}
+.kbox.blue{background:#f5f8ff;border-color:#d9e3f7;color:#22375e}
+.kbox.blue b{background:#d9e5ff;color:#1b3f7a}
+.core{margin-top:7px;font-size:12.5px;line-height:1.58;color:var(--ink2)}
+.core .lab,.terms .lab{font-size:10.5px;font-weight:900;color:var(--muted);letter-spacing:.3px;display:block;margin-bottom:2px}
+.terms{margin-top:7px;font-size:12px;line-height:1.5;color:var(--ink2)}
+.notes{margin-top:7px;font-size:12.5px;line-height:1.5;color:var(--ink2)}
+.notes .nt{display:flex;gap:6px;padding:1px 0}
+.notes .nt.on{background:#f2fbf6;border-radius:6px}
+.notes .nn{flex:0 0 auto;font-weight:900;color:var(--muted)}
+.notes .nt.on .nn{color:#127a45}
+.notes .nm{flex:0 0 auto;font-weight:900;color:#b03a3a;min-width:11px}
+.notes .nt.on .nm{color:#127a45}
+.notes .nx{flex:1 1 auto;min-width:0}
+.terms .tm{margin:1px 0}
+.terms .tm b{color:#1b3f7a}
+.memo{margin-top:7px;font-size:12.5px;background:#f2fbf6;border:1px solid #cfe8da;border-radius:8px;padding:6px 9px;color:#154c33;white-space:pre-wrap}
+.memo b{font-weight:900;color:#0f5132}
+mark.hl{background:var(--hl);border-bottom:1.5px solid var(--amberdk);padding:0 1px;border-radius:2px;color:inherit;font-weight:inherit}
+.tip{font-size:11.5px;color:var(--muted);margin:10px 2px}
+.tip .b{font-weight:900;color:var(--ink2)}
+.emptybox{background:#fff;border:1px dashed #cfd8e6;border-radius:14px;padding:18px 16px;margin:14px 0;text-align:center}
+.emptybox h3{margin:0 0 6px;font-size:14.5px}
+.emptybox p{margin:0 0 8px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.emptybox a{color:var(--acc);font-weight:800}
+.sample{outline:2px dashed #c9d3e4;outline-offset:2px}
+.sample .qh .bd.sm{color:#5b4a86;background:#f6f2ff;border-color:#ddd0f7}
+.loading{text-align:center;color:var(--muted);font-size:13px;padding:26px 0}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid #cfd8e6;border-top-color:var(--navy2);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+.printhead{display:none}
+
+/* ─────────────── 모바일 (390px) ─────────────── */
+@media (max-width:430px){
+  body{font-size:14.5px}
+  .topbar{padding:9px 11px 8px}
+  .ttl{font-size:14.5px;flex:1 1 56%}
+  .ttl small{font-size:10.5px}
+  .printbtn{font-size:12.5px;padding:8px 10px;flex:0 0 auto}
+  .filters{padding:8px 9px 9px}
+  .chip{font-size:12px;padding:5px 9px}
+  .flab{font-size:10.5px;flex:0 0 100%;margin:0 0 1px}
+  .qc{padding:10px 10px 11px;border-radius:10px}
+  .stem{font-size:14px}
+  .ch li{font-size:13px}
+  .ans{font-size:13px}
+  .kbox{font-size:12.5px}
+  .core{font-size:12px}
+  main{padding:0 9px}
+}
+
+/* ═══════════════ 인쇄 (A4) ═══════════════ */
+@media print{
+  @page{size:A4;margin:9mm 10mm 11mm}
+  html,body{background:#fff!important;color:#000;font-size:10.5pt;line-height:1.40;padding:0}
+  .noprint,.stickytop,.statebar,.loading,.emptybox,.tip{display:none!important}
+  main{max-width:none;padding:0;margin:0}
+
+  .printhead{display:block;margin:0 0 3.5mm;padding-bottom:1.8mm;border-bottom:1.1pt solid #222}
+  .printhead h1{font-size:13.5pt;font-weight:900;margin:0;letter-spacing:-.2pt}
+  .printhead .pm{font-size:8.5pt;color:#333;margin-top:1.2mm;font-weight:600}
+
+  .subj{margin:0}
+  .subhead{font-size:11pt;margin:3.5mm 0 1.6mm;padding:0 0 1mm 0;border-left:0;border-bottom:.9pt solid #555;break-after:avoid;page-break-after:avoid;color:#000}
+  .subhead .cnt{font-size:8.5pt;color:#444}
+
+  .qc{
+    border:0;border-bottom:.4pt solid #c9c9c9;border-radius:0;box-shadow:none;background:#fff!important;
+    padding:2.2mm 0 2.4mm;margin:0;break-inside:avoid;page-break-inside:avoid;
+  }
+  .qh{margin-bottom:1.2mm;font-size:8.5pt;gap:4pt}
+  .rnd{background:#000!important;color:#fff!important;padding:.3mm 1.4mm;border-radius:1mm}
+  .unit{background:#f0f0f0!important;color:#222!important;padding:.3mm 1.4mm}
+  .bd{border:.4pt solid #999;padding:.2mm 1.2mm;background:#fff!important;color:#000!important}
+  .stem{font-size:10.5pt;font-weight:700;line-height:1.42;margin:0 0 1.2mm}
+  .intro,.bogi{font-size:9pt;line-height:1.38;margin:0 0 1mm}
+  .ch{margin:1mm 0 0;gap:0}
+  .ch li{font-size:9.5pt;line-height:1.38;padding:.2mm 0;background:none!important;color:#111}
+  .ch li.on{font-weight:800}
+  .ch li.on .tag,.ch li.my .tag{font-size:7.5pt;padding:0 1mm;color:#fff!important}
+  .ch li.on .tag{background:#000!important}
+  .ch li.my .tag{background:#666!important}
+  .ans{font-size:10pt;margin-top:1.2mm;padding:.8mm 1.6mm;border:.4pt solid #bbb;background:#fafafa!important}
+  .ans b{font-size:8pt;background:#000!important;color:#fff!important;padding:0 1mm}
+  .ans .av{color:#000;font-size:10.5pt}
+  .kbox{font-size:9.5pt;line-height:1.4;margin-top:1.2mm;padding:.8mm 1.6mm;background:#fff!important;border:.4pt solid #999}
+  .kbox b{font-size:8pt;background:#eee!important;color:#000!important;padding:0 1mm}
+  .core{font-size:9pt;line-height:1.4;margin-top:1mm;color:#222}
+  .core .lab,.terms .lab{font-size:8pt;color:#444}
+  .terms{font-size:8.5pt;line-height:1.38;margin-top:1mm}
+  .notes{font-size:8.5pt;line-height:1.38;margin-top:1mm}
+  .notes .nt.on{background:none!important}
+  .memo{font-size:9pt;margin-top:1mm;padding:.8mm 1.6mm;background:#f7f7f7!important;border:.4pt solid #bbb;color:#000}
+  mark.hl{background:transparent!important;border-bottom:.9pt solid #b58900;padding:0;color:#000}
+  .sample{outline:0}
+}
+</style>
+</head>
+<body>
+
+<div class="stickytop noprint">
+<header class="topbar">
+  <div class="row1">
+    <h1 class="ttl">주택관리사 5과목 오답 · 형광펜 핵심 요약집
+      <small id="madeAt">생성 중…</small>
+    </h1>
+    <button type="button" class="printbtn" id="btnPrint">🖨️ A4 인쇄 / PDF 저장</button>
+  </div>
+  <div class="row2">
+    <span class="syn wait" id="stateChip"><span class="spin"></span>기록 불러오는 중</span>
+    <span id="sumLine">—</span>
+  </div>
+</header>
+
+<div class="filters noprint" role="group" aria-label="요약집 필터">
+  <div class="frow" id="typeRow">
+    <span class="flab">유형</span>
+    <button type="button" class="chip" data-type="all"  aria-pressed="true">전체</button>
+    <button type="button" class="chip" data-type="wrong" aria-pressed="false">오답 문항만</button>
+    <button type="button" class="chip" data-type="hl" aria-pressed="false">형광펜 지문만</button>
+  </div>
+  <div class="frow" id="subjRow">
+    <span class="flab">과목</span>
+    <button type="button" class="chip subj" data-subj="all" aria-pressed="true">5과목 전체</button>
+  </div>
+</div>
+</div>
+
+<div class="statebar noprint" id="statebar" hidden></div>
+
+<div class="printhead">
+  <h1>주택관리사 5과목 오답 · 형광펜 핵심 요약집</h1>
+  <div class="pm" id="printMeta"></div>
+</div>
+
+<main id="out">
+  <div class="loading" id="loading"><span class="spin"></span>5과목 CBT에서 오답·형광펜 기록을 불러오는 중…</div>
+</main>
+
+<script>
+"use strict";
+/* ═══════════════════════════════════════════════════════════════════════════
+   주택관리사 5과목 오답 · 형광펜 통합 인쇄 요약집  (단독 페이지)
+   ─ CBT 5과목의 기록 키를 그대로 읽는다(쓰지 않는다).
+     · localStorage : LS+'_mistakes'(오답 횟수) · LS+'_wrong2'(오답 졸업) ·
+                      LS+'_highlights'(형광펜 범위) · LS+'_memo1'(내 메모) ·
+                      LS+'_syncv1'(기기별 형광펜 수정 시각)
+     · 클라우드     : MantleDB namaspace sin-cbt-8f63a95fe0dabf99ceeaf55a, 과목별 문서
+   ─ 문항 본문은 각 과목 페이지의 DATA를 열 때마다 그대로 받아 쓴다(항상 최신).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+var NS = 'sin-cbt-8f63a95fe0dabf99ceeaf55a';
+var CLOUD = 'https://mantledb.sh/v2/' + NS + '/s/';
+
+var SUBJECTS = [
+  { id:'accounting', name:'회계원리', ls:'jutaek_accounting_cbt_v1', page:'my-accounting.html', sid:'accounting', color:'#1d4ed8' },
+  { id:'facilities', name:'시설개론', ls:'jutaek_facilities_cbt_v1', page:'facilities.html',    sid:'facilities', color:'#0f766e' },
+  { id:'minbeop',    name:'민법',     ls:'jutaek_minbeop_cbt_v1',    page:'minbeop.html',       sid:'minbeop',    color:'#7c3aed' },
+  { id:'3law',       name:'관계법규', ls:'jutaek_3law_cbt_v1',       page:'2nd-3laws.html',     sid:'3law',       color:'#b45309' },
+  { id:'practice',   name:'관리실무', ls:'jutaek_practice_cbt_v1',   page:'practice.html',      sid:'practice',   color:'#be123c' }
+];
+
+var TYPE_LABEL = { all:'전체', wrong:'오답 문항만', hl:'형광펜 지문만' };
+var FILTER_KEY = 'export_notes_filter_v1';
+var state = { type:'all', subj:'all' };
+var CREATED = '';
+var REC = {};           /* 과목별 수집 결과 */
+var TOTAL = { cards:0, wrong:0, hl:0, settled:0 };
+
+/* ── 작은 도우미 ───────────────────────────────────────────────────── */
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+    return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c];
+  });
+}
+function readJSON(k, d){
+  try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch(e){ return d; }
+}
+function isObj(o){ return o && typeof o === 'object' && !Array.isArray(o); }
+function pad(n){ return (n < 10 ? '0' : '') + n; }
+function nowLabel(){
+  var d = new Date();
+  return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) +
+         ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function b64ToU8(str){
+  var s = atob(str), a = new Uint8Array(s.length);
+  for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+  return a;
+}
+function withTimeout(p, ms){
+  return Promise.race([ p, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error('시간 초과')); }, ms); }) ]);
+}
+
+/* ── 클라우드 문서 풀기(과목 페이지와 같은 형식) ───────────────────── */
+function normDoc(d){
+  if (!isObj(d)) return null;
+  if (!d.ans && !d.hl && !d.mk && !d.mis) return null;
+  d.ans = isObj(d.ans) ? d.ans : {}; d.hl = isObj(d.hl) ? d.hl : {};
+  d.mk  = isObj(d.mk)  ? d.mk  : {}; d.mis = isObj(d.mis) ? d.mis : {};
+  d.ws  = isObj(d.ws)  ? d.ws  : {}; d.fp = isObj(d.fp) ? d.fp : {};
+  return d;
+}
+function unpack(obj){
+  if (!obj) return Promise.resolve(null);
+  if (obj.z && obj.d){
+    if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('압축 기록을 풀 수 없는 브라우저'));
+    try {
+      var stream = new Blob([b64ToU8(obj.d)]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Response(stream).text().then(function(t){ return normDoc(JSON.parse(t)); });
+    } catch(e){ return Promise.reject(e); }
+  }
+  var raw = obj.raw;
+  if (typeof raw === 'string'){ try { raw = JSON.parse(raw); } catch(e){ raw = null; } }
+  if (raw === undefined || raw === null) raw = obj;
+  return Promise.resolve(normDoc(raw) || (obj.ans ? normDoc(obj) : null));
+}
+function fetchCloud(sid){
+  return withTimeout(fetch(CLOUD + sid, { cache:'no-store' }), 12000).then(function(r){
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(unpack);
+}
+
+/* ── 과목 페이지에서 DATA 뽑기 ─────────────────────────────────────── */
+function extractDATA(src){
+  var m = /const\s+DATA\s*=\s*/.exec(src);
+  if (!m) throw new Error('DATA를 찾지 못함');
+  var i = m.index + m[0].length, depth = 0, j = i, inStr = false, escd = false;
+  for (; j < src.length; j++){
+    var c = src[j];
+    if (inStr){
+      if (escd) escd = false;
+      else if (c === '\\') escd = true;
+      else if (c === '"') inStr = false;
+      continue;
+    }
+    if (c === '"'){ inStr = true; continue; }
+    if (c === '[' || c === '{') depth++;
+    else if (c === ']' || c === '}'){ depth--; if (depth === 0){ j++; break; } }
+  }
+  return JSON.parse(src.slice(i, j));
+}
+function fetchQuestions(page){
+  return withTimeout(fetch(page, { cache:'no-cache' }), 20000).then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.text();
+  }).then(extractDATA);
+}
+
+/* ── 기록 모으기 ───────────────────────────────────────────────────── */
+function collectLocal(s){
+  var mis  = readJSON(s.ls + '_mistakes', {});
+  var hl   = readJSON(s.ls + '_highlights', {});
+  var memo = readJSON(s.ls + '_memo1', {});
+  var meta = readJSON(s.ls + '_syncv1', {});
+  var st   = readJSON(s.ls, {});
+  var rec = {
+    s: s, mis:{}, hl:{}, memo:{}, ans:{},
+    hlT:{}, cloud:'wait', err:null, localTouched:false, skipped:{ old:0, range:0 }
+  };
+  if (isObj(mis)) Object.keys(mis).forEach(function(k){ var n = mis[k] | 0; if (n > 0) rec.mis[k] = n; });
+  if (isObj(hl)) Object.keys(hl).forEach(function(q){
+    if (!isObj(hl[q])) return;
+    var o = {};
+    Object.keys(hl[q]).forEach(function(zone){
+      var r = hl[q][zone];
+      if (Array.isArray(r) && r.length) o[zone] = { r: r, t: (isObj(meta.wh) && isObj(meta.wh[q]) && meta.wh[q][zone]) || 0 };
+    });
+    if (Object.keys(o).length) rec.hl[q] = o;
+  });
+  if (isObj(memo)) Object.keys(memo).forEach(function(k){ var v = memo[k]; if (typeof v === 'string' && v.trim()) rec.memo[k] = v; });
+  /* 이 기기에 마지막으로 채점한 내 답 — ans[k] = [고른 답, 채점, 시각] */
+  if (isObj(st) && isObj(st.answers)){
+    var g = isObj(st.graded) ? st.graded : {};
+    Object.keys(st.answers).forEach(function(k){
+      var t = (isObj(meta.w) && meta.w[k]) || 0;
+      rec.ans[k] = { a: st.answers[k], g: (g[k] === true ? 1 : (g[k] === false ? 0 : -1)), t: t };
+    });
+  }
+  return rec;
+}
+function mergeCloud(rec, doc){
+  if (!doc) { rec.cloud = 'empty'; return; }
+  rec.cloud = 'ok';
+  Object.keys(doc.mis || {}).forEach(function(k){
+    var n = doc.mis[k] | 0;
+    if (n > (rec.mis[k] || 0)) rec.mis[k] = n;
+  });
+  Object.keys(doc.hl || {}).forEach(function(q){
+    var src = doc.hl[q];
+    if (!isObj(src)) return;
+    var dst = rec.hl[q] || (rec.hl[q] = {});
+    Object.keys(src).forEach(function(zone){
+      var e = src[zone];
+      if (!isObj(e)) return;
+      var r = Array.isArray(e.r) ? e.r : [];
+      var t = e.t || 0;
+      var cur = dst[zone];
+      if (!cur){ if (r.length) dst[zone] = { r: r, t: t }; else if (t) dst[zone] = { r: [], t: t }; return; }
+      if (t > (cur.t || 0)) { cur.r = r; cur.t = t; }
+      else if (t === (cur.t || 0) && r.length) { cur.r = unionRanges(cur.r, r); }
+    });
+    Object.keys(dst).forEach(function(z){ if (!dst[z].r.length && !dst[z].t) delete dst[z]; });
+    if (!Object.keys(dst).length) delete rec.hl[q];
+  });
+  Object.keys(doc.ans || {}).forEach(function(k){
+    var e = doc.ans[k];
+    if (!Array.isArray(e)) return;
+    var cur = rec.ans[k];
+    if (!cur || (e[2] || 0) > (cur.t || 0)) rec.ans[k] = { a: e[0], g: (e[1] === 1 ? 1 : (e[1] === 0 ? 0 : -1)), t: e[2] || 0 };
+  });
+}
+function unionRanges(a, b){
+  var all = (a || []).concat(b || []).map(function(r){ return [r[0] | 0, r[1] | 0]; })
+    .filter(function(r){ return r[1] > r[0]; }).sort(function(x, y){ return x[0] - y[0] || x[1] - y[1]; });
+  var out = [];
+  all.forEach(function(r){
+    var l = out[out.length - 1];
+    if (l && r[0] <= l[1]) l[1] = Math.max(l[1], r[1]);
+    else out.push(r.slice());
+  });
+  return out;
+}
+
+/* ── 형광펜 칠하기 ───────────────────────────────────────────────────
+   parts: [[글자, 감쌀 태그 또는 '']] — zones의 textContent와 같은 순서·같은 글자.
+   ranges는 원래 구역 textContent 기준 위치이므로, 앞에 붙는 라벨 길이(prefix)를 뺀다. */
+var SKIP = { n:0 };
+function paintParts(parts, ranges, prefix){
+  prefix = prefix || 0;
+  var total = 0, bounds = [];
+  parts.forEach(function(p){ bounds.push([total, total + p[0].length]); total += p[0].length; });
+  var rs = [];
+  (ranges || []).forEach(function(r){
+    var s = (r[0] | 0) - prefix, e = (r[1] | 0) - prefix;
+    if (e <= s){ SKIP.n++; return; }
+    s = Math.max(0, s); e = Math.min(total, e);
+    if (e > s) rs.push([s, e]); else SKIP.n++;
+  });
+  rs = unionRanges(rs, []);
+  var html = '';
+  parts.forEach(function(p, pi){
+    var a = bounds[pi][0], b = bounds[pi][1], pos = a, seg = '';
+    rs.forEach(function(r){
+      var ss = Math.max(r[0], a), ee = Math.min(r[1], b);
+      if (ee <= ss) return;
+      seg += esc(p[0].slice(pos - a, ss - a)) + '<mark class="hl">' + esc(p[0].slice(ss - a, ee - a)) + '</mark>';
+      pos = ee;
+    });
+    seg += esc(p[0].slice(pos - a));
+    html += p[1] ? p[1].replace('%', seg) : seg;
+  });
+  return html;
+}
+function rangesOf(store, zone){
+  var e = store && store[zone];
+  if (!e) return [];
+  var r = Array.isArray(e) ? e : (e.r || []);
+  return r;
+}
+
+/* ── 문항 카드 ─────────────────────────────────────────────────────── */
+function ansOf(q){
+  if (q.short) return (q.blanks || []).map(function(b){ return String(b == null ? '' : b).split('|')[0].trim(); }).join(' / ');
+  if (q.noAns) return '';
+  var c = (q.choices || []).filter(function(x){ return x.ans; })[0];
+  if (c) return c.n;
+  return q.ansText || '';
+}
+function cardMeta(q, rec){
+  var store = rec.hl[q.id] || {};
+  var hlN = 0;
+  Object.keys(store).forEach(function(z){ hlN += unionRanges(rangesOf(store, z), []).length; });
+  var memo = rec.memo[q.id] || '';
+  var misN = rec.mis[q.id] | 0;
+  var ans = rec.ans[q.id] || null;
+  var myPick = '';
+  if (ans && typeof ans.a === 'string' && ans.a) myPick = ans.a;
+  else if (ans && Array.isArray(ans.a)) myPick = '(주관식)';
+  return { store: store, hlN: hlN, memo: memo, misN: misN, myPick: myPick, ans: ans };
+}
+function cardHTML(q, rec){
+  var s = rec.s, M = cardMeta(q, rec), store = M.store;
+  var b = [];   /* 카드 본문 — 다 만든 뒤 형광펜 개수를 세어 머리 배지를 붙인다 */
+
+  /* 머리 — 회차·번호·소주제 */
+  b.push('<div class="qh">');
+  b.push('<span class="rnd">' + esc(q.roundLabel || ('제' + q.round + '회 ' + q.num + '번')) + '</span>');
+  if (q.unit) b.push('<span class="unit">' + esc(q.unit) + '</span>');
+  if (q.sub)  b.push('<span class="unit sub">' + esc(q.sub) + '</span>');
+  b.push('</div>');
+
+  /* 지문 */
+  if ((q.intro || []).length){
+    q.intro.forEach(function(t, i){
+      b.push('<div class="intro">' + paintParts([[t, '']], rangesOf(store, 'intro-' + i), 0) + '</div>');
+    });
+  }
+  b.push('<div class="stem">' + stemHTML(q, store) + '</div>');
+  if ((q.bogi || []).length){
+    b.push('<div class="bogi">');
+    q.bogi.forEach(function(bg, i){
+      var tx = (typeof bg === 'string') ? bg : (bg.tx || '');
+      var mk = (typeof bg === 'string') ? '' : (bg.mk || '');
+      b.push('<div>' + (mk ? '<span class="bmk">' + esc(mk) + '</span>' : '') +
+             paintParts([[tx, '']], rangesOf(store, 'bogi-' + i), 0) + '</div>');
+    });
+    b.push('</div>');
+  }
+
+  /* 선지 */
+  var cc = (q.choices || []).filter(function(c){ return c.ans; })[0];
+  if ((q.choices || []).length){
+    b.push('<ul class="ch">');
+    q.choices.forEach(function(c, ci){
+      var on = !!c.ans;
+      var my = !on && M.myPick && M.myPick === c.n;
+      b.push('<li class="' + (on ? 'on' : '') + (my ? ' my' : '') + '">');
+      b.push('<span class="cn">' + esc(c.n) + '</span>');
+      b.push('<span class="ct">' + paintParts([[c.text || '', '']], rangesOf(store, 'opt-' + ci), 0) + '</span>');
+      if (on) b.push('<span class="tag">정답</span>');
+      else if (my) b.push('<span class="tag">내가 고른 답</span>');
+      b.push('</li>');
+    });
+    b.push('</ul>');
+  }
+
+  /* 정답 줄 */
+  if (q.noAns){
+    b.push('<div class="ans short"><b>정답</b><span class="av">현행 기준 정답 없음</span></div>');
+  } else if (q.short){
+    b.push('<div class="ans short"><b>정답</b><span class="av">' + esc(ansOf(q) || '—') + '</span></div>');
+  } else if (cc){
+    b.push('<div class="ans"><b>정답</b><span class="av">' + esc(cc.n) + '</span>' +
+           '<span>' + paintParts([[cc.text || '', '']], rangesOf(store, 'ansline'), 0) + '</span>' +
+           (M.myPick && M.myPick !== cc.n ? '<span class="mypick">· 내 답 ' + esc(M.myPick) + '</span>' : '') +
+           '</div>');
+  } else if (q.ansText){
+    b.push('<div class="ans short"><b>정답</b><span class="av">' + esc(q.ansText) + '</span></div>');
+  }
+
+  /* 선지 해설 — 정답 선지와, 형광펜을 친 선지의 해설만 보여 준다(인쇄 분량을 아낀다) */
+  var notedIdx = {}, nc = 0;
+  (q.choices || []).forEach(function(c, ci){ if (c.note) notedIdx[ci] = nc++; });
+  var noteRows = [];
+  (q.choices || []).forEach(function(c, ci){
+    if (!c.note) return;
+    var rs = unionRanges(rangesOf(store, 'note-' + notedIdx[ci]), []);
+    if (!rs.length && !c.ans) return;
+    noteRows.push('<div class="nt' + (c.ans ? ' on' : '') + '"><span class="nn">' + esc(c.n) + '</span>' +
+      '<span class="nm">' + esc(c.mark || (c.ans ? 'O' : 'X')) + '</span>' +
+      '<span class="nx">' + paintParts([[c.note, '']], rs, 0) + '</span></div>');
+  });
+  if (noteRows.length) b.push('<div class="notes"><span class="lab">선지 해설</span>' + noteRows.join('') + '</div>');
+
+  /* 핵심 · 단답 암기 */
+  if (q.key) b.push('<div class="kbox"><b>핵심</b>' + paintParts([[q.key, '']], rangesOf(store, 'key'), 5) + '</div>');
+  if (q.sk)  b.push('<div class="kbox blue"><b>단답 암기</b>' + paintParts([[q.sk, '']], rangesOf(store, 'sk'), 9) + '</div>');
+
+  /* 해설 */
+  var coreParts = [];
+  if (q.core) coreParts.push(['core', q.core]);
+  (q.paras || []).forEach(function(p, i){ if (p) coreParts.push(['para-' + i, p]); });
+  if (coreParts.length){
+    b.push('<div class="core"><span class="lab">해설</span>');
+    coreParts.forEach(function(cp){
+      b.push('<div>' + paintParts([[cp[1], '']], rangesOf(store, cp[0]), 0) + '</div>');
+    });
+    b.push('</div>');
+  }
+
+  /* 용어 */
+  if ((q.terms || []).length){
+    b.push('<div class="terms"><span class="lab">용어</span>');
+    q.terms.forEach(function(t, i){
+      var parts = [[t.t || '', '<b>%</b>'], [' — ', ''], [t.d || '', '']];
+      b.push('<div class="tm">' + paintParts(parts, rangesOf(store, 'term-' + i), 0) + '</div>');
+    });
+    b.push('</div>');
+  }
+
+  /* 내 메모 */
+  if (M.memo) b.push('<div class="memo"><b>📝 내 메모</b> ' + esc(M.memo) + '</div>');
+
+  var body = b.join('');
+  var marks = (body.match(/<mark class="hl">/g) || []).length;
+  var cls = [], badges = [];
+  if (M.misN > 0){ cls.push('wrong'); badges.push('<span class="bd w">오답 ' + M.misN + '회</span>'); }
+  if (marks > 0){ cls.push('hl'); badges.push('<span class="bd h">형광펜 ' + marks + '곳</span>'); }
+  if (M.memo){ cls.push('hl'); badges.push('<span class="bd m">📝 메모</span>'); }
+  /* 머리 줄의 배지는 회차·단원 뒤에 붙인다 */
+  body = body.replace('</div>', badges.join('') + '</div>');
+  return '<article class="qc" data-subj="' + s.id + '" data-types="' + cls.join(' ') + '">' + body + '</article>';
+}
+function stemHTML(q, store){
+  /* 지문의 ○ 보기 줄바꿈 — 글자수는 그대로라 형광펜 위치가 어긋나지 않는다 */
+  var html = paintParts([[q.stem || '', '']], rangesOf(store, 'stem'), 0);
+  if (q.stemBr) html = html.replace(/○/g, '<br>○');
+  return html;
+}
+
+/* ── 섹션 그리기 ───────────────────────────────────────────────────── */
+function sectionHTML(s){
+  return '<section class="subj" data-sec="' + s.id + '" style="--sc:' + s.color + '">' +
+         '<h2 class="subhead"><span>' + esc(s.name) + '</span><span class="cnt" data-cnt="' + s.id + '"></span></h2>' +
+         '<div class="cards" id="cards-' + s.id + '"><div class="loading"><span class="spin"></span>' + esc(s.name) + ' 기록 불러오는 중…</div></div>' +
+         '</section>';
+}
+function ensureSection(s){
+  var out = $('out');
+  var el = out.querySelector('[data-sec="' + s.id + '"]');
+  if (!el){
+    var d = document.createElement('div');
+    d.innerHTML = sectionHTML(s);
+    out.appendChild(d.firstChild);
+  }
+  return $('cards-' + s.id);
+}
+function countChips(){
+  var wrap = $('subjRow');
+  SUBJECTS.forEach(function(s){
+    var b = wrap.querySelector('[data-subj="' + s.id + '"]');
+    if (!b){
+      b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip subj';
+      b.setAttribute('data-subj', s.id);
+      b.style.setProperty('--sc', s.color);
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = esc(s.name) + '<span class="n">0</span>';
+      wrap.appendChild(b);
+    }
+    var rec = REC[s.id];
+    var n = rec ? rec.cardCount || 0 : 0;
+    b.querySelector('.n').textContent = n;
+    b.disabled = false;
+  });
+}
+
+/* ── 한 과목 처리 ──────────────────────────────────────────────────── */
+function loadSubject(s){
+  var rec = collectLocal(s);
+  REC[s.id] = rec;
+  var box = ensureSection(s);
+  var ids = {};
+  Object.keys(rec.mis).forEach(function(k){ ids[k] = 1; });
+  Object.keys(rec.hl).forEach(function(k){ if (hasRanges(rec.hl[k])) ids[k] = 1; });
+  Object.keys(rec.memo).forEach(function(k){ ids[k] = 1; });
+
+  var cloudP = fetchCloud(s.sid).then(function(doc){
+    mergeCloud(rec, doc);
+  }).catch(function(err){
+    rec.cloud = 'fail'; rec.err = err;
+  });
+
+  return cloudP.then(function(){
+    /* 클라우드 병합 뒤 다시 모은다 */
+    ids = {};
+    Object.keys(rec.mis).forEach(function(k){ ids[k] = 1; });
+    Object.keys(rec.hl).forEach(function(k){ if (hasRanges(rec.hl[k])) ids[k] = 1; });
+    Object.keys(rec.memo).forEach(function(k){ ids[k] = 1; });
+    var idList = Object.keys(ids);
+    rec.idCount = idList.length;
+    if (!idList.length){
+      rec.cardCount = 0;
+      box.innerHTML = '<div class="tip">아직 ' + esc(s.name) + ' 오답·형광펜 기록이 없습니다.</div>';
+      finishSubject(s);
+      return;
+    }
+    box.innerHTML = '<div class="loading"><span class="spin"></span>' + esc(s.name) + ' 문항 본문 불러오는 중…</div>';
+    return fetchQuestions(s.page).then(function(list){
+      var map = {};
+      list.forEach(function(q){ map[q.id] = q; });
+      var html = [], missing = 0, cards = 0, wrongN = 0, hlN = 0;
+      SKIP.n = 0;
+      idList.sort(function(a, b){
+        var qa = map[a], qb = map[b];
+        if (qa && qb) return (qa.round - qb.round) || (qa.num - qb.num);
+        if (qa) return -1;
+        if (qb) return 1;
+        return a < b ? -1 : 1;
+      });
+      idList.forEach(function(id){
+        var q = map[id];
+        if (!q){ missing++; return; }
+        html.push(cardHTML(q, rec));
+        cards++;
+        if ((rec.mis[id] | 0) > 0) wrongN++;
+        var st = rec.hl[id] || {};
+        if (hasRanges(st) || rec.memo[id]) hlN++;
+      });
+      rec.cardCount = cards; rec.wrongN = wrongN; rec.hlCount = hlN;
+      rec.missing = missing; rec.rangeSkip = SKIP.n;
+      var tail = '';
+      if (missing) tail += '<div class="tip">옛 기록 <span class="b">' + missing + '건</span>은 지금 문항 목록에 없는 번호라 빠졌습니다(정리된 회차 등).</div>';
+      if (SKIP.n) tail += '<div class="tip">형광펜 <span class="b">' + SKIP.n + '곳</span>은 문항 본문이 수정되어 표시 위치를 벗어나 빠졌습니다.</div>';
+      box.innerHTML = html.join('') + tail;
+      finishSubject(s);
+    }).catch(function(err){
+      rec.cardCount = 0; rec.pageErr = err;
+      box.innerHTML = '<div class="tip">⚠️ ' + esc(s.page) + ' 문항 본문을 불러오지 못했습니다(' + esc(err.message || err) + '). 형광펜·오답 기록은 ' +
+                      rec.idCount + '건 있으나 문항 내용을 확인할 수 없습니다.</div>';
+      finishSubject(s);
+    });
+  });
+}
+function hasRanges(store){
+  if (!isObj(store)) return false;
+  var ks = Object.keys(store);
+  for (var i = 0; i < ks.length; i++){ if (unionRanges(rangesOf(store, ks[i]), []).length) return true; }
+  return false;
+}
+function finishSubject(s){
+  var rec = REC[s.id];
+  if (rec.done) return;
+  rec.done = true;
+  TOTAL.settled++;
+  countChips();
+  updateStatus();
+  applyFilter();
+}
+
+/* ── 상태 줄 ───────────────────────────────────────────────────────── */
+function updateStatus(){
+  var okC = 0, failC = 0, emptyC = 0;
+  SUBJECTS.forEach(function(s){
+    var r = REC[s.id];
+    if (!r) return;
+    if (r.cloud === 'ok') okC++;
+    else if (r.cloud === 'fail') failC++;
+    else if (r.cloud === 'empty') emptyC++;
+  });
+  var chip = $('stateChip'), bar = $('statebar');
+  if (TOTAL.settled < SUBJECTS.length){
+    chip.className = 'syn wait';
+    chip.innerHTML = '<span class="spin"></span>기록 불러오는 중 (' + TOTAL.settled + '/' + SUBJECTS.length + ')';
+  } else if (failC){
+    chip.className = 'syn err';
+    chip.textContent = '⚠️ 클라우드 ' + failC + '과목 실패';
+  } else {
+    chip.className = 'syn ok';
+    chip.textContent = '☁️ 클라우드 기록 연결됨';
+  }
+
+  var totalCards = 0, wrongN = 0, hlN = 0;
+  SUBJECTS.forEach(function(s){
+    var r = REC[s.id]; if (!r) return;
+    totalCards += r.cardCount || 0; wrongN += r.wrongN || 0; hlN += r.hlCount || 0;
+  });
+  TOTAL.cards = totalCards; TOTAL.wrong = wrongN; TOTAL.hl = hlN;
+  $('sumLine').textContent = '문항 ' + totalCards + '개 · 오답 ' + wrongN + ' · 형광펜·메모 ' + hlN;
+
+  if (bar && TOTAL.settled === SUBJECTS.length){
+    var parts = [];
+    if (failC){
+      var names = SUBJECTS.filter(function(s){ return REC[s.id] && REC[s.id].cloud === 'fail'; }).map(function(s){ return s.name; });
+      bar.hidden = false; bar.className = 'statebar warn noprint';
+      parts.push('<b>⚠️ ' + esc(names.join('·')) + ' 클라우드 기록을 받지 못했습니다.</b> ' +
+                 '이 기기에 저장된 기록만 보여 줍니다. 휴대폰이 오프라인이거나 잠시 후 다시 열면 클라우드 기록이 합쳐집니다.');
+    } else {
+      bar.hidden = false; bar.className = 'statebar ok noprint';
+      parts.push('<b>☁️ 5과목 클라우드 기록을 그대로 받아 이 기기 기록과 합쳤습니다.</b> CBT에서 오답을 체크하거나 형광펜을 칠하면 이 화면을 다시 열 때 그대로 반영됩니다.');
+    }
+    if (totalCards === 0){
+      bar.className = 'statebar warn noprint';
+      parts.push('<b>아직 모인 기록이 없습니다.</b> CBT 5과목에서 틀린 문항이 생기거나 형광펜을 칠하면 여기에 모입니다.');
+    }
+    bar.innerHTML = parts.join('<br>');
+    $('loading') && $('loading').remove();
+    if (totalCards === 0) showEmptySample();
+  }
+  updatePrintMeta();
+}
+function updatePrintMeta(){
+  var subjName = state.subj === 'all' ? '5과목 전체'
+    : (SUBJECTS.filter(function(s){ return s.id === state.subj; })[0] || {}).name || '';
+  $('printMeta').textContent = '생성 ' + CREATED + ' · 유형: ' + TYPE_LABEL[state.type] + ' · 과목: ' + subjName +
+    ' · 문항 ' + TOTAL.cards + '개 (오답 ' + TOTAL.wrong + ' · 형광펜·메모 ' + TOTAL.hl + ')';
+}
+
+/* ── 필터 ─────────────────────────────────────────────────────────── */
+function applyFilter(){
+  var shown = 0;
+  SUBJECTS.forEach(function(s){
+    var sec = document.querySelector('[data-sec="' + s.id + '"]');
+    if (!sec) return;
+    var cards = sec.querySelectorAll('.qc');
+    var vis = 0;
+    [].forEach.call(cards, function(c){
+      var types = (c.getAttribute('data-types') || '').split(/\s+/);
+      var okType = state.type === 'all' ||
+                   (state.type === 'wrong' && types.indexOf('wrong') > -1) ||
+                   (state.type === 'hl' && types.indexOf('hl') > -1);
+      var ok = okType;
+      c.style.display = ok ? '' : 'none';
+      if (ok) vis++;
+    });
+    var okSubj = state.subj === 'all' || state.subj === s.id;
+    if (!okSubj) vis = 0;
+    sec.style.display = (okSubj && vis > 0) ? '' : (okSubj && cards.length === 0 ? '' : 'none');
+    var cnt = sec.querySelector('[data-cnt]');
+    var rec = REC[s.id] || {};
+    var cntTxt = [];
+    if (rec.wrongN) cntTxt.push('오답 ' + rec.wrongN);
+    if (rec.hlCount) cntTxt.push('형광펜·메모 ' + rec.hlCount);
+    if (cnt) cnt.textContent = cntTxt.length ? '· ' + cntTxt.join(' · ') + (vis !== (rec.cardCount || 0) ? ' · 지금 ' + vis + '개' : '') : '';
+    shown += vis;
+  });
+  var none = $('noneBox');
+  if (shown === 0){
+    if (!none){
+      var d = document.createElement('div');
+      d.id = 'noneBox'; d.className = 'emptybox noprint';
+      d.innerHTML = '<h3>이 조건에 맞는 문항이 없습니다</h3><p>위 필터를 <b>전체</b>·<b>5과목 전체</b>로 바꾸면 모든 기록이 보입니다.</p>';
+      $('out').appendChild(d);
+    }
+  } else if (none) none.remove();
+  updatePrintMeta();
+}
+function setType(t){
+  state.type = t;
+  [].forEach.call(document.querySelectorAll('#typeRow .chip'), function(b){
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-type') === t));
+  });
+  saveFilter(); applyFilter();
+}
+function setSubj(s){
+  state.subj = s;
+  [].forEach.call(document.querySelectorAll('#subjRow .chip'), function(b){
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-subj') === s));
+  });
+  saveFilter(); applyFilter();
+}
+function saveFilter(){
+  try { localStorage.setItem(FILTER_KEY, JSON.stringify(state)); } catch(e){}
+  try { history.replaceState(null, '', '?type=' + state.type + '&subj=' + state.subj); } catch(e){}
+}
+function loadFilter(){
+  var q = {};
+  try { q = new URLSearchParams(location.search); } catch(e){}
+  var t = q.get('type'), s = q.get('subj');
+  var saved = readJSON(FILTER_KEY, null);
+  if (!t && isObj(saved)) { t = saved.type; s = saved.subj; }
+  if (t === 'wrong' || t === 'hl' || t === 'all') state.type = t;
+  if (s && (s === 'all' || SUBJECTS.filter(function(x){ return x.id === s; }).length)) state.subj = s;
+}
+
+/* ── 기록이 하나도 없을 때 보여 줄 예시 ────────────────────────────── */
+function showEmptySample(){
+  var q = {
+    id:'sample', round:20, num:1, roundLabel:'제20회 1번', unit:'재무제표의 표시와 감사의견', sub:'',
+    stem:'독립된 외부감사인이 충분하고 적합한 감사증거를 입수하였고 왜곡표시가 재무제표에 개별적 또는 집합적으로 중요하지만 전반적이지는 않다는 결론을 내리는 경우 표명하는 감사의견은?',
+    intro:[], bogi:[], stemBr:false, short:false, noAns:false, diff:'하',
+    choices:[
+      {n:'①',text:'의견거절',ans:false,note:''},{n:'②',text:'한정의견',ans:true,note:''},
+      {n:'③',text:'부적정의견',ans:false,note:''},{n:'④',text:'적정의견',ans:false,note:''},
+      {n:'⑤',text:'재검토의견',ans:false,note:''}
+    ],
+    key:'감사의견은 두 축으로 갈린다 — 감사인이 충분하고 적합한 감사증거를 입수했는가, 그리고 왜곡표시가 중요하면서 전반적인가.',
+    core:'감사인이 충분하고 적합한 감사증거를 입수한 상태에서 왜곡표시가 중요하지만 전반적이지는 않다고 판단하면 한정의견을 표명한다.',
+    terms:[], paras:[], sk:'', ansText:'②', blanks:[]
+  };
+  var rec = { s: SUBJECTS[0], mis:{ sample:1 }, hl:{ sample:{ stem:{ r:[[0,40]], t:1 } } }, memo:{ sample:'이 화면은 예시입니다 — 실제 기록이 아닙니다.' }, ans:{} };
+  var box = document.createElement('div');
+  box.className = 'emptybox';
+  box.innerHTML = '<h3>이렇게 모입니다 · 예시</h3>' +
+    '<p>아래는 실제 기록이 아니라 <b>화면 예시</b>입니다. CBT에서 오답을 체크하거나 형광펜을 칠하면 그 문항이 이 자리에 들어옵니다.</p>' +
+    cardHTML(q, rec);
+  $('out').appendChild(box);
+  var c = box.querySelector('.qc');
+  if (c){ c.classList.add('sample'); c.style.display = ''; }
+  var qh = box.querySelector('.qh');
+  if (qh){ var sp = document.createElement('span'); sp.className = 'bd sm'; sp.textContent = '예시'; qh.appendChild(sp); }
+}
+
+/* ── 시작 ─────────────────────────────────────────────────────────── */
+function boot(){
+  CREATED = nowLabel();
+  $('madeAt').textContent = '생성 ' + CREATED + ' · CBT 5과목 기록 자동 수집';
+  loadFilter();
+  [].forEach.call(document.querySelectorAll('#typeRow .chip'), function(b){
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-type') === state.type));
+  });
+  countChips();
+  [].forEach.call(document.querySelectorAll('#subjRow .chip'), function(b){
+    b.setAttribute('aria-pressed', String(b.getAttribute('data-subj') === state.subj));
+  });
+  $('typeRow').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (b) setType(b.getAttribute('data-type'));
+  });
+  $('subjRow').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (b) setSubj(b.getAttribute('data-subj'));
+  });
+  $('btnPrint').addEventListener('click', function(){ window.print(); });
+
+  SUBJECTS.forEach(function(s){
+    loadSubject(s).catch(function(err){
+      var box = ensureSection(s);
+      box.innerHTML = '<div class="tip">⚠️ ' + esc(s.name) + ' 처리 중 문제가 생겼습니다(' + esc(err.message || err) + ').</div>';
+      var r = REC[s.id] || (REC[s.id] = { s:s, cloud:'fail', err:err });
+      r.cardCount = r.cardCount || 0;
+      finishSubject(s);
+    });
+  });
+  setTimeout(function(){
+    if (TOTAL.settled < SUBJECTS.length) updateStatus();
+  }, 300);
+}
+document.addEventListener('DOMContentLoaded', boot);
+</script>
+</body>
+</html>
