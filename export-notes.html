@@ -651,9 +651,8 @@ function countChips(){
       wrap.appendChild(b);
     }
     var rec = REC[s.id];
-    var n = rec ? rec.cardCount || 0 : 0;
+    var n = (rec && rec.done) ? (rec.cardCount || 0) : (s._planned ? '…' : '–');
     b.querySelector('.n').textContent = n;
-    b.disabled = false;
   });
 }
 
@@ -744,17 +743,48 @@ function settledCount(){
   SUBJECTS.forEach(function(s){ if (REC[s.id] && REC[s.id].done) n++; });
   return n;
 }
+function plannedSubjects(){
+  return SUBJECTS.filter(function(s){ return s._planned; });
+}
+function planSubject(s){
+  if (!s) return;
+  s._planned = true;
+  if (!REC[s.id]) ensureSection(s);
+}
+/* 한 번에 한 과목씩 받는다 — 1.5MB짜리 페이지 5개를 동시에 받으면 느린 회선에서 서로를 막는다 */
+var Q = [], RUNNING = false;
+function enqueue(s){
+  if (!s || REC[s.id] || s._q) return;
+  s._q = true;
+  Q.push(s);
+  pump();
+}
+function pump(){
+  if (RUNNING) return;
+  var s = Q.shift();
+  if (!s) return;
+  RUNNING = true;
+  loadSubject(s).catch(function(err){
+    var box = ensureSection(s);
+    box.innerHTML = '<div class="tip">⚠️ ' + esc(s.name) + ' 처리 중 문제가 생겼습니다(' + esc(err.message || err) + ').</div>';
+    if (!REC[s.id]) REC[s.id] = { s:s, cloud:'fail', err:err };
+    REC[s.id].cardCount = REC[s.id].cardCount || 0;
+    finishSubject(s);
+  }).then(function(){
+    s._q = false;
+    RUNNING = false;
+    setTimeout(pump, 40);
+  });
+}
 function retrySubject(id){
   var s = SUBJECTS.filter(function(x){ return x.id === id; })[0];
   if (!s) return;
   try { delete REC[s.id]; } catch(e){ REC[s.id] = null; }
+  s._planned = true;
   var box = ensureSection(s);
   box.innerHTML = '<div class="loading"><span class="spin"></span>' + esc(s.name) + ' 다시 불러오는 중…</div>';
   updateStatus();
-  loadSubject(s).catch(function(err){
-    box.innerHTML = '<div class="tip">⚠️ ' + esc(s.name) + ' 처리 중 문제가 생겼습니다(' + esc(err.message || err) + ').</div>';
-    finishSubject(s);
-  });
+  enqueue(s);
 }
 
 /* ── 상태 줄 ───────────────────────────────────────────────────────── */
@@ -768,10 +798,10 @@ function updateStatus(){
     else if (r.cloud === 'empty') emptyC++;
   });
   var chip = $('stateChip'), bar = $('statebar');
-  var settled = settledCount();
-  if (settled < SUBJECTS.length){
+  var plan = plannedSubjects(), settled = settledCount();
+  if (settled < plan.length){
     chip.className = 'syn wait';
-    chip.innerHTML = '<span class="spin"></span>기록 불러오는 중 (' + settled + '/' + SUBJECTS.length + ')';
+    chip.innerHTML = '<span class="spin"></span>기록 불러오는 중 (' + settled + '/' + plan.length + ')';
   } else if (failC){
     chip.className = 'syn err';
     chip.textContent = '⚠️ 클라우드 ' + failC + '과목 실패';
@@ -788,10 +818,10 @@ function updateStatus(){
   TOTAL.cards = totalCards; TOTAL.wrong = wrongN; TOTAL.hl = hlN;
   $('sumLine').textContent = '문항 ' + totalCards + '개 · 오답 ' + wrongN + ' · 형광펜·메모 ' + hlN;
 
-  if (bar && settled === SUBJECTS.length){
+  if (bar && settled > 0 && settled === plan.length){
     var parts = [];
     if (failC){
-      var names = SUBJECTS.filter(function(s){ return REC[s.id] && REC[s.id].cloud === 'fail'; }).map(function(s){ return s.name; });
+      var names = plan.filter(function(s){ return REC[s.id] && REC[s.id].cloud === 'fail'; }).map(function(s){ return s.name; });
       bar.hidden = false; bar.className = 'statebar warn noprint';
       parts.push('<b>⚠️ ' + esc(names.join('·')) + ' 클라우드 기록을 받지 못했습니다.</b> ' +
                  '이 기기에 저장된 기록만 보여 줍니다. 휴대폰이 오프라인이거나 잠시 후 다시 열면 클라우드 기록이 합쳐집니다.');
@@ -867,6 +897,10 @@ function setSubj(s){
   [].forEach.call(document.querySelectorAll('#subjRow .chip'), function(b){
     b.setAttribute('aria-pressed', String(b.getAttribute('data-subj') === s));
   });
+  if (s !== 'all'){
+    var one = SUBJECTS.filter(function(x){ return x.id === s; })[0];
+    if (one && !one._planned){ planSubject(one); countChips(); enqueue(one); }
+  }
   saveFilter(); applyFilter();
 }
 function saveFilter(){
@@ -935,16 +969,13 @@ function boot(){
     if (b) retrySubject(b.getAttribute('data-retry'));
   });
 
-  SUBJECTS.forEach(function(s){
-    loadSubject(s).catch(function(err){
-      var box = ensureSection(s);
-      box.innerHTML = '<div class="tip">⚠️ ' + esc(s.name) + ' 처리 중 문제가 생겼습니다(' + esc(err.message || err) + ').</div>';
-      var r = REC[s.id] || (REC[s.id] = { s:s, cloud:'fail', err:err });
-      r.cardCount = r.cardCount || 0;
-      finishSubject(s);
-    });
-  });
-  setTimeout(function(){ if (settledCount() < SUBJECTS.length) updateStatus(); }, 300);
+  /* 보이는 과목만 먼저 받는다 — 과목을 고르면 그 과목만, 전체면 5과목을 한 과목씩 */
+  var list = (state.subj === 'all') ? SUBJECTS.slice()
+    : SUBJECTS.filter(function(s){ return s.id === state.subj; });
+  list.forEach(function(s){ planSubject(s); });
+  countChips();
+  list.forEach(function(s){ enqueue(s); });
+  setTimeout(function(){ updateStatus(); }, 300);
 }
 document.addEventListener('DOMContentLoaded', boot);
 </script>
