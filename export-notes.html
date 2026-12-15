@@ -134,6 +134,8 @@ main{max-width:860px;margin:0 auto;padding:0 12px}
 mark.hl{background:var(--hl);border-bottom:1.5px solid var(--amberdk);padding:0 1px;border-radius:2px;color:inherit;font-weight:inherit}
 .tip{font-size:11.5px;color:var(--muted);margin:10px 2px}
 .tip .b{font-weight:900;color:var(--ink2)}
+.retrybtn{appearance:none;border:1px solid #cfd8e6;background:#fff;color:var(--ink2);border-radius:8px;
+  font-size:11.5px;font-weight:900;padding:4px 9px;margin-left:6px;cursor:pointer}
 .emptybox{background:#fff;border:1px dashed #cfd8e6;border-radius:14px;padding:18px 16px;margin:14px 0;text-align:center}
 .emptybox h3{margin:0 0 6px;font-size:14.5px}
 .emptybox p{margin:0 0 8px;font-size:12.5px;color:var(--muted);line-height:1.6}
@@ -360,7 +362,7 @@ function extractDATA(src){
   return JSON.parse(src.slice(i, j));
 }
 function fetchQuestions(page){
-  return withTimeout(fetch(page, { cache:'no-cache' }), 20000).then(function(r){
+  return withTimeout(fetch(page, { cache:'no-cache' }), 60000).then(function(r){
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.text();
   }).then(extractDATA);
@@ -716,8 +718,9 @@ function loadSubject(s){
       finishSubject(s);
     }).catch(function(err){
       rec.cardCount = 0; rec.pageErr = err;
-      box.innerHTML = '<div class="tip">⚠️ ' + esc(s.page) + ' 문항 본문을 불러오지 못했습니다(' + esc(err.message || err) + '). 형광펜·오답 기록은 ' +
-                      rec.idCount + '건 있으나 문항 내용을 확인할 수 없습니다.</div>';
+    box.innerHTML = '<div class="tip">⚠️ ' + esc(s.page) + ' 문항 본문을 불러오지 못했습니다(' + esc(err.message || err) + '). 형광펜·오답 기록은 ' +
+                    rec.idCount + '건 있으나 문항 내용을 확인할 수 없습니다. ' +
+                    '<button type="button" class="retrybtn" data-retry="' + s.id + '">↻ 다시 시도</button></div>';
       finishSubject(s);
     });
   });
@@ -732,10 +735,26 @@ function finishSubject(s){
   var rec = REC[s.id];
   if (rec.done) return;
   rec.done = true;
-  TOTAL.settled++;
   countChips();
   updateStatus();
   applyFilter();
+}
+function settledCount(){
+  var n = 0;
+  SUBJECTS.forEach(function(s){ if (REC[s.id] && REC[s.id].done) n++; });
+  return n;
+}
+function retrySubject(id){
+  var s = SUBJECTS.filter(function(x){ return x.id === id; })[0];
+  if (!s) return;
+  try { delete REC[s.id]; } catch(e){ REC[s.id] = null; }
+  var box = ensureSection(s);
+  box.innerHTML = '<div class="loading"><span class="spin"></span>' + esc(s.name) + ' 다시 불러오는 중…</div>';
+  updateStatus();
+  loadSubject(s).catch(function(err){
+    box.innerHTML = '<div class="tip">⚠️ ' + esc(s.name) + ' 처리 중 문제가 생겼습니다(' + esc(err.message || err) + ').</div>';
+    finishSubject(s);
+  });
 }
 
 /* ── 상태 줄 ───────────────────────────────────────────────────────── */
@@ -749,9 +768,10 @@ function updateStatus(){
     else if (r.cloud === 'empty') emptyC++;
   });
   var chip = $('stateChip'), bar = $('statebar');
-  if (TOTAL.settled < SUBJECTS.length){
+  var settled = settledCount();
+  if (settled < SUBJECTS.length){
     chip.className = 'syn wait';
-    chip.innerHTML = '<span class="spin"></span>기록 불러오는 중 (' + TOTAL.settled + '/' + SUBJECTS.length + ')';
+    chip.innerHTML = '<span class="spin"></span>기록 불러오는 중 (' + settled + '/' + SUBJECTS.length + ')';
   } else if (failC){
     chip.className = 'syn err';
     chip.textContent = '⚠️ 클라우드 ' + failC + '과목 실패';
@@ -768,7 +788,7 @@ function updateStatus(){
   TOTAL.cards = totalCards; TOTAL.wrong = wrongN; TOTAL.hl = hlN;
   $('sumLine').textContent = '문항 ' + totalCards + '개 · 오답 ' + wrongN + ' · 형광펜·메모 ' + hlN;
 
-  if (bar && TOTAL.settled === SUBJECTS.length){
+  if (bar && settled === SUBJECTS.length){
     var parts = [];
     if (failC){
       var names = SUBJECTS.filter(function(s){ return REC[s.id] && REC[s.id].cloud === 'fail'; }).map(function(s){ return s.name; });
@@ -910,6 +930,10 @@ function boot(){
     var b = e.target.closest('.chip'); if (b) setSubj(b.getAttribute('data-subj'));
   });
   $('btnPrint').addEventListener('click', function(){ window.print(); });
+  $('out').addEventListener('click', function(e){
+    var b = e.target.closest('[data-retry]');
+    if (b) retrySubject(b.getAttribute('data-retry'));
+  });
 
   SUBJECTS.forEach(function(s){
     loadSubject(s).catch(function(err){
@@ -920,9 +944,7 @@ function boot(){
       finishSubject(s);
     });
   });
-  setTimeout(function(){
-    if (TOTAL.settled < SUBJECTS.length) updateStatus();
-  }, 300);
+  setTimeout(function(){ if (settledCount() < SUBJECTS.length) updateStatus(); }, 300);
 }
 document.addEventListener('DOMContentLoaded', boot);
 </script>
