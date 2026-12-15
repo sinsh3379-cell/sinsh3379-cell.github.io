@@ -151,9 +151,11 @@ mark.hl{background:var(--hl);border-bottom:1.5px solid var(--amberdk);padding:0 
 /* ─────────────── 모바일 (390px) ─────────────── */
 @media (max-width:430px){
   body{font-size:14.5px}
-  .topbar{padding:9px 11px 8px}
-  .ttl{font-size:14.5px;flex:1 1 56%}
-  .ttl small{font-size:10.5px}
+  .topbar{padding:10px 11px 9px}
+  .topbar .row1{gap:7px}
+  .ttl{font-size:15px;flex:1 1 100%}
+  .ttl small{font-size:10.5px;line-height:1.4}
+  .printbtn{flex:1 1 100%;width:100%;text-align:center;padding:10px 12px;font-size:13.5px}
   .printbtn{font-size:12.5px;padding:8px 10px;flex:0 0 auto}
   .filters{padding:8px 9px 9px}
   .chip{font-size:12px;padding:5px 9px}
@@ -182,11 +184,15 @@ mark.hl{background:var(--hl);border-bottom:1.5px solid var(--amberdk);padding:0 
   .subhead{font-size:11pt;margin:3.5mm 0 1.6mm;padding:0 0 1mm 0;border-left:0;border-bottom:.9pt solid #555;break-after:avoid;page-break-after:avoid;color:#000}
   .subhead .cnt{font-size:8.5pt;color:#444}
 
+  /* 긴 카드는 페이지를 넘어가도 되게 두고(반쪽 빈 페이지 방지), 머리·지문만 홀로 남지 않게 한다 */
   .qc{
     border:0;border-bottom:.4pt solid #c9c9c9;border-radius:0;box-shadow:none;background:#fff!important;
-    padding:2.2mm 0 2.4mm;margin:0;break-inside:avoid;page-break-inside:avoid;
+    padding:2.2mm 0 2.4mm;margin:0;break-inside:auto;page-break-inside:auto;
   }
-  .qh{margin-bottom:1.2mm;font-size:8.5pt;gap:4pt}
+  .qh{margin-bottom:1.2mm;font-size:8.5pt;gap:4pt;break-after:avoid;page-break-after:avoid}
+  .stem{break-after:avoid;page-break-after:avoid}
+  .ans,.kbox,.terms .tm{break-inside:avoid;page-break-inside:avoid}
+  p,li,div{orphans:2;widows:2}
   .rnd{background:#000!important;color:#fff!important;padding:.3mm 1.4mm;border-radius:1mm}
   .unit{background:#f0f0f0!important;color:#222!important;padding:.3mm 1.4mm}
   .bd{border:.4pt solid #999;padding:.2mm 1.2mm;background:#fff!important;color:#000!important}
