@@ -954,7 +954,7 @@ body.mockopen .mockpanel{display:flex}
 .t123cfab.on{background:#a2431f}
 .t123calc{position:fixed;right:10px;bottom:70px;z-index:79;width:min(292px,calc(100vw - 20px));
   background:#fff;border:1px solid #c9d6e8;border-radius:16px;box-shadow:0 10px 30px rgba(12,28,50,.28);
-  padding:10px;display:none}
+  padding:10px;display:none;max-height:calc(100vh - 86px);overflow:auto;overscroll-behavior:contain}
 body.t123calcopen .t123calc{display:block}
 .t123cdisp{background:#0f1e33;color:#fff;border-radius:11px;padding:9px 11px;text-align:right;
   font-variant-numeric:tabular-nums;margin-bottom:8px}
@@ -969,6 +969,23 @@ body.t123calcopen .t123calc{display:block}
 .t123ck.fn{background:#f2f4f8;color:#5a6a80;font-size:14.5px}
 .t123ck.w2{grid-column:span 2}
 .t123cfoot{margin-top:7px;font-size:11.5px;color:#6b7787;text-align:center;line-height:1.45}
+/* ── ②-1 키 공식 카드 (2026-12-15) ─────────────────────────────────── */
+.t123ctop{display:flex;justify-content:flex-end;margin:0 0 7px}
+.t123ctipbtn{appearance:none;border:1px solid #cdd8e8;background:#f4f7fc;color:#41536b;border-radius:999px;
+  padding:4px 10px;font:inherit;font-size:11.5px;font-weight:800;line-height:1.4;cursor:pointer}
+.t123ctipbtn[aria-expanded="true"]{background:#123a63;border-color:#123a63;color:#fff}
+.t123ctips{display:none;border:1px solid #dbe3ef;border-radius:11px;background:#fbfcff;padding:7px 9px;margin-bottom:8px}
+.t123ctips.show{display:block}
+.t123ctrow{display:flex;gap:6px;padding:4px 0;border-bottom:1px dashed #e6ecf5;font-size:11.5px;line-height:1.52;color:#22344c}
+.t123ctrow:last-child{border-bottom:0;padding-bottom:0}
+.t123ctrow>div{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.t123ctn{flex:0 0 auto;width:15px;height:15px;border-radius:5px;background:#123a63;color:#fff;font-size:10px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;margin-top:1px}
+.t123ctrow b{color:#22344c}
+.t123ctrow b.t123cres{color:#a2431f}
+.t123ctk{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;color:#123a63;background:#eef3fb;
+  border-radius:4px;padding:0 3px;white-space:nowrap}
+.t123ctm{color:#5b6b80}
 /* ── ③④ 오버레이 (3초 퀴즈 · 판례 결론 훈련) ─────────────────────── */
 .t123back{position:fixed;inset:0;background:rgba(10,18,32,.5);z-index:90;display:none}
 .t123panel{position:fixed;left:50%;top:0;transform:translateX(-50%);z-index:91;
@@ -5614,7 +5631,25 @@ function calcBuild(){
     ['1',''],['2',''],['3',''],['+','op'],
     ['0','w2'],['.',''],['=','eq']
   ];
+  var tipsHtml = [
+    '<b>시작 전 초기화</b> — <span class="t123ctk">AC</span> + <span class="t123ctk">MRC</span> 2번 ' +
+      '<span class="t123ctm">(화면 <span class="t123ctk">M</span>·<span class="t123ctk">GT</span> 사라짐 확인)</span>',
+    '<b>더하고 빼기</b> (<span class="t123ctk">M+</span>/<span class="t123ctk">M-</span>) — ' +
+      '<span class="t123ctk">500×2 M+</span> → <span class="t123ctk">320 M-</span> → <span class="t123ctk">MRC</span>(1번) = <b class="t123cres">600</b> ' +
+      '<span class="t123ctm">(중간값 적지 않기)</span>',
+    '<b>여러 곱 합계</b> (<span class="t123ctk">GT</span>) — ' +
+      '<span class="t123ctk">100×50=</span> → <span class="t123ctk">200×60=</span> → <span class="t123ctk">GT</span> ' +
+      '<span class="t123ctm">(매 줄 <span class="t123ctk">=</span>만 누르고 마지막에 <span class="t123ctk">GT</span>)</span>',
+    '<b>현가·복리</b> (<span class="t123ctk">÷ = =</span>) — ' +
+      '<span class="t123ctk">1000 ÷ 1.1 = = =</span> <span class="t123ctm">(3년 현가)</span> · ' +
+      '<span class="t123ctk">1.1 × × = =</span> <span class="t123ctm">(복리)</span>'
+  ].map(function(h, i){
+    return '<div class="t123ctrow"><span class="t123ctn">' + (i + 1) + '</span><div>' + h + '</div></div>';
+  }).join('');
   box.innerHTML =
+    '<div class="t123ctop"><button type="button" class="t123ctipbtn" id="t123cTipsBtn" aria-expanded="false"' +
+      ' aria-controls="t123cTips">[❓ 키 공식]</button></div>' +
+    '<div class="t123ctips" id="t123cTips">' + tipsHtml + '</div>' +
     '<div class="t123cdisp"><div class="t123csmall" id="t123cSmall"></div>' +
     '<div class="t123cbig" id="t123cBig">0</div></div>' +
     '<div class="t123cgrid">' + keys.map(function(k){
@@ -5639,6 +5674,14 @@ function calcBuild(){
   document.body.appendChild(fab);
 
   box.addEventListener('click', function(e){
+    var tb = e.target.closest('.t123ctipbtn');
+    if (tb){
+      e.preventDefault();
+      var pn = $('t123cTips');
+      var on = pn ? pn.classList.toggle('show') : false;
+      tb.setAttribute('aria-expanded', on ? 'true' : 'false');
+      return;
+    }
     var k = e.target.closest('.t123ck'); if (!k) return;
     var v = k.getAttribute('data-k');
     e.preventDefault();
