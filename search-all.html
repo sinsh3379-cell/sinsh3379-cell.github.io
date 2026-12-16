@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c2542">
+<title>5과목 통합 1초 검색기 — 주택관리사 CBT 2,018문항 · 용어사전</title>
+<meta name="description" content="주택관리사 5과목 CBT 2,018문항과 용어 사전을 한 번에 검색하는 통합 검색기. 발문·선지·해설·[핵심]·조문·용어에서 찾아 하이라이트하고, 카드를 누르면 전체 선지·정답·해설이 펼쳐집니다.">
+<style>
+:root{
+  --navy:#123a63; --navy-d:#0c2542; --navy-l:#1d4f80;
+  --ink:#1b2536; --ink2:#33405a; --grey:#6b7787; --grey2:#8b95a4;
+  --line:#e3e9f3; --line2:#eef2f8; --bg:#f4f6fa;
+  --amber:#f2c200; --amber-dk:#7a5600; --amber-bg:#fff8dc; --amber-ln:#efd377;
+  --green:#0f7a4a; --green-bg:#e9f7ef; --green-ln:#bfe5cf;
+  --blue-bg:#eef4fd; --blue-ln:#cfe0f7;
+  --red:#b4232a; --hl:#ffe45c;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;
+  font-size:15px; line-height:1.5; -webkit-text-size-adjust:100%;
+  padding-bottom:60px;
+}
+button,input{font-family:inherit}
+mark.hl{background:var(--hl);color:inherit;font-weight:inherit;padding:0 1px;border-radius:2px;border-bottom:1.5px solid #d4a800}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid #cfd8e6;border-top-color:var(--navy);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:5px}
+.status .spin{border-color:rgba(255,255,255,.35);border-top-color:#fff}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* ───────────── 상단 고정: 제목 + 검색창 ───────────── */
+.stick{position:sticky;top:0;z-index:50;background:linear-gradient(160deg,#0c2542 0%,#123a63 62%,#17487a 100%);
+  box-shadow:0 2px 12px rgba(12,37,66,.22)}
+.stick-in{max-width:920px;margin:0 auto;padding:10px 14px 11px}
+.hdrow{display:flex;align-items:center;gap:8px;justify-content:space-between}
+h1{margin:0;color:#fff;font-size:16.5px;font-weight:900;letter-spacing:-.45px;line-height:1.25;min-width:0}
+h1 small{display:block;margin-top:2px;color:#a9c2dd;font-size:11px;font-weight:600;letter-spacing:-.1px}
+.status{flex:none;font-size:10.5px;font-weight:800;color:#dbe9f7;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.status.ok{background:rgba(52,199,123,.20);color:#c8f5dc;border-color:rgba(52,199,123,.35)}
+.status.warn{background:rgba(255,150,80,.25);color:#ffe2c8;border-color:rgba(255,180,120,.4)}
+.searchbox{display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;
+  padding:3px 7px 3px 12px;margin-top:9px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.searchbox:focus-within{box-shadow:0 0 0 3px rgba(242,194,0,.55),0 4px 14px rgba(0,0,0,.18)}
+.sicon{flex:none;font-size:16px;line-height:1}
+#q{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px;font-weight:800;
+  color:var(--ink);padding:10px 2px;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#98a3b3;font-weight:700;font-size:14.5px}
+#q::-webkit-search-cancel-button{display:none}
+.clrbtn{flex:none;display:none;width:30px;height:30px;border:0;border-radius:50%;background:#eef2f8;
+  color:#55637a;font-size:14px;font-weight:900;cursor:pointer;line-height:1}
+.clrbtn.on{display:block}
+.clrbtn:active{background:#e0e7f1}
+
+/* ───────────── 추천 검색어 · 과목 필터 ───────────── */
+.under{background:#fff;border-bottom:1px solid var(--line);padding:8px 12px 9px;box-shadow:0 1px 3px rgba(18,58,99,.04)}
+.urow{max-width:896px;margin:0 auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.urow + .urow{margin-top:7px}
+.rlab{flex:none;font-size:11px;font-weight:900;color:var(--grey);letter-spacing:.2px;margin-right:1px}
+.qchip,.chip{appearance:none;border:1px solid #d7dfec;background:#fff;color:var(--ink2);
+  border-radius:999px;font-weight:800;cursor:pointer;white-space:nowrap;line-height:1.3;
+  display:inline-flex;align-items:center;gap:4px;max-width:100%}
+.qchip{font-size:12px;padding:5px 10px}
+.qchip::before{content:"🔍";font-size:10.5px}
+.qchip:active,.chip:active{transform:translateY(1px)}
+.chip{font-size:12.5px;padding:5px 11px;--sc:#123a63}
+.chip .n{font-size:10.5px;font-weight:800;color:var(--grey2);background:#eef2f8;border-radius:999px;padding:0 5px;min-width:18px;text-align:center}
+.chip.on{background:var(--sc);border-color:var(--sc);color:#fff;box-shadow:0 2px 6px rgba(18,58,99,.18)}
+.chip.on .n{background:rgba(255,255,255,.22);color:#fff}
+.chip[data-subj="all"]{--sc:#123a63}
+.chip[data-subj="acc"]{--sc:#1d4ed8}
+.chip[data-subj="fac"]{--sc:#0f766e}
+.chip[data-subj="min"]{--sc:#7c3aed}
+.chip[data-subj="law"]{--sc:#b45309}
+.chip[data-subj="prac"]{--sc:#be123c}
+
+/* ───────────── 본문 ───────────── */
+main{max-width:920px;margin:0 auto;padding:10px 12px 70px}
+.loadbox{display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:20px 14px;color:var(--ink2);font-size:13px;font-weight:800;text-align:center}
+.failbar{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;background:#fff8f0;border:1px solid #f0d8b8;color:#7a4a08;
+  border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.5;margin-bottom:10px;word-break:keep-all;overflow-wrap:anywhere}
+.failbar b{font-weight:900}
+.failbar button{margin-left:auto;border:1px solid #e0bd8e;background:#fff;color:#7a4a08;border-radius:8px;font-size:11.5px;font-weight:900;padding:4px 9px;cursor:pointer}
+
+/* 홈 */
+.hcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px 15px 14px;box-shadow:0 3px 14px rgba(18,58,99,.06)}
+.hcard h2{margin:0 0 6px;font-size:16.5px;font-weight:900;letter-spacing:-.4px;line-height:1.4;word-break:keep-all}
+.hcard p{margin:0 0 11px;font-size:13px;line-height:1.62;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+.hstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px}
+.hstat{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:7px 9px;background:#fbfcfe}
+.hstat .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--sc,#123a63)}
+.hstat .nm{font-size:12.5px;font-weight:900;color:var(--ink)}
+.hstat .ct{margin-left:auto;font-size:12.5px;font-weight:900;color:var(--sc,#123a63)}
+.hstat .sb{margin-left:4px;font-size:10.5px;font-weight:700;color:var(--grey)}
+.hint{margin-top:11px;font-size:12px;line-height:1.55;color:var(--grey);word-break:keep-all;overflow-wrap:anywhere}
+.hint b{color:var(--ink2)}
+.how{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.how h3{margin:0 0 6px;font-size:13px;font-weight:900;color:var(--ink)}
+.how ul{margin:0;padding-left:17px;font-size:12.5px;line-height:1.65;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+.how li + li{margin-top:2px}
+
+/* 용어 사전 매칭 카드 */
+.tsec{background:#fff;border:1px solid var(--blue-ln);border-radius:16px;padding:11px 12px 12px;margin-bottom:12px;
+  box-shadow:0 2px 10px rgba(29,79,128,.06)}
+.tsec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+.tsec-h .tt{font-size:14px;font-weight:900;color:#173a66;letter-spacing:-.3px}
+.tsec-h .cnt{font-size:11.5px;font-weight:800;color:var(--grey)}
+.tcard{display:block;width:100%;text-align:left;background:#f7faff;border:1px solid #d9e6f8;border-radius:11px;
+  padding:8px 10px;margin:0;cursor:pointer}
+.tcard + .tcard{margin-top:6px}
+.tcard:active{background:#ecf4ff}
+.tcard-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.tname{font-size:13.5px;font-weight:900;color:#14315d;letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere}
+.tsrc{font-size:10px;font-weight:800;color:#1d4f80;background:#e3edfb;border:1px solid #cfe0f7;border-radius:999px;padding:1px 6px;white-space:nowrap}
+.tdef{display:block;font-size:12.5px;line-height:1.55;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+.tgo{display:block;margin-top:4px;font-size:10.5px;font-weight:900;color:#1d4f80;text-align:right}
+.tmore{display:block;width:100%;margin-top:7px;padding:8px 10px;border:1px solid #cfe0f7;border-radius:9px;background:#fff;
+  color:#1d4f80;font-size:12px;font-weight:900;cursor:pointer}
+
+/* 결과 머리 */
+.rhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:2px 2px 8px}
+#sumLine{font-size:12.5px;font-weight:800;color:var(--ink2);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+#sumLine .ql{color:var(--navy);font-weight:900}
+#sumLine b{color:var(--navy);font-weight:900}
+#sumLine .fl{color:var(--grey);font-weight:800}
+#sumLine .tm{font-size:11px;font-weight:800;color:var(--grey2);white-space:nowrap}
+
+/* 결과 카드 */
+.rcard{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 9px;
+  box-shadow:0 1px 3px rgba(20,35,60,.05);overflow:hidden}
+.rcard[open]{border-color:#b9cde6;box-shadow:0 4px 16px rgba(18,58,99,.10)}
+.rsum{list-style:none;cursor:pointer;padding:11px 12px 10px;display:block}
+.rsum::-webkit-details-marker{display:none}
+.rmeta{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:6px}
+.sbadge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:6px;background:var(--sc,#123a63);
+  color:#fff;font-size:10.5px;font-weight:900;letter-spacing:-.1px;white-space:nowrap}
+.rlabel{display:inline-flex;align-items:center;font-size:11px;font-weight:800;color:var(--ink2);background:#f1f4f9;
+  border:1px solid var(--line);border-radius:6px;padding:1px 7px;white-space:nowrap}
+.vunit{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;color:var(--navy-l);background:#eef4fd;
+  border:1px solid #d7e5f8;border-radius:6px;padding:1px 6px;max-width:100%;word-break:keep-all;overflow-wrap:anywhere}
+.vunit.sub{color:var(--grey);background:#f6f8fc;border-color:var(--line)}
+.tbadge{display:inline-flex;align-items:center;font-size:10px;font-weight:800;color:var(--grey);background:#f4f6fa;
+  border:1px solid var(--line);border-radius:999px;padding:1px 6px;white-space:nowrap}
+.stem{font-size:14.5px;font-weight:700;line-height:1.6;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line}
+.snip{margin-top:6px;font-size:12px;line-height:1.5;color:var(--ink2);background:#f7f9fd;border:1px solid #e6ecf5;
+  border-radius:8px;padding:4px 7px;display:flex;gap:5px;align-items:flex-start}
+.snip .sl{flex:none;font-size:10px;font-weight:900;color:#1d4f80;background:#e3edfb;border-radius:4px;padding:1px 5px;margin-top:1px;white-space:nowrap}
+.snip .st{flex:1;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.morehint{margin-top:7px;font-size:10.5px;font-weight:800;color:var(--grey2);text-align:right}
+.rcard[open] .morehint{display:none}
+
+/* 펼친 상세 */
+.rdetail{padding:11px 12px 14px;border-top:1px dashed #cfd9e8;background:#fbfcfe}
+.dblock{margin-bottom:7px}
+.dstem{font-size:14.5px;font-weight:800;line-height:1.62;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line}
+.introblock .dtext{color:var(--ink2);font-weight:600}
+.bogi{margin-top:8px;padding:8px 10px;background:#f7f9fd;border:1px solid #e3e9f3;border-radius:10px}
+.brow{display:flex;gap:6px;font-size:13px;line-height:1.56;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+.brow + .brow{margin-top:3px}
+.bmk{flex:none;font-weight:900;color:var(--navy)}
+.btx{flex:1;min-width:0}
+.dsec{margin-top:10px}
+.dsec-h{font-size:11px;font-weight:900;color:var(--grey);letter-spacing:.3px;margin-bottom:4px}
+.dtext{font-size:13.5px;line-height:1.62;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line}
+.dtext + .dtext{margin-top:5px}
+.clist{display:flex;flex-direction:column;gap:5px}
+.citem{border:1px solid var(--line);border-radius:9px;padding:7px 8px;background:#fff}
+.citem.on{border-color:#9fd9b8;background:#f2fbf6}
+.crow{display:flex;gap:6px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.crow .cn{flex:none;font-weight:900;color:var(--ink2)}
+.crow .ct{flex:1;min-width:0}
+.citem.on .crow .ct{font-weight:700}
+.tag{flex:none;font-size:10px;font-weight:900;border-radius:5px;padding:1px 5px;background:#eef2f8;color:var(--grey);white-space:nowrap}
+.tag.ok{background:var(--green);color:#fff}
+.cmk{flex:none;font-size:10px;font-weight:900;border-radius:5px;padding:1px 5px;border:1px solid var(--line);color:var(--grey);white-space:nowrap}
+.cmk.o{color:var(--green);background:#eefaf3;border-color:#c9e8d6}
+.cmk.x{color:var(--red);background:#fdf0f0;border-color:#f3d3d5}
+.cnote{margin-top:4px;padding:4px 6px;background:#f6f8fc;border-radius:6px;font-size:12.3px;line-height:1.52;color:var(--ink2);
+  display:flex;gap:5px;word-break:keep-all;overflow-wrap:anywhere}
+.cnote-l{flex:none;font-size:10px;font-weight:900;color:#1d4f80;background:#e3edfb;border-radius:4px;padding:1px 4px;align-self:flex-start}
+.cnote span:last-child{flex:1;min-width:0}
+.ansline{margin-top:10px;display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;background:var(--green-bg);
+  border:1px solid var(--green-ln);border-radius:9px;padding:7px 9px;font-size:13.5px;word-break:keep-all;overflow-wrap:anywhere}
+.ansline b{flex:none;font-size:11px;font-weight:900;background:var(--green);color:#fff;border-radius:5px;padding:1px 6px}
+.ansline .av{font-weight:900;color:#0b5a36;font-size:15px}
+.kbox{margin-top:9px;background:var(--amber-bg);border:1px solid var(--amber-ln);border-radius:9px;padding:8px 10px;
+  font-size:13.3px;font-weight:700;line-height:1.58;color:#3c2e00;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line}
+.kbox b{display:inline-block;font-size:10.5px;font-weight:900;background:var(--amber);color:#3a2b00;border-radius:4px;padding:1px 5px;margin-right:4px;vertical-align:1px}
+.kbox.blue{background:var(--blue-bg);border-color:var(--blue-ln);color:#1c3350}
+.kbox.blue b{background:#cfe0f7;color:#1d4f80}
+.cites{display:flex;flex-wrap:wrap;gap:5px}
+.cite{display:inline-block;font-size:11.5px;font-weight:800;color:#1d4f80;background:var(--blue-bg);
+  border:1px solid var(--blue-ln);border-radius:7px;padding:3px 7px;word-break:keep-all;overflow-wrap:anywhere}
+.dterm{font-size:12.8px;line-height:1.56;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+.dterm + .dterm{margin-top:4px}
+.dterm b{color:#1b3f7a}
+.box{margin-top:9px;background:#fff8e8;border:1px solid var(--amber-ln);border-radius:9px;padding:8px 10px;
+  font-size:12.8px;line-height:1.55;color:#4a3a06;word-break:keep-all;overflow-wrap:anywhere}
+.box .bh{font-weight:900;margin-bottom:3px}
+.box .bbody{font-size:12.5px;font-weight:500;line-height:1.62;color:#3c2e00;white-space:pre-line}
+.box .cmp{display:flex;flex-direction:column;gap:4px;margin:3px 0}
+.box .old,.box .new{padding:5px 7px;border-radius:7px;border:1px solid var(--line);background:#fff}
+.box .old{border-color:#f0c9c9;background:#fff7f7}
+.box .new{border-color:var(--green-ln);background:#f3fbf6}
+.box .ct{display:block;font-size:10.5px;font-weight:900;color:var(--grey);margin-bottom:2px}
+.box .bad{color:#a1262d;font-weight:800}
+.box .good{color:var(--green);font-weight:800}
+.box .cmpnote{font-size:11.5px;color:var(--grey)}
+.ezbox{margin-top:9px;background:#f3efff;border:1px solid #d5c8f2;border-radius:9px;padding:8px 10px}
+.ezbox.ezfoot{background:var(--blue-bg);border-color:var(--blue-ln);font-size:12.8px;line-height:1.55;color:#1d3350;font-weight:600}
+.amd{margin-top:8px;font-size:11.5px;font-weight:800;color:var(--grey)}
+.tblwrap{max-width:100%;overflow-x:auto;margin-top:8px;border-radius:8px;-webkit-overflow-scrolling:touch}
+table.qtbl{border-collapse:collapse;width:100%;max-width:100%;font-size:12.2px;background:#fff;word-break:keep-all;overflow-wrap:anywhere}
+table.qtbl th,table.qtbl td{border:1px solid #cfd8e6;padding:4px 6px;text-align:left;vertical-align:top}
+table.qtbl th{background:#eef2f8;font-weight:800}
+.imgwrap{margin-top:8px}
+.qimg{display:block;max-width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+.ansimgcap{margin-top:4px;font-size:11.5px;font-weight:700;color:var(--grey);word-break:keep-all;overflow-wrap:anywhere}
+.empty{background:#fff;border:1px dashed #cfd8e6;border-radius:14px;padding:22px 14px;text-align:center;font-size:13px;color:var(--ink2);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.empty b{display:block;font-size:14.5px;color:var(--ink);margin-bottom:4px}
+.morebtn{display:block;width:100%;margin:3px 0 6px;padding:12px 10px;border-radius:12px;border:1px solid #cfd8e6;
+  background:#fff;color:var(--navy);font-size:13px;font-weight:900;cursor:pointer}
+.morebtn:active{background:#eef4fd}
+
+/* ───────────── 모바일 (390px) ───────────── */
+@media (max-width:480px){
+  .stick-in{padding:9px 11px 10px}
+  h1{font-size:15.5px}
+  h1 small{font-size:10.5px}
+  .status{font-size:10px;padding:3px 7px}
+  #q{font-size:16px}
+  #q::placeholder{font-size:13.5px}
+  .under{padding:7px 10px 8px}
+  .qchip{font-size:11.5px;padding:4px 9px}
+  .chip{font-size:12px;padding:5px 9px}
+  main{padding:9px 9px 64px}
+  .hcard{padding:13px 12px 12px;border-radius:14px}
+  .hcard h2{font-size:15.5px}
+  .hstats{grid-template-columns:1fr 1fr}
+  .tsec{padding:10px 10px 11px;border-radius:14px}
+  .tcard{padding:8px 9px}
+  .rcard{border-radius:12px;margin-bottom:8px}
+  .rsum{padding:10px 10px 9px}
+  .stem{font-size:14px}
+  .rdetail{padding:10px 10px 12px}
+  .dstem{font-size:14px}
+  .crow{font-size:13px}
+  .cnote{font-size:12px}
+  .dtext{font-size:13px}
+  .kbox{font-size:13px}
+  table.qtbl{font-size:11.5px}
+  table.qtbl th,table.qtbl td{padding:3px 4px}
+  .snip{font-size:11.5px}
+}
+</style>
+</head>
+<body>
+
+<div class="stick">
+  <div class="stick-in">
+    <div class="hdrow">
+      <h1>🔍 5과목 통합 1초 검색기<small>문항 · [핵심] · 해설 · 조문 · 용어까지 한 번에</small></h1>
+      <span class="status" id="status"><span class="spin"></span>불러오는 중</span>
+    </div>
+    <div class="searchbox">
+      <span class="sicon" aria-hidden="true">🔍</span>
+      <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+             aria-label="5과목 통합 검색어" placeholder="검색어 — 하자보수보증금, 표현대리, 감가상각…">
+      <button type="button" class="clrbtn" id="clrBtn" aria-label="검색어 지우기">✕</button>
+    </div>
+  </div>
+</div>
+
+<div class="under">
+  <div class="urow" id="quickRow">
+    <span class="rlab">자주 찾는</span>
+    <button type="button" class="qchip" data-q="하자보수보증금">하자보수보증금</button>
+    <button type="button" class="qchip" data-q="표현대리">표현대리</button>
+    <button type="button" class="qchip" data-q="감가상각">감가상각</button>
+    <button type="button" class="qchip" data-q="과반수">과반수</button>
+    <button type="button" class="qchip" data-q="장기수선계획">장기수선계획</button>
+    <button type="button" class="qchip" data-q="방화구획">방화구획</button>
+  </div>
+  <div class="urow" id="subjRow">
+    <span class="rlab">과목</span>
+    <button type="button" class="chip on" data-subj="all" aria-pressed="true">전체<span class="n">…</span></button>
+    <button type="button" class="chip" data-subj="acc" aria-pressed="false">회계<span class="n">…</span></button>
+    <button type="button" class="chip" data-subj="fac" aria-pressed="false">시설<span class="n">…</span></button>
+    <button type="button" class="chip" data-subj="min" aria-pressed="false">민법<span class="n">…</span></button>
+    <button type="button" class="chip" data-subj="law" aria-pressed="false">법규<span class="n">…</span></button>
+    <button type="button" class="chip" data-subj="prac" aria-pressed="false">실무<span class="n">…</span></button>
+  </div>
+</div>
+
+<main>
+  <div class="loadbox" id="loadBox"><span class="spin"></span>5과목 2,018문항과 용어 사전을 불러오는 중…</div>
+  <div class="failbar" id="failBar" hidden></div>
+
+  <section class="tsec" id="termSec" hidden>
+    <div class="tsec-h"><span class="tt">📖 용어 사전 매칭</span><span class="cnt" id="termCount"></span></div>
+    <div id="termList"></div>
+    <button type="button" class="tmore" id="termMore" hidden></button>
+  </section>
+
+  <section id="resultSec" hidden>
+    <div class="rhead"><div id="sumLine"></div></div>
+    <div id="results"></div>
+    <button type="button" class="morebtn" id="moreBtn" hidden></button>
+  </section>
+
+  <section id="home">
+    <div class="hcard">
+      <h2>5과목 문항·용어를 한 번에 찾습니다</h2>
+      <p>발문·보기·선지·해설·[핵심]·조문·용어에서 검색어를 찾아 <b>노랗게</b> 표시합니다. 결과 카드를 누르면 선지 전체와 정답, [핵심], 해설이 펼쳐집니다.</p>
+      <div class="hstats" id="hstats">
+        <div class="hstat" style="--sc:#123a63"><span class="dot"></span><span class="nm">5과목</span><span class="ct" id="statAll">…</span></div>
+      </div>
+      <div class="hint">띄어 쓰면 <b>모든 단어가 들어 있는</b> 문항만 찾습니다. 예) <b>과반수 서면동의</b> · <b>감가상각 정액법</b></div>
+    </div>
+    <div class="how">
+      <h3>이렇게 씁니다</h3>
+      <ul>
+        <li>위 검색창에 낱말을 넣으면 바로 찾습니다(입력 후 잠깐 멈추면 자동 검색, 엔터도 됨).</li>
+        <li><b>과목</b> 칩으로 회계·시설·민법·법규·실무 결과만 좁혀 봅니다.</li>
+        <li>검색어와 맞는 <b>용어 사전 카드</b>가 결과 맨 위에 따로 나옵니다. 누르면 그 용어로 문항을 찾습니다.</li>
+        <li>결과 카드를 누르면 선지별 O/X·해설, 정답, [핵심], 해설, 조문, 용어가 모두 펼쳐집니다.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+'use strict';
+
+/* ═══════════ 과목 설정 ═══════════ */
+var SUBJECTS = [
+  { id:'acc',  name:'회계', full:'회계원리',       page:'my-accounting.html', color:'#1d4ed8' },
+  { id:'fac',  name:'시설', full:'시설개론',       page:'facilities.html',    color:'#0f766e' },
+  { id:'min',  name:'민법', full:'민법',           page:'minbeop.html',       color:'#7c3aed' },
+  { id:'law',  name:'법규', full:'관계법규',       page:'2nd-3laws.html',     color:'#b45309' },
+  { id:'prac', name:'실무', full:'공동주택관리실무', page:'practice.html',    color:'#be123c' }
+];
+var PAGE = 30;        /* 결과 카드 한 번에 그리는 개수 */
+var TERM_PAGE = 6;    /* 용어 카드 처음 보여 주는 개수 */
+
+var ALL = [];         /* 전체 문항 (인덱스 = _idx) */
+var DICT = [];        /* 용어 사전 (daily.html 286 + 문항 용어) */
+var LOADED = false;
+var FAILS = [];
+var doneCount = 0;
+var TOTAL_JOBS = SUBJECTS.length + 1;
+var LOAD_START = 0, LOAD_MS = 0;
+var searchTimer = null;
+
+var STATE = {
+  q:'', tokens:[], subj:'all',
+  results:[], terms:[], termsShown:0,
+  shown:0, ms:0
+};
+
+/* ═══════════ DOM ═══════════ */
+function $(id){ return document.getElementById(id); }
+var input, clrBtn, statusEl, loadBox, failBar, termSec, termList, termCount, termMore,
+    resultSec, sumLine, resultsEl, moreBtn, homeEl, hstatsEl;
+
+/* ═══════════ 공통 도우미 ═══════════ */
+var ESC = { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return ESC[c]; }); }
+function attr(s){ return esc(s).replace(/'/g, '&#39;'); }
+function reEsc(s){ return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function nowMs(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
+function fmt(n){ try { return Number(n).toLocaleString('ko-KR'); } catch(e){ return String(n); } }
+
+/* 검색어를 토큰으로 — 공백으로 나누고 중복 제거, 긴 것부터(하이라이트 우선순위) */
+function tokenize(q){
+  var raw = String(q || '').trim().toLowerCase();
+  if(!raw) return [];
+  var parts = raw.split(/\s+/), seen = {}, out = [];
+  parts.forEach(function(t){ if(t && !seen[t]){ seen[t] = 1; out.push(t); } });
+  out.sort(function(a, b){ return b.length - a.length; });
+  return out;
+}
+
+/* 일반 텍스트를 이스케이프 + 검색어 하이라이트 */
+function hl(text, tokens){
+  var s = String(text == null ? '' : text);
+  if(!tokens || !tokens.length) return esc(s);
+  var re = new RegExp('(' + tokens.map(reEsc).join('|') + ')', 'gi');
+  var out = '', last = 0, m;
+  while((m = re.exec(s))){
+    if(!m[0]){ re.lastIndex++; continue; }
+    if(m.index > last) out += esc(s.slice(last, m.index));
+    out += '<mark class="hl">' + esc(m[0]) + '</mark>';
+    last = m.index + m[0].length;
+  }
+  if(last < s.length) out += esc(s.slice(last));
+  return out;
+}
+
+/* HTML 필드(표·기준변경 상자) 안의 텍스트 노드만 골라 하이라이트 */
+var NODE_FILTER = null;
+function markDom(root, tokens){
+  if(!root || !tokens || !tokens.length) return;
+  var re = new RegExp('(' + tokens.map(reEsc).join('|') + ')', 'gi');
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+  var nodes = [], n;
+  while((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(function(node){
+    var text = node.nodeValue;
+    if(!text || !re.test(text)) return;
+    re.lastIndex = 0;
+    var frag = document.createDocumentFragment(), last = 0, m;
+    while((m = re.exec(text))){
+      if(!m[0]){ re.lastIndex++; continue; }
+      if(m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var mk = document.createElement('mark');
+      mk.className = 'hl'; mk.textContent = m[0];
+      frag.appendChild(mk);
+      last = m.index + m[0].length;
+    }
+    if(last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+
+function stripHtml(html){
+  var d = document.createElement('div');
+  d.innerHTML = String(html || '');
+  return d.textContent || '';
+}
+
+/* ═══════════ 과목 HTML에서 DATA · daily.html에서 TERMS 추출 ═══════════ */
+function extractLiteral(src, name){
+  var re = new RegExp('(?:const|let|var)\\s+' + name + '\\s*=\\s*');
+  var m = re.exec(src);
+  if(!m) throw new Error(name + ' 정의를 찾지 못했습니다');
+  var i = m.index + m[0].length, depth = 0, j = i, inStr = false, escd = false;
+  for(; j < src.length; j++){
+    var c = src[j];
+    if(inStr){
+      if(escd) escd = false;
+      else if(c === '\\') escd = true;
+      else if(c === '"') inStr = false;
+      continue;
+    }
+    if(c === '"'){ inStr = true; continue; }
+    if(c === '[' || c === '{') depth++;
+    else if(c === ']' || c === '}'){
+      depth--;
+      if(depth === 0){ j++; break; }
+    }
+  }
+  if(depth !== 0) throw new Error(name + ' 범위를 읽지 못했습니다');
+  return JSON.parse(src.slice(i, j));
+}
+
+function fetchText(url){
+  var p = fetch(url, { cache:'no-cache' }).then(function(r){
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.text();
+  });
+  return Promise.race([
+    p,
+    new Promise(function(_, rej){ setTimeout(function(){ rej(new Error('시간 초과')); }, 45000); })
+  ]);
+}
+
+/* ═══════════ 검색 인덱스 ═══════════ */
+function buildHay(q){
+  var a = [];
+  a.push(q.roundLabel || '', q.part || '', q.unit || '', q.sub || '', q.chapter || '', q.kind || '', q.stem || '', q.ansText || '');
+  (q.intro || []).forEach(function(x){ a.push(x); });
+  (q.bogi || []).forEach(function(b){ a.push(typeof b === 'string' ? b : ((b.mk || '') + ' ' + (b.tx || ''))); });
+  (q.tables || []).forEach(function(t){ a.push(stripHtml(t)); });
+  (q.choices || []).forEach(function(c){ a.push((c.n || '') + ' ' + (c.text || '') + ' ' + (c.note || '') + ' ' + (c.mark || '') + ' ' + (c.art || '')); });
+  if(q.core) a.push(q.core);
+  if(q.key) a.push(q.key);
+  if(q.sk) a.push(q.sk);
+  (q.paras || []).forEach(function(x){ a.push(x); });
+  (q.cites || []).forEach(function(x){ a.push(x); });
+  (q.terms || []).forEach(function(t){ a.push((t.t || '') + ' ' + (t.d || '')); });
+  (q.extra || []).forEach(function(x){ a.push(x); });
+  (q.boxes || []).forEach(function(b){ a.push((b.head || '') + ' ' + stripHtml(b.body || '')); });
+  if(q.ezHead) a.push(q.ezHead);
+  if(q.ezFoot) a.push(q.ezFoot);
+  if(q.imgAlt) a.push(q.imgAlt);
+  if(q.answerImgAlt) a.push(q.answerImgAlt);
+  if(q.answerImgCap) a.push(q.answerImgCap);
+  (q.blanks || []).forEach(function(x){ a.push(x); });
+  (q.tableRows || []).forEach(function(row){ if(Array.isArray(row)) a.push(row.join(' ')); });
+  return a.join('\n').toLowerCase();
+}
+
+function prep(q, idx, s){
+  q._s = s; q._idx = idx;
+  q._hay = buildHay(q);
+  var a = [q.stem || ''];
+  (q.intro || []).forEach(function(x){ a.push(x); });
+  (q.bogi || []).forEach(function(b){ a.push(typeof b === 'string' ? b : ((b.mk || '') + ' ' + (b.tx || ''))); });
+  (q.choices || []).forEach(function(c){ a.push((c.n || '') + ' ' + (c.text || '')); });
+  q._stemHay = a.join('\n').toLowerCase();
+  return q;
+}
+
+/* 문항 terms 안에는 계산 풀이 단계(‘② …’, ‘20×1년 감가상각비’, ‘￦7,500 ÷ 5년’)가 섞여 있어
+   용어 사전 매칭 카드에는 실제 용어다운 것만 싣는다. */
+function isJunkTerm(n, d){
+  if(!n) return true;
+  if(n.length > 24) return true;
+  if(/^\s*(?:[0-9]+\s*[\)\.]|[①-⑳⑴-⒇]|[가-하]\s*\)|[ㄱ-ㅎ]\.\s)/.test(n)) return true;
+  if(/[×→=:÷]/.test(n)) return true;
+  if(n.length <= 3 && /[\)\]다\.]$/.test(n)) return true;
+  if(/(?:다\.?|구하기|구하시오)$/.test(n)) return true;
+  if(/^(?:￦|₩|−|-)/.test(d)) return true;
+  if(/(?:^|\s)[+−-]\s*[0-9￦₩]/.test(d)) return true;
+  if(/^\s*\d[\d,]*\s*(?:[+×÷−\-=]|→)/.test(d)) return true;
+  if(/=/.test(d) && /\d/.test(d)) return true;
+  if(d.length <= 12 && /^[0-9￦₩,.\s+−\-×÷=→]+$/.test(d)) return true;
+  return false;
+}
+
+function buildDict(dailyTerms, questions){
+  var map = {}, order = [];
+  (dailyTerms || []).forEach(function(x){
+    if(!x || !x[0]) return;
+    var n = String(x[0]).trim();
+    if(!n || map[n]) return;
+    map[n] = { t:n, d:String(x[1] || ''), daily:true, subs:{} };
+    order.push(n);
+  });
+  questions.forEach(function(q){
+    (q.terms || []).forEach(function(x){
+      var n = String((x && x.t) || '').trim();
+      if(!n) return;
+      var d = String((x && x.d) || '').trim();
+      if(isJunkTerm(n, d)) return;
+      var e = map[n];
+      if(!e){ e = map[n] = { t:n, d:d, daily:false, subs:{} }; order.push(n); }
+      else if(!e.d && d){ e.d = d; }
+      e.subs[q._s.id] = 1;
+    });
+  });
+  return order.map(function(n){
+    var e = map[n];
+    e.hay = (e.t + ' ' + e.d).toLowerCase();
+    return e;
+  });
+}
+
+/* ═══════════ 불러오기 ═══════════ */
+function startLoad(){
+  LOAD_START = nowMs();
+  doneCount = 0; FAILS = [];
+  updateStatus();
+
+  var jobs = SUBJECTS.map(function(s){
+    return fetchText(s.page).then(function(txt){
+      var data = extractLiteral(txt, 'DATA');
+      if(!Array.isArray(data)) throw new Error('DATA 형식이 아닙니다');
+      return data;
+    }).catch(function(err){
+      FAILS.push({ name:s.name, page:s.page, err:String((err && err.message) || err) });
+      return null;
+    }).then(function(data){
+      doneCount++; updateStatus();
+      return data;
+    });
+  });
+
+  var dailyJob = fetchText('daily.html').then(function(txt){
+    var t = extractLiteral(txt, 'TERMS');
+    return Array.isArray(t) ? t : [];
+  }).catch(function(){ return []; }).then(function(t){
+    doneCount++; updateStatus();
+    return t;
+  });
+
+  Promise.all([Promise.all(jobs), dailyJob]).then(function(res){
+    var lists = res[0], daily = res[1];
+    var t0 = nowMs();
+    ALL = [];
+    lists.forEach(function(arr, si){
+      if(!arr) return;
+      var s = SUBJECTS[si];
+      arr.forEach(function(q){ ALL.push(prep(q, ALL.length, s)); });
+    });
+    DICT = buildDict(daily, ALL);
+    LOAD_MS = nowMs() - LOAD_START;
+    LOADED = true;
+    updateStatus();
+    updateChipCounts();
+    renderHomeStats();
+    if(input.value.trim()) runSearch();
+  }).catch(function(err){
+    LOADED = false;
+    FAILS.push({ name:'전체', page:'', err:String((err && err.message) || err) });
+    updateStatus();
+  });
+}
+
+function updateStatus(){
+  if(!LOADED){
+    statusEl.className = 'status';
+    statusEl.innerHTML = '<span class="spin"></span>불러오는 중 ' + doneCount + '/' + TOTAL_JOBS;
+    if(loadBox) loadBox.innerHTML = '<span class="spin"></span>5과목 2,018문항과 용어 사전을 불러오는 중… (' + doneCount + '/' + TOTAL_JOBS + ')';
+    return;
+  }
+  if(FAILS.length){
+    statusEl.className = 'status warn';
+    statusEl.textContent = '⚠️ ' + FAILS.length + '과목 실패';
+    if(failBar){
+      failBar.hidden = false;
+      failBar.innerHTML = '<div><b>⚠️ 일부 과목을 불러오지 못했습니다.</b> ' +
+        FAILS.map(function(f){ return esc(f.name) + (f.page ? '(' + esc(f.page) + ')' : '') + ' — ' + esc(f.err); }).join(' · ') +
+        ' 나머지 과목으로 검색합니다.</div>' +
+        '<button type="button" id="retryLoad">↻ 다시 불러오기</button>';
+      var rb = $('retryLoad');
+      if(rb) rb.addEventListener('click', function(){ location.reload(); });
+    }
+  } else {
+    statusEl.className = 'status ok';
+    statusEl.textContent = '✅ ' + fmt(ALL.length) + '문항 · ' + (LOAD_MS / 1000).toFixed(1) + '초';
+    if(failBar) failBar.hidden = true;
+  }
+  if(loadBox) loadBox.hidden = true;
+}
+
+function updateChipCounts(){
+  var counts = { all: ALL.length };
+  SUBJECTS.forEach(function(s){ counts[s.id] = 0; });
+  ALL.forEach(function(q){ if(counts[q._s.id] != null) counts[q._s.id]++; });
+  [].forEach.call(document.querySelectorAll('#subjRow .chip'), function(b){
+    var k = b.getAttribute('data-subj');
+    var n = b.querySelector('.n');
+    if(n) n.textContent = LOADED ? fmt(counts[k] || 0) : '…';
+  });
+}
+
+function renderHomeStats(){
+  if(!hstatsEl) return;
+  var counts = {};
+  SUBJECTS.forEach(function(s){ counts[s.id] = 0; });
+  ALL.forEach(function(q){ counts[q._s.id]++; });
+  var h = '<div class="hstat" style="--sc:#123a63"><span class="dot"></span><span class="nm">5과목 전체</span><span class="ct">' + fmt(ALL.length) + '</span></div>';
+  SUBJECTS.forEach(function(s){
+    h += '<div class="hstat" style="--sc:' + s.color + '"><span class="dot"></span><span class="nm">' + esc(s.name) + '</span>' +
+         '<span class="sb">' + esc(s.full) + '</span><span class="ct">' + fmt(counts[s.id]) + '</span></div>';
+  });
+  h += '<div class="hstat" style="--sc:#1d4f80"><span class="dot"></span><span class="nm">용어 사전</span><span class="ct">' + fmt(DICT.length) + '</span></div>';
+  hstatsEl.innerHTML = h;
+  var sa = $('statAll');
+  if(sa) sa.textContent = fmt(ALL.length);
+  var h2 = document.querySelector('.hcard h2');
+  if(h2) h2.textContent = '5과목 ' + fmt(ALL.length) + '문항을 1초에 찾습니다';
+  var hint = document.querySelector('.hcard .hint');
+  if(hint && !hint._done){
+    hint._done = true;
+    hint.insertAdjacentHTML('beforeend', ' · 용어 ' + fmt(DICT.length) + '개(용어 사전 + 문항 용어)');
+  }
+}
+
+/* ═══════════ 검색 ═══════════ */
+function findTerms(tokens){
+  var out = [];
+  for(var i = 0; i < DICT.length; i++){
+    var it = DICT[i], ok = true, inName = true;
+    for(var j = 0; j < tokens.length; j++){
+      if(it.hay.indexOf(tokens[j]) === -1){ ok = false; break; }
+    }
+    if(!ok) continue;
+    var lowName = it.t.toLowerCase();
+    for(var j = 0; j < tokens.length; j++){
+      if(lowName.indexOf(tokens[j]) === -1){ inName = false; break; }
+    }
+    out.push({ it:it, score: inName ? 0 : 1 });
+  }
+  out.sort(function(a, b){
+    if(a.score !== b.score) return a.score - b.score;
+    if(a.score === 0) return (a.it.t.length - b.it.t.length) || (a.it.t < b.it.t ? -1 : 1);
+    return (a.it.t < b.it.t ? -1 : 1);
+  });
+  return out;
+}
+
+function runSearch(){
+  var raw = input.value.trim();
+  STATE.q = raw;
+  STATE.tokens = tokenize(raw);
+  if(clrBtn) clrBtn.classList.toggle('on', !!raw);
+
+  if(!STATE.tokens.length){
+    STATE.results = []; STATE.terms = []; STATE.shown = 0; STATE.ms = 0;
+    if(LOADED) showHome();
+    return;
+  }
+  if(!LOADED){
+    homeEl.hidden = true;
+    resultSec.hidden = true;
+    termSec.hidden = true;
+    if(loadBox){
+      loadBox.hidden = false;
+      loadBox.innerHTML = '<span class="spin"></span>자료를 불러오는 중입니다. 끝나면 「' + esc(raw) + '」를 바로 찾아 드립니다…';
+    }
+    return;
+  }
+
+  var t0 = nowMs();
+  STATE.terms = findTerms(STATE.tokens);
+  STATE.termsShown = Math.min(TERM_PAGE, STATE.terms.length);
+
+  var res = [], toks = STATE.tokens, tkN = toks.length;
+  for(var i = 0; i < ALL.length; i++){
+    var q = ALL[i];
+    if(STATE.subj !== 'all' && q._s.id !== STATE.subj) continue;
+    var hay = q._hay, ok = true;
+    for(var j = 0; j < tkN; j++){ if(hay.indexOf(toks[j]) === -1){ ok = false; break; } }
+    if(!ok) continue;
+    res.push(q);
+  }
+  /* 발문·보기·선지 안에서 모두 맞은 문항을 먼저 */
+  for(var k = 0; k < res.length; k++){
+    var qq = res[k], sh = qq._stemHay, all = true;
+    for(var j = 0; j < tkN; j++){ if(sh.indexOf(toks[j]) === -1){ all = false; break; } }
+    qq._rank = all ? 0 : 1;
+  }
+  res.sort(function(a, b){ return (a._rank - b._rank) || (a._idx - b._idx); });
+  STATE.results = res;
+  STATE.shown = Math.min(PAGE, res.length);
+  STATE.ms = nowMs() - t0;
+
+  homeEl.hidden = true;
+  resultSec.hidden = false;
+  termSec.hidden = !STATE.terms.length;
+  renderTerms();
+  renderResults();
+  updateHead();
+}
+
+function showHome(){
+  resultSec.hidden = true;
+  termSec.hidden = true;
+  homeEl.hidden = false;
+  if(loadBox) loadBox.hidden = true;
+}
+
+function updateHead(){
+  var subjName = '';
+  if(STATE.subj !== 'all'){
+    var s = SUBJECTS.filter(function(x){ return x.id === STATE.subj; })[0];
+    if(s) subjName = s.name;
+  }
+  var h = '<span class="ql">「' + esc(STATE.q) + '」</span> <b>' + fmt(STATE.results.length) + '</b>문항';
+  if(subjName) h += ' <span class="fl">· ' + esc(subjName) + ' 과목만</span>';
+  if(STATE.terms.length) h += ' <span class="fl">· 용어 ' + fmt(STATE.terms.length) + '개</span>';
+  h += ' <span class="tm">검색 ' + STATE.ms.toFixed(1) + 'ms</span>';
+  sumLine.innerHTML = h;
+}
+
+/* ═══════════ 용어 카드 ═══════════ */
+function termCardHTML(x, tokens){
+  var it = x.it;
+  var hasSubs = Object.keys(it.subs || {}).length > 0;
+  var src = it.daily ? (hasSubs ? '용어사전 · 문항 용어' : '용어사전') : '문항 용어';
+  var def = it.d || '뜻풀이가 등록되어 있지 않습니다.';
+  return '<button type="button" class="tcard" data-term="' + attr(it.t) + '" title="' + attr(it.t) + '로 문항 찾기">' +
+    '<span class="tcard-top"><span class="tname">' + hl(it.t, tokens) + '</span><span class="tsrc">' + esc(src) + '</span></span>' +
+    '<span class="tdef">' + hl(def, tokens) + '</span>' +
+    '<span class="tgo">이 용어로 문항 찾기 →</span>' +
+  '</button>';
+}
+
+function renderTerms(){
+  if(!STATE.terms.length){
+    termList.innerHTML = '';
+    termMore.hidden = true;
+    return;
+  }
+  var n = Math.max(1, Math.min(STATE.termsShown || TERM_PAGE, STATE.terms.length));
+  var arr = STATE.terms.slice(0, n);
+  termList.innerHTML = arr.map(function(x){ return termCardHTML(x, STATE.tokens); }).join('');
+  if(termCount) termCount.textContent = fmt(STATE.terms.length) + '개';
+  if(STATE.terms.length > n){
+    termMore.hidden = false;
+    termMore.textContent = '용어 ' + fmt(STATE.terms.length) + '개 모두 보기 (남은 ' + fmt(STATE.terms.length - n) + '개) ▾';
+  } else {
+    termMore.hidden = true;
+  }
+}
+
+/* ═══════════ 결과 카드 ═══════════ */
+function snippetOf(label, text, tokens){
+  var s = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+  if(!s) return null;
+  var low = s.toLowerCase();
+  var pos = -1, len = 0;
+  for(var i = 0; i < tokens.length; i++){
+    var p = low.indexOf(tokens[i]);
+    if(p >= 0 && (pos < 0 || p < pos)){ pos = p; len = tokens[i].length; }
+  }
+  if(pos < 0) return null;
+  if(s.length > 120){
+    var start = Math.max(0, pos - 28);
+    var end = Math.min(s.length, pos + len + 64);
+    return {
+      label: label,
+      html: (start > 0 ? '…' : '') + hl(s.slice(start, end), tokens) + (end < s.length ? '…' : '')
+    };
+  }
+  return { label: label, html: hl(s, tokens) };
+}
+
+function snippetsFor(q, tokens, max){
+  var out = [], i, sn;
+  function add(label, text){
+    if(out.length >= max) return;
+    sn = snippetOf(label, text, tokens);
+    if(sn) out.push(sn);
+  }
+  add('핵심', q.key);
+  add('해설', q.core);
+  (q.paras || []).forEach(function(p){ add('해설', p); });
+  (q.choices || []).forEach(function(c){
+    add('선지', c.text);
+    add('선지 해설', c.note);
+  });
+  (q.terms || []).forEach(function(t){
+    if(isJunkTerm(String((t && t.t) || '').trim(), String((t && t.d) || '').trim())) return;
+    add('용어', (t.t || '') + ' — ' + (t.d || ''));
+  });
+  add('조문', (q.cites || []).join(' · '));
+  add('단답', q.sk);
+  (q.extra || []).forEach(function(x){ add('보충', x); });
+  (q.boxes || []).forEach(function(b){ add('보충', (b.head || '') + ' ' + stripHtml(b.body || '')); });
+  add('쉽게', q.ezHead);
+  add('공식', q.ezFoot);
+  return out;
+}
+
+function cardHTML(q, tokens){
+  var s = q._s;
+  var meta =
+    '<span class="sbadge" style="--sc:' + s.color + '">' + esc(s.name) + '</span>' +
+    '<span class="rlabel">' + esc(q.roundLabel || ('제' + q.round + '회 ' + (q.num || '') + '번')) + '</span>' +
+    (q.unit ? '<span class="vunit">' + esc(q.unit) + '</span>' : '') +
+    (q.sub ? '<span class="vunit sub">' + esc(q.sub) + '</span>' : '') +
+    '<span class="tbadge">' + (q.short ? '주관식' : '객관식') + '</span>' +
+    (q.diff ? '<span class="tbadge">난이도 ' + esc(q.diff) + '</span>' : '');
+  var sn = snippetsFor(q, tokens, 2);
+  var snHtml = sn.map(function(x){
+    return '<div class="snip"><span class="sl">' + esc(x.label) + '</span><span class="st">' + x.html + '</span></div>';
+  }).join('');
+  return '<details class="rcard" data-qi="' + q._idx + '">' +
+    '<summary class="rsum">' +
+      '<div class="rmeta">' + meta + '</div>' +
+      '<div class="stem">' + hl(q.stem || '', tokens) + '</div>' +
+      snHtml +
+      '<div class="morehint">눌러서 선지·정답·[핵심]·해설 펼치기 ▾</div>' +
+    '</summary>' +
+    '<div class="rdetail"></div>' +
+  '</details>';
+}
+
+function ansOf(q){
+  if(q.short) return (q.blanks || []).map(function(b){ return String(b == null ? '' : b).split('|')[0].trim(); }).join(' / ');
+  if(q.noAns) return '';
+  var c = (q.choices || []).filter(function(x){ return x.ans; })[0];
+  return c ? c.n : (q.ansText || '');
+}
+
+function renderDetail(q, tokens){
+  var h = [];
+
+  if((q.intro || []).length){
+    h.push('<div class="dblock introblock">');
+    q.intro.forEach(function(t){ if(t) h.push('<div class="dtext">' + hl(t, tokens) + '</div>'); });
+    h.push('</div>');
+  }
+  (q.tables || []).forEach(function(tb){
+    h.push('<div class="tblwrap htmlfield">' + String(tb || '') + '</div>');
+  });
+  if(q.img){
+    h.push('<div class="imgwrap"><img class="qimg" loading="lazy" src="' + attr(q.img) + '" alt="' + attr(q.imgAlt || '문항 그림') + '"></div>');
+  }
+  if((q.bogi || []).length){
+    h.push('<div class="bogi">');
+    q.bogi.forEach(function(bg){
+      var tx = (typeof bg === 'string') ? bg : (bg.tx || '');
+      var mk = (typeof bg === 'string') ? '' : (bg.mk || '');
+      h.push('<div class="brow">' + (mk ? '<span class="bmk">' + esc(mk) + '</span>' : '') +
+             '<span class="btx">' + hl(tx, tokens) + '</span></div>');
+    });
+    h.push('</div>');
+  }
+  h.push('<div class="dstem">' + hl(q.stem || '', tokens) + '</div>');
+
+  var cc = null;
+  (q.choices || []).forEach(function(c){ if(c.ans) cc = c; });
+  if((q.choices || []).length){
+    h.push('<div class="dsec"><div class="dsec-h">선지</div><div class="clist">');
+    q.choices.forEach(function(c){
+      h.push('<div class="citem' + (c.ans ? ' on' : '') + '">');
+      h.push('<div class="crow"><span class="cn">' + esc(c.n || '') + '</span><span class="ct">' + hl(c.text || '', tokens) + '</span>');
+      if(c.ans) h.push('<span class="tag ok">정답</span>');
+      if(c.mark) h.push('<span class="cmk ' + (c.mark === 'O' ? 'o' : 'x') + '">' + esc(c.mark) + '</span>');
+      h.push('</div>');
+      if(c.note){
+        h.push('<div class="cnote"><span class="cnote-l">해설</span><span>' + hl(c.note, tokens) + '</span></div>');
+      }
+      h.push('</div>');
+    });
+    h.push('</div></div>');
+  }
+
+  if(q.noAns){
+    h.push('<div class="ansline"><b>정답</b><span class="av">현행 기준 정답 없음</span></div>');
+  } else if(q.short){
+    var av = q.ansText || ansOf(q) || '—';
+    h.push('<div class="ansline"><b>정답</b><span class="av">' + hl(av, tokens) + '</span></div>');
+  } else if(cc){
+    h.push('<div class="ansline"><b>정답</b><span class="av">' + esc(cc.n || '') + '</span><span>' + hl(cc.text || '', tokens) + '</span></div>');
+  } else if(q.ansText){
+    h.push('<div class="ansline"><b>정답</b><span class="av">' + hl(q.ansText, tokens) + '</span></div>');
+  }
+  if(q.answerImg){
+    h.push('<div class="imgwrap ansimg"><img class="qimg" loading="lazy" src="' + attr(q.answerImg) + '" alt="' + attr(q.answerImgAlt || '정답 도해') + '">' +
+           (q.answerImgCap ? '<div class="ansimgcap">' + esc(q.answerImgCap) + '</div>' : '') + '</div>');
+  }
+
+  if(q.key) h.push('<div class="kbox"><b>[핵심]</b>' + hl(q.key, tokens) + '</div>');
+  if(q.sk)  h.push('<div class="kbox blue"><b>단답 암기</b>' + hl(q.sk, tokens) + '</div>');
+
+  if(q.core || (q.paras || []).length){
+    h.push('<div class="dsec"><div class="dsec-h">해설</div>');
+    if(q.core) h.push('<div class="dtext">' + hl(q.core, tokens) + '</div>');
+    (q.paras || []).forEach(function(p){ if(p) h.push('<div class="dtext">' + hl(p, tokens) + '</div>'); });
+    h.push('</div>');
+  }
+
+  if((q.cites || []).length){
+    h.push('<div class="dsec"><div class="dsec-h">' + esc(q.citeLabel || '관련 조문') + '</div><div class="cites">');
+    q.cites.forEach(function(c){ h.push('<span class="cite">' + hl(c, tokens) + '</span>'); });
+    h.push('</div></div>');
+  }
+
+  if((q.terms || []).length){
+    h.push('<div class="dsec"><div class="dsec-h">용어</div>');
+    q.terms.forEach(function(tm){
+      h.push('<div class="dterm"><b>' + hl(tm.t || '', tokens) + '</b>' + (tm.d ? ' — ' + hl(tm.d, tokens) : '') + '</div>');
+    });
+    h.push('</div>');
+  }
+
+  if((q.extra || []).length){
+    h.push('<div class="dsec"><div class="dsec-h">보충 설명</div>');
+    q.extra.forEach(function(x){ if(x) h.push('<div class="dtext">' + hl(x, tokens) + '</div>'); });
+    h.push('</div>');
+  }
+
+  (q.boxes || []).forEach(function(b){
+    h.push('<div class="box">');
+    if(b.head) h.push('<div class="bh">' + hl(b.head, tokens) + '</div>');
+    h.push('<div class="bbody htmlfield">' + String(b.body || '') + '</div>');
+    h.push('</div>');
+  });
+
+  if(q.ezHead) h.push('<div class="ezbox"><div class="dsec-h">쉽게 이해하기</div><div class="dtext">' + hl(q.ezHead, tokens) + '</div></div>');
+  if(q.ezFoot) h.push('<div class="ezbox ezfoot">' + hl(q.ezFoot, tokens) + '</div>');
+
+  if(q.amd && (q.amd.d || q.amd.k)){
+    h.push('<div class="amd">개정 정보: ' + esc(q.amd.d || '') + ' ' + esc(q.amd.k || '') + '</div>');
+  }
+  if((q.rep || []).length){
+    h.push('<div class="amd">반복 출제: ' + q.rep.map(function(r){ return '제' + esc(r) + '회'; }).join(' · ') + '</div>');
+  }
+  return h.join('');
+}
+
+function bindDetails(scope){
+  [].forEach.call(scope.querySelectorAll('details.rcard'), function(d){
+    if(d._bound) return;
+    d._bound = true;
+    d.addEventListener('toggle', function(){
+      if(!d.open) return;
+      var box = d.querySelector('.rdetail');
+      if(!box || box.getAttribute('data-built') === '1') return;
+      var q = ALL[+d.getAttribute('data-qi')];
+      if(!q) return;
+      box.innerHTML = renderDetail(q, STATE.tokens);
+      [].forEach.call(box.querySelectorAll('.htmlfield'), function(el){ markDom(el, STATE.tokens); });
+      box.setAttribute('data-built', '1');
+    });
+  });
+}
+
+function renderResults(){
+  var res = STATE.results;
+  if(!res.length){
+    resultsEl.innerHTML = '<div class="empty"><b>일치하는 문항이 없습니다.</b><div>검색어를 줄이거나 다른 낱말로 찾아보세요' +
+      (STATE.subj !== 'all' ? ' · 과목을 「전체」로 바꿔 보세요' : '') + '.</div></div>';
+    moreBtn.hidden = true;
+    return;
+  }
+  resultsEl.innerHTML = res.slice(0, STATE.shown).map(function(q){ return cardHTML(q, STATE.tokens); }).join('');
+  bindDetails(resultsEl);
+  updateMore();
+}
+
+function updateMore(){
+  var rest = STATE.results.length - STATE.shown;
+  if(rest > 0){
+    moreBtn.hidden = false;
+    moreBtn.textContent = '결과 더 보기 (' + fmt(STATE.shown) + ' / ' + fmt(STATE.results.length) + ') ▾';
+  } else {
+    moreBtn.hidden = true;
+  }
+}
+
+function loadMore(){
+  var from = STATE.shown, to = Math.min(STATE.results.length, from + PAGE);
+  if(to <= from) return;
+  STATE.shown = to;
+  resultsEl.insertAdjacentHTML('beforeend', STATE.results.slice(from, to).map(function(q){ return cardHTML(q, STATE.tokens); }).join(''));
+  bindDetails(resultsEl);
+  updateMore();
+}
+
+/* ═══════════ 이벤트 ═══════════ */
+function scheduleSearch(){
+  if(searchTimer) clearTimeout(searchTimer);
+  searchTimer = setTimeout(function(){ searchTimer = null; runSearch(); }, 110);
+}
+
+function setSubj(id){
+  STATE.subj = id;
+  [].forEach.call(document.querySelectorAll('#subjRow .chip'), function(b){
+    var on = b.getAttribute('data-subj') === id;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  if(STATE.q) runSearch();
+  else showHome();
+}
+
+function boot(){
+  input = $('q'); clrBtn = $('clrBtn'); statusEl = $('status'); loadBox = $('loadBox'); failBar = $('failBar');
+  termSec = $('termSec'); termList = $('termList'); termCount = $('termCount'); termMore = $('termMore');
+  resultSec = $('resultSec'); sumLine = $('sumLine'); resultsEl = $('results'); moreBtn = $('moreBtn');
+  homeEl = $('home'); hstatsEl = $('hstats');
+
+  /* 홈 통계 초기 문구 */
+  var sa = $('statAll'); if(sa) sa.textContent = '…';
+
+  var composing = false;
+  input.addEventListener('compositionstart', function(){ composing = true; });
+  input.addEventListener('compositionend', function(){ composing = false; scheduleSearch(); });
+  input.addEventListener('input', function(){
+    if(clrBtn) clrBtn.classList.toggle('on', !!input.value);
+    if(composing) return;
+    scheduleSearch();
+  });
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      if(searchTimer){ clearTimeout(searchTimer); searchTimer = null; }
+      input.blur();
+      runSearch();
+    } else if(e.key === 'Escape'){
+      input.value = ''; runSearch();
+    }
+  });
+  clrBtn.addEventListener('click', function(){
+    input.value = '';
+    input.focus();
+    runSearch();
+  });
+
+  $('quickRow').addEventListener('click', function(e){
+    var b = e.target.closest('.qchip');
+    if(!b) return;
+    input.value = b.getAttribute('data-q') || b.textContent.trim();
+    if(clrBtn) clrBtn.classList.add('on');
+    if(searchTimer){ clearTimeout(searchTimer); searchTimer = null; }
+    runSearch();
+  });
+  $('subjRow').addEventListener('click', function(e){
+    var b = e.target.closest('.chip');
+    if(!b) return;
+    setSubj(b.getAttribute('data-subj'));
+  });
+  termList.addEventListener('click', function(e){
+    var b = e.target.closest('.tcard');
+    if(!b) return;
+    input.value = b.getAttribute('data-term') || '';
+    if(clrBtn) clrBtn.classList.add('on');
+    if(searchTimer){ clearTimeout(searchTimer); searchTimer = null; }
+    runSearch();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(err){ window.scrollTo(0, 0); }
+  });
+  termMore.addEventListener('click', function(){
+    STATE.termsShown = STATE.terms.length;
+    renderTerms();
+  });
+  moreBtn.addEventListener('click', loadMore);
+
+  startLoad();
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+else boot();
+
+/* QA/디버그용 창구 */
+window.__searchAll = {
+  state: function(){
+    var counts = { all: ALL.length };
+    SUBJECTS.forEach(function(s){ counts[s.id] = 0; });
+    ALL.forEach(function(q){ counts[q._s.id]++; });
+    var terms = STATE.terms.map(function(x){ return x.it.t; });
+    return {
+      loaded: LOADED, loadMs: Math.round(LOAD_MS), fails: FAILS.length,
+      total: ALL.length, counts: counts, dict: DICT.length,
+      q: STATE.q, subj: STATE.subj, results: STATE.results.length,
+      shown: STATE.shown, ms: Math.round(STATE.ms * 10) / 10,
+      terms: terms.slice(0, 50), termCount: STATE.terms.length,
+      subjects: SUBJECTS.map(function(s){ return s.id; }),
+      first: STATE.results.slice(0, 5).map(function(q){ return { id:q.id, subj:q._s.name, round:q.roundLabel, stem:q.stem.slice(0, 60) }; })
+    };
+  },
+  question: function(i){ return ALL[i] ? { id: ALL[i].id, subj: ALL[i]._s.name, stem: ALL[i].stem } : null; }
+};
+})();
+</script>
+</body>
+</html>
