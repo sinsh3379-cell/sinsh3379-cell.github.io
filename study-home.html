@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c2542">
+<meta name="color-scheme" content="light">
+<meta name="description" content="2027 주택관리사보 공부 대문 — 오늘의 문제·5과목 CBT·복습 도구·1분 훈련을 한 화면에서">
+<title>2027 주택관리사보 공부 홈</title>
+<style>
+:root{
+  --navy:#123a63; --navy-d:#0c2542; --navy-l:#1d4f80;
+  --ink:#1b2536; --ink2:#33405a; --grey:#67728a; --grey2:#8b95a4;
+  --line:#e3e9f3; --bg:#f4f6fa;
+  --amber:#ffd65c;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
+  overflow-x:hidden; min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+.page{max-width:980px;margin:0 auto}
+
+/* ───────── 상단 헤더 ───────── */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(158deg,#0a2038 0%,#0f3055 48%,#17487a 100%);
+  border-radius:0 0 26px 26px;
+  padding:calc(18px + env(safe-area-inset-top)) 16px 20px;
+  box-shadow:0 8px 24px rgba(12,37,66,.16)}
+.hero:before{content:'';position:absolute;width:270px;height:270px;right:-100px;top:-130px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,214,92,.18) 0%,rgba(255,214,92,0) 68%);pointer-events:none}
+.hero:after{content:'';position:absolute;width:230px;height:230px;left:-90px;bottom:-140px;border-radius:50%;
+  background:radial-gradient(circle,rgba(93,169,255,.20) 0%,rgba(93,169,255,0) 70%);pointer-events:none}
+.hero-in{position:relative;z-index:1;max-width:940px;margin:0 auto}
+.hero-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hero-title{margin:0;display:flex;flex-direction:column;min-width:0;font-weight:900;letter-spacing:-.7px}
+.hero-title .t-small{font-size:clamp(15px,4.2vw,19px);font-weight:800;color:#bfd5ee;letter-spacing:-.15px;line-height:1.3}
+.hero-title .t-big{font-size:clamp(27px,7.6vw,35px);font-weight:900;color:#fff;letter-spacing:-.9px;line-height:1.16;margin-top:2px}
+.dday{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:96px;padding:9px 12px 8px;border-radius:16px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.dday-k{font-size:10px;font-weight:800;color:#b8cfe8;letter-spacing:.1px;white-space:nowrap}
+.dday-n{font-size:26px;font-weight:900;color:var(--amber);letter-spacing:-.6px;line-height:1.14;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.dday-d{font-size:10px;font-weight:700;color:#a9c2dd;white-space:nowrap}
+.hero-sub{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;margin-top:10px;
+  color:#b9d0e8;font-size:11.5px;font-weight:700;letter-spacing:-.1px}
+.hero-sub .hsep{opacity:.55}
+.cloudbar{display:inline-flex;align-items:center;margin-top:11px;max-width:100%;
+  border-radius:999px;background:rgba(8,25,45,.34);
+  border:1px solid rgba(255,255,255,.16);padding:6px 4px}
+.cb-item{display:inline-flex;align-items:baseline;gap:5px;padding:0 10px;
+  font-size:11.5px;font-weight:800;color:#cfe0f3;white-space:nowrap}
+.cb-item b{font-size:13.5px;font-weight:900;color:#fff;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
+.cb-item .cb-k{color:#a9c2dd}
+.cb-item .cb-of{color:#9db8d4;font-weight:700}
+.cb-div{flex:none;width:1px;height:12px;background:rgba(255,255,255,.22)}
+
+/* ───────── 본문 · 섹션 ───────── */
+main{padding:16px 14px 26px}
+.sec + .sec{margin-top:20px}
+.sec-head{display:flex;align-items:center;gap:8px;padding:0 2px 10px}
+.sec-no{flex:none;display:inline-flex;align-items:center;justify-content:center;width:25px;height:24px;border-radius:8px;
+  background:#e7eefa;color:var(--navy);font-size:11px;font-weight:900;letter-spacing:.2px}
+.sec-head h2{margin:0;font-size:14.5px;font-weight:900;color:var(--navy-d);letter-spacing:-.35px;white-space:nowrap}
+.sec-line{flex:1;height:1px;min-width:8px;background:linear-gradient(90deg,var(--line),rgba(227,233,243,0))}
+
+/* ───────── 타일 ───────── */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;gap:9px;min-height:112px;padding:13px 13px 12px;
+  background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:0 2px 10px rgba(18,58,99,.05);
+  transition:transform .12s ease,box-shadow .16s ease,border-color .16s ease}
+.tile:before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(130% 100% at 100% 0%,var(--wash,rgba(29,79,128,.07)) 0%,rgba(255,255,255,0) 58%)}
+.tile:hover{border-color:#cbd8ea;box-shadow:0 6px 18px rgba(18,58,99,.11)}
+.tile:active{transform:scale(.972)}
+.tile:focus-visible{outline:3px solid #8fb2e2;outline-offset:2px}
+.tile-ico{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;
+  width:40px;height:40px;border-radius:12px;background:var(--chip,#eef4fd);font-size:21px;line-height:1;
+  box-shadow:inset 0 0 0 1px rgba(18,58,99,.05)}
+.tile-t{position:relative;z-index:1;display:block;font-size:14px;font-weight:900;line-height:1.36;
+  letter-spacing:-.35px;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+.tile .cnt{font-size:11.5px;font-weight:800;color:var(--grey);letter-spacing:-.1px;white-space:nowrap}
+.tile-go{position:absolute;z-index:1;top:12px;right:11px;display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;border-radius:50%;background:rgba(244,246,250,.9);color:#93a3b8;
+  font-size:14px;font-weight:800;line-height:1}
+.tile.daily{background:linear-gradient(152deg,#fff9e7 0%,#fff 64%);border-color:#efddad;
+  box-shadow:0 3px 12px rgba(160,120,10,.09)}
+.tile.daily:hover{border-color:#e4cb88}
+
+/* ───────── 푸터 ───────── */
+.foot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;
+  padding:4px 14px calc(22px + env(safe-area-inset-bottom));
+  color:var(--grey2);font-size:11.5px;font-weight:700;letter-spacing:-.1px}
+.foot .fdot{opacity:.6}
+
+/* ───────── 태블릿(640px~) · 넓은 화면 ───────── */
+@media (min-width:640px){
+  .hero{padding:26px 24px 24px;border-radius:0 0 30px 30px}
+  main{padding:22px 20px 34px}
+  .sec + .sec{margin-top:26px}
+  .sec-head{padding-bottom:12px}
+  .sec-head h2{font-size:16px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tile{min-height:120px;padding:15px 15px 14px;gap:10px}
+  .tile-ico{width:44px;height:44px;font-size:23px;border-radius:13px}
+  .tile-t{font-size:15px}
+  .tile .cnt{font-size:12px}
+  .tile-go{top:14px;right:13px}
+  .dday{min-width:112px;padding:11px 14px 10px}
+  .dday-n{font-size:29px}
+  .dday-k,.dday-d{font-size:11px}
+  .hero-sub{font-size:12.5px;margin-top:11px}
+  .cloudbar{margin-top:13px}
+}
+@media (min-width:1080px){
+  .grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:350px){
+  main{padding-left:11px;padding-right:11px}
+  .grid{gap:8px}
+  .tile{padding:11px 11px 10px;min-height:104px;border-radius:16px}
+  .tile-t{font-size:13px}
+  .tile-ico{width:36px;height:36px;font-size:19px}
+  .dday{min-width:88px;padding:8px 10px 7px}
+  .dday-n{font-size:23px}
+  .cloudbar{padding:5px 2px}
+  .cb-item{padding:0 7px;font-size:10.5px;gap:4px}
+  .cb-item b{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tile{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="hero-in">
+      <div class="hero-row">
+        <h1 class="hero-title"><span class="t-small">2027 주택관리사보</span><span class="t-big">공부 홈</span></h1>
+        <div class="dday" role="timer" aria-label="2027년 6월 26일 1차 시험까지 남은 날">
+          <span class="dday-k">1차 시험까지</span>
+          <strong class="dday-n" id="ddayNum">D-192</strong>
+          <span class="dday-d">2027.06.26 (토)</span>
+        </div>
+      </div>
+      <div class="hero-sub">
+        <span id="todayTxt">오늘</span>
+        <span class="hsep" aria-hidden="true">·</span>
+        <span>5과목 2,018문항</span>
+      </div>
+      <div class="cloudbar" id="cloudBar" hidden aria-label="클라우드 학습 기록 요약">
+        <span class="cb-item"><span class="cb-k"><span aria-hidden="true">☁️</span> 전체 푼 문항</span><b id="cbDone">0</b><span class="cb-of">/ <span id="cbTotal">2,018</span></span></span>
+        <span class="cb-div" aria-hidden="true"></span>
+        <span class="cb-item"><span class="cb-k">남은 오답</span><b id="cbWrong">0</b></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="sec" aria-labelledby="sec1">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">01</span>
+        <h2 id="sec1">매일 · 5과목 기본 CBT</h2>
+        <span class="sec-line" aria-hidden="true"></span>
+      </div>
+      <div class="grid g6">
+        <a class="tile daily" href="daily.html" style="--chip:#ffe9b3;--wash:rgba(245,180,30,.16)">
+          <span class="tile-ico" aria-hidden="true">📅</span>
+          <span class="tile-t">오늘의 문제 <span class="cnt">(매일 44문항)</span></span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="my-accounting.html" style="--chip:#e3ebfd;--wash:rgba(29,78,216,.08)">
+          <span class="tile-ico" aria-hidden="true">🧮</span>
+          <span class="tile-t">1차 회계원리 <span class="cnt">(400)</span></span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="facilities.html" style="--chip:#dff3ee;--wash:rgba(15,118,110,.08)">
+          <span class="tile-ico" aria-hidden="true">🏗️</span>
+          <span class="tile-t">1차 시설개론 <span class="cnt">(400)</span></span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="minbeop.html" style="--chip:#efe8ff;--wash:rgba(124,58,237,.08)">
+          <span class="tile-ico" aria-hidden="true">📘</span>
+          <span class="tile-t">1차 민법 <span class="cnt">(400)</span></span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="2nd-3laws.html" style="--chip:#fdf0dc;--wash:rgba(180,83,9,.08)">
+          <span class="tile-ico" aria-hidden="true">⚖️</span>
+          <span class="tile-t">2차 관계법규 <span class="cnt">(418)</span></span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="practice.html" style="--chip:#fde8ed;--wash:rgba(190,18,60,.08)">
+          <span class="tile-ico" aria-hidden="true">🏢</span>
+          <span class="tile-t">2차 관리실무 <span class="cnt">(400)</span></span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="sec2">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">02</span>
+        <h2 id="sec2">복습 · 검색 · 요약</h2>
+        <span class="sec-line" aria-hidden="true"></span>
+      </div>
+      <div class="grid g4">
+        <a class="tile" href="export-notes.html" style="--chip:#dff3e9;--wash:rgba(15,122,74,.08)">
+          <span class="tile-ico" aria-hidden="true">🖨️</span>
+          <span class="tile-t">5과목 오답·형광펜 요약집</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="flashcards.html" style="--chip:#fff0c9;--wash:rgba(214,158,0,.10)">
+          <span class="tile-ico" aria-hidden="true">🃏</span>
+          <span class="tile-t">오답 핵심 암기 플래시카드</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="search-all.html" style="--chip:#e2edff;--wash:rgba(29,79,128,.09)">
+          <span class="tile-ico" aria-hidden="true">🔍</span>
+          <span class="tile-t">5과목 통합 1초 검색기</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="numbers.html" style="--chip:#dff3ee;--wash:rgba(15,118,110,.08)">
+          <span class="tile-ico" aria-hidden="true">📐</span>
+          <span class="tile-t">공식·숫자 총정리</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="sec3">
+      <div class="sec-head">
+        <span class="sec-no" aria-hidden="true">03</span>
+        <h2 id="sec3">1분 집중 훈련 · 분석</h2>
+        <span class="sec-line" aria-hidden="true"></span>
+      </div>
+      <div class="grid g4">
+        <a class="tile" href="compare-pairs.html" style="--chip:#e8eaff;--wash:rgba(67,56,202,.09)">
+          <span class="tile-ico" aria-hidden="true">⚖️</span>
+          <span class="tile-t">헷갈리는 쌍 1:1 비교표</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="matching.html" style="--chip:#fff0c9;--wash:rgba(180,83,9,.09)">
+          <span class="tile-ico" aria-hidden="true">⚖️</span>
+          <span class="tile-t">판례 결론·주체 1분 짝짓기</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="trap-verbs.html" style="--chip:#fde8e8;--wash:rgba(180,35,42,.08)">
+          <span class="tile-ico" aria-hidden="true">🎣</span>
+          <span class="tile-t">어미·예외 낚시 훈련</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="exam-trend.html" style="--chip:#e1f3e8;--wash:rgba(15,122,74,.08)">
+          <span class="tile-ico" aria-hidden="true">📊</span>
+          <span class="tile-t">10개년 단원별 출제 비중</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>2027.06.26 (토) 1차 시험</span>
+    <span class="fdot" aria-hidden="true">·</span>
+    <span>5과목 2,018문항</span>
+  </footer>
+</div>
+
+<script>
+/* 문항 id — 2026-12-16 현재 5과목 CBT(work/pages/*.html)의 DATA 에서 추출.
+   회계원리 400 · 시설개론 400 · 민법 400 · 관계법규 418 · 관리실무 400 = 2,018문항.
+   클라우드 기록에는 빠진 옛 문항이 남아 있을 수 있어 지금 문제집 id 만 센다. */
+var QIDS = {
+  "accounting": "a20-001 a20-002 a20-003 a20-004 a20-005 a20-006 a20-007 a20-008 a20-009 a20-010 a20-011 a20-012 a20-013 a20-014 a20-015 a20-016 a20-017 a20-018 a20-019 a20-020 a20-021 a20-022 a20-023 a20-024 a20-025 a20-026 a20-027 a20-028 a20-029 a20-030 a20-031 a20-032 a20-033 a20-034 a20-035 a20-036 a20-037 a20-038 a20-039 a20-040 a21-001 a21-002 a21-003 a21-004 a21-005 a21-006 a21-007 a21-008 a21-009 a21-010 a21-011 a21-012 a21-013 a21-014 a21-015 a21-016 a21-017 a21-018 a21-019 a21-020 a21-021 a21-022 a21-023 a21-024 a21-025 a21-026 a21-027 a21-028 a21-029 a21-030 a21-031 a21-032 a21-033 a21-034 a21-035 a21-036 a21-037 a21-038 a21-039 a21-040 a22-001 a22-002 a22-003 a22-004 a22-005 a22-006 a22-007 a22-008 a22-009 a22-010 a22-011 a22-012 a22-013 a22-014 a22-015 a22-016 a22-017 a22-018 a22-019 a22-020 a22-021 a22-022 a22-023 a22-024 a22-025 a22-026 a22-027 a22-028 a22-029 a22-030 a22-031 a22-032 a22-033 a22-034 a22-035 a22-036 a22-037 a22-038 a22-039 a22-040 a23-001 a23-002 a23-003 a23-004 a23-005 a23-006 a23-007 a23-008 a23-009 a23-010 a23-011 a23-012 a23-013 a23-014 a23-015 a23-016 a23-017 a23-018 a23-019 a23-020 a23-021 a23-022 a23-023 a23-024 a23-025 a23-026 a23-027 a23-028 a23-029 a23-030 a23-031 a23-032 a23-033 a23-034 a23-035 a23-036 a23-037 a23-038 a23-039 a23-040 a24-001 a24-002 a24-003 a24-004 a24-005 a24-006 a24-007 a24-008 a24-009 a24-010 a24-011 a24-012 a24-013 a24-014 a24-015 a24-016 a24-017 a24-018 a24-019 a24-020 a24-021 a24-022 a24-023 a24-024 a24-025 a24-026 a24-027 a24-028 a24-029 a24-030 a24-031 a24-032 a24-033 a24-034 a24-035 a24-036 a24-037 a24-038 a24-039 a24-040 a25-001 a25-002 a25-003 a25-004 a25-005 a25-006 a25-007 a25-008 a25-009 a25-010 a25-011 a25-012 a25-013 a25-014 a25-015 a25-016 a25-017 a25-018 a25-019 a25-020 a25-021 a25-022 a25-023 a25-024 a25-025 a25-026 a25-027 a25-028 a25-029 a25-030 a25-031 a25-032 a25-033 a25-034 a25-035 a25-036 a25-037 a25-038 a25-039 a25-040 a26-001 a26-002 a26-003 a26-004 a26-005 a26-006 a26-007 a26-008 a26-009 a26-010 a26-011 a26-012 a26-013 a26-014 a26-015 a26-016 a26-017 a26-018 a26-019 a26-020 a26-021 a26-022 a26-023 a26-024 a26-025 a26-026 a26-027 a26-028 a26-029 a26-030 a26-031 a26-032 a26-033 a26-034 a26-035 a26-036 a26-037 a26-038 a26-039 a26-040 a27-001 a27-002 a27-003 a27-004 a27-005 a27-006 a27-007 a27-008 a27-009 a27-010 a27-011 a27-012 a27-013 a27-014 a27-015 a27-016 a27-017 a27-018 a27-019 a27-020 a27-021 a27-022 a27-023 a27-024 a27-025 a27-026 a27-027 a27-028 a27-029 a27-030 a27-031 a27-032 a27-033 a27-034 a27-035 a27-036 a27-037 a27-038 a27-039 a27-040 a28-001 a28-002 a28-003 a28-004 a28-005 a28-006 a28-007 a28-008 a28-009 a28-010 a28-011 a28-012 a28-013 a28-014 a28-015 a28-016 a28-017 a28-018 a28-019 a28-020 a28-021 a28-022 a28-023 a28-024 a28-025 a28-026 a28-027 a28-028 a28-029 a28-030 a28-031 a28-032 a28-033 a28-034 a28-035 a28-036 a28-037 a28-038 a28-039 a28-040 a29-001 a29-002 a29-003 a29-004 a29-005 a29-006 a29-007 a29-008 a29-009 a29-010 a29-011 a29-012 a29-013 a29-014 a29-015 a29-016 a29-017 a29-018 a29-019 a29-020 a29-021 a29-022 a29-023 a29-024 a29-025 a29-026 a29-027 a29-028 a29-029 a29-030 a29-031 a29-032 a29-033 a29-034 a29-035 a29-036 a29-037 a29-038 a29-039 a29-040".split(" "),
+  "facilities": "20-81 21-82 22-42 23-41 24-47 25-41 26-41 27-60 28-42 29-42 20-82 21-81 22-41 23-42 24-48 26-47 27-55 29-41 24-42 21-84 24-41 27-48 28-43 22-44 20-83 23-44 25-42 26-42 29-44 20-84 21-83 22-43 23-43 27-49 28-41 29-43 21-85 22-45 25-43 27-50 28-45 29-45 23-46 25-45 26-43 26-44 26-46 27-51 28-44 28-46 28-47 29-46 29-47 20-86 21-87 22-51 20-87 23-47 23-48 24-54 24-55 25-44 20-85 21-86 22-52 24-56 27-52 23-45 25-57 22-53 24-57 25-48 27-53 28-49 29-48 20-88 21-88 25-49 26-45 20-89 21-89 22-54 23-49 25-46 25-47 27-54 28-48 29-49 24-58 26-55 27-56 20-90 21-90 22-55 23-51 24-44 25-50 26-49 26-53 26-60 28-51 29-50 20-95 20-96 21-95 22-57 24-49 25-55 25-56 26-59 27-43 28-55 28-56 24-50 26-58 29-55 21-96 22-58 23-55 27-44 29-56 21-98 23-58 24-52 25-58 28-58 20-98 22-49 27-59 29-58 20-93 21-93 22-48 23-53 24-59 25-52 25-54 26-56 27-41 28-54 29-53 20-94 21-94 22-56 23-54 24-60 25-53 26-57 27-42 28-53 29-54 20-91 21-91 22-46 23-50 24-43 26-50 27-57 28-50 29-51 20-92 21-92 22-47 23-52 24-45 25-51 26-51 27-58 28-52 29-52 20-97 21-97 22-59 23-56 24-51 26-52 27-45 23-57 29-57 28-57 20-99 21-99 22-50 23-59 24-46 25-59 26-48 27-46 28-59 29-59 20-100 21-100 22-60 23-60 24-53 25-60 26-54 27-47 28-60 29-60 20-118 21-101 22-61 24-65 25-62 25-63 26-63 27-70 27-71 28-61 28-63 29-61 29-62 21-102 23-69 26-65 27-79 28-65 25-78 25-79 26-76 29-68 22-62 26-64 29-63 21-103 23-63 26-72 27-61 28-62 20-117 22-64 26-61 29-64 20-102 20-105 21-104 22-63 23-76 23-80 24-61 24-62 24-66 25-77 26-62 27-62 27-64 28-67 23-77 24-63 26-69 20-103 22-65 23-62 24-64 25-64 27-65 27-72 28-66 29-65 21-105 22-76 26-66 21-107 22-66 23-73 24-70 25-61 28-64 29-66 20-119 24-68 24-69 27-66 22-67 23-79 26-73 27-73 20-108 21-108 22-68 23-64 25-65 29-67 21-106 25-66 27-63 23-71 28-68 23-66 24-72 20-106 20-113 21-111 22-69 23-70 24-73 25-73 27-76 28-75 29-72 20-104 22-80 23-68 24-78 25-74 26-70 26-71 27-77 28-72 29-69 29-70 29-71 20-107 20-116 21-110 21-118 22-70 23-72 24-80 25-71 25-80 27-74 27-78 22-71 21-112 22-73 26-67 26-68 27-69 29-73 29-75 20-109 20-112 22-75 23-74 23-78 24-67 24-71 25-69 27-67 27-68 29-74 28-73 28-69 21-109 28-70 21-119 25-67 25-76 28-71 20-114 20-115 21-113 21-114 22-72 23-61 22-79 26-77 28-78 29-77 21-115 21-116 22-74 24-76 26-80 28-77 23-67 20-101 20-110 24-77 25-72 26-79 27-80 28-76 29-76 20-120 22-77 23-75 25-70 26-78 28-80 29-78 25-75 24-79 28-79 20-111 21-117 21-120 22-78 23-65 24-74 24-75 25-68 26-74 26-75 27-75 28-74 29-79 29-80".split(" "),
+  "minbeop": "r20-001 r21-001 r23-001 r24-001 r25-001 r26-001 r27-001 r28-001 r29-001 r21-002 r23-002 r24-002 r29-002 r20-003 r21-003 r27-003 r28-003 r20-002 r25-002 r26-002 r27-002 r28-002 r23-003 r25-003 r24-004 r29-008 r21-013 r26-013 r25-024 r22-002 r22-003 r26-003 r29-003 r20-004 r21-004 r22-004 r23-004 r25-004 r26-004 r27-004 r28-004 r29-004 r20-005 r21-005 r22-005 r23-005 r25-005 r26-005 r27-005 r28-005 r29-005 r20-006 r23-006 r24-006 r25-006 r26-006 r27-006 r28-006 r20-007 r24-007 r24-008 r21-010 r21-006 r22-006 r21-007 r22-007 r23-007 r25-007 r27-007 r28-007 r20-008 r21-008 r22-008 r23-008 r25-008 r27-008 r28-008 r20-009 r21-009 r22-009 r23-009 r24-009 r25-009 r26-009 r27-009 r28-009 r29-009 r20-010 r23-010 r24-010 r27-010 r28-010 r29-010 r24-011 r26-011 r29-011 r24-012 r26-012 r29-012 r25-016 r24-003 r29-006 r26-007 r29-007 r26-008 r22-010 r25-010 r21-011 r22-011 r23-011 r25-011 r27-011 r28-011 r21-012 r23-012 r27-012 r20-016 r20-017 r20-018 r29-013 r22-001 r24-005 r22-012 r28-012 r22-013 r23-013 r24-013 r27-013 r28-013 r21-014 r23-014 r24-014 r26-014 r29-014 r20-015 r21-015 r24-015 r26-015 r27-015 r28-015 r21-016 r24-016 r25-017 r20-019 r25-019 r20-020 r22-014 r28-014 r22-015 r23-015 r29-015 r22-016 r26-016 r28-016 r29-016 r23-017 r24-017 r26-017 r28-017 r29-017 r21-018 r25-018 r26-018 r27-018 r24-019 r26-019 r27-019 r21-020 r25-020 r27-020 r20-021 r25-021 r29-021 r26-010 r27-014 r23-016 r27-016 r21-017 r22-017 r22-018 r23-018 r28-018 r29-018 r21-019 r22-019 r23-019 r28-019 r29-019 r23-020 r24-020 r26-020 r24-021 r26-021 r20-022 r25-022 r20-023 r25-023 r20-024 r20-011 r25-012 r27-017 r24-018 r22-020 r28-020 r29-020 r23-021 r28-021 r26-022 r21-023 r20-012 r25-013 r22-021 r27-021 r21-022 r22-022 r23-022 r24-022 r28-022 r29-022 r26-023 r20-013 r20-014 r25-014 r25-015 r21-021 r27-022 r22-023 r23-023 r24-023 r27-023 r28-023 r29-023 r21-024 r22-024 r23-024 r24-024 r26-024 r27-024 r28-024 r29-024 r20-025 r29-025 r22-026 r24-027 r27-027 r28-027 r21-025 r22-025 r23-025 r25-025 r26-025 r27-025 r28-025 r20-026 r21-026 r23-026 r25-026 r26-026 r29-026 r24-028 r27-026 r28-026 r20-027 r21-027 r22-027 r25-027 r26-027 r24-025 r23-027 r29-027 r20-028 r21-028 r22-028 r25-028 r26-028 r27-028 r28-028 r26-029 r28-029 r25-031 r24-026 r23-028 r29-028 r20-029 r21-029 r22-029 r27-029 r29-029 r20-030 r21-030 r22-030 r23-030 r24-030 r25-030 r26-030 r27-030 r28-030 r29-030 r23-029 r24-029 r25-029 r20-031 r21-031 r22-031 r23-031 r24-031 r26-031 r27-031 r28-031 r29-031 r20-032 r21-032 r22-032 r23-032 r24-032 r25-032 r26-032 r27-032 r28-032 r29-032 r26-033 r20-033 r21-033 r22-033 r25-033 r28-033 r29-033 r20-034 r21-034 r22-034 r23-034 r25-034 r26-034 r27-034 r28-034 r29-034 r26-035 r27-035 r24-039 r24-040 r23-033 r24-033 r24-034 r20-035 r22-035 r23-035 r25-035 r28-035 r29-035 r21-036 r22-036 r23-036 r26-036 r23-038 r24-038 r27-038 r27-033 r24-035 r20-036 r25-036 r28-036 r29-036 r21-037 r23-037 r26-037 r26-038 r22-039 r27-036 r22-037 r25-037 r28-037 r29-037 r20-038 r21-038 r21-035 r24-036 r20-037 r27-037 r22-038 r25-038 r28-038 r29-038 r20-039 r21-039 r24-037 r23-039 r25-039 r26-039 r27-039 r28-039 r29-039 r20-040 r21-040 r22-040 r23-040 r25-040 r26-040 r27-040 r28-040 r29-040".split(" "),
+  "3law": "r20-006 r20-007 r20-009 r20-010 r20-053 r21-008 r21-051 r21-052 r21-054 r22-006 r22-054 r23-008 r23-009 r23-052 r23-054 r24-006 r24-053 r24-054 r25-007 r25-052 r25-054 r26-006 r26-009 r26-054 r27-052 r28-006 r28-009 r28-052 r29-008 r20-054 r21-001 r21-005 r21-010 r21-011 r22-007 r22-010 r23-006 r24-007 r25-006 r25-008 r26-008 r26-052 r27-006 r27-007 r28-007 r28-053 r29-052 r20-052 r22-008 r22-052 r22-053 r23-053 r24-008 r24-009 r25-009 r26-053 r27-008 r27-009 r27-053 r28-008 r28-010 r28-054 r29-006 r29-053 r29-054 r20-008 r22-009 r23-007 r23-010 r24-010 r24-052 r25-010 r25-053 r26-007 r27-010 r27-054 r29-007 r29-009 r20-001 r20-049 r20-051 r21-023 r21-063 r22-001 r22-003 r22-050 r23-004 r23-049 r24-051 r25-004 r25-005 r25-049 r26-002 r26-050 r27-001 r27-002 r28-049 r29-049 r22-002 r23-002 r23-003 r23-051 r24-003 r25-001 r25-003 r25-050 r26-003 r26-004 r26-051 r27-003 r27-049 r29-002 r29-003 r20-002 r21-049 r21-064 r22-004 r24-001 r24-004 r26-001 r26-049 r27-005 r27-050 r27-051 r28-004 r29-001 r29-004 r20-003 r20-004 r21-021 r21-022 r21-024 r22-005 r23-005 r23-050 r24-002 r24-049 r24-050 r25-002 r25-051 r27-004 r28-002 r28-003 r28-005 r28-050 r29-005 r29-050 r29-051 r20-005 r20-050 r21-062 r22-051 r23-001 r24-005 r26-005 r28-001 r28-051 r20-013 r20-058 r21-055 r23-057 r23-058 r24-013 r25-011 r25-055 r26-055 r27-011 r27-012 r27-056 r29-011 r29-013 r20-014 r20-017 r20-057 r21-013 r21-014 r22-012 r22-013 r23-015 r24-012 r24-014 r26-012 r26-013 r27-013 r27-015 r27-055 r28-011 r29-010 r29-012 r29-057 r20-015 r21-016 r21-056 r22-014 r22-016 r22-058 r22-059 r23-016 r23-059 r24-015 r24-056 r25-012 r25-057 r26-057 r28-057 r29-055 r20-016 r21-015 r21-057 r22-015 r23-013 r23-014 r24-055 r24-057 r25-013 r25-014 r25-056 r26-011 r26-014 r26-056 r27-014 r28-012 r28-013 r28-014 r28-055 r28-056 r29-056 a2027-01 a2027-02 a2027-03 a2027-04 a2027-05 a2027-06 a2027-07 a2027-08 a2027-09 a2027-13 a2027-14 a2027-15 a2027-16 a2027-17 a2027-18 a2027-19 a2027-20 a2027-21 a2027-22 a2027-23 a2027-24 r20-012 r20-011 r20-018 r20-023 r20-019 r20-024 r20-022 r20-021 r20-020 r21-003 r21-006 r21-002 r21-004 r21-012 r21-017 r21-019 r21-018 r21-020 r21-007 r22-011 r22-017 r22-018 r22-023 r22-019 r22-020 r22-022 r22-021 r22-024 r23-012 r23-011 r23-017 r23-023 r23-018 r23-019 r23-022 r23-020 r23-021 r23-024 r24-024 r24-023 r24-022 r24-016 r24-011 r24-017 r24-020 r24-018 r24-019 r24-021 r25-016 r25-015 r25-024 r25-017 r25-018 r25-019 r25-020 r25-022 r25-021 r25-023 r26-016 r26-015 r26-023 r26-024 r26-017 r26-018 r26-019 r26-021 r26-020 r26-022 r27-017 r27-016 r27-023 r27-024 r27-018 r27-019 r27-021 r27-020 r27-022 r28-017 r28-016 r28-023 r28-020 r28-018 r28-015 r28-024 r28-022 r28-021 r28-019 r29-023 r29-024 r29-021 r29-020 r29-014 r29-017 r29-018 r29-019 r29-015 r29-016 r29-022 r20-055 r20-056 r20-059 r20-060 r20-061 r20-062 r20-063 r20-064 r21-050 r21-053 r21-058 r21-059 r21-060 r21-061 r22-055 r22-056 r22-057 r22-060 r22-061 r22-062 r22-063 r22-064 r23-055 r23-056 r23-060 r23-061 r23-062 r23-063 r23-064 r24-058 r24-059 r24-060 r24-061 r24-062 r24-063 r24-064 r25-058 r25-059 r25-060 r25-061 r25-062 r25-063 r25-064 r26-058 r26-059 r26-060 r26-061 r26-062 r26-063 r26-064 r27-057 r27-058 r27-059 r27-060 r27-061 r27-062 r27-063 r27-064 r28-058 r28-059 r28-060 r28-061 r28-062 r28-063 r28-064 r29-058 r29-059 r29-060 r29-061 r29-062 r29-063 r29-064".split(" "),
+  "practice": "20-25 20-26 20-27 20-28 20-29 20-30 20-31 20-32 20-33 20-34 20-35 20-36 20-37 20-38 20-39 20-40 20-41 20-42 20-43 20-44 20-45 20-46 20-47 20-48 20-65 20-66 20-67 20-68 20-69 20-70 20-71 20-72 20-73 20-74 20-75 20-76 20-77 20-78 20-79 20-80 21-25 21-26 21-27 21-28 21-29 21-30 21-31 21-32 21-33 21-34 21-35 21-36 21-37 21-38 21-39 21-40 21-41 21-42 21-43 21-44 21-45 21-46 21-47 21-48 21-65 21-66 21-67 21-68 21-69 21-70 21-71 21-72 21-73 21-74 21-75 21-76 21-77 21-78 21-79 21-80 22-25 22-26 22-27 22-28 22-29 22-30 22-31 22-32 22-33 22-34 22-35 22-36 22-37 22-38 22-39 22-40 22-41 22-42 22-43 22-44 22-45 22-46 22-47 22-48 22-65 22-66 22-67 22-68 22-69 22-70 22-71 22-72 22-73 22-74 22-75 22-76 22-77 22-78 22-79 22-80 23-25 23-26 23-27 23-28 23-29 23-30 23-31 23-32 23-33 23-34 23-35 23-36 23-37 23-38 23-39 23-40 23-41 23-42 23-43 23-44 23-45 23-46 23-47 23-48 23-65 23-66 23-67 23-68 23-69 23-70 23-71 23-72 23-73 23-74 23-75 23-76 23-77 23-78 23-79 23-80 24-25 24-26 24-27 24-28 24-29 24-30 24-31 24-32 24-33 24-34 24-35 24-36 24-37 r29-077 24-38 24-39 24-40 24-41 24-42 24-43 24-44 24-45 24-46 24-47 24-48 24-65 24-66 24-67 24-68 24-69 24-70 24-71 24-72 24-73 24-74 24-75 24-76 24-77 24-78 24-79 24-80 25-25 25-26 25-27 25-28 25-29 25-30 25-31 25-32 25-33 25-34 25-35 25-36 25-37 25-38 25-39 25-40 25-41 25-42 25-43 25-44 25-45 25-46 25-47 25-48 25-65 25-66 25-67 25-68 25-69 25-70 25-71 25-72 25-73 25-74 25-75 25-76 25-77 25-78 25-79 25-80 26-25 26-26 26-27 26-28 26-29 26-30 26-31 26-32 26-33 26-34 26-35 26-36 26-37 26-38 26-39 26-40 26-41 26-42 26-43 26-44 26-45 26-46 26-47 26-48 26-65 26-66 26-67 26-68 26-69 26-70 26-71 26-72 26-73 26-74 26-75 26-76 26-77 26-78 26-79 26-80 27-25 27-26 27-27 27-28 27-29 27-30 27-31 27-32 27-33 27-34 27-35 27-36 27-37 27-38 27-39 r29-039 r29-067 27-40 27-41 27-42 27-43 27-44 27-45 27-46 27-47 27-48 27-65 r29-029 r29-065 r29-066 27-66 27-67 27-68 27-69 27-70 27-71 27-72 27-73 27-74 27-75 27-76 27-77 27-78 27-79 27-80 28-25 28-26 28-27 28-28 28-29 r29-030 r29-068 28-30 28-31 r29-027 28-32 r29-025 r29-026 r29-028 28-33 28-34 28-35 28-36 r29-034 r29-035 r29-036 28-37 28-38 28-39 28-40 28-41 28-42 r29-041 r29-044 28-43 28-44 28-45 28-46 28-47 28-48 r29-043 r29-079 28-65 28-66 28-67 28-68 r29-042 r29-080 28-69 r29-031 28-70 28-71 r29-032 r29-069 28-72 r29-033 r29-070 r29-071 r29-072 28-73 28-74 28-75 r29-037 r29-038 r29-040 r29-048 r29-074 r29-075 28-76 28-77 r29-045 r29-046 r29-078 28-78 r29-073 r29-076 28-79 28-80 r29-047".split(" ")
+};
+
+"use strict";
+/* ═══════════════════════════════════════════════════════════════════════════
+   2027 주택관리사보 공부 홈 (study-home.html) — 단독 대문 페이지
+   · D-day : 2027-06-26 1차 시험까지 남은 날 (한국시간 날짜 기준 매번 계산)
+   · 클라우드 요약 : export-notes.html 과 같은 MantleDB 문서를 읽어(읽기만)
+                     '전체 푼 문항 / 남은 오답' 을 배지에 표시.
+                     하나라도 받지 못하면 안내 없이 배지를 숨긴다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function(){
+  /* ── 1. D-day ─────────────────────────────────────────────────────── */
+  var EXAM_Y = 2027, EXAM_M = 6, EXAM_D = 26;
+  var WD = ['일','월','화','수','목','금','토'];
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function kstNow(){ return new Date(Date.now() + 9 * 3600 * 1000); }   /* KST = UTC+9 */
+  function renderDDay(){
+    var n = kstNow();
+    var ty = n.getUTCFullYear(), tm = n.getUTCMonth() + 1, td = n.getUTCDate();
+    var todayU = Date.UTC(ty, tm - 1, td);
+    var examU  = Date.UTC(EXAM_Y, EXAM_M - 1, EXAM_D);
+    var days = Math.round((examU - todayU) / 86400000);
+    var el = document.getElementById('ddayNum');
+    if (el) el.textContent = days > 0 ? ('D-' + days) : (days === 0 ? 'D-DAY' : ('D+' + (-days)));
+    var tt = document.getElementById('todayTxt');
+    if (tt) tt.textContent = '오늘 ' + ty + '.' + pad2(tm) + '.' + pad2(td) + ' (' + WD[new Date(todayU).getUTCDay()] + ')';
+  }
+  renderDDay();
+  setInterval(renderDDay, 60000);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden) renderDDay(); });
+
+  /* ── 2. 클라우드 요약 배지 (MantleDB · 읽기만) ───────────────────── */
+  var NS = 'sin-cbt-8f63a95fe0dabf99ceeaf55a';
+  var CLOUD = 'https://mantledb.sh/v2/' + NS + '/s/';
+  var SUBJECTS = [
+    { sid:'accounting', ids: QIDS.accounting },
+    { sid:'facilities', ids: QIDS.facilities },
+    { sid:'minbeop',    ids: QIDS.minbeop    },
+    { sid:'3law',       ids: QIDS['3law']    },
+    { sid:'practice',   ids: QIDS.practice   }
+  ];
+  var TOTAL_Q = 0;
+  SUBJECTS.forEach(function(s){ s.set = new Set(s.ids); TOTAL_Q += s.ids.length; });
+
+  function isObj(o){ return o && typeof o === 'object' && !Array.isArray(o); }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function b64ToU8(str){
+    var s = atob(str), a = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+    return a;
+  }
+  function withTimeout(p, ms){
+    return Promise.race([p, new Promise(function(_, rej){ setTimeout(function(){ rej(new Error('timeout')); }, ms); })]);
+  }
+  function normDoc(d){
+    if (!isObj(d)) return {};
+    return {
+      ans: isObj(d.ans) ? d.ans : {},
+      mis: isObj(d.mis) ? d.mis : {},
+      ws:  isObj(d.ws)  ? d.ws  : {}
+    };
+  }
+  function unpack(obj){
+    if (!isObj(obj)) return Promise.resolve({});
+    if (obj.z && obj.d){
+      if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('no decompress'));
+      try {
+        var stream = new Blob([b64ToU8(obj.d)]).stream().pipeThrough(new DecompressionStream('gzip'));
+        return new Response(stream).text().then(function(t){ return normDoc(JSON.parse(t)); });
+      } catch(e){ return Promise.reject(e); }
+    }
+    var raw = obj.raw;
+    if (typeof raw === 'string'){ try { raw = JSON.parse(raw); } catch(e){ raw = null; } }
+    if (raw === undefined || raw === null) raw = obj;
+    return Promise.resolve(normDoc(raw));
+  }
+  function fetchDoc(sid){
+    return withTimeout(fetch(CLOUD + sid, { cache:'no-store' }), 12000).then(function(r){
+      if (r.status === 404) return {};            /* 아직 한 번도 안 푼 과목 */
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(unpack);
+  }
+  function isGraded(g){ return g === 1 || g === true || g === 0 || g === false; }
+  function isTrue(v){ return v === 1 || v === true; }
+  function summarize(docs){
+    var done = 0, wrongLeft = 0;
+    SUBJECTS.forEach(function(s, idx){
+      var d = docs[idx] || {};      /* docs 는 SUBJECTS 와 같은 순서의 배열 */
+      var ans = d.ans || {}, mis = d.mis || {}, ws = d.ws || {};
+      /* 푼 문항 = 채점 완료(맞음/틀림). -1/-2/-3 은 제외 */
+      Object.keys(ans).forEach(function(k){
+        if (!s.set.has(k)) return;
+        var v = ans[k];
+        if (!Array.isArray(v) || v.length < 2 || !isGraded(v[1])) return;
+        done++;
+      });
+      /* 남은 오답 = mis>0 이면서 오답 졸업(ws g=1)이 아닌 문항 */
+      Object.keys(mis).forEach(function(k){
+        if (!s.set.has(k)) return;
+        var n = +mis[k];
+        if (!(n > 0)) return;
+        var e = ws[k], grad = false;
+        if (Array.isArray(e) && e.length > 1) grad = isTrue(e[1]);
+        else if (isObj(e)) grad = !!e.g;
+        if (!grad) wrongLeft++;
+      });
+    });
+    return { done: done, wrongLeft: wrongLeft };
+  }
+  function showSummary(docs){
+    var bar = document.getElementById('cloudBar');
+    if (!bar) return;
+    var sum = summarize(docs);
+    var doneEl = document.getElementById('cbDone');
+    var wrongEl = document.getElementById('cbWrong');
+    var totalEl = document.getElementById('cbTotal');
+    if (doneEl) doneEl.textContent = fmt(sum.done);
+    if (totalEl) totalEl.textContent = fmt(TOTAL_Q);
+    if (wrongEl) wrongEl.textContent = fmt(sum.wrongLeft);
+    bar.hidden = false;
+  }
+  function loadSummary(){
+    var jobs = SUBJECTS.map(function(s){
+      return fetchDoc(s.sid).catch(function(){ return null; });
+    });
+    Promise.all(jobs).then(function(docs){
+      /* 한 과목이라도 못 받으면 반쪽 숫자가 되므로 배지를 그냥 숨긴다(안내 없음) */
+      for (var i = 0; i < docs.length; i++){ if (docs[i] === null) return; }
+      showSummary(docs);
+    }).catch(function(){ /* 실패: 숨김 유지 */ });
+  }
+  loadSummary();
+})();
+</script>
+</body>
+</html>
