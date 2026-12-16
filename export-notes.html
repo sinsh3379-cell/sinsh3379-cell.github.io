@@ -37,6 +37,10 @@ button,a{font-family:inherit}
   box-shadow:0 2px 0 #b89000;
 }
 .printbtn:active{transform:translateY(1px);box-shadow:none}
+.cbtns{display:flex;gap:7px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.togglebtn{background:rgba(255,255,255,.14);color:#fff;border:1.5px solid rgba(255,255,255,.45);box-shadow:none}
+.togglebtn[aria-pressed="true"]{background:#fff;color:var(--navy);border-color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.togglebtn:active{transform:translateY(1px);box-shadow:none}
 .row2{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:9px;font-size:12px;color:#c8d5e6}
 .syn{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;background:rgba(255,255,255,.12);font-weight:700}
 .syn.ok{background:rgba(52,199,123,.22);color:#c8f5dc}
@@ -155,8 +159,8 @@ mark.hl{background:var(--hl);border-bottom:1.5px solid var(--amberdk);padding:0 
   .topbar .row1{gap:7px}
   .ttl{font-size:15px;flex:1 1 100%}
   .ttl small{font-size:10.5px;line-height:1.4}
-  .printbtn{flex:1 1 100%;width:100%;text-align:center;padding:10px 12px;font-size:13.5px}
-  .printbtn{font-size:12.5px;padding:8px 10px;flex:0 0 auto}
+  .cbtns{flex:1 1 100%;justify-content:stretch;gap:6px}
+  .printbtn{flex:1 1 0;min-width:0;text-align:center;padding:9px 8px;font-size:12px;white-space:normal;line-height:1.25}
   .filters{padding:8px 9px 9px}
   .chip{font-size:12px;padding:5px 9px}
   .flab{font-size:10.5px;flex:0 0 100%;margin:0 0 1px}
@@ -167,6 +171,35 @@ mark.hl{background:var(--hl);border-bottom:1.5px solid var(--amberdk);padding:0 
   .kbox{font-size:12.5px}
   .core{font-size:12px}
   main{padding:0 9px}
+}
+
+/* ═══════════════ 2단 압축 미리보기 (화면) ═══════════════ */
+html.compact2 body{font-size:13.5px}
+html.compact2 main{max-width:1180px}
+html.compact2 .statebar{max-width:1180px}
+html.compact2 .qc{padding:9px 11px 10px;margin:0 0 8px;border-radius:9px}
+html.compact2 .qh{margin-bottom:5px;font-size:10.5px}
+html.compact2 .stem{font-size:13.5px;line-height:1.46;margin:1px 0 4px}
+html.compact2 .intro{font-size:11.5px;margin-bottom:4px}
+html.compact2 .bogi{font-size:12px;margin-bottom:4px}
+html.compact2 .ch{margin-top:4px;gap:1px}
+html.compact2 .ch li{font-size:12.3px;line-height:1.4;padding:1px 4px}
+html.compact2 .ans{font-size:12.3px;margin-top:5px;padding:4px 7px}
+html.compact2 .ans .av{font-size:13px}
+html.compact2 .kbox{font-size:12px;margin-top:5px;padding:4px 7px}
+html.compact2 .core{font-size:11.5px;line-height:1.45;margin-top:5px}
+html.compact2 .terms{font-size:11px;line-height:1.4;margin-top:5px}
+html.compact2 .notes{font-size:11.5px;line-height:1.4;margin-top:5px}
+html.compact2 .memo{font-size:11.5px;margin-top:5px;padding:4px 7px}
+@media (min-width:760px){
+  html.compact2 .cards{column-count:2;column-gap:14px}
+  html.compact2 .qc{break-inside:avoid;page-break-inside:avoid;-webkit-column-break-inside:avoid}
+  html.compact2 .subhead{column-span:all}
+}
+@media (max-width:759px){
+  html.compact2 main{max-width:860px}
+  html.compact2 .statebar{max-width:836px}
+  html.compact2 .cards{column-count:1}
 }
 
 /* ═══════════════ 인쇄 (A4) ═══════════════ */
@@ -218,6 +251,50 @@ mark.hl{background:var(--hl);border-bottom:1.5px solid var(--amberdk);padding:0 
   mark.hl{background:transparent!important;border-bottom:.9pt solid #b58900;padding:0;color:#000}
   .sample{outline:0}
 }
+
+/* ═══════════════ 2단 압축 인쇄 (토글 켜짐) ═══════════════ */
+@media print{
+  html.compact2 body{font-size:8pt;line-height:1.28}
+  html.compact2 main{max-width:none;padding:0;margin:0;column-count:2;column-gap:5mm;column-fill:auto}
+  html.compact2 .printhead{margin:0 0 2mm;padding-bottom:1mm}
+  html.compact2 .printhead h1{font-size:11pt}
+  html.compact2 .printhead .pm{font-size:7pt;margin-top:.6mm}
+  html.compact2 .subj{margin:0}
+  html.compact2 .subhead{font-size:9.5pt;margin:2.2mm 0 1.1mm;padding:0 0 .6mm;border-left:0;border-bottom:.7pt solid #555;break-after:avoid;page-break-after:avoid;column-span:none}
+  html.compact2 .subhead .cnt{font-size:6.8pt}
+  html.compact2 .cards{column-count:auto;column-gap:normal}
+  html.compact2 .qc{
+    border:0;border-bottom:.35pt solid #c9c9c9;border-radius:0;box-shadow:none;background:#fff!important;
+    padding:1.1mm 0 1.3mm;margin:0;
+    break-inside:avoid;page-break-inside:avoid;-webkit-column-break-inside:avoid;
+  }
+  html.compact2 .qh{margin-bottom:.6mm;font-size:6.8pt;gap:2pt;break-after:avoid;page-break-after:avoid}
+  html.compact2 .rnd{font-size:6.6pt;padding:.15mm .9mm;border-radius:.6mm}
+  html.compact2 .unit{font-size:6.6pt;padding:.15mm .9mm;border-radius:.6mm}
+  html.compact2 .bd{font-size:6.4pt;padding:.1mm .7mm;border-radius:.6mm}
+  html.compact2 .stem{font-size:7.7pt;font-weight:700;line-height:1.27;margin:0 0 .7mm;break-after:avoid;page-break-after:avoid}
+  html.compact2 .intro,html.compact2 .bogi{font-size:7pt;line-height:1.23;margin:0 0 .55mm;break-after:avoid;page-break-after:avoid}
+  html.compact2 .bogi div{margin:0}
+  html.compact2 .ch{margin:.5mm 0 0;gap:0}
+  html.compact2 .ch li{font-size:7.3pt;line-height:1.24;padding:.05mm 0}
+  html.compact2 .ch li .tag{font-size:5.8pt;padding:0 .6mm}
+  html.compact2 .ans{font-size:7.5pt;margin-top:.6mm;padding:.35mm .9mm;gap:4pt}
+  html.compact2 .ans b{font-size:6pt;padding:0 .7mm}
+  html.compact2 .ans .av{font-size:8pt}
+  html.compact2 .ans.short .av{font-size:7.5pt}
+  html.compact2 .kbox{font-size:7.2pt;line-height:1.25;margin-top:.6mm;padding:.35mm .9mm}
+  html.compact2 .kbox b{font-size:5.9pt;padding:0 .6mm}
+  html.compact2 .core{font-size:6.9pt;line-height:1.25;margin-top:.55mm}
+  html.compact2 .core .lab,html.compact2 .terms .lab{font-size:5.9pt;margin-bottom:0}
+  html.compact2 .notes{font-size:6.7pt;line-height:1.22;margin-top:.55mm}
+  html.compact2 .notes .nt{padding:0}
+  html.compact2 .terms{font-size:6.6pt;line-height:1.22;margin-top:.55mm}
+  html.compact2 .terms .tm{margin:0}
+  html.compact2 .memo{font-size:7pt;line-height:1.25;margin-top:.55mm;padding:.35mm .9mm}
+  html.compact2 mark.hl{border-bottom:.6pt solid #b58900}
+  html.compact2 .sample{outline:0}
+  html.compact2 p,html.compact2 li,html.compact2 div{orphans:1;widows:1}
+}
 </style>
 </head>
 <body>
@@ -228,7 +305,10 @@ mark.hl{background:var(--hl);border-bottom:1.5px solid var(--amberdk);padding:0 
     <h1 class="ttl">주택관리사 5과목 오답 · 형광펜 핵심 요약집
       <small id="madeAt">생성 중…</small>
     </h1>
-    <button type="button" class="printbtn" id="btnPrint">🖨️ A4 인쇄 / PDF 저장</button>
+    <div class="cbtns">
+      <button type="button" class="printbtn togglebtn" id="btnCompact" aria-pressed="false">📄 2단 압축 인쇄</button>
+      <button type="button" class="printbtn" id="btnPrint">🖨️ A4 인쇄 / PDF 저장</button>
+    </div>
   </div>
   <div class="row2">
     <span class="syn wait" id="stateChip"><span class="spin"></span>기록 불러오는 중</span>
@@ -240,12 +320,12 @@ mark.hl{background:var(--hl);border-bottom:1.5px solid var(--amberdk);padding:0 
   <div class="frow" id="typeRow">
     <span class="flab">유형</span>
     <button type="button" class="chip" data-type="all"  aria-pressed="true">전체</button>
-    <button type="button" class="chip" data-type="wrong" aria-pressed="false">오답 문항만</button>
-    <button type="button" class="chip" data-type="hl" aria-pressed="false">형광펜 지문만</button>
+    <button type="button" class="chip" data-type="wrong" aria-pressed="false">오답만</button>
+    <button type="button" class="chip" data-type="hl" aria-pressed="false">형광펜·메모만</button>
   </div>
   <div class="frow" id="subjRow">
     <span class="flab">과목</span>
-    <button type="button" class="chip subj" data-subj="all" aria-pressed="true">5과목 전체</button>
+    <button type="button" class="chip subj" data-subj="all" aria-pressed="true">전체<span class="n" id="subjAllN">0</span></button>
   </div>
 </div>
 </div>
@@ -284,12 +364,14 @@ var SUBJECTS = [
   { id:'practice',   name:'관리실무', ls:'jutaek_practice_cbt_v1',   page:'practice.html',      sid:'practice',   color:'#be123c' }
 ];
 
-var TYPE_LABEL = { all:'전체', wrong:'오답 문항만', hl:'형광펜 지문만' };
+var TYPE_LABEL = { all:'전체', wrong:'오답만', hl:'형광펜·메모만' };
 var FILTER_KEY = 'export_notes_filter_v1';
 var state = { type:'all', subj:'all' };
+var compact = false;    /* 2단 압축 인쇄 모드 */
 var CREATED = '';
 var REC = {};           /* 과목별 수집 결과 */
 var TOTAL = { cards:0, wrong:0, hl:0, settled:0 };
+var SHOWN = { cards:0, wrong:0, hl:0 };   /* 지금 필터로 보이는 문항 수 */
 
 /* ── 작은 도우미 ───────────────────────────────────────────────────── */
 function $(id){ return document.getElementById(id); }
@@ -639,7 +721,19 @@ function ensureSection(s){
   if (!el){
     var d = document.createElement('div');
     d.innerHTML = sectionHTML(s);
-    out.appendChild(d.firstChild);
+    el = d.firstChild;
+    /* SUBJECTS 순서대로 끼워 넣는다 — 저장된 필터로 한 과목만 먼저 불러온 뒤 '전체'를 눌러도 과목 순서가 유지된다 */
+    var order = SUBJECTS.map(function(x){ return x.id; });
+    var idx = order.indexOf(s.id);
+    var placed = false;
+    [].forEach.call(out.children, function(k){
+      if (placed) return;
+      if (k.tagName === 'SECTION' && k.getAttribute('data-sec')){
+        var kidx = order.indexOf(k.getAttribute('data-sec'));
+        if (kidx > idx){ out.insertBefore(el, k); placed = true; }
+      }
+    });
+    if (!placed) out.appendChild(el);
   }
   return $('cards-' + s.id);
 }
@@ -657,9 +751,26 @@ function countChips(){
       wrap.appendChild(b);
     }
     var rec = REC[s.id];
-    var n = (rec && rec.done) ? (rec.cardCount || 0) : (s._planned ? '…' : '–');
+    var n;
+    if (rec && rec.done){
+      if (state.type === 'wrong') n = rec.wrongN || 0;
+      else if (state.type === 'hl') n = rec.hlCount || 0;
+      else n = rec.cardCount || 0;
+    } else n = s._planned ? '…' : '–';
     b.querySelector('.n').textContent = n;
   });
+  var allN = 0, anyPending = false;
+  SUBJECTS.forEach(function(s){
+    var rec = REC[s.id];
+    if (s._planned && !(rec && rec.done)) anyPending = true;
+    if (rec && rec.done){
+      if (state.type === 'wrong') allN += rec.wrongN || 0;
+      else if (state.type === 'hl') allN += rec.hlCount || 0;
+      else allN += rec.cardCount || 0;
+    }
+  });
+  var allEl = $('subjAllN');
+  if (allEl) allEl.textContent = anyPending ? '…' : allN;
 }
 
 /* ── 한 과목 처리 ──────────────────────────────────────────────────── */
@@ -822,7 +933,8 @@ function updateStatus(){
     totalCards += r.cardCount || 0; wrongN += r.wrongN || 0; hlN += r.hlCount || 0;
   });
   TOTAL.cards = totalCards; TOTAL.wrong = wrongN; TOTAL.hl = hlN;
-  $('sumLine').textContent = '문항 ' + totalCards + '개 · 오답 ' + wrongN + ' · 형광펜·메모 ' + hlN;
+  if (settled === 0 && plan.length) $('sumLine').textContent = '불러오는 중…';
+  else setSumLine();
 
   if (bar && settled > 0 && settled === plan.length){
     var parts = [];
@@ -845,48 +957,72 @@ function updateStatus(){
   }
   updatePrintMeta();
 }
+function setSumLine(){
+  var el = $('sumLine'); if (!el) return;
+  var all = state.type === 'all' && state.subj === 'all';
+  if (all){
+    el.textContent = '문항 ' + TOTAL.cards + '개 · 오답 ' + TOTAL.wrong + ' · 형광펜·메모 ' + TOTAL.hl;
+  } else {
+    el.textContent = '표시 ' + SHOWN.cards + '개 / 전체 ' + TOTAL.cards + '문항 · 오답 ' + SHOWN.wrong + ' · 형광펜·메모 ' + SHOWN.hl;
+  }
+}
 function updatePrintMeta(){
-  var subjName = state.subj === 'all' ? '5과목 전체'
+  var subjName = state.subj === 'all' ? '전체'
     : (SUBJECTS.filter(function(s){ return s.id === state.subj; })[0] || {}).name || '';
+  var filtered = state.type !== 'all' || state.subj !== 'all';
   $('printMeta').textContent = '생성 ' + CREATED + ' · 유형: ' + TYPE_LABEL[state.type] + ' · 과목: ' + subjName +
-    ' · 문항 ' + TOTAL.cards + '개 (오답 ' + TOTAL.wrong + ' · 형광펜·메모 ' + TOTAL.hl + ')';
+    ' · 문항 ' + (filtered ? SHOWN.cards + '개 / 전체 ' + TOTAL.cards + '개' : TOTAL.cards + '개') +
+    ' (오답 ' + (filtered ? SHOWN.wrong : TOTAL.wrong) + ' · 형광펜·메모 ' + (filtered ? SHOWN.hl : TOTAL.hl) + ')' +
+    (compact ? ' · 2단 압축 인쇄' : '');
 }
 
 /* ── 필터 ─────────────────────────────────────────────────────────── */
 function applyFilter(){
-  var shown = 0;
+  var shown = 0, shownWrong = 0, shownHl = 0;
   SUBJECTS.forEach(function(s){
     var sec = document.querySelector('[data-sec="' + s.id + '"]');
     if (!sec) return;
     var cards = sec.querySelectorAll('.qc');
-    var vis = 0;
+    var vis = 0, visW = 0, visH = 0;
+    var okSubj = state.subj === 'all' || state.subj === s.id;
     [].forEach.call(cards, function(c){
       var types = (c.getAttribute('data-types') || '').split(/\s+/);
       var okType = state.type === 'all' ||
                    (state.type === 'wrong' && types.indexOf('wrong') > -1) ||
                    (state.type === 'hl' && types.indexOf('hl') > -1);
-      var ok = okType;
+      var ok = okType && okSubj;
       c.style.display = ok ? '' : 'none';
-      if (ok) vis++;
+      if (ok){
+        vis++;
+        if (types.indexOf('wrong') > -1) visW++;
+        if (types.indexOf('hl') > -1) visH++;
+      }
     });
-    var okSubj = state.subj === 'all' || state.subj === s.id;
-    if (!okSubj) vis = 0;
-    sec.style.display = (okSubj && vis > 0) ? '' : (okSubj && cards.length === 0 ? '' : 'none');
+    sec.style.display = (okSubj && (vis > 0 || cards.length === 0)) ? '' : 'none';
     var cnt = sec.querySelector('[data-cnt]');
     var rec = REC[s.id] || {};
-    var cntTxt = [];
-    if (rec.wrongN) cntTxt.push('오답 ' + rec.wrongN);
-    if (rec.hlCount) cntTxt.push('형광펜·메모 ' + rec.hlCount);
-    if (cnt) cnt.textContent = cntTxt.length ? '· ' + cntTxt.join(' · ') + (vis !== (rec.cardCount || 0) ? ' · 지금 ' + vis + '개' : '') : '';
-    shown += vis;
+    if (cnt){
+      if (!cards.length) cnt.textContent = '';
+      else {
+        var t = '· 표시 ' + vis + '개';
+        if (vis !== (rec.cardCount || 0)) t += ' / 전체 ' + (rec.cardCount || 0) + '개';
+        if (visW) t += ' · 오답 ' + visW;
+        if (visH) t += ' · 형광펜·메모 ' + visH;
+        cnt.textContent = t;
+      }
+    }
+    shown += vis; shownWrong += visW; shownHl += visH;
   });
+  SHOWN.cards = shown; SHOWN.wrong = shownWrong; SHOWN.hl = shownHl;
+  countChips();
+  setSumLine();
   var none = $('noneBox');
   /* 아직 받는 중이거나 실패한 과목이 있으면 '문항 없음' 대신 그 사실을 보여 준다 */
   var pending = plannedSubjects().some(function(s){
     var r = REC[s.id];
     return !r || !r.done || r.pageErr;
   });
-  if (shown === 0 && pending){
+  if (shown === 0 && (pending || TOTAL.cards === 0)){
     if (none) none.remove();
     updatePrintMeta();
     return;
@@ -895,7 +1031,7 @@ function applyFilter(){
     if (!none){
       var d = document.createElement('div');
       d.id = 'noneBox'; d.className = 'emptybox noprint';
-      d.innerHTML = '<h3>이 조건에 맞는 문항이 없습니다</h3><p>위 필터를 <b>전체</b>·<b>5과목 전체</b>로 바꾸면 모든 기록이 보입니다.</p>';
+      d.innerHTML = '<h3>이 조건에 맞는 문항이 없습니다</h3><p>위 필터에서 유형·과목을 <b>전체</b>로 바꾸면 모든 기록이 보입니다.</p>';
       $('out').appendChild(d);
     }
   } else if (none) none.remove();
@@ -913,22 +1049,37 @@ function setSubj(s){
   [].forEach.call(document.querySelectorAll('#subjRow .chip'), function(b){
     b.setAttribute('aria-pressed', String(b.getAttribute('data-subj') === s));
   });
-  if (s !== 'all'){
+  if (s === 'all'){
+    /* 저장된 필터로 한 과목만 받아 둔 상태에서 '전체'를 누르면 나머지 과목도 불러온다 */
+    var added = false;
+    SUBJECTS.forEach(function(x){ if (!x._planned){ planSubject(x); added = true; } });
+    if (added) countChips();
+    SUBJECTS.forEach(function(x){ if (!REC[x.id]) enqueue(x); });
+  } else {
     var one = SUBJECTS.filter(function(x){ return x.id === s; })[0];
     if (one && !one._planned){ planSubject(one); countChips(); enqueue(one); }
   }
   saveFilter(); applyFilter();
 }
+function setCompact(on){
+  compact = !!on;
+  document.documentElement.classList.toggle('compact2', compact);
+  var b = $('btnCompact'); if (b) b.setAttribute('aria-pressed', String(compact));
+  saveFilter();
+  updatePrintMeta();
+}
 function saveFilter(){
-  try { localStorage.setItem(FILTER_KEY, JSON.stringify(state)); } catch(e){}
-  try { history.replaceState(null, '', '?type=' + state.type + '&subj=' + state.subj); } catch(e){}
+  try { localStorage.setItem(FILTER_KEY, JSON.stringify({ type:state.type, subj:state.subj, compact:compact })); } catch(e){}
+  try { history.replaceState(null, '', '?type=' + state.type + '&subj=' + state.subj + (compact ? '&compact=1' : '')); } catch(e){}
 }
 function loadFilter(){
   var q = {};
   try { q = new URLSearchParams(location.search); } catch(e){}
-  var t = q.get('type'), s = q.get('subj');
+  var t = q.get('type'), s = q.get('subj'), c = q.get('compact');
   var saved = readJSON(FILTER_KEY, null);
   if (!t && isObj(saved)) { t = saved.type; s = saved.subj; }
+  if (c !== null) compact = (c === '1' || c === 'true');
+  else if (isObj(saved) && typeof saved.compact === 'boolean') compact = saved.compact;
   if (t === 'wrong' || t === 'hl' || t === 'all') state.type = t;
   if (s && (s === 'all' || SUBJECTS.filter(function(x){ return x.id === s; }).length)) state.subj = s;
 }
@@ -966,6 +1117,8 @@ function boot(){
   CREATED = nowLabel();
   $('madeAt').textContent = '생성 ' + CREATED + ' · CBT 5과목 기록 자동 수집';
   loadFilter();
+  document.documentElement.classList.toggle('compact2', !!compact);
+  $('btnCompact').setAttribute('aria-pressed', String(!!compact));
   [].forEach.call(document.querySelectorAll('#typeRow .chip'), function(b){
     b.setAttribute('aria-pressed', String(b.getAttribute('data-type') === state.type));
   });
@@ -980,6 +1133,7 @@ function boot(){
     var b = e.target.closest('.chip'); if (b) setSubj(b.getAttribute('data-subj'));
   });
   $('btnPrint').addEventListener('click', function(){ window.print(); });
+  $('btnCompact').addEventListener('click', function(){ setCompact(!compact); });
   $('out').addEventListener('click', function(e){
     var b = e.target.closest('[data-retry]');
     if (b) retrySubject(b.getAttribute('data-retry'));
