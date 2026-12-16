@@ -7175,9 +7175,21 @@ else wire();
   }
   var IO = null;
   function qById(id) { if (!TW) buildTW(); return TW.byId[id] || null; }
+  var banN = -1;
+  function refreshBan() {
+    if (!FILTER) return;
+    var el = D.getElementById('cb4ban');
+    if (!el) return;
+    var n = safe(function () { return list.length; }, -1);
+    if (n === banN) return;
+    banN = n;
+    var sp = el.querySelector('span');
+    if (sp) sp.innerHTML = esc0(FILTERLBL) + ' · <b>' + n + '문항</b>';
+  }
   function afterRender() {
     var card = D.getElementById('card');
     if (!card) return;
+    try { refreshBan(); } catch (e) {}
     var cards = card.querySelectorAll('.rcard[data-qid]');
     var i, q, el;
     if (cards.length) {
