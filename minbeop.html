@@ -1000,6 +1000,72 @@ body.mockopen .mockpanel{display:flex}
 .exshort .exsin{flex:1;min-width:0;border:1.5px solid #cfd6e2;border-radius:12px;padding:11px 13px;
   font-size:18px;font-family:inherit;background:#fff;color:#151c28}
 .exshort .exsin:focus{outline:none;border-color:var(--navy2);background:#f6f9ff}
+
+/* ⚡ 함정 숫자·주체 1분 훈련 + 모바일 상단 정리 (2026-12-16) */
+@media (max-width:430px){
+  body.readmode .selin.moderow{flex-wrap:wrap;row-gap:5px}
+  body.readmode .selin.moderow .modetabs{flex:1 1 100%;width:100%;overflow:visible;flex-wrap:wrap;gap:4px}
+  body.readmode .selin.moderow .mtab{flex:0 1 auto;padding:5px 9px;font-size:11px}
+  body.readmode .selin.moderow .readtab{flex:1 1 auto;margin-left:0;min-width:0;padding:6px 8px;justify-content:center}
+  body.readmode .selin.moderow .readtab.tooltab .rlbl,
+  body.readmode .selin.moderow .readtab.examtab .rlbl{display:none}
+  body.readmode .selin.moderow .nfb.hlrd{flex:1 1 auto;margin-left:0;min-width:0;justify-content:center;padding:6px 8px;font-size:11px}
+  body.readmode .selin.moderow .nfb.hlrd .nlbl{display:inline}
+  body.readmode .selin.moderow .nfb.hlrd .ns{display:none}
+}
+.toolpop{width:560px;max-width:calc(100vw - 16px);max-height:calc(100vh - 96px);overflow:auto}
+.toolpop .tpl{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;padding:6px;max-height:none;overflow:visible;align-content:start}
+.toolpop .tpl .tpdiv{display:none}
+.toolpop .tpl .tpi{align-items:flex-start;gap:7px;padding:8px 8px;border:1px solid #eef1f6;border-radius:10px}
+.toolpop .tpl .tpi .tpic{width:18px;font-size:15px}
+.toolpop .tpl .tpi .tptx b{font-size:12.5px;line-height:1.25}
+.toolpop .tpl .tpi .tptx i{font-size:11px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:430px){.toolpop{width:calc(100vw - 16px)}}
+.trapback{position:fixed;inset:0;background:rgba(10,20,35,.5);z-index:90;display:none}
+body.trapopen .trapback{display:block}
+body.trapopen{overflow:hidden}
+.trappan{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;width:min(560px,calc(100vw - 20px));
+  max-height:calc(100vh - 24px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none}
+body.trapopen .trappan{display:block}
+.trapph{display:flex;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px solid #e6ecf5;background:#f6f8fc;position:sticky;top:0;z-index:2}
+.trappt{font-size:13.5px;font-weight:900;color:#1c2b47}
+.trapst{font-size:12px;font-weight:800;color:#5a6b85;background:#e9eff8;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.trapclock{margin-left:auto;font-size:13.5px;font-weight:900;color:#1d4f80;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trapclock.warn{color:#c0392b}
+.trappx{appearance:none;border:1px solid #cfd6e2;background:#fff;color:#33405a;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
+.trapbody{padding:14px 14px 16px}
+.trapq{font-size:16px;font-weight:700;line-height:1.55;color:#14213a;min-height:76px;padding:13px 13px;border:1px solid #dfe7f2;border-radius:12px;background:#fbfcfe}
+.trapbtns{display:flex;gap:10px;margin-top:12px}
+.trapbtn{flex:1;appearance:none;border:2px solid #bfd3ea;border-radius:14px;background:#fff;padding:13px 8px;font-size:22px;font-weight:900;cursor:pointer;color:#123a63;font-family:inherit;line-height:1.1}
+.trapbtn small{display:block;font-size:11px;font-weight:700;color:#6b7787;margin-top:2px}
+.trapbtn.o{border-color:#8fc3a4;color:#1f6b41}
+.trapbtn.x{border-color:#e2a9a2;color:#a8382f}
+.trapbtn.correct{background:#eaf7ef;border-color:#1f6b41;box-shadow:0 0 0 2px rgba(31,107,65,.18)}
+.trapbtn.wrong{background:#fdeeec;border-color:#a8382f}
+.trapbtn:disabled{cursor:default}
+.trapfb{margin-top:12px;border-radius:12px;padding:11px 12px;font-size:13.5px;line-height:1.55}
+.trapfb.ok{background:#eef9f2;border:1px solid #bfe3cc;color:#175233}
+.trapfb.ng{background:#fdf1ef;border:1px solid #f0c5bf;color:#8b2e26}
+.trapfb .trapresline{font-weight:900;font-size:14px;margin-bottom:3px}
+.trapexp{font-weight:600}
+.trapnext{margin-top:10px;appearance:none;border:0;background:#123a63;color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;width:100%}
+.trapres{padding:6px 2px 2px;text-align:center}
+.trapres .trapbig{font-size:40px;font-weight:900;color:#123a63;line-height:1.1}
+.trapres .trapsum{font-size:13.5px;font-weight:700;color:#4a5a72;margin-top:6px}
+.trapres .trapmsg{font-size:14px;font-weight:800;margin-top:8px;color:#1f6b41}
+.trapres .trapmsg.bad{color:#a8382f}
+.traplist{text-align:left;margin-top:12px;border-top:1px solid #e6ecf5;padding-top:8px;font-size:12.5px;color:#3c4a60;line-height:1.5}
+.traplist div{padding:5px 0;border-bottom:1px dashed #eef1f6}
+.traplist b{color:#a8382f}
+.trapacts{display:flex;gap:8px;margin-top:12px}
+.trapacts button{flex:1;appearance:none;border:1px solid #cfd6e2;background:#fff;border-radius:10px;padding:11px 8px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;color:#22314c}
+.trapacts .primary{background:#123a63;border-color:#123a63;color:#fff}
+@media (max-width:430px){
+  .trappt{font-size:12.5px}
+  .trapst{font-size:11px;padding:2px 6px}
+  .trapclock{font-size:12.5px}
+  .trapq{font-size:15px}
+}
 </style>
 <style id="t123css">
 /* ═══ [2026-12-15] 1·2·3번 도구 — 단계별 풀이 · 간이 계산기 · 3초 퀴즈 · 판례 결론 훈련 ═══
@@ -1257,8 +1323,9 @@ body.cb4filter .card{padding-bottom:66px}
     <a class="tpi hi" href="traps50.html"><span class="tpic">⚠️</span><span class="tptx"><b>함정 50선</b><i>출제위원 말장난·함정 패턴 50개</i></span></a>
     <a class="tpi" href="numbers.html"><span class="tpic">📐</span><span class="tptx"><b>공식·숫자</b><i>계산공식 51 · 5과목 숫자 770</i></span></a>
     <a class="tpi" href="mindmap.html"><span class="tpic">🧠</span><span class="tptx"><b>마인드맵</b><i>5과목 뼈대 목차 60장</i></span></a>
+    <button type="button" class="tpi trapmenu" id="btnTrapDrill"><span class="tpic">⚡</span><span class="tptx"><b>함정 숫자·주체 1분 훈련</b><i>날짜·금액·비율·주체를 O/X로 10문항 스피드 판별</i></span></button>
+    <button type="button" class="tpi t123menu" id="btnT123Case"><span class="tpic">⚖️</span><span class="tptx"><b>판례 결론 훈련</b><i>유효·무효·대항·취소 — 판례 요지 한 줄로 결론을 찍습니다</i></span></button><a class="tpi" href="export-notes.html"><span class="tpic">🖨️</span><span class="tptx"><b>5과목 오답·형광펜</b><i>전과목 오답·형광펜 모아 A4 인쇄·PDF 저장</i></span></a>
   </div>
-  <button type="button" class="tpi t123menu" id="btnT123Case"><span class="tpic">⚖️</span><span class="tptx"><b>판례 결론 훈련</b><i>유효·무효·대항·취소 — 판례 요지 한 줄로 결론을 찍습니다</i></span></button><a class="tpi" href="export-notes.html"><span class="tpic">🖨️</span><span class="tptx"><b>5과목 오답·형광펜</b><i>전과목 오답·형광펜 모아 A4 인쇄·PDF 저장</i></span></a>
   <div class="tpf">메뉴 밖을 누르거나 Esc를 누르면 닫힙니다.</div>
 </div>
 
@@ -7168,6 +7235,118 @@ else wire();
   setTimeout(function () { try { afterRender(); } catch (e) {} }, 1500);
 })();
 
+</script>
+
+<div class="trapback" id="trapBack"></div>
+<div class="trappan" id="trapPan" role="dialog" aria-modal="true" aria-label="함정 숫자·주체 1분 훈련" hidden>
+  <div class="trapph">
+    <span class="trappt">⚡ 함정 숫자·주체 1분 훈련</span>
+    <span class="trapst" id="trapStat">1 / 10</span>
+    <span class="trapclock" id="trapClock">⏱ 1:00</span>
+    <button type="button" class="trappx" id="trapX" aria-label="함정 훈련 닫기">✕</button>
+  </div>
+  <div class="trapbody" id="trapBody"></div>
+</div>
+
+<script>
+/* ⚡ 함정 숫자·주체 1분 훈련 (2026-12-16) */
+(function(){
+  var BANK = [{"s":"2인 이상이 동일한 위난으로 사망한 경우에는 동시에 사망한 것으로 추정한다.","a":"O","e":"민법 제30조는 '추정'한다고 정한다. '간주'가 아니다."},{"s":"보통실종의 실종기간은 3년이다.","a":"X","e":"보통실종기간은 5년이다(제27조 제1항)."},{"s":"전쟁으로 인한 특별실종기간은 3년이다.","a":"X","e":"전쟁·선박침몰·화재 등 특별실종기간은 위난이 끝난 뒤 1년이다(제27조 제2항)."},{"s":"사단법인의 정관변경은 총사원 3분의 2 이상의 동의와 주무관청의 허가로 효력이 생긴다.","a":"O","e":"정관변경은 총사원 3분의 2 이상 동의와 주무관청 허가가 모두 필요하다(제42조 제1항)."},{"s":"사단법인의 해산결의는 총사원 과반수의 동의로 할 수 있다.","a":"X","e":"해산결의는 총사원 4분의 3 이상의 동의가 있어야 한다. 다만 정관에 다른 규정이 있으면 그에 의한다(제77조)."},{"s":"총회의 결의는 민법 또는 정관에 다른 규정이 없으면 사원 과반수의 출석과 출석사원의 결의권의 과반수로써 한다.","a":"O","e":"제75조 제1항의 총회 결의 요건이다."},{"s":"총회의 소집은 회의 1주간 전에 그 통지가 상대방에게 도달하여야 한다.","a":"X","e":"1주간 전에 통지를 '발하면' 되므로 도달을 요하지 않는다(제71조, 발신주의)."},{"s":"법인설립의 허가가 있으면 그 허가서가 도착한 날부터 3주간 내에 설립등기를 하여야 한다.","a":"O","e":"제49조 제2항의 3주간 내 설립등기 기간이다."},{"s":"청산이 종결된 때에는 감사가 3주간 내에 이를 등기하고 주무관청에 신고한다.","a":"X","e":"청산종결 등기·신고 의무자는 감사가 아니라 청산인이다(제93조)."},{"s":"취소권은 추인할 수 있는 날부터 3년, 법률행위를 한 날부터 10년 내에 행사하여야 한다.","a":"O","e":"제146조의 취소권 행사기간이다. 둘 중 먼저 지나는 기간이 지나면 소멸한다."},{"s":"1개월 단위로 지급되는 집합건물의 관리비채권에는 3년의 단기소멸시효가 적용된다.","a":"O","e":"1년 이내의 정기로 지급하는 금전채권으로서 3년의 단기소멸시효가 적용된다(제163조 제1호)."},{"s":"지상권은 소멸시효에 걸리지 않는다.","a":"X","e":"소유권만 소멸시효에 걸리지 않는다. 지상권·지역권은 20년간 행사하지 않으면 시효로 소멸한다(제162조 제2항)."},{"s":"채권은 20년간 행사하지 않으면 소멸시효가 완성한다.","a":"X","e":"채권의 소멸시효는 10년이다. 채권·소유권 이외의 재산권이 20년이다(제162조)."},{"s":"최고가 있은 후 6개월 내에 압류 또는 가압류를 하면 그 최고는 시효중단의 효력이 있다.","a":"O","e":"최고는 6개월 안에 재판상 청구·압류·가압류 등을 해야 시효중단 효력이 생긴다(제174조)."},{"s":"금전채무의 이행지체로 발생한 지연손해금채권에는 3년의 단기소멸시효가 적용되지 않는다.","a":"O","e":"지연손해금은 이자가 아니므로 3년 단기소멸시효의 대상이 되지 않는다(판례)."},{"s":"부부의 일방이 다른 일방에 대하여 가지는 권리는 혼인관계가 종료된 때부터 6개월 내에는 소멸시효가 완성되지 않는다.","a":"O","e":"제180조 제2항의 혼인관계 종료 후 6개월 유예다."},{"s":"수목의 소유를 목적으로 하는 지상권의 최단존속기간은 20년이다.","a":"X","e":"수목의 소유를 목적으로 하는 지상권의 최단존속기간은 30년이다(제280조 제1항)."},{"s":"지상권자가 2년 이상의 지료를 지급하지 아니한 때에는 지상권설정자는 지상권의 소멸을 청구할 수 있다.","a":"O","e":"제287조의 지상권 소멸청구 사유다."},{"s":"저당권은 채무불이행으로 인한 지연배상에 대하여 원본의 이행기일을 경과한 후의 3년분에 한하여 효력이 미친다.","a":"X","e":"원본의 이행기일을 경과한 후의 1년분에 한하여 저당권의 효력이 미친다(제360조)."},{"s":"임차인이 비용상환청구를 하려면 임대인이 목적물을 반환받은 날부터 6개월 내에 행사하여야 한다.","a":"O","e":"제646조·제647조의 비용상환청구권 행사기간은 6개월이다."},{"s":"유실물의 피해자는 유실한 날부터 1년 내에 그 물건의 반환을 청구할 수 있다.","a":"X","e":"도품·유실물의 피해자·유실자는 도난·유실한 날부터 2년 안에 반환을 청구할 수 있다(제250조·제251조)."},{"s":"건물 임대차의 전세권 존속기간을 1년 미만으로 정하면 1년으로 본다.","a":"O","e":"건물 전세권은 존속기간을 1년 미만으로 정하면 1년으로 본다(제312조 제2항)."},{"s":"토지공유자의 1인은 지분에 관하여 그 토지를 위한 지역권을 소멸하게 할 수 있다.","a":"X","e":"지역권의 불가분성 때문에 토지공유자의 1인은 지분에 관하여 지역권을 소멸하게 하지 못한다(제291조)."},{"s":"공유물의 관리는 지분의 과반수로 정한다.","a":"O","e":"공유물의 관리 및 변경은 공유자 지분의 과반수로 정한다(제265조)."}];
+  var back=document.getElementById('trapBack'), pan=document.getElementById('trapPan');
+  var bodyEl=document.getElementById('trapBody'), statEl=document.getElementById('trapStat'), clockEl=document.getElementById('trapClock');
+  var openBtn=document.getElementById('btnTrapDrill');
+  if(!back || !pan || !bodyEl || !openBtn || !BANK || !BANK.length) return;
+  var set=[], res=[], idx=0, score=0, answered=false, ended=false, t0=0, timer=null;
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function closeMenu(){
+    var pop=document.getElementById('toolPop'), tb=document.getElementById('btnTools');
+    if(pop){ pop.classList.remove('open'); pop.setAttribute('aria-hidden','true'); }
+    if(tb){ tb.classList.remove('on'); tb.setAttribute('aria-expanded','false'); }
+  }
+  function openDrill(){
+    closeMenu();
+    document.body.classList.add('trapopen');
+    pan.removeAttribute('hidden');
+    newSet();
+  }
+  function closeDrill(){
+    if(timer){ clearInterval(timer); timer=null; }
+    document.body.classList.remove('trapopen');
+    pan.setAttribute('hidden','');
+  }
+  function tick(){
+    var el=Math.floor((Date.now()-t0)/1000), rem=Math.max(0,60-el);
+    clockEl.textContent='⏱ '+Math.floor(rem/60)+':'+('0'+(rem%60)).slice(-2);
+    clockEl.classList.toggle('warn', rem<=10);
+    if(rem<=0 && !ended) finish(true);
+  }
+  function newSet(){
+    set=shuffle(BANK.slice()).slice(0,10);
+    res=[]; idx=0; score=0; answered=false; ended=false; t0=Date.now();
+    if(timer) clearInterval(timer);
+    timer=setInterval(tick, 200); tick();
+    renderQ();
+  }
+  function renderQ(){
+    if(idx>=set.length){ finish(false); return; }
+    answered=false;
+    statEl.textContent=(idx+1)+' / '+set.length;
+    var it=set[idx];
+    bodyEl.innerHTML='<div class="trapq">'+esc(it.s)+'</div>'+
+      '<div class="trapbtns"><button type="button" class="trapbtn o" data-v="O">O <small>맞다</small></button>'+
+      '<button type="button" class="trapbtn x" data-v="X">X <small>틀리다</small></button></div>'+
+      '<div class="trapfb" id="trapFb" hidden></div>';
+    var bs=bodyEl.querySelectorAll('.trapbtn');
+    for(var i=0;i<bs.length;i++){ (function(b){ b.addEventListener('click', function(){ answer(b.getAttribute('data-v')); }); })(bs[i]); }
+  }
+  function answer(v){
+    if(answered || ended) return;
+    answered=true;
+    var it=set[idx], ok=(v===it.a); res[idx]=ok; if(ok) score++;
+    var bs=bodyEl.querySelectorAll('.trapbtn');
+    for(var i=0;i<bs.length;i++){
+      var b=bs[i]; b.disabled=true;
+      if(b.getAttribute('data-v')===it.a) b.classList.add('correct');
+      if(b.getAttribute('data-v')===v && !ok) b.classList.add('wrong');
+    }
+    var fb=document.getElementById('trapFb'); fb.hidden=false;
+    fb.className='trapfb '+(ok?'ok':'ng');
+    fb.innerHTML='<div class="trapresline">'+(ok?'⭕ 정답':'❌ 오답')+' — 정답은 '+esc(it.a)+'</div>'+
+      '<div class="trapexp">'+esc(it.e)+'</div>'+
+      '<button type="button" class="trapnext" id="trapNext">'+(idx+1>=set.length?'결과 보기 ➜':'다음 문제 ➜')+'</button>';
+    document.getElementById('trapNext').addEventListener('click', function(){ idx++; renderQ(); });
+  }
+  function fmt(sec){ return Math.floor(sec/60)+'분 '+('0'+(sec%60)).slice(-2)+'초'; }
+  function finish(timeup){
+    if(ended) return; ended=true;
+    if(timer){ clearInterval(timer); timer=null; }
+    var el=Math.min(60, Math.floor((Date.now()-t0)/1000));
+    var total=set.length, msg, cls='';
+    if(timeup) msg='⏰ 1분 시간 종료! '+score+'문항 맞힘';
+    else if(score===total) msg='완벽하다! 10문항 모두 정답';
+    else if(score>=8) msg='좋다! 함정 감각이 살아 있다';
+    else if(score>=6) msg='조금만 더 — 틀린 기준을 다시 보자';
+    else { msg='기준 숫자를 다시 정리해 보자'; cls=' bad'; }
+    var wrongHtml='';
+    for(var i=0;i<total;i++){
+      if(res[i]===false){ wrongHtml+='<div>✗ '+esc(set[i].s)+' <b>→ '+esc(set[i].a)+'</b></div>'; }
+      else if(res[i]===undefined){ wrongHtml+='<div>– '+esc(set[i].s)+' <b>→ '+esc(set[i].a)+' (미응답)</b></div>'; }
+    }
+    statEl.textContent='결과';
+    bodyEl.innerHTML='<div class="trapres"><div class="trapbig">'+score+' / '+total+'</div>'+
+      '<div class="trapsum">'+(timeup?'1분 시간 종료':'소요 시간 '+fmt(el))+' · 정답 '+score+'문항</div>'+
+      '<div class="trapmsg'+cls+'">'+msg+'</div>'+
+      (wrongHtml?'<div class="traplist">'+wrongHtml+'</div>':'')+
+      '<div class="trapacts"><button type="button" class="primary" id="trapAgain">다시 10문항 새 세트</button><button type="button" id="trapClose">닫기</button></div></div>';
+    document.getElementById('trapAgain').addEventListener('click', newSet);
+    document.getElementById('trapClose').addEventListener('click', closeDrill);
+  }
+  openBtn.addEventListener('click', function(e){ e.preventDefault(); openDrill(); });
+  var xBtn=document.getElementById('trapX'); if(xBtn) xBtn.addEventListener('click', closeDrill);
+  back.addEventListener('click', closeDrill);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && document.body.classList.contains('trapopen')) closeDrill(); });
+})();
 </script>
 </body>
 </html>

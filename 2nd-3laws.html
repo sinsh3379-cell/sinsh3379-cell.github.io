@@ -1040,6 +1040,72 @@ body.blankmode .bcard + .bcard{margin-top:14px}
 .exshort .exsin{flex:1;min-width:0;border:1.5px solid #cfd6e2;border-radius:12px;padding:11px 13px;
   font-size:18px;font-family:inherit;background:#fff;color:#151c28}
 .exshort .exsin:focus{outline:none;border-color:var(--navy2);background:#f6f9ff}
+
+/* ⚡ 함정 숫자·주체 1분 훈련 + 모바일 상단 정리 (2026-12-16) */
+@media (max-width:430px){
+  body.readmode .selin.moderow{flex-wrap:wrap;row-gap:5px}
+  body.readmode .selin.moderow .modetabs{flex:1 1 100%;width:100%;overflow:visible;flex-wrap:wrap;gap:4px}
+  body.readmode .selin.moderow .mtab{flex:0 1 auto;padding:5px 9px;font-size:11px}
+  body.readmode .selin.moderow .readtab{flex:1 1 auto;margin-left:0;min-width:0;padding:6px 8px;justify-content:center}
+  body.readmode .selin.moderow .readtab.tooltab .rlbl,
+  body.readmode .selin.moderow .readtab.examtab .rlbl{display:none}
+  body.readmode .selin.moderow .nfb.hlrd{flex:1 1 auto;margin-left:0;min-width:0;justify-content:center;padding:6px 8px;font-size:11px}
+  body.readmode .selin.moderow .nfb.hlrd .nlbl{display:inline}
+  body.readmode .selin.moderow .nfb.hlrd .ns{display:none}
+}
+.toolpop{width:560px;max-width:calc(100vw - 16px);max-height:calc(100vh - 96px);overflow:auto}
+.toolpop .tpl{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;padding:6px;max-height:none;overflow:visible;align-content:start}
+.toolpop .tpl .tpdiv{display:none}
+.toolpop .tpl .tpi{align-items:flex-start;gap:7px;padding:8px 8px;border:1px solid #eef1f6;border-radius:10px}
+.toolpop .tpl .tpi .tpic{width:18px;font-size:15px}
+.toolpop .tpl .tpi .tptx b{font-size:12.5px;line-height:1.25}
+.toolpop .tpl .tpi .tptx i{font-size:11px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:430px){.toolpop{width:calc(100vw - 16px)}}
+.trapback{position:fixed;inset:0;background:rgba(10,20,35,.5);z-index:90;display:none}
+body.trapopen .trapback{display:block}
+body.trapopen{overflow:hidden}
+.trappan{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:91;width:min(560px,calc(100vw - 20px));
+  max-height:calc(100vh - 24px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none}
+body.trapopen .trappan{display:block}
+.trapph{display:flex;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px solid #e6ecf5;background:#f6f8fc;position:sticky;top:0;z-index:2}
+.trappt{font-size:13.5px;font-weight:900;color:#1c2b47}
+.trapst{font-size:12px;font-weight:800;color:#5a6b85;background:#e9eff8;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.trapclock{margin-left:auto;font-size:13.5px;font-weight:900;color:#1d4f80;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trapclock.warn{color:#c0392b}
+.trappx{appearance:none;border:1px solid #cfd6e2;background:#fff;color:#33405a;border-radius:8px;padding:4px 9px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
+.trapbody{padding:14px 14px 16px}
+.trapq{font-size:16px;font-weight:700;line-height:1.55;color:#14213a;min-height:76px;padding:13px 13px;border:1px solid #dfe7f2;border-radius:12px;background:#fbfcfe}
+.trapbtns{display:flex;gap:10px;margin-top:12px}
+.trapbtn{flex:1;appearance:none;border:2px solid #bfd3ea;border-radius:14px;background:#fff;padding:13px 8px;font-size:22px;font-weight:900;cursor:pointer;color:#123a63;font-family:inherit;line-height:1.1}
+.trapbtn small{display:block;font-size:11px;font-weight:700;color:#6b7787;margin-top:2px}
+.trapbtn.o{border-color:#8fc3a4;color:#1f6b41}
+.trapbtn.x{border-color:#e2a9a2;color:#a8382f}
+.trapbtn.correct{background:#eaf7ef;border-color:#1f6b41;box-shadow:0 0 0 2px rgba(31,107,65,.18)}
+.trapbtn.wrong{background:#fdeeec;border-color:#a8382f}
+.trapbtn:disabled{cursor:default}
+.trapfb{margin-top:12px;border-radius:12px;padding:11px 12px;font-size:13.5px;line-height:1.55}
+.trapfb.ok{background:#eef9f2;border:1px solid #bfe3cc;color:#175233}
+.trapfb.ng{background:#fdf1ef;border:1px solid #f0c5bf;color:#8b2e26}
+.trapfb .trapresline{font-weight:900;font-size:14px;margin-bottom:3px}
+.trapexp{font-weight:600}
+.trapnext{margin-top:10px;appearance:none;border:0;background:#123a63;color:#fff;border-radius:10px;padding:10px 14px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;width:100%}
+.trapres{padding:6px 2px 2px;text-align:center}
+.trapres .trapbig{font-size:40px;font-weight:900;color:#123a63;line-height:1.1}
+.trapres .trapsum{font-size:13.5px;font-weight:700;color:#4a5a72;margin-top:6px}
+.trapres .trapmsg{font-size:14px;font-weight:800;margin-top:8px;color:#1f6b41}
+.trapres .trapmsg.bad{color:#a8382f}
+.traplist{text-align:left;margin-top:12px;border-top:1px solid #e6ecf5;padding-top:8px;font-size:12.5px;color:#3c4a60;line-height:1.5}
+.traplist div{padding:5px 0;border-bottom:1px dashed #eef1f6}
+.traplist b{color:#a8382f}
+.trapacts{display:flex;gap:8px;margin-top:12px}
+.trapacts button{flex:1;appearance:none;border:1px solid #cfd6e2;background:#fff;border-radius:10px;padding:11px 8px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;color:#22314c}
+.trapacts .primary{background:#123a63;border-color:#123a63;color:#fff}
+@media (max-width:430px){
+  .trappt{font-size:12.5px}
+  .trapst{font-size:11px;padding:2px 6px}
+  .trapclock{font-size:12.5px}
+  .trapq{font-size:15px}
+}
 </style>
 <style id="t123css">
 /* ═══ [2026-12-15] 1·2·3번 도구 — 단계별 풀이 · 간이 계산기 · 3초 퀴즈 · 판례 결론 훈련 ═══
@@ -1303,8 +1369,9 @@ body.cb4filter .card{padding-bottom:66px}
     <a class="tpi hi" href="traps50.html"><span class="tpic">⚠️</span><span class="tptx"><b>함정 50선</b><i>출제위원 말장난·함정 패턴 50개</i></span></a>
     <a class="tpi" href="numbers.html"><span class="tpic">📐</span><span class="tptx"><b>공식·숫자</b><i>계산공식 51 · 5과목 숫자 770</i></span></a>
     <a class="tpi" href="mindmap.html"><span class="tpic">🧠</span><span class="tptx"><b>마인드맵</b><i>5과목 뼈대 목차 60장</i></span></a>
+    <button type="button" class="tpi trapmenu" id="btnTrapDrill"><span class="tpic">⚡</span><span class="tptx"><b>함정 숫자·주체 1분 훈련</b><i>날짜·금액·비율·주체를 O/X로 10문항 스피드 판별</i></span></button>
+    <button type="button" class="tpi t123menu" id="btnT123Quiz"><span class="tpic">⚡</span><span class="tptx"><b>주체·정족수 3초 퀴즈</b><i>누가·얼마 — 3초 안에 찍고 바로 해설을 봅니다</i></span></button><a class="tpi" href="export-notes.html"><span class="tpic">🖨️</span><span class="tptx"><b>5과목 오답·형광펜</b><i>전과목 오답·형광펜 모아 A4 인쇄·PDF 저장</i></span></a>
   </div>
-  <button type="button" class="tpi t123menu" id="btnT123Quiz"><span class="tpic">⚡</span><span class="tptx"><b>주체·정족수 3초 퀴즈</b><i>누가·얼마 — 3초 안에 찍고 바로 해설을 봅니다</i></span></button><a class="tpi" href="export-notes.html"><span class="tpic">🖨️</span><span class="tptx"><b>5과목 오답·형광펜</b><i>전과목 오답·형광펜 모아 A4 인쇄·PDF 저장</i></span></a>
   <div class="tpf">메뉴 밖을 누르거나 Esc를 누르면 닫힙니다.</div>
 </div>
 
@@ -7780,6 +7847,118 @@ else wire();
   setTimeout(function () { try { afterRender(); } catch (e) {} }, 1500);
 })();
 
+</script>
+
+<div class="trapback" id="trapBack"></div>
+<div class="trappan" id="trapPan" role="dialog" aria-modal="true" aria-label="함정 숫자·주체 1분 훈련" hidden>
+  <div class="trapph">
+    <span class="trappt">⚡ 함정 숫자·주체 1분 훈련</span>
+    <span class="trapst" id="trapStat">1 / 10</span>
+    <span class="trapclock" id="trapClock">⏱ 1:00</span>
+    <button type="button" class="trappx" id="trapX" aria-label="함정 훈련 닫기">✕</button>
+  </div>
+  <div class="trapbody" id="trapBody"></div>
+</div>
+
+<script>
+/* ⚡ 함정 숫자·주체 1분 훈련 (2026-12-16) */
+(function(){
+  var BANK = [{"s":"의무관리대상 공동주택을 건설한 사업주체는 입주예정자의 과반수가 입주할 때까지 그 공동주택을 관리한다.","a":"O","e":"입주예정자의 과반수가 입주할 때까지 사업주체가 관리하고, 과반수가 입주하면 입주자등에게 통지하여 관리를 요구한다."},{"s":"관리방법은 전체 입주자등의 3분의 2 이상의 찬성으로 정한다.","a":"X","e":"관리방법은 전체 입주자등의 과반수 찬성으로 정한다."},{"s":"입주자대표회의 회장은 관리규약을 제정·개정한 날부터 60일 이내에 신고서를 시장·군수·구청장에게 제출해야 한다.","a":"X","e":"관리규약을 제정·개정한 날부터 30일 이내에 시장·군수·구청장에게 제출한다."},{"s":"감사 요청은 입주자등이 전체의 10분의 2 이상의 동의를 받아 지방자치단체의 장에게 한다.","a":"O","e":"입주자등 전체의 10분의 2 이상 동의로 지방자치단체의 장에게 감사를 요청한다."},{"s":"300세대 이상인 공동주택의 관리주체는 관리규약으로 정하는 범위·방법·절차에 따라 회의록을 공개하여야 한다.","a":"O","e":"300세대 이상은 회의록 공개 의무, 300세대 미만은 공개할 수 있다."},{"s":"관리주체는 회계연도마다 사업실적서와 결산서를 회계연도 종료 후 3개월 이내에 입주자대표회의에 제출한다.","a":"X","e":"회계연도 종료 후 2개월 이내에 입주자대표회의에 제출한다(시행령 제26조 제3항)."},{"s":"분쟁조정 조정안을 제시받은 당사자는 30일 이내에 수락 여부를 서면 통보하며, 기간 내 의사표시가 없으면 수락한 것으로 본다.","a":"O","e":"조정안 통보 후 30일 이내 통보, 기간 내 미통보 시 수락 간주다."},{"s":"주택관리업자는 등록이 말소된 뒤 1년이 지나지 않았으면 다시 등록할 수 없다.","a":"X","e":"등록이 말소된 뒤 2년이 지나지 않았으면 다시 등록할 수 없다(공동주택관리법 제52조 제2항)."},{"s":"500세대 미만 공동주택은 3천만원, 500세대 이상은 5천만원을 보장하는 보증보험·공제 가입 또는 공탁을 하여야 한다.","a":"O","e":"시행령 제70조의 500세대 기준 보증금액이다."},{"s":"토지임대부 분양주택의 토지 임대차기간은 40년 이내이고, 주택 소유자의 75퍼센트 이상이 갱신을 청구하면 40년 범위에서 갱신할 수 있다.","a":"O","e":"주택법 제78조의 토지임대부 분양주택 임대차기간 기준이다."},{"s":"고층건축물은 층수 20층 이상이거나 높이 100미터 이상인 건축물이다.","a":"X","e":"고층건축물은 층수 30층 이상이거나 높이 120미터 이상인 건축물이다."},{"s":"고층건축물에는 승용승강기 중 1대 이상을 피난용승강기로 설치하여야 한다.","a":"O","e":"건축법 시행령의 피난용승강기 설치 기준이다."},{"s":"특별시장 또는 광역시장의 허가를 받아야 하는 건축물은 층수 15층 이상이거나 연면적 합계 5만 제곱미터 이상이다.","a":"X","e":"층수 21층 이상이거나 연면적 합계 10만 제곱미터 이상이다(건축법 시행령 제8조)."},{"s":"바닥면적 합계 85제곱미터 미만인 증축·개축·재축은 건축신고 대상 건축물에 해당한다.","a":"O","e":"건축법 시행령의 건축신고 대상 기준이다."},{"s":"승강기는 설치검사를 받은 날부터 15년이 지나면 정밀안전검사를 받고, 그 후 3년마다 정기적으로 정밀안전검사를 받는다.","a":"O","e":"승강기 안전관리법 제32조 제1항 제3호의 정밀안전검사 주기다."},{"s":"피난안내방송은 연 2회 이상 실시하면 된다.","a":"X","e":"피난안내방송은 분기별 1회 이상 실시해야 한다."},{"s":"입주자대표회의의 회장·부회장·감사는 각 1명씩 선출한다.","a":"O","e":"임원은 회장·부회장·감사를 각 1명씩 선출한다."},{"s":"입주자대표회의 소집 통지는 회의 개최 5일 전까지 하여야 한다.","a":"O","e":"소집은 회의 개최 5일 전까지 통지한다."},{"s":"16층 이상 또는 연면적 3만 제곱미터 이상의 건축물은 1종시설물이다.","a":"X","e":"시설물의 안전 및 유지관리에 관한 특별법 제7조는 16층 이상 또는 연면적 3만 제곱미터 이상의 건축물 등을 2종시설물로 정한다."},{"s":"주택관리 분쟁의 중앙분쟁조정위원회는 위원장 1명을 포함한 15명 이내의 위원으로 구성한다.","a":"O","e":"공동주택관리법 제73조 제1항의 중앙분쟁조정위원회 구성 기준이다."},{"s":"지구 지정과 자료 작성·관리는 소방관서장이 맡는다.","a":"X","e":"지구 지정과 자료 작성·관리는 시·도지사가, 화재안전조사와 소방설비 설치명령·훈련은 소방관서장이 맡는다."},{"s":"아파트로서 4층 이상인 층의 각 세대가 2개 이상의 직통계단을 사용할 수 없는 경우 발코니에 대피공간을 하나 이상 설치하여야 한다.","a":"O","e":"건축법 시행령 제46조 제4항의 대피공간 설치 기준이다."},{"s":"안전영향평가 결과는 지방의회의 동의를 얻어 시·도지사가 확정한다.","a":"X","e":"안전영향평가 결과는 건축위원회의 심의를 거쳐 확정한다(건축법 제13조의 2 제3항)."},{"s":"기본계획은 국토교통부장관이 5년마다 수립한다.","a":"O","e":"기본계획 수립 주체는 국토교통부장관이고 수립 주기는 5년마다다."}];
+  var back=document.getElementById('trapBack'), pan=document.getElementById('trapPan');
+  var bodyEl=document.getElementById('trapBody'), statEl=document.getElementById('trapStat'), clockEl=document.getElementById('trapClock');
+  var openBtn=document.getElementById('btnTrapDrill');
+  if(!back || !pan || !bodyEl || !openBtn || !BANK || !BANK.length) return;
+  var set=[], res=[], idx=0, score=0, answered=false, ended=false, t0=0, timer=null;
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function closeMenu(){
+    var pop=document.getElementById('toolPop'), tb=document.getElementById('btnTools');
+    if(pop){ pop.classList.remove('open'); pop.setAttribute('aria-hidden','true'); }
+    if(tb){ tb.classList.remove('on'); tb.setAttribute('aria-expanded','false'); }
+  }
+  function openDrill(){
+    closeMenu();
+    document.body.classList.add('trapopen');
+    pan.removeAttribute('hidden');
+    newSet();
+  }
+  function closeDrill(){
+    if(timer){ clearInterval(timer); timer=null; }
+    document.body.classList.remove('trapopen');
+    pan.setAttribute('hidden','');
+  }
+  function tick(){
+    var el=Math.floor((Date.now()-t0)/1000), rem=Math.max(0,60-el);
+    clockEl.textContent='⏱ '+Math.floor(rem/60)+':'+('0'+(rem%60)).slice(-2);
+    clockEl.classList.toggle('warn', rem<=10);
+    if(rem<=0 && !ended) finish(true);
+  }
+  function newSet(){
+    set=shuffle(BANK.slice()).slice(0,10);
+    res=[]; idx=0; score=0; answered=false; ended=false; t0=Date.now();
+    if(timer) clearInterval(timer);
+    timer=setInterval(tick, 200); tick();
+    renderQ();
+  }
+  function renderQ(){
+    if(idx>=set.length){ finish(false); return; }
+    answered=false;
+    statEl.textContent=(idx+1)+' / '+set.length;
+    var it=set[idx];
+    bodyEl.innerHTML='<div class="trapq">'+esc(it.s)+'</div>'+
+      '<div class="trapbtns"><button type="button" class="trapbtn o" data-v="O">O <small>맞다</small></button>'+
+      '<button type="button" class="trapbtn x" data-v="X">X <small>틀리다</small></button></div>'+
+      '<div class="trapfb" id="trapFb" hidden></div>';
+    var bs=bodyEl.querySelectorAll('.trapbtn');
+    for(var i=0;i<bs.length;i++){ (function(b){ b.addEventListener('click', function(){ answer(b.getAttribute('data-v')); }); })(bs[i]); }
+  }
+  function answer(v){
+    if(answered || ended) return;
+    answered=true;
+    var it=set[idx], ok=(v===it.a); res[idx]=ok; if(ok) score++;
+    var bs=bodyEl.querySelectorAll('.trapbtn');
+    for(var i=0;i<bs.length;i++){
+      var b=bs[i]; b.disabled=true;
+      if(b.getAttribute('data-v')===it.a) b.classList.add('correct');
+      if(b.getAttribute('data-v')===v && !ok) b.classList.add('wrong');
+    }
+    var fb=document.getElementById('trapFb'); fb.hidden=false;
+    fb.className='trapfb '+(ok?'ok':'ng');
+    fb.innerHTML='<div class="trapresline">'+(ok?'⭕ 정답':'❌ 오답')+' — 정답은 '+esc(it.a)+'</div>'+
+      '<div class="trapexp">'+esc(it.e)+'</div>'+
+      '<button type="button" class="trapnext" id="trapNext">'+(idx+1>=set.length?'결과 보기 ➜':'다음 문제 ➜')+'</button>';
+    document.getElementById('trapNext').addEventListener('click', function(){ idx++; renderQ(); });
+  }
+  function fmt(sec){ return Math.floor(sec/60)+'분 '+('0'+(sec%60)).slice(-2)+'초'; }
+  function finish(timeup){
+    if(ended) return; ended=true;
+    if(timer){ clearInterval(timer); timer=null; }
+    var el=Math.min(60, Math.floor((Date.now()-t0)/1000));
+    var total=set.length, msg, cls='';
+    if(timeup) msg='⏰ 1분 시간 종료! '+score+'문항 맞힘';
+    else if(score===total) msg='완벽하다! 10문항 모두 정답';
+    else if(score>=8) msg='좋다! 함정 감각이 살아 있다';
+    else if(score>=6) msg='조금만 더 — 틀린 기준을 다시 보자';
+    else { msg='기준 숫자를 다시 정리해 보자'; cls=' bad'; }
+    var wrongHtml='';
+    for(var i=0;i<total;i++){
+      if(res[i]===false){ wrongHtml+='<div>✗ '+esc(set[i].s)+' <b>→ '+esc(set[i].a)+'</b></div>'; }
+      else if(res[i]===undefined){ wrongHtml+='<div>– '+esc(set[i].s)+' <b>→ '+esc(set[i].a)+' (미응답)</b></div>'; }
+    }
+    statEl.textContent='결과';
+    bodyEl.innerHTML='<div class="trapres"><div class="trapbig">'+score+' / '+total+'</div>'+
+      '<div class="trapsum">'+(timeup?'1분 시간 종료':'소요 시간 '+fmt(el))+' · 정답 '+score+'문항</div>'+
+      '<div class="trapmsg'+cls+'">'+msg+'</div>'+
+      (wrongHtml?'<div class="traplist">'+wrongHtml+'</div>':'')+
+      '<div class="trapacts"><button type="button" class="primary" id="trapAgain">다시 10문항 새 세트</button><button type="button" id="trapClose">닫기</button></div></div>';
+    document.getElementById('trapAgain').addEventListener('click', newSet);
+    document.getElementById('trapClose').addEventListener('click', closeDrill);
+  }
+  openBtn.addEventListener('click', function(e){ e.preventDefault(); openDrill(); });
+  var xBtn=document.getElementById('trapX'); if(xBtn) xBtn.addEventListener('click', closeDrill);
+  back.addEventListener('click', closeDrill);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && document.body.classList.contains('trapopen')) closeDrill(); });
+})();
 </script>
 </body>
 </html>
