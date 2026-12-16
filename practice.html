@@ -7285,17 +7285,18 @@ else wire();
     var b1 = D.createElement('button');
     b1.type = 'button'; b1.className = 'tpi'; b1.id = 'cb4menuSim';
     b1.innerHTML = '<span class="tpic">🎯</span><span class="tptx"><b>합격선 74.75 시뮬레이터</b>' +
-      '<i>어느 단원 몇 문항을 더 맞히면 74.75점을 넘는지 · 29회·취약 단원만 모아 풀기</i></span>';
+      '<i>74.75점까지 몇 문항 더 맞히면 되는지 계산</i></span>';
     b1.onclick = function () { setTimeout(function () { openPanel('sim'); }, 30); };
     if (firstDiv && firstDiv.parentNode) firstDiv.parentNode.insertBefore(b1, firstDiv);
     else box.appendChild(b1);
     var b2 = D.createElement('button');
     b2.type = 'button'; b2.className = 'tpi'; b2.id = 'cb4menuTag';
     b2.innerHTML = '<span class="tpic">🧩</span><span class="tptx"><b>오답 원인 통계</b>' +
-      '<i>계산실수·숫자혼동·말장난 비율과 그 원인만 모아 다시 풀기</i></span>';
+      '<i>계산실수·숫자혼동·말장난 비율과 원인별 풀기</i></span>';
     b2.onclick = function () { setTimeout(function () { openPanel('tags'); }, 30); };
     if (firstDiv && firstDiv.parentNode) firstDiv.parentNode.insertBefore(b2, firstDiv);
     else box.appendChild(b2);
+
   }
   function ensureShell() {
     if (D.getElementById('cb4back')) return;
