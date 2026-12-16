@@ -1157,6 +1157,115 @@ body.t123open .t123panel{display:flex}
 }
 
 </style>
+<style id="cbt4css">
+/* ═══ CBT 4대 기능 + 해설 줄넘김 (2026-12-16) ═══ */
+.cb4w{border-bottom:1px dotted #a8bccf;padding:0;margin:0;cursor:help;-webkit-tap-highlight-color:transparent}
+body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
+#cb4pop{position:fixed;z-index:96;max-width:min(340px,92vw);background:#fff;border:1px solid #cfdcec;
+  border-radius:12px;box-shadow:0 12px 30px rgba(16,32,56,.24);padding:10px 12px;font-size:13px;line-height:1.45;
+  color:#22364f;display:none;box-sizing:border-box}
+#cb4pop.on{display:block}
+#cb4pop>b{display:block;font-size:13.5px;color:#0d3c66;margin-bottom:3px}
+#cb4pop>div{white-space:pre-line}
+#cb4pop>i{font-style:normal;display:block;border-top:1px dashed #e3ebf5;margin-top:6px;padding-top:5px;
+  font-size:11px;color:#7c8ba0;line-height:1.4}
+.cb4twin{margin-top:11px;border:1px solid #dbe6f2;background:#f7fbff;border-radius:12px;padding:9px 11px}
+.cb4twin .h{font-size:12.5px;font-weight:800;color:#123a63;margin-bottom:7px}
+.cb4twin .h b{color:#b3261e}
+.cb4twin .c{display:flex;flex-wrap:wrap;gap:6px}
+.cb4chip{appearance:none;-webkit-appearance:none;border:1px solid #bcd3ea;background:#fff;border-radius:999px;
+  padding:5px 11px;font-family:inherit;font-size:12.5px;font-weight:800;color:#0d3c66;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;max-width:100%;line-height:1.2}
+.cb4chip:active{background:#eaf3fd}
+.cb4chip em{font-style:normal;font-weight:600;font-size:11px;color:#6b7f97;max-width:140px;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.cb4tag{margin-top:11px;border:1px solid #e6dff3;background:#faf8ff;border-radius:12px;padding:9px 11px}
+.cb4tag .h{font-size:12.5px;font-weight:800;color:#4a2f86;margin-bottom:7px;display:block;line-height:1.45}
+.cb4tag .h b{color:#4a2f86}
+.cb4tag .h span{display:block;font-weight:600;font-size:11.5px;color:#7b6c99;margin-top:2px}
+.cb4tag .c{display:flex;flex-wrap:wrap;gap:6px}
+.cb4tagb{appearance:none;-webkit-appearance:none;border:1px solid #d5c9ec;background:#fff;border-radius:10px;
+  padding:7px 11px;font-family:inherit;font-size:12.5px;font-weight:800;color:#4a2f86;cursor:pointer;line-height:1.2}
+.cb4tagb.on{background:#4a2f86;border-color:#4a2f86;color:#fff}
+#cb4back{position:fixed;inset:0;background:rgba(10,18,32,.48);z-index:80;display:none}
+body.cb4open #cb4back{display:block}
+body.cb4open{overflow:hidden}
+#cb4panel{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(780px,100%);max-height:88vh;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;border-radius:18px 18px 0 0;
+  box-shadow:0 -10px 34px rgba(0,0,0,.32);z-index:81;display:none;box-sizing:border-box}
+body.cb4open #cb4panel{display:block}
+.cb4hd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;background:#fff;
+  padding:12px 14px;border-bottom:1px solid #eef1f6}
+.cb4hd .t{flex:1 1 auto;min-width:0;font-size:14px;font-weight:900;color:var(--navy,#123a63);line-height:1.35}
+.cb4hd .t b{color:#b3261e}
+.cb4hd .x{flex:0 0 auto;appearance:none;border:1px solid #dfe4ec;background:#f8fafd;border-radius:9px;
+  padding:6px 12px;font-family:inherit;font-size:12.5px;font-weight:800;color:#33405a;cursor:pointer}
+.cb4body{padding:12px 14px 22px}
+.cb4live{border:1px solid #dbe6f2;background:linear-gradient(180deg,#f7fbff,#eef5fd);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.cb4lt{font-size:12.5px;font-weight:700;color:#33405a;line-height:1.55}
+.cb4lt b{color:#0d3c66}
+.cb4res{margin-top:8px;font-size:13px;font-weight:800;color:#7a4b00;background:#fff7e6;border:1px solid #ffe1a8;
+  border-radius:9px;padding:7px 10px;line-height:1.5}
+.cb4res.ok{color:#0b6b3a;background:#eefaf2;border-color:#bfe3cd}
+.cb4card{border:1px solid #e6ecf4;border-radius:12px;padding:11px 12px;margin:0 0 10px;background:#fff}
+.cb4ch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px;color:#5a6b80;font-weight:700}
+.cb4ch b{font-size:14px;color:#123a63}
+.cb4ch span b{color:#b3261e}
+.cb4big{margin-top:4px;font-size:13.5px;font-weight:800;color:#33405a}
+.cb4big b{font-size:22px;color:#0d3c66;font-variant-numeric:tabular-nums}
+.cb4big em{font-style:normal;font-size:12px;font-weight:700;color:#6b7787}
+.cb4bar{height:7px;border-radius:99px;background:#e9eff7;overflow:hidden;margin-top:6px}
+.cb4bar.big{height:11px;margin-top:8px}
+.cb4bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f7de1,#123a63);
+  border-radius:99px;transition:width .2s}
+.cb4bar>i.ok{background:linear-gradient(90deg,#2fae6a,#0b6b3a)}
+.cb4bar>i.t-calc{background:#2f7de1}.cb4bar>i.t-num{background:#c9781a}.cb4bar>i.t-trap{background:#8a45a8}
+.cb4other{margin-top:9px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:12px;color:#5a6b80;font-weight:700}
+.cb4hint{font-size:11px;color:#8a94a6;font-weight:600}
+.cb4mine{margin-top:9px}
+.cb4rows{margin-top:4px}
+.cb4row{display:flex;align-items:center;gap:8px;border-top:1px dashed #eef1f6;padding:7px 0}
+.cb4um{flex:1 1 auto;min-width:0}
+.cb4nm{font-size:12.5px;font-weight:800;color:#22364f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb4meta{font-size:10.5px;color:#6b7787;font-weight:600;margin-top:2px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cb4meta b{color:#0d3c66}
+.cb4meta b.low{color:#b3261e}.cb4meta b.mid{color:#1d4f80}.cb4meta b.none{color:#8a94a6}
+.cb4st{flex:0 0 auto;display:flex;align-items:center;gap:5px}
+.cb4st b{min-width:20px;text-align:center;font-size:13px;color:#0d3c66;font-variant-numeric:tabular-nums}
+.cb4pm{appearance:none;border:1px solid #cfdcec;background:#f7fbff;border-radius:8px;width:28px;height:28px;
+  font-family:inherit;font-size:15px;font-weight:900;line-height:1;color:#123a63;cursor:pointer;padding:0}
+.cb4pm:active{background:#e3eefb}
+.cb4more{appearance:none;border:1px dashed #c8d3e2;background:#fbfcfe;border-radius:10px;width:100%;
+  padding:8px;margin-top:8px;font-family:inherit;font-size:12px;font-weight:800;color:#33405a;cursor:pointer}
+.cb4btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.cb4btns.col{flex-direction:column}
+.cb4b{appearance:none;border:1px solid #cfdcec;background:#f7fbff;border-radius:10px;padding:9px 12px;
+  font-family:inherit;font-size:12.5px;font-weight:800;color:#123a63;cursor:pointer;line-height:1.3;text-align:left}
+.cb4b.key{background:#123a63;border-color:#123a63;color:#fff}
+.cb4b:active{background:#e3eefb}
+.cb4sec{margin-top:14px;font-size:12.5px;font-weight:900;color:#4a2f86}
+.cb4note{margin-top:12px;font-size:11.5px;line-height:1.6;color:#7c8899;white-space:pre-line}
+.cb4empty{margin-top:8px;font-size:12.5px;line-height:1.6;color:#7c8899;font-weight:600;background:#f8fafd;
+  border:1px dashed #dbe3ee;border-radius:10px;padding:10px}
+.cb4dist{margin-top:8px;display:grid;gap:7px}
+.cb4dl{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#33405a}
+.cb4dl em{font-style:normal;font-size:11px;font-weight:600;color:#8a94a6}
+.cb4dl .cb4bar{grid-column:1 / -1;margin-top:2px}
+.cb4ban{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:62;display:flex;align-items:center;
+  gap:9px;background:#123a63;color:#fff;border-radius:999px;padding:7px 7px 7px 13px;font-size:12px;font-weight:800;
+  box-shadow:0 8px 22px rgba(0,0,0,.28);max-width:calc(100vw - 16px);white-space:nowrap}
+body.cb4filter .card{padding-bottom:66px}
+.cb4ban b{color:#ffd76a}
+.cb4ban>span{overflow:hidden;text-overflow:ellipsis}
+.cb4ban button{appearance:none;border:0;background:#fff;color:#123a63;border-radius:999px;padding:5px 11px;
+  font-family:inherit;font-size:11.5px;font-weight:900;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+@media (max-width:560px){
+  .cb4body{padding:10px 12px 26px}
+  .cb4big b{font-size:20px}
+  .cb4hd .t{font-size:13px}
+  .cb4ban{bottom:10px;font-size:11.5px}
+}
+</style>
 </head>
 <body>
 <script>/* [2026-12-01] 상단 메뉴 접힘 상태를 첫 화면 전에 먼저 복원(깜빡임 방지) */try{if(localStorage.getItem('cbt_hdr_collapsed')==='1')document.documentElement.classList.add('hdrcollapsed')}catch(e){}</script>
@@ -3528,7 +3637,7 @@ if (readMode) {
     var dayN = 0;
     keys(d.day).forEach(function(k){ dayN += keys(d.day[k]).length; });
     return !keys(d.ans).length && !keys(d.mis).length && !keys(d.mk).length &&
-           !keys(d.hl).length && !keys(d.fp).length && !keys(d.ws).length && !dayN &&
+           !keys(d.hl).length && !keys(d.fp).length && !keys(d.ws).length && !dayN && !keys(d.tg || {}).length &&
            !keys(d.rr).length;
   }
 
@@ -3549,6 +3658,12 @@ if (readMode) {
   /* ── 로컬 상태 → 클라우드 문서 ─────────────────────────────────────── */
   function buildDoc(){
     var doc = {v:1, u:Date.now(), ans:{}, mis:{}, mk:{}, hl:{}, day:{}, fp:{}, ws:{}, rr: readDocRR(), pos: (meta.posT ? posOf() : null)};   /* 한 번도 손대지 않은 기기는 빈 위치(null)를 올린다 */
+    /* 🧩 오답 원인 태그(계산실수·숫자혼동·말장난)도 함께 올린다 */
+    doc.tg = {};
+    try {
+      var TG4 = (window.CBT4 && CBT4.tags) || {};
+      keys(TG4).forEach(function(k){ var e = TG4[k]; if (e && e.c) doc.tg[k] = [e.c, e.t || 0]; });
+    } catch(e){}
     var a = state.answers || {}, g = state.graded || {};
 
     var ids = {};
@@ -3618,6 +3733,19 @@ if (readMode) {
   }
   function mergeDocs(L, C){
     var out = {v:1, u:Math.max(L.u || 0, C.u || 0), ans:{}, mis:{}, mk:{}, hl:{}, day:{}, fp:{}, ws:{}, rr:{}, pos:null};
+    /* 🧩 오답 원인 태그 — 문항별로 더 최근에 붙인 쪽을 쓴다 */
+    out.tg = {};
+    try {
+      var TL4 = L.tg || {}, TC4 = C.tg || {}, tkset = {};
+      keys(TL4).forEach(function(k){ tkset[k] = 1; });
+      keys(TC4).forEach(function(k){ tkset[k] = 1; });
+      keys(tkset).forEach(function(k){
+        var a4 = TL4[k], b4 = TC4[k];
+        if (!a4) out.tg[k] = b4.slice();
+        else if (!b4) out.tg[k] = a4.slice();
+        else out.tg[k] = ((a4[1] || 0) > (b4[1] || 0)) ? a4.slice() : b4.slice();
+      });
+    } catch(e){}
     var set = {};
     keys(L.ans).forEach(function(k){ set[k] = 1; }); keys(C.ans).forEach(function(k){ set[k] = 1; });
     keys(set).forEach(function(k){
@@ -3768,6 +3896,17 @@ if (readMode) {
       firstPick = fpo;
 
       /* 다른 기기에서 처음 열어 내려온 기록만 있어도 '옛 오답'을 되살린다 */
+      /* 🧩 다른 기기에서 붙인 오답 원인 태그를 시각 기준으로 합친다 */
+      try {
+        var TG4B = (window.CBT4 && CBT4.tags) || null;
+        if (TG4B) keys(doc.tg || {}).forEach(function(k){
+          var e4 = doc.tg[k] || [], mine4 = TG4B[k];
+          if (!e4[0]) return;
+          if (!mine4 || (mine4.t || 0) <= (e4[1] || 0)) {
+            if (!mine4 || mine4.c !== e4[0]) { TG4B[k] = {c: e4[0], t: e4[1] || 0}; redraw = true; }
+          }
+        });
+      } catch(e) {}
       if (backfillFP()) redraw = true;
 
       var mk = {};
@@ -3854,6 +3993,7 @@ if (readMode) {
       origWriteJSON(LSK, marks);
       origWriteJSON(LSH, HLS);
       origWriteJSON(LSF, firstPick);
+      try { if (window.CBT4 && CBT4.tagKey && CBT4.tags) origWriteJSON(CBT4.tagKey, CBT4.tags); } catch(e){}
       origSaveDaily();
       saveMeta();
     } catch(e) {
@@ -4058,7 +4198,7 @@ if (readMode) {
         if (!cloudHas) return pushDoc(merged);                       // 첫 올리기(빈 저장소 채우기)
         var localNew = !jEq(merged.ans, cloud.ans) || !jEq(merged.mis, cloud.mis) ||
                        !jEq(merged.mk, cloud.mk) || !jEq(merged.hl, cloud.hl) || !jEq(merged.day, cloud.day) ||
-                       !jEq(merged.ws, cloud.ws) || !jEq(merged.rr, cloud.rr) ||
+                       !jEq(merged.ws, cloud.ws) || !jEq(merged.rr, cloud.rr) || !jEq(merged.tg, cloud.tg) ||
                        !posEq(merged.pos, cloud.pos);
         var beat = (Date.now() - (meta.push || 0)) > HEARTBEAT;      // 저장소 유지용 되살리기
         if (localNew || beat || reason === 'user') return pushDoc(merged);
@@ -6331,6 +6471,944 @@ else wire();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
 })();
+</script>
+<!-- ═══ CBT 4대 기능 + 해설 줄넘김 (2026-12-16) ═══ -->
+<script id="cbt4js">
+/* ══════════════════════════════════════════════════════════════════════════════
+   CBT 4대 기능 (2026-12-16) — 세현 님 승인 4건
+   ① 🔗 쌍둥이 기출 — 같은 조문·주제의 다른 회차 문항으로 바로 이동 (5과목)
+   ② 🎯 제29회 합격선(74.75) 돌파 시뮬레이터 — 단원별 역산 + 취약 단원·29회 필터
+   ③ 🧩 오답 원인 1초 태깅(계산실수·숫자혼동·말장난) + 원인별 통계 (5과목)
+   ④ 📖 법률 용어 1초 뜻풀이 — 지문·선지·해설 속 용어에 점선 밑줄, 탭하면 2줄 뜻 (민법·법규)
+   + 해설 구분점 줄넘김 — '공통)'·'※' 등 문단 표시가 앞 문장에 붙은 곳을 줄바꿈 (5과목)
+   ─ 기존 코드는 고치지 않고 render/renderRead 를 감싸 그린 뒤 덧붙인다.
+   ─ 형광펜(hlMode) 중에는 용어 탭을 열지 않고 점선도 감춘다(칠하기 방해 금지).
+   ─ <br>만 넣어 글자 수를 바꾸지 않으므로 기존 형광펜 위치(글자 오프셋)는 그대로다.
+══════════════════════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+  if (window.CBT4) return;
+  var W = window, D = document;
+
+  /* ── 이 페이지 정보 ─────────────────────────────────────────────────── */
+  var PAGE = (location.pathname.split('/').pop() || 'index.html');
+  var PAGES = {
+    'my-accounting.html': { name: '회계원리', first: 1, key: 'jutaek_accounting_cbt_v1' },
+    'facilities.html':    { name: '시설개론', first: 1, key: 'jutaek_facilities_cbt_v1' },
+    'minbeop.html':       { name: '민법',     first: 1, key: 'jutaek_minbeop_cbt_v1' },
+    '2nd-3laws.html':     { name: '관계법규', first: 2, key: 'jutaek_3law_cbt_v1', s2: 'law' },
+    'index.html':         { name: '관계법규', first: 2, key: 'jutaek_3law_cbt_v1', s2: 'law' },
+    'practice.html':      { name: '관리실무', first: 2, key: 'jutaek_practice_cbt_v1', s2: 'prac' }
+  };
+  var PAGEINFO = PAGES[PAGE] || { name: '이 과목', first: 0, key: 'cbt_page' };
+  var TERM_ON = /^(minbeop|2nd-3laws|index)\.html$/.test(PAGE) || PAGE === '';
+  var TAGKEY = PAGEINFO.key + '_tags4';
+  var SIMKEY = PAGEINFO.key + '_sim4';
+
+  function safe(fn, d) { try { return fn(); } catch (e) { return d; } }
+  function esc0(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (m) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[m];
+    });
+  }
+  function data() { return safe(function () { return DATA; }, []) || []; }
+  function toast0(msg, ms) { try { toast(msg, ms); } catch (e) {} }
+  function hlOnNow() { return D.body.classList.contains('hlmode'); }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     해설 구분점 줄넘김 — '공통)' '※' '▶' '[핵심]' 등이 앞 문장에 붙은 곳
+     · 글자를 넣지 않고 <br>만 넣는다(형광펜 위치·복사가 그대로 유지된다).
+     · 문장 끝(마침표·물음표·'~다/요/음/함') 뒤에 온 표시만 자른다.
+       '법정주의)'·'제2항 단서)'·'시행)'처럼 낱말 안에 든 글자는 건드리지 않는다.
+  ══════════════════════════════════════════════════════════════════════════ */
+  var BREAKS = [
+    { t: '공통)', always: true },       /* 시설 해설의 공통 요점 — 앞 문장과 반드시 분리 */
+    { t: '※', always: false },
+    { t: '▶', always: false },
+    { t: '[핵심]', always: false },
+    { t: '[참고]', always: false },
+    { t: '[보충]', always: false }
+  ];
+  function sentEndBefore(v, sp) {          /* sp = 표시 앞 공백 위치 */
+    var i = sp - 1;
+    while (i >= 0 && (v.charAt(i) === ' ' || v.charAt(i) === '\u00a0')) i--;
+    if (i < 0) return false;
+    var ch = v.charAt(i);
+    if ('.?!:'.indexOf(ch) >= 0) return true;
+    if (')]}"\''.indexOf(ch) >= 0) return true;
+    var tail = v.slice(Math.max(0, i - 1), i + 1);
+    return /(다|요|음|함|임|까|죠)$/.test(tail);
+  }
+  function splitMarkNode(t) {
+    var v = t.nodeValue || '', frag = null, last = 0, i, m, b, sp, hit;
+    for (i = 0; i < BREAKS.length; i++) {
+      b = BREAKS[i];
+      var from = 0, idx;
+      while ((idx = v.indexOf(b.t, from)) >= 0) {
+        from = idx + b.t.length;
+        if (idx === 0) continue;                        /* 이미 줄머리 */
+        sp = idx;
+        while (sp > 0 && (v.charAt(sp - 1) === ' ' || v.charAt(sp - 1) === '\u00a0')) sp--;
+        if (sp === 0) continue;
+        if (sp === idx) continue;                       /* 앞에 공백이 없으면 낱말 안 — 건드리지 않음 */
+        hit = b.always || sentEndBefore(v, sp);
+        if (!hit) continue;
+        if (!frag) frag = D.createDocumentFragment();
+        frag.appendChild(D.createTextNode(v.slice(last, sp)));   /* 문장 끝까지 */
+        frag.appendChild(D.createElement('br'));
+        last = sp;                                     /* 공백은 다음 줄 맨 앞에 그대로 둔다 */
+      }
+    }
+    if (!frag) return;
+    frag.appendChild(D.createTextNode(v.slice(last)));
+    if (t.parentNode) t.parentNode.replaceChild(frag, t);
+  }
+  function breakMarks(root) {
+    if (!root) return;
+    var zones = root.querySelectorAll('.exp'), z, w, n, list, i;
+    for (z = 0; z < zones.length; z++) {
+      if (zones[z].getAttribute('data-cb4b') === '1') continue;
+      list = [];
+      w = D.createTreeWalker(zones[z], NodeFilter.SHOW_TEXT, null);
+      while ((n = w.nextNode())) {
+        if (!n.nodeValue) continue;
+        if (n.nodeValue.indexOf('공통)') < 0 && n.nodeValue.indexOf('※') < 0 &&
+            n.nodeValue.indexOf('▶') < 0 && n.nodeValue.indexOf('[') < 0) continue;
+        list.push(n);
+      }
+      for (i = 0; i < list.length; i++) splitMarkNode(list[i]);
+      zones[z].setAttribute('data-cb4b', '1');
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     ① 🔗 쌍둥이 기출 — 같은 조문(인용) → 같은 단원 순으로 최대 3개
+  ══════════════════════════════════════════════════════════════════════════ */
+  var TW = null;
+  function normCite(c) { return String(c == null ? '' : c).replace(/[\s「」『』〈〉《》]/g, ''); }
+  function qLabel(q) {
+    var r = q.round, n = q.num;
+    if (r >= 20 && n) return r + '회 ' + n + '번';
+    return (q.roundLabel || q.id || '');
+  }
+  function buildTW() {
+    var byId = {}, cite = {}, unit = {}, arr = data(), i, q, k, u;
+    for (i = 0; i < arr.length; i++) {
+      q = arr[i]; if (!q || !q.id) continue;
+      byId[q.id] = q;
+      (q.cites || []).forEach(function (c) { k = normCite(c); if (!k) return; (cite[k] = cite[k] || []).push(q); });
+      u = String(q.unit || '');
+      if (u) (unit[u] = unit[u] || []).push(q);
+    }
+    TW = { byId: byId, cite: cite, unit: unit };
+  }
+  function twinsOf(q) {
+    if (!TW) buildTW();
+    var score = {}, why = {}, i, o, k;
+    var myC = [], myRaw = [];
+    (q.cites || []).forEach(function (c) { k = normCite(c); if (k && myC.indexOf(k) < 0) { myC.push(k); myRaw.push(c); } });
+    for (i = 0; i < myC.length; i++) {
+      var list = TW.cite[myC[i]] || [];
+      for (o = 0; o < list.length; o++) {
+        var t = list[o];
+        if (!t || t.id === q.id) continue;
+        if (t.round === q.round && t.num === q.num) continue;
+        score[t.id] = (score[t.id] || 0) + 1;
+        if (!why[t.id]) why[t.id] = myRaw[i] || '';
+      }
+    }
+    var out = [];
+    Object.keys(score).forEach(function (id) {
+      var t = TW.byId[id];
+      if (t) out.push({ q: t, s: score[id], w: why[id] || '' });
+    });
+    out.sort(function (a, b) {
+      if (b.s !== a.s) return b.s - a.s;
+      return (b.q.round || 0) - (a.q.round || 0);          /* 최근 회차 먼저 */
+    });
+    out = out.slice(0, 3);
+    if (out.length < 3) {
+      var have = {};
+      have[q.id] = 1;
+      out.forEach(function (x) { have[x.q.id] = 1; });
+      var uk = String(q.unit || ''), pool = (uk && TW.unit[uk]) ? TW.unit[uk] : [];
+      var same = [];
+      for (i = 0; i < pool.length; i++) {
+        o = pool[i];
+        if (!o || have[o.id]) continue;
+        if (o.round === q.round && o.num === q.num) continue;
+        same.push(o);
+      }
+      same.sort(function (a, b) {
+        var sa = (String(a.sub || '') === String(q.sub || '')) ? 0 : 1;
+        var sb = (String(b.sub || '') === String(q.sub || '')) ? 0 : 1;
+        if (sa !== sb) return sa - sb;
+        var da = Math.abs((a.num || 0) - (q.num || 0)), db = Math.abs((b.num || 0) - (q.num || 0));
+        if (da !== db) return da - db;
+        return (b.round || 0) - (a.round || 0);
+      });
+      for (i = 0; i < same.length && out.length < 3; i++) out.push({ q: same[i], s: 0, w: '' });
+    }
+    return out;
+  }
+  function twinHtml(q) {
+    if (!q) return '';
+    var tw = twinsOf(q);
+    if (!tw.length) return '';
+    var chips = tw.map(function (x) {
+      var sub = x.w ? x.w : (x.q.unit || '');
+      return '<button type="button" class="cb4chip" data-qid="' + esc0(x.q.id) + '" title="' +
+        esc0((x.q.stem || '').slice(0, 90)) + '">' + esc0(qLabel(x.q)) +
+        (sub ? '<em>' + esc0(sub) + '</em>' : '') + '</button>';
+    }).join('');
+    return '<div class="cb4twin"><div class="h">🔗 같은 조문·주제 다른 회차 <b>' + tw.length + '</b></div>' +
+      '<div class="c">' + chips + '</div></div>';
+  }
+  function focus4(qid) {
+    if (typeof W.focusQuestion === 'function') { W.focusQuestion(qid); return true; }
+    return false;
+  }
+  function goTwin(qid) {
+    if (!TW || !TW.byId[qid]) return;
+    var q = TW.byId[qid];
+    try { if (typeof readMode !== 'undefined' && readMode && typeof W.toggleRead === 'function') W.toggleRead(); } catch (e) {}
+    if (!focus4(qid)) return;
+    toast0('🔗 ' + qLabel(q) + ' — 같은 조문·주제 문항으로 이동했습니다.', 1800);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     ③ 🧩 오답 원인 1초 태깅
+  ══════════════════════════════════════════════════════════════════════════ */
+  var TAGS = {};
+  try { TAGS = JSON.parse(localStorage.getItem(TAGKEY) || '{}') || {}; } catch (e) { TAGS = {}; }
+  if (typeof TAGS !== 'object' || !TAGS || TAGS.length) TAGS = {};
+  var TAGS4 = [
+    { k: 'calc', ic: '🧮', nm: '계산실수', d: '공식은 아는데 계산에서 틀림' },
+    { k: 'num',  ic: '🔢', nm: '숫자혼동', d: '기간·비율·금액 숫자를 헷갈림' },
+    { k: 'trap', ic: '🎭', nm: '말장난',   d: '옳은 것/옳지 않은 것·바꿔치기에 걸림' }
+  ];
+  function tagOfName(k) {
+    for (var i = 0; i < TAGS4.length; i++) if (TAGS4[i].k === k) return TAGS4[i];
+    return null;
+  }
+  function saveTags() {
+    safe(function () { writeJSON(TAGKEY, TAGS); });
+    if (!safe(function () { return typeof writeJSON === 'function'; }, false)) {
+      safe(function () { localStorage.setItem(TAGKEY, JSON.stringify(TAGS)); });
+    }
+    safe(function () { if (typeof saveDaily === 'function') saveDaily(); });   /* ☁️ 동기화 예약 */
+  }
+  function setTag(qid, k) {
+    if (!qid) return '';
+    var cur = TAGS[qid] && TAGS[qid].c;
+    if (cur === k) delete TAGS[qid];
+    else TAGS[qid] = { c: k, t: Date.now() };
+    saveTags();
+    return TAGS[qid] ? k : '';
+  }
+  function tagBarHtml(q) {
+    if (!q) return '';
+    var cur = (TAGS[q.id] || {}).c || '';
+    var b = TAGS4.map(function (t) {
+      return '<button type="button" class="cb4tagb' + (cur === t.k ? ' on' : '') + '" data-tag="' + t.k +
+        '" title="' + esc0(t.d) + '">' + t.ic + ' ' + t.nm + '</button>';
+    }).join('');
+    return '<div class="cb4tag" data-q="' + esc0(q.id) + '"><div class="h">🩺 왜 틀렸나요? <b>1초 태깅</b>' +
+      '<span>' + (cur ? '지금: ' + esc0((tagOfName(cur) || {}).nm || '') + ' (다시 누르면 해제)' : '한 번만 눌러 두세요') + '</span></div>' +
+      '<div class="c">' + b + '</div></div>';
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     ④ 📖 법률 용어 1초 뜻풀이 (용어 사전)
+  ══════════════════════════════════════════════════════════════════════════ */
+  var TERMS = [
+    ['관습법', '사회의 거듭된 관행이 법적 확신을 얻어 법규범이 된 것(법원의 하나).'],
+    ['사실인 관습', '법규범은 아니고 법률행위의 해석·의사보충 기준이 되는 관행.'],
+    ['조리', '법률·관습법이 없을 때 재판 기준이 되는 사회통념상의 규범.'],
+    ['신의성실의 원칙', '권리의 행사와 의무의 이행을 신의에 좇아 성실히 하라는 원칙.'],
+    ['신의칙', '신의성실의 원칙의 줄임말. 권리 행사·의무 이행의 지도원리.'],
+    ['권리남용금지', '권리는 남용하지 못한다는 신의칙의 파생원칙.'],
+    ['실효의 원칙', '권리를 오래 행사하지 않아 상대방의 신뢰가 생기면 행사할 수 없다는 원칙.'],
+    ['사정변경의 원칙', '계약 기초의 객관적 사정이 크게 변하면 계약을 조정·해제할 수 있다는 원칙.'],
+    ['의사능력', '자기 행위의 결과를 변별할 정신능력. 없으면 법률행위는 무효.'],
+    ['행위능력', '단독으로 유효한 법률행위를 할 수 있는 지위(연령·후견).'],
+    ['제한능력자', '미성년자·피성년후견인·피한정후견인·피특정후견인.'],
+    ['법정대리인', '법률 규정에 따라 대리권·동의권을 갖는 친권자·후견인.'],
+    ['피성년후견인', '정신적 제약이 지속되어 성년후견이 개시된 사람.'],
+    ['실종선고', '5년 이상 생사불명인 사람을 법원이 사망으로 보는 재판.'],
+    ['부재자', '종래 주소를 떠나 쉽게 돌아올 수 없는 사람(재산관리인 선임).'],
+    ['비법인사단', '법인격 없이 사단의 실체를 갖춘 단체(총유·대표소송 판례).'],
+    ['총유', '비법인사단 재산에 대한 구성원의 지분 없는 공유적 소유.'],
+    ['합유', '조합원의 합동 소유. 지분은 있으나 처분·분할이 제한된다.'],
+    ['공유', '지분으로 나누어 갖는 소유. 지분 처분·우선매수권이 문제된다.'],
+    ['법률행위', '의사표시를 요소로 법률효과가 생기는 행위(계약·단독행위).'],
+    ['의사표시', '효과의사를 외부에 표시하는 행위.'],
+    ['도달주의', '의사표시는 상대방에게 도달한 때 효력이 생긴다(격지자 간).'],
+    ['진의 아닌 의사표시', '표시와 내심 의사가 다른 표시. 원칙 유효, 상대방 악의면 무효.'],
+    ['통정허위표시', '상대방과 짜고 거짓으로 표시. 무효이나 선의의 제3자는 보호.'],
+    ['가장행위', '통정허위표시처럼 진의가 아닌 것을 알면서 하는 거짓 행위.'],
+    ['착오', '표시에 착오가 있는 경우. 중요부분의 착오면 취소할 수 있다.'],
+    ['사기', '상대방을 속여 착오를 일으킨 경우. 취소할 수 있다(제3자 사기 예외).'],
+    ['강박', '공포심을 일으켜 의사표시를 하게 한 경우. 취소할 수 있다.'],
+    ['표현대리', '대리권이 없거나 넘은 행위라도 본인 책임이 생기는 제도(제125~129조).'],
+    ['무권대리', '대리권 없이 한 대리행위. 본인이 추인하면 유효해진다.'],
+    ['협의의 무권대리', '대리권은 없으나 대리행위로 보이는 행위(제130조).'],
+    ['추인', '무효·취소할 수 있는 행위를 사후에 확정적으로 유효하게 하는 의사표시.'],
+    ['유권대리', '정당한 대리권에 기한 대리행위.'],
+    ['대리권', '본인을 위해 법률행위를 할 수 있는 지위·권한.'],
+    ['무효행위의 전환', '무효인 행위가 다른 행위의 요건을 갖추면 그 행위로 유효해지는 것.'],
+    ['취소', '일단 유효한 행위의 효력을 소급해 없애는 권리 행사.'],
+    ['무효', '처음부터 효력이 생기지 않는 것. 추인이 없으면 확정된다.'],
+    ['조건', '장래 불확실한 사실에 효력의 발생·소멸을 붙이는 것.'],
+    ['기한', '장래 확실히 도래할 사실에 효력의 발생·소멸을 붙이는 것.'],
+    ['소멸시효', '권리를 일정기간 행사하지 않으면 소멸하는 제도.'],
+    ['취득시효', '일정기간 점유(·등기)하면 소유권을 취득하는 제도.'],
+    ['제척기간', '법률이 정한 권리 행사의 단일 존속기간. 연장·중단이 없다.'],
+    ['추정', '반증이 없는 한 그렇게 인정하는 것. 반증으로 뒤집을 수 있다.'],
+    ['간주', '반증이 있어도 법률상 그렇게 보는 것(의제). 뒤집을 수 없다.'],
+    ['점유', '물건을 사실상 지배하는 상태.'],
+    ['자주점유', '소유의 의사로 하는 점유.'],
+    ['타주점유', '소유의 의사가 없는 점유(매수인·차지인 등).'],
+    ['과실', '① 주의를 게을리한 잘못(책임의 근거) ② 물건에서 나오는 과일(천연과실).'],
+    ['선관주의의무', '선량한 관리자의 주의로 사무를 처리해야 하는 의무.'],
+    ['이행보조자', '채무자의 사용인 등 채무 이행에 쓰는 사람. 채무자가 책임진다.'],
+    ['채무불이행', '채무의 내용에 좇은 이행을 하지 않는 것(지체·불능·불완전).'],
+    ['이행지체', '이행이 가능한데 정한 때에 이행하지 않는 것.'],
+    ['이행불능', '이행이 불가능해진 것. 채무자는 손해배상책임을 진다.'],
+    ['동시이행항변권', '상대방의 이행과 동시에 내 이행을 하면 된다는 항변권(쌍무계약).'],
+    ['위험부담', '쌍무계약에서 목적물이 훼손될 때 대가청구권이 어떻게 되는가의 문제.'],
+    ['해제', '계약을 소급해 없애는 것. 이미 이행한 것은 원상회복한다.'],
+    ['해지', '계속적 계약관계를 장래로 끝내는 것.'],
+    ['손해배상', '채무불이행·불법행위로 생긴 손해를 메우는 것.'],
+    ['과실상계', '피해자 측의 과실을 참작해 배상액을 줄이는 것.'],
+    ['사용자책임', '피용자가 업무수행 중 가한 손해를 사용자가 배상하는 책임.'],
+    ['공작물책임', '공작물의 설치·보존 하자로 생긴 손해의 점유자·소유자 책임.'],
+    ['불법행위', '고의·과실로 타인에게 손해를 가하는 행위.'],
+    ['부당이득', '법률상 원인 없이 이익을 얻고 타인에게 손실을 주는 것.'],
+    ['대위변제', '제3자가 채무를 대신 갚아 채권자를 대위하는 것.'],
+    ['채권자대위권', '채무자가 권리 행사를 게을리할 때 채권자가 대신 행사하는 권리.'],
+    ['채권자취소권', '채무자의 사해행위를 법원에 청구해 취소하고 원상회복시키는 권리.'],
+    ['사해행위', '채권자를 해치는 줄 알면서 하는 채무자의 재산 처분행위.'],
+    ['상계', '서로 같은 종류의 채권·채무를 대등액에서 소멸시키는 것.'],
+    ['보증', '주채무자의 채무를 보증인이 책임지는 것.'],
+    ['연대보증', '보증인이 주채무와 같은(연대) 책임을 지는 보증.'],
+    ['보증금', '계약의 담보로 맡기는 돈(전세금·임대차 보증금 등).'],
+    ['강행규정', '당사자의 약정으로 배제할 수 없고 위반하면 무효인 규정.'],
+    ['임의규정', '당사자가 다르게 정할 수 있는 규정(다르게 정하지 않으면 적용).'],
+    ['물권법정주의', '물권은 법률 또는 관습법에 의해서만 창설할 수 있다(제185조).'],
+    ['물권', '물건을 직접 지배해 배타적 이익을 얻는 권리.'],
+    ['채권', '특정인에게 일정한 이행을 청구할 수 있는 권리.'],
+    ['물권적청구권', '물권을 침해하는 자에게 방해배제·반환을 청구하는 권리.'],
+    ['소유권', '물건을 전면적으로 지배하는 권리.'],
+    ['공시의 원칙', '물권의 변동은 외부에서 알 수 있게 공시해야 한다는 원칙.'],
+    ['공신의 원칙', '공시를 믿은 자를 보호하는 원칙(부동산에는 제한적으로 인정).'],
+    ['선의취득', '동산을 선의·무과실로 인도받아 소유권을 취득하는 제도.'],
+    ['대항력', '제3자에게 내 권리를 주장할 수 있는 힘(임대차는 인도+주민등록).'],
+    ['우선변제권', '담보물권자가 경매대금에서 다른 채권자보다 먼저 변제받는 권리.'],
+    ['유치권', '타인의 물건을 점유한 자가 채권 변제까지 그 물건을 유치하는 권리.'],
+    ['저당권', '담보로 제공한 부동산에서 우선변제를 받는 권리(점유는 옮기지 않음).'],
+    ['질권', '동산·권리를 점유해 우선변제를 받는 담보물권.'],
+    ['전세권', '전세금을 지급하고 타인 소유 부동산을 사용·수익하는 물권.'],
+    ['전세금', '전세권자가 전세권 설정 시 지급하는 돈.'],
+    ['지상권', '타인 토지에 건물·공작물을 소유하기 위해 그 토지를 쓰는 물권.'],
+    ['지역권', '타인 토지를 통행·용수 등 특정 목적으로 이용하는 권리.'],
+    ['법정지상권', '건물과 토지 소유자가 달라질 때 법률상 생기는 지상권.'],
+    ['분묘기지권', '분묘를 소유하기 위해 타인 토지를 사용하는 관습상 물권.'],
+    ['구분지상권', '지하·상공의 일정 공간에 설정하는 지상권(지하철·지하시설 등).'],
+    ['하자담보책임', '매매 목적물의 하자에 대해 매도인이 지는 담보책임.'],
+    ['전유부분', '구분소유권의 목적인 건물 부분. 전용으로 쓴다.'],
+    ['공용부분', '전유부분 외의 건물 부분(복도·계단 등). 구분소유자 공유.'],
+    ['구분소유권', '집합건물의 전유부분에 대한 소유권.'],
+    ['대지사용권', '전유부분과 일체로 처분되는 대지에 관한 권리.'],
+    ['관리단', '집합건물의 구분소유자 전원으로 구성되는 단체.'],
+    ['관리규약', '관리단의 자치 규약. 구분소유자와 점유자를 구속한다.'],
+    ['관리인', '관리단을 대표해 사무를 집행하는 자.'],
+    ['의결권', '구분소유자가 관리단 총회에서 갖는 표결권(지분 비례).'],
+    ['정족수', '회의 성립·결의에 필요한 최소 출석 수·찬성 수.'],
+    ['재건축', '노후 공동주택을 허물고 새로 짓는 것(안전진단 등 절차).'],
+    ['장기수선계획', '공동주택 주요 시설의 장기 보수·교체 계획.'],
+    ['장기수선충당금', '장기수선계획에 따라 보수·교체 비용으로 적립하는 돈.'],
+    ['하자보수', '시설물의 하자를 보수하는 것. 담보책임의 내용이 된다.'],
+    ['과태료', '의무 위반에 부과하는 행정상 벌. 형벌이 아니다.'],
+    ['이행강제금', '행정상 의무의 이행을 강제하려고 부과하는 금전.'],
+    ['과징금', '위반행위에 대한 제재로 부과하는 금전(영업정지 등을 갈음).']
+  ];
+  var TERMRE = null, TERMMAP = {};
+  function buildTermRe() {
+    var arr = TERMS.slice().sort(function (a, b) { return b[0].length - a[0].length; });
+    arr.forEach(function (t) { TERMMAP[t[0]] = t[1]; });
+    var alt = arr.map(function (t) { return t[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|');
+    try { TERMRE = new RegExp('(' + alt + ')', 'g'); } catch (e) { TERMRE = null; }
+  }
+  var TERMZONES = '.stem, .opt .txt, .intro, .bogi .bi, .note .tx, .core, .keybox, .addbox-p, .ezbox, .wstem, .wexp';
+  function wrapTerms(root) {
+    if (!TERM_ON || !root || !TERMRE) return;
+    var zones = root.querySelectorAll(TERMZONES), i, z, j, nodes, n, w, txt, out, m, last, frag, sp;
+    for (i = 0; i < zones.length; i++) {
+      z = zones[i];
+      if (z.getAttribute('data-cb4t') === '1') continue;
+      if (z.closest && z.closest('.cb4twin,.cb4tag,#cb4panel,.termbox')) continue;
+      nodes = [];
+      w = D.createTreeWalker(z, NodeFilter.SHOW_TEXT, null);
+      while ((n = w.nextNode())) {
+        if (!n.nodeValue || n.nodeValue.length < 2) continue;
+        if (n.parentNode && n.parentNode.closest && n.parentNode.closest('a,button,.cb4w')) continue;
+        nodes.push(n);
+      }
+      for (j = 0; j < nodes.length; j++) {
+        txt = nodes[j].nodeValue;
+        TERMRE.lastIndex = 0;
+        frag = null; last = 0;
+        while ((m = TERMRE.exec(txt))) {
+          if (!frag) frag = D.createDocumentFragment();
+          if (m.index > last) frag.appendChild(D.createTextNode(txt.slice(last, m.index)));
+          sp = D.createElement('span');
+          sp.className = 'cb4w';
+          sp.setAttribute('data-t', m[1]);
+          sp.textContent = m[1];
+          frag.appendChild(sp);
+          last = m.index + m[1].length;
+          if (TERMRE.lastIndex <= m.index) TERMRE.lastIndex = m.index + 1;
+        }
+        if (!frag) continue;
+        if (last < txt.length) frag.appendChild(D.createTextNode(txt.slice(last)));
+        if (nodes[j].parentNode) nodes[j].parentNode.replaceChild(frag, nodes[j]);
+      }
+      z.setAttribute('data-cb4t', '1');
+    }
+  }
+  var POP = null;
+  function showPop(sp) {
+    var t = sp.getAttribute('data-t') || '';
+    var d = TERMMAP[t] || '';
+    if (!d) return;
+    if (!POP) {
+      POP = D.createElement('div');
+      POP.id = 'cb4pop';
+      D.body.appendChild(POP);
+    }
+    POP.innerHTML = '<b>' + esc0(t) + '</b><div>' + esc0(d) + '</div>' +
+      '<i>다른 곳을 누르면 사라집니다 · 민법·법규 핵심 용어</i>';
+    POP.classList.add('on');
+    var r = sp.getBoundingClientRect();
+    var pw = Math.min(340, Math.round(W.innerWidth * 0.92));
+    POP.style.width = pw + 'px';
+    var left = r.left + r.width / 2 - pw / 2;
+    left = Math.max(8, Math.min(left, W.innerWidth - pw - 8));
+    POP.style.left = Math.round(left) + 'px';
+    var h = POP.offsetHeight || 96;
+    var top = r.top - h - 8;
+    if (top < 8) top = Math.min(W.innerHeight - h - 8, r.bottom + 8);
+    POP.style.top = Math.round(Math.max(8, top)) + 'px';
+    clearTimeout(POP._t);
+    POP._t = setTimeout(hidePop, 6500);
+  }
+  function hidePop() { if (POP) POP.classList.remove('on'); }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     ② 🎯 합격선 시뮬레이터  (제29회 실제 성적 기준)
+  ══════════════════════════════════════════════════════════════════════════ */
+  var SIMC = {
+    law: { nm: '관계법규', base: 44.5 },
+    prac: { nm: '관리실무', base: 57.0 },
+    pass: 74.75, per: 2.5, nq: 40
+  };
+  var SIM = { law: { u: {}, t: 0 }, prac: { u: {}, t: 0 }, all: false };
+  safe(function () {
+    var o = JSON.parse(localStorage.getItem(SIMKEY) || 'null');
+    if (o && o.law && o.prac) SIM = { law: { u: o.law.u || {}, t: o.law.t || 0 }, prac: { u: o.prac.u || {}, t: o.prac.t || 0 }, all: !!o.all };
+  });
+  function simSave() { safe(function () { localStorage.setItem(SIMKEY, JSON.stringify(SIM)); }); }
+  function unitStat(qs) {
+    var done = 0, right = 0, wrongLeft = 0, i, q, g;
+    var st = safe(function () { return state; }, null) || {};
+    var mis = safe(function () { return mistakes; }, {}) || {};
+    for (i = 0; i < qs.length; i++) {
+      q = qs[i];
+      g = st.graded ? st.graded[q.id] : undefined;
+      if (g === true || g === false) { done++; if (g === true) right++; }
+      if ((mis[q.id] || 0) > 0) wrongLeft++;
+    }
+    return { total: qs.length, done: done, right: right, wrongLeft: wrongLeft,
+             acc: done ? Math.round(right / done * 100) : null };
+  }
+  function unitsNow() {
+    var arr = data(), map = {}, order = [], i, q, u;
+    for (i = 0; i < arr.length; i++) {
+      q = arr[i]; if (!q) continue;
+      u = String(q.unit || q.part || '');
+      if (!map[u]) { map[u] = { name: u, part: q.part || '', qs: [] }; order.push(u); }
+      map[u].qs.push(q);
+    }
+    return order.map(function (k) {
+      var m = map[k], s = unitStat(m.qs);
+      return { name: m.name, part: m.part, total: s.total, done: s.done, right: s.right,
+               wrongLeft: s.wrongLeft, acc: s.acc, key: k };
+    });
+  }
+  function subjAdd(code) {
+    var s = SIM[code];
+    if (!s) return 0;
+    var n = s.t | 0;
+    Object.keys(s.u || {}).forEach(function (k) { n += (s.u[k] | 0); });
+    return Math.max(0, n);
+  }
+  function simCalc() {
+    var la = SIMC.law.base + subjAdd('law') * SIMC.per;
+    var pr = SIMC.prac.base + subjAdd('prac') * SIMC.per;
+    var sum = la + pr, need = SIMC.pass * 2 - sum;
+    var needQ = Math.ceil((Math.round(need * 100) / 100) / SIMC.per * 10) / 10;
+    return { la: la, pr: pr, sum: sum, avg: sum / 2, need: need, needQ: needQ, pass: need <= 0 };
+  }
+
+  /* ── 필터(취약 단원·29회·원인 태그 모아 풀기) ───────────────────────── */
+  var FILTER = null, FILTERLBL = '';
+  (function patchBaseFilter() {
+    var f = W.baseFilter;
+    if (typeof f !== 'function' || f.__cb4) return;
+    var g = function (q) {
+      try { if (FILTER && !FILTER(q)) return false; } catch (e) {}
+      return f.apply(this, arguments);
+    };
+    g.__cb4 = 1;
+    W.baseFilter = g;
+  })();
+  function applyFilter(fn, label) {
+    FILTER = fn; FILTERLBL = label || '';
+    safe(function () { if (readMode && typeof W.toggleRead === 'function') W.toggleRead(); });
+    safe(function () {
+      if (state.view !== 'all') { state.view = 'all'; state.star = 0; }
+      state.idx = 0;
+      save();
+    });
+    safe(function () { buildSelectors(); });
+    safe(function () { rebuild(); });
+    paintBanner();
+    safe(function () { W.scrollTo({ top: 0, behavior: 'smooth' }); });
+  }
+  function clearFilter() {
+    FILTER = null; FILTERLBL = '';
+    safe(function () { rebuild(); });
+    paintBanner();
+    toast0('필터를 해제했습니다 — 전체 문항으로 돌아왔습니다.', 1600);
+  }
+  function paintBanner() {
+    var el = D.getElementById('cb4ban');
+    D.body.classList.toggle('cb4filter', !!FILTER);
+    if (!FILTER) { if (el && el.parentNode) el.parentNode.removeChild(el); return; }
+    if (!el) {
+      el = D.createElement('div');
+      el.id = 'cb4ban';
+      el.className = 'cb4ban';
+      D.body.appendChild(el);
+    }
+    var n = safe(function () { return list.length; }, 0);
+    el.innerHTML = '<span>' + esc0(FILTERLBL) + ' · <b>' + n + '문항</b></span>' +
+      '<button type="button" id="cb4banX">해제 ✕</button>';
+    var x = D.getElementById('cb4banX');
+    if (x) x.onclick = function (e) { e.preventDefault(); clearFilter(); };
+  }
+
+  /* ── 패널 ───────────────────────────────────────────────────────────── */
+  function openPanel(mode) {
+    var p = D.getElementById('cb4panel');
+    if (!p) return;
+    p.setAttribute('data-mode', mode);
+    renderPanel(mode);
+    D.body.classList.add('cb4open');
+    p.scrollTop = 0;
+  }
+  function closePanel() { D.body.classList.remove('cb4open'); }
+  function hd(t) {
+    return '<div class="cb4hd"><span class="t">' + t + '</span>' +
+      '<button type="button" class="x" id="cb4close">닫기</button></div>';
+  }
+  function rowsHtml(units, code) {
+    if (!units.length) return '';
+    var list = SIM.all ? units : units.slice(0, 8);
+    var out = list.map(function (u) {
+      var n = (SIM[code].u || {})[u.key] | 0;
+      var pct = u.acc === null ? '—' : u.acc + '%';
+      var cls = u.acc === null ? 'none' : (u.acc < 50 ? 'low' : (u.acc < 70 ? 'mid' : ''));
+      return '<div class="cb4row"><div class="cb4um"><div class="cb4nm" title="' + esc0(u.name) + '">' + esc0(u.name) + '</div>' +
+        '<div class="cb4meta">' + (u.part ? esc0(u.part) + ' · ' : '') + '확인 ' + u.done + '/' + u.total +
+        ' · 정답률 <b class="' + cls + '">' + pct + '</b> · 오답 ' + u.wrongLeft + '</div></div>' +
+        '<div class="cb4st"><button type="button" class="cb4pm" data-a="-1" data-c="' + code + '" data-u="' + esc0(u.key) + '">−</button>' +
+        '<b>' + n + '</b>' +
+        '<button type="button" class="cb4pm" data-a="1" data-c="' + code + '" data-u="' + esc0(u.key) + '">+</button></div></div>';
+    }).join('');
+    var more = units.length > 8
+      ? '<button type="button" class="cb4more" id="cb4more">' + (SIM.all ? '접기 (취약 8개만)' : '전체 ' + units.length + '단원 보기') + '</button>'
+      : '';
+    return '<div class="cb4rows">' + out + '</div>' + more;
+  }
+  function subjBlock(code, units) {
+    var c = SIMC[code], add = subjAdd(code), now = c.base + add * SIMC.per;
+    var mine = PAGEINFO.s2 === code;
+    var bar = Math.min(100, Math.round(now * 10) / 10);
+    return '<div class="cb4card" data-c="' + code + '">' +
+      '<div class="cb4ch"><b>' + c.nm + '</b><span>제29회 실제 <b>' + c.base + '점</b></span></div>' +
+      '<div class="cb4big">예상 <b>' + (Math.round(now * 10) / 10) + '</b>점 <em>(+' +
+      (Math.round(add * SIMC.per * 10) / 10) + '점 · ' + add + '문항)</em></div>' +
+      '<div class="cb4bar"><i style="width:' + bar + '%"></i></div>' +
+      (mine
+        ? '<div class="cb4mine"><div class="cb4hint">이 과목 — 단원별로 “더 맞힐 문항”을 +로 올려 보세요</div>' +
+          (units.length ? rowsHtml(units, code) : '') + '</div>'
+        : '<div class="cb4other"><span>이 화면은 ' + esc0(PAGEINFO.name) + ' — ' + c.nm + ' 단원은 ' + c.nm +
+          ' 화면에서 +로 조절합니다.</span><div class="cb4st"><button type="button" class="cb4pm" data-a="-1" data-c="' + code + '" data-u="__t">−</button>' +
+          '<b>' + (SIM[code].t | 0) + '</b><button type="button" class="cb4pm" data-a="1" data-c="' + code + '" data-u="__t">+</button></div>' +
+          '<span class="cb4hint">' + esc0(c.nm) + ' 전체에서 더 맞힐 문항</span></div>') +
+      '</div>';
+  }
+  function tagStats(keys) {
+    var cnt = { calc: 0, num: 0, trap: 0 }, tot = 0, i;
+    for (i = 0; i < keys.length; i++) {
+      var o = null;
+      try { o = JSON.parse(localStorage.getItem(keys[i]) || 'null'); } catch (e) { o = null; }
+      if (!o || typeof o !== 'object') continue;
+      Object.keys(o).forEach(function (k) {
+        var c = o[k] && o[k].c;
+        if (cnt[c] === undefined) return;
+        cnt[c]++; tot++;
+      });
+    }
+    return { cnt: cnt, tot: tot };
+  }
+  function panelSim() {
+    var units = unitsNow().sort(function (a, b) {
+      var A = a.acc === null ? 999 : a.acc, B = b.acc === null ? 999 : b.acc;
+      if (A !== B) return A - B;
+      return b.wrongLeft - a.wrongLeft;
+    });
+    var c = simCalc();
+    var addQ = Math.max(0, c.needQ);
+    var passTxt = c.pass ? '🎉 합격선 돌파!' : '남은 ' + (Math.round(c.need * 10) / 10) + '점 · 합산 ' + addQ + '문항 더 맞히기';
+    var pct = Math.min(100, Math.round(c.avg / SIMC.pass * 1000) / 10);
+    return hd('🎯 제29회 합격선 <b>74.75</b> 돌파 시뮬레이터') +
+      '<div class="cb4body">' +
+      '<div class="cb4live"><div class="cb4lt">제29회 실제 — 관계법규 <b>44.5</b> · 관리실무 <b>57.0</b> · 평균 <b>50.75</b>' +
+      ' → 합격선 <b>74.75</b> (1문항 ' + SIMC.per + '점 · 40문항 100점)</div>' +
+      '<div class="cb4bar big"><i class="' + (c.pass ? 'ok' : '') + '" style="width:' + pct + '%"></i></div>' +
+      '<div class="cb4res' + (c.pass ? ' ok' : '') + '">예상 합계 <b>' + (Math.round(c.sum * 10) / 10) + '점</b> · 평균 <b>' +
+      (Math.round(c.avg * 100) / 100) + '점</b> — ' + passTxt + '</div></div>' +
+      subjBlock('law', units) + subjBlock('prac', units) +
+      '<div class="cb4btns">' +
+      '<button type="button" class="cb4b key" id="cb4auto">⚡ 가장 취약한 단원부터 자동 채우기</button>' +
+      '<button type="button" class="cb4b" id="cb4reset">초기화</button>' +
+      '</div>' +
+      '<div class="cb4sec">🔥 이 과목 바로 풀기 — ' + esc0(PAGEINFO.name) + '</div>' +
+      '<div class="cb4hint">' + esc0(thisSum()) + '</div>' +
+      '<div class="cb4btns">' +
+      '<button type="button" class="cb4b key" id="cb4r29">29회 기출만 모아 풀기</button>' +
+      '<button type="button" class="cb4b" id="cb4weak">취약 단원만 모아 풀기</button>' +
+      '</div>' +
+      '<div class="cb4note">· 29회 실제 성적은 세현 님 기록(관계법규 44.5 · 관리실무 57.0 · 평균 50.75)을 그대로 씁니다.\n' +
+      '· 1문항 = 2.5점. +문항은 “그 단원에서 더 맞힐 문항 수”입니다.\n' +
+      '· 단원 정답률·남은 오답은 이 기기에 쌓인 채점 기록 기준입니다.</div>' +
+      '</div>';
+  }
+  function panelTags() {
+    var me = tagStats([TAGKEY]);
+    var allKeys = [];
+    Object.keys(PAGES).forEach(function (k) {
+      var key = PAGES[k].key + '_tags4';
+      if (allKeys.indexOf(key) < 0) allKeys.push(key);
+    });
+    var all = tagStats(allKeys);
+    function bar(o) {
+      var tot = o.tot || 0;
+      return '<div class="cb4dist">' + TAGS4.map(function (t) {
+        var n = o.cnt[t.k] || 0, p = tot ? Math.round(n / tot * 100) : 0;
+        return '<div class="cb4dl"><span>' + t.ic + ' ' + t.nm + '</span><b>' + p + '%</b><em>' + n + '문항</em>' +
+          '<div class="cb4bar"><i class="t-' + t.k + '" style="width:' + p + '%"></i></div></div>';
+      }).join('') + '</div>';
+    }
+    var chips = TAGS4.map(function (t) {
+      var n = me.cnt[t.k] || 0;
+      return '<button type="button" class="cb4b tagb" data-tag="' + t.k + '">' + t.ic + ' ' + t.nm + '만 모아 풀기 (' + n + ')</button>';
+    }).join('');
+    return hd('🧩 오답 원인 통계 — 계산실수 · 숫자혼동 · 말장난') +
+      '<div class="cb4body">' +
+      '<div class="cb4live"><div class="cb4lt">이 과목(' + esc0(PAGEINFO.name) + ') 태깅 <b>' + me.tot + '문항</b> · 5과목 합계 <b>' + all.tot + '문항</b></div>' +
+      (all.tot ? bar(all) : '<div class="cb4empty">아직 태깅한 오답이 없습니다.<br>문제를 틀리면 해설 아래 <b>🧮 계산실수 · 🔢 숫자혼동 · 🎭 말장난</b> 버튼을 한 번만 눌러 두세요.</div>') +
+      '</div>' +
+      '<div class="cb4sec">이 과목 원인별 다시 풀기</div>' +
+      (me.tot ? '<div class="cb4btns col">' + chips + '</div>' : '<div class="cb4empty">이 과목에 태깅된 오답이 아직 없습니다.</div>') +
+      '<div class="cb4note">· 태그는 ☁️ 동기화에 함께 담겨 다른 기기와도 맞춰집니다.\n' +
+      '· 같은 원인만 모아 풀면 “내가 어디서 점수를 잃는지”가 바로 보입니다.</div>' +
+      '</div>';
+  }
+  function renderPanel(mode) {
+    var p = D.getElementById('cb4panel');
+    if (!p) return;
+    p.innerHTML = mode === 'tags' ? panelTags() : panelSim();
+    var x = D.getElementById('cb4close');
+    if (x) x.onclick = closePanel;
+    var a = D.getElementById('cb4auto');
+    if (a) a.onclick = autoFill;
+    var r = D.getElementById('cb4reset');
+    if (r) r.onclick = function () {
+      SIM = { law: { u: {}, t: 0 }, prac: { u: {}, t: 0 }, all: SIM.all };
+      simSave(); renderPanel('sim'); toast0('시뮬레이터를 초기화했습니다.', 1400);
+    };
+    var m = D.getElementById('cb4more');
+    if (m) m.onclick = function () { SIM.all = !SIM.all; simSave(); renderPanel(p.getAttribute('data-mode')); };
+    var r29 = D.getElementById('cb4r29');
+    if (r29) r29.onclick = function () { closePanel(); filterRound29(); };
+    var wk = D.getElementById('cb4weak');
+    if (wk) wk.onclick = function () { closePanel(); filterWeak(); };
+    Array.prototype.forEach.call(p.querySelectorAll('.cb4pm'), function (b) {
+      b.onclick = function () {
+        var code = b.getAttribute('data-c'), u = b.getAttribute('data-u'), d = +(b.getAttribute('data-a') || 0);
+        if (!SIM[code]) return;
+        if (u === '__t') { SIM[code].t = Math.max(0, Math.min(40, (SIM[code].t | 0) + d)); }
+        else {
+          var cur = SIM[code].u[u] | 0, nx = Math.max(0, Math.min(40, cur + d));
+          if (nx) SIM[code].u[u] = nx; else delete SIM[code].u[u];
+        }
+        simSave(); renderPanel('sim');
+      };
+    });
+    Array.prototype.forEach.call(p.querySelectorAll('.cb4b.tagb'), function (b) {
+      b.onclick = function () { closePanel(); filterTag(b.getAttribute('data-tag')); };
+    });
+  }
+  function autoFill() {
+    var mine = PAGEINFO.s2;
+    var c = simCalc();
+    var needQ = Math.ceil(Math.max(0, c.need) / SIMC.per);
+    var units = unitsNow();
+    if ((mine === 'law' || mine === 'prac') && units.length) {
+      var sorted = units.slice().sort(function (a, b) {
+        var A = a.acc === null ? 999 : a.acc, B = b.acc === null ? 999 : b.acc;
+        if (A !== B) return A - B;
+        return b.wrongLeft - a.wrongLeft;
+      });
+      var left = needQ, k;
+      for (k = 0; k < sorted.length && left > 0; k++) {
+        var u = sorted[k], take = Math.min(left, u.total);
+        if (take <= 0) continue;
+        SIM[mine].u[u.key] = (SIM[mine].u[u.key] | 0) + take;
+        left -= take;
+      }
+      if (left > 0) SIM[mine].t = (SIM[mine].t | 0) + left;
+    } else {
+      var each = Math.ceil(needQ / 2);
+      SIM.law.t = (SIM.law.t | 0) + each;
+      SIM.prac.t = (SIM.prac.t | 0) + (needQ - each);
+    }
+    simSave();
+    var nc = simCalc();
+    renderPanel('sim');
+    toast0(nc.pass ? '⚡ 합격선을 넘도록 채웠습니다 — 예상 평균 ' + (Math.round(nc.avg * 100) / 100) + '점' : '⚡ 부족한 만큼 채웠습니다.', 2400);
+  }
+  function filterRound29() {
+    var n = data().filter(function (q) { return q && q.round === 29; }).length;
+    if (!n) { toast0('이 화면에는 29회 문항이 없습니다.', 1800); return; }
+    applyFilter(function (q) { return q && q.round === 29; }, '🔥 29회 기출만');
+    toast0('🔥 29회 기출 ' + n + '문항만 모았습니다.', 2000);
+  }
+  function filterTag(k) {
+    var t = tagOfName(k);
+    var ids = {};
+    Object.keys(TAGS).forEach(function (id) { if (TAGS[id] && TAGS[id].c === k) ids[id] = 1; });
+    var n = data().filter(function (q) { return q && ids[q.id]; }).length;
+    if (!n) { toast0('이 과목에는 ' + (t ? t.nm : '') + ' 태그 문항이 없습니다.', 1800); return; }
+    applyFilter(function (q) { return !!(q && ids[q.id]); }, (t ? t.ic + ' ' + t.nm : '원인') + ' 태그만');
+    toast0((t ? t.ic + ' ' + t.nm : '') + ' ' + n + '문항만 모았습니다.', 2000);
+  }
+  function thisSum() {
+    var all = unitStat(data());
+    var acc = all.acc === null ? '—' : all.acc + '%';
+    return '이 기기 기록 — 채점 ' + all.done + '/' + all.total + ' · 맞음 ' + all.right +
+      ' · 정답률 ' + acc + ' · 남은 오답 ' + all.wrongLeft;
+  }
+  function filterWeak() {
+    var units = unitsNow();
+    var pick = units.filter(function (u) { return (u.acc !== null && u.acc < 70) || u.wrongLeft > 0; });
+    pick.sort(function (a, b) {
+      var A = a.acc === null ? 999 : a.acc, B = b.acc === null ? 999 : b.acc;
+      if (A !== B) return A - B;
+      return b.wrongLeft - a.wrongLeft;
+    });
+    if (!pick.length) { toast0('아직 채점 기록이 없습니다 — 몇 문제 풀면 취약 단원이 잡힙니다.', 2200); return; }
+    var top = pick.slice(0, 8), set = {};
+    top.forEach(function (u) { set[u.key] = 1; });
+    var n = data().filter(function (q) { return q && set[String(q.unit || q.part || '')]; }).length;
+    applyFilter(function (q) { return !!(q && set[String(q.unit || q.part || '')]); }, '🎯 취약 단원 ' + top.length + '개만');
+    toast0('🎯 취약 단원 ' + top.length + '개 · ' + n + '문항만 모았습니다.', 2200);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     화면에 덧붙이기 (render 뒤)
+  ══════════════════════════════════════════════════════════════════════════ */
+  function decorateCard(card, q, graded, isRead) {
+    if (!card || !q) return;
+    if (isRead && card.getAttribute('data-cb4d') === '1') return;   /* 회독 카드는 카드마다 한 번만 */
+    breakMarks(card);
+    if (TERM_ON) wrapTerms(card);
+    if (isRead) card.setAttribute('data-cb4d', '1');
+    var exp = card.querySelector('.exp');
+    if (!exp) return;
+    var showTwin = isRead || (graded !== undefined && graded !== null);
+    if (showTwin && !exp.querySelector('.cb4twin')) {
+      var tw = twinHtml(q);
+      if (tw) exp.insertAdjacentHTML('beforeend', tw);
+    }
+    if (!isRead && graded === false && !exp.querySelector('.cb4tag')) exp.insertAdjacentHTML('beforeend', tagBarHtml(q));
+  }
+  var IO = null;
+  function qById(id) { if (!TW) buildTW(); return TW.byId[id] || null; }
+  function afterRender() {
+    var card = D.getElementById('card');
+    if (!card) return;
+    var cards = card.querySelectorAll('.rcard[data-qid]');
+    var i, q, el;
+    if (cards.length) {
+      if (!IO && 'IntersectionObserver' in W) {
+        IO = new W.IntersectionObserver(function (ents) {
+          for (var k = 0; k < ents.length; k++) {
+            if (!ents[k].isIntersecting) continue;
+            el = ents[k].target;
+            try { decorateCard(el, qById(el.getAttribute('data-qid')), true, true); } catch (e) {}
+            IO.unobserve(el);
+          }
+        }, { rootMargin: '600px 0px' });
+      }
+      for (i = 0; i < cards.length; i++) {
+        if (cards[i].getAttribute('data-cb4d') === '1') continue;
+        if (IO) { try { IO.observe(cards[i]); } catch (e) {} }
+        else if (i < 20) decorateCard(cards[i], qById(cards[i].getAttribute('data-qid')), true, true);
+      }
+      return;
+    }
+    var cur0 = safe(function () { return cur; }, 0);
+    var l = safe(function () { return list; }, []) || [];
+    q = l[cur0];
+    if (!q) return;
+    var g = safe(function () { return state.graded[q.id]; }, undefined);
+    decorateCard(card, q, g, false);
+  }
+  function wrapFn(name) {
+    var f = W[name];
+    if (typeof f !== 'function' || f.__cb4w) return false;
+    var g = function () {
+      var r = f.apply(this, arguments);
+      try { afterRender(); } catch (e) {}
+      return r;
+    };
+    g.__cb4w = 1;
+    W[name] = g;
+    return true;
+  }
+  wrapFn('render');
+  wrapFn('renderRead');
+
+  /* ── 탭 처리 ────────────────────────────────────────────────────────── */
+  D.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var tw = t.closest('.cb4w');
+    if (tw) {
+      if (hlOnNow()) return;                      /* 형광펜 중에는 칠하기를 방해하지 않는다 */
+      e.preventDefault();
+      e.stopPropagation();
+      showPop(tw);
+      return;
+    }
+    if (t.closest('.cb4twin')) {
+      var b = t.closest('.cb4chip');
+      if (b) { e.preventDefault(); e.stopPropagation(); goTwin(b.getAttribute('data-qid')); }
+      return;
+    }
+    var tg = t.closest('.cb4tag .cb4tagb');
+    if (tg) {
+      e.preventDefault(); e.stopPropagation();
+      var box = tg.closest('.cb4tag'), qid = box && box.getAttribute('data-q');
+      if (!qid) return;
+      var k = tg.getAttribute('data-tag');
+      var now = setTag(qid, k);
+      Array.prototype.forEach.call(box.querySelectorAll('.cb4tagb'), function (x) {
+        x.classList.toggle('on', x.getAttribute('data-tag') === now);
+      });
+      var h = box.querySelector('.h span');
+      var t2 = tagOfName(now);
+      if (h) h.textContent = now ? '지금: ' + t2.nm + ' (다시 누르면 해제)' : '한 번만 눌러 두세요';
+      toast0(now ? t2.ic + ' ' + t2.nm + '로 기록했습니다.' : '태그를 해제했습니다.', 1500);
+      return;
+    }
+    if (!t.closest('#cb4panel') && !t.closest('#cb4pop') && !t.closest('.cb4ban')) hidePop();
+    if (t.id === 'cb4back') closePanel();
+  }, true);
+  D.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closePanel(); hidePop(); } });
+  W.addEventListener('scroll', function () { hidePop(); }, true);
+
+  /* ── 도구 메뉴 항목 추가 ────────────────────────────────────────────── */
+  function injectMenu() {
+    var pop = D.getElementById('toolPop');
+    if (!pop || pop.querySelector('#cb4menuSim')) return;
+    var box = pop.querySelector('.tpl');
+    if (!box) return;
+    var div = D.createElement('div');
+    div.className = 'tpdiv';
+    var firstDiv = box.querySelector('.tpdiv');
+    if (firstDiv && firstDiv.parentNode) firstDiv.parentNode.insertBefore(div, firstDiv);
+    else box.appendChild(div);
+    var b1 = D.createElement('button');
+    b1.type = 'button'; b1.className = 'tpi'; b1.id = 'cb4menuSim';
+    b1.innerHTML = '<span class="tpic">🎯</span><span class="tptx"><b>합격선 74.75 시뮬레이터</b>' +
+      '<i>어느 단원 몇 문항을 더 맞히면 74.75점을 넘는지 · 29회·취약 단원만 모아 풀기</i></span>';
+    b1.onclick = function () { setTimeout(function () { openPanel('sim'); }, 30); };
+    if (firstDiv && firstDiv.parentNode) firstDiv.parentNode.insertBefore(b1, firstDiv);
+    else box.appendChild(b1);
+    var b2 = D.createElement('button');
+    b2.type = 'button'; b2.className = 'tpi'; b2.id = 'cb4menuTag';
+    b2.innerHTML = '<span class="tpic">🧩</span><span class="tptx"><b>오답 원인 통계</b>' +
+      '<i>계산실수·숫자혼동·말장난 비율과 그 원인만 모아 다시 풀기</i></span>';
+    b2.onclick = function () { setTimeout(function () { openPanel('tags'); }, 30); };
+    if (firstDiv && firstDiv.parentNode) firstDiv.parentNode.insertBefore(b2, firstDiv);
+    else box.appendChild(b2);
+  }
+  function ensureShell() {
+    if (D.getElementById('cb4back')) return;
+    var back = D.createElement('div');
+    back.id = 'cb4back';
+    D.body.appendChild(back);
+    var pan = D.createElement('div');
+    pan.id = 'cb4panel';
+    pan.setAttribute('role', 'dialog');
+    pan.setAttribute('aria-label', 'CBT 도구');
+    D.body.appendChild(pan);
+  }
+
+  /* ── 동기화·외부에서 쓸 수 있게 노출 ─────────────────────────────────── */
+  W.CBT4 = {
+    tags: TAGS,
+    tagKey: TAGKEY,
+    page: PAGE,
+    ver: '20261216',
+    openSim: function () { openPanel('sim'); },
+    openTags: function () { openPanel('tags'); },
+    twins: function (id) { var q = qById(id); return q ? twinsOf(q).map(function (x) { return x.q.id; }) : []; },
+    clearFilter: clearFilter,
+    decorate: afterRender,
+    terms: TERMMAP,
+    breakMarks: breakMarks
+  };
+
+  function boot() {
+    try { buildTermRe(); } catch (e) {}
+    try { buildTW(); } catch (e) {}
+    ensureShell();
+    injectMenu();
+    afterRender();
+  }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
+  else boot();
+  setTimeout(boot, 500);
+  setTimeout(function () { try { afterRender(); } catch (e) {} }, 1500);
+})();
+
 </script>
 </body>
 </html>
