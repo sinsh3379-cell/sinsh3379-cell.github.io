@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c2542">
+<title>판례 결론 · 주체 1분 짝짓기 — 주택관리사</title>
+<style>
+:root{
+  --navy:#123a63;--navy-d:#0c2542;--navy-l:#1d4f80;
+  --ink:#1b2536;--ink2:#33405a;--grey:#6b7787;--grey2:#8b95a4;
+  --line:#e3e9f3;--line2:#eef2f8;--bg:#f4f6fa;
+  --blue-bg:#edf4fc;--green:#1f6b41;--green-bg:#eaf7ef;--red:#a8382f;--red-bg:#fdeeec;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Noto Sans KR','Apple SD Gothic Neo',system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit}
+.wrap{max-width:470px;margin:0 auto;padding-bottom:28px}
+
+/* 헤더 */
+.hd{position:sticky;top:0;z-index:20;background:linear-gradient(160deg,#0c2542 0%,#123a63 62%,#17487a 100%);
+  padding:12px 16px 11px;box-shadow:0 2px 12px rgba(12,37,66,.18)}
+.hd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hd-t{color:#fff;font-size:17px;font-weight:800;letter-spacing:-.5px;line-height:1.3;word-break:keep-all}
+.hd-sub{margin-top:3px;color:#a9c2dd;font-size:11.5px;letter-spacing:-.1px;word-break:keep-all}
+.hd-badge{flex:none;margin-top:2px;padding:5px 9px;border-radius:8px;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.2);color:#dbe9f7;font-size:10.5px;font-weight:700;white-space:nowrap;
+  text-decoration:none}
+
+/* 과목 필터 */
+.filters{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;box-shadow:0 1px 3px rgba(18,58,99,.04)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:1 1 0;min-width:0;padding:8px 6px;border-radius:999px;border:1px solid #d7dfec;background:#fff;color:var(--ink2);
+  font-size:12.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;white-space:nowrap}
+.chip em{font-style:normal;font-weight:700;color:var(--grey2);font-size:10.5px;margin-left:2px}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 2px 6px rgba(18,58,99,.22)}
+.chip.on em{color:#a9c2dd}
+
+.main{padding:12px 16px 0}
+/* 스코어 HUD */
+.hud{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:6px}
+.hud-cell{background:#fff;border:1px solid var(--line);border-radius:13px;padding:7px 4px 8px;text-align:center;
+  box-shadow:0 1px 2px rgba(18,58,99,.04)}
+.hlbl{display:block;font-size:10.5px;font-weight:700;color:var(--grey2);letter-spacing:-.2px;line-height:1.3}
+.hval{display:block;font-size:18px;font-weight:900;color:var(--navy);letter-spacing:-.4px;line-height:1.25;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud-cell.clock .hval{color:#0f5a9a}
+.hud-cell.clock .hval.warn{color:#c0392b}
+.hud-cell.clock .hval.run{color:#0f5a9a}
+
+.hint{margin-top:9px;padding:8px 11px;border-radius:10px;background:var(--blue-bg);border-left:3px solid var(--navy-l);
+  color:#2b4a6b;font-size:12px;line-height:1.5;letter-spacing:-.2px;word-break:keep-all}
+.hint b{color:var(--navy);font-weight:800}
+.hint.play{border-left-color:#3f9d68;background:#eef8f1;color:#235f41}
+
+/* 보드 */
+.boardhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px;margin:10px 2px 6px}
+.bh{font-size:11px;font-weight:800;letter-spacing:-.2px;color:var(--grey2);text-align:center}
+.bh.left{color:var(--navy-l)}
+.bh.right{color:#8a6100}
+.board{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px;align-items:start}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.card{position:relative;display:flex;align-items:flex-start;gap:4px;width:100%;min-width:0;margin:0;
+  border:1.5px solid #d7dfec;border-radius:12px;background:#fff;color:var(--ink);
+  padding:10px 10px 10px 11px;text-align:left;cursor:pointer;
+  font-size:13px;line-height:1.42;letter-spacing:-.25px;font-weight:600;
+  word-break:keep-all;overflow-wrap:anywhere;
+  box-shadow:0 1px 2px rgba(18,58,99,.05);transition:border-color .12s,background .12s,box-shadow .12s,transform .08s}
+.card .tx{flex:1;min-width:0}
+.card .mk{flex:none;display:none;font-weight:900;font-size:13px;color:#2e8b57;line-height:1.42}
+.col.right .card{font-weight:800;color:#16395f;background:#f8fbff;border-color:#c5d7eb;
+  align-items:center;text-align:center;justify-content:center;min-height:54px;font-size:13px;letter-spacing:-.3px}
+.col.right .card .tx{text-align:center}
+.col.left .card{min-height:58px}
+.card.sel{border-color:#1d4f80;background:#e8f2ff;box-shadow:0 0 0 3px rgba(29,79,128,.18);}
+.col.right .card.sel{border-color:#8a6100;background:#fff5df;box-shadow:0 0 0 3px rgba(138,97,0,.16)}
+.card.matched{border-color:#57a97c;background:#e7f6ed;color:#155a36;box-shadow:none;cursor:default}
+.col.right .card.matched{background:#e7f6ed;border-color:#57a97c;color:#155a36}
+.card.matched .mk{display:inline}
+.card.matched .tx{opacity:.92}
+.card:disabled{cursor:default}
+.card.wrong{border-color:#c0392b;background:#fdeeec;color:#8b2e26;animation:shake .42s ease}
+.col.right .card.wrong{background:#fdeeec;border-color:#c0392b;color:#8b2e26}
+@keyframes shake{
+  10%,90%{transform:translateX(-1px)}
+  20%,80%{transform:translateX(2px)}
+  30%,50%,70%{transform:translateX(-4px)}
+  40%,60%{transform:translateX(4px)}
+}
+
+/* 해설 피드백 */
+.fb{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;
+  letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere;border:1px solid transparent}
+.fb.ok{background:#eef9f2;border-color:#bfe3cc;color:#175233}
+.fb.ng{background:#fdf1ef;border-color:#f0c5bf;color:#8b2e26}
+.fb .fhl{font-weight:900;font-size:13.5px;margin-bottom:2px;line-height:1.45}
+.fb .fwhy{font-weight:600}
+.fb .fsrc{font-size:10.5px;opacity:.75;margin-top:3px;letter-spacing:-.1px}
+
+.playbtns{display:flex;gap:8px;margin-top:10px}
+.btn{appearance:none;flex:1;min-width:0;border:1px solid #cfd6e2;background:#fff;color:#22314c;
+  border-radius:11px;padding:11px 8px;font-size:13.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn:active{transform:translateY(1px)}
+
+/* 결과 */
+.rescard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 14px 14px;text-align:center;
+  box-shadow:0 1px 2px rgba(18,58,99,.05),0 6px 16px -12px rgba(18,58,99,.28)}
+.resbig{font-size:44px;font-weight:900;color:var(--navy);line-height:1.05;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.ressum{font-size:13px;font-weight:700;color:#4a5a72;margin-top:6px}
+.resmsg{font-size:14px;font-weight:800;margin-top:6px;color:var(--green)}
+.resmsg.bad{color:var(--red)}
+.resacts{display:flex;gap:8px;margin-top:13px}
+.reslist{text-align:left;margin-top:14px;border-top:1px solid #e6ecf5;padding-top:8px}
+.reslh{font-size:12px;font-weight:800;color:var(--navy);margin:0 0 4px;letter-spacing:-.2px}
+.rrow{padding:7px 0;border-bottom:1px dashed #eef1f6}
+.rrow:last-child{border-bottom:0}
+.rrow .rl{font-size:12.5px;font-weight:700;color:#22314c;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.rrow .rr{font-size:12.5px;font-weight:900;color:var(--navy);line-height:1.45;margin-top:1px;word-break:keep-all;overflow-wrap:anywhere}
+.rrow .rw{font-size:11.5px;color:#5a6b85;line-height:1.5;margin-top:1px;word-break:keep-all;overflow-wrap:anywhere}
+.rrow .rm{display:inline-block;min-width:14px;font-weight:900}
+.rrow.ok .rm{color:#2e8b57}
+.rrow.part .rm{color:#b07a16}
+.rrow.bad .rm{color:#c0392b}
+.rrow.bad .rl{color:#8b2e26}
+
+.foot{margin:16px 2px 0;color:#9aa4b2;font-size:10.5px;line-height:1.7;letter-spacing:-.2px;text-align:center;word-break:keep-all}
+.foot a{color:#7f8ea3;text-decoration:none;border-bottom:1px solid #dbe2ec}
+
+@media (max-width:430px){
+  .hd-t{font-size:15.5px}
+  .hval{font-size:17px}
+  .card{font-size:12.5px;padding:9px 8px 9px 9px}
+  .col.right .card{font-size:12.5px;min-height:52px}
+  .col.left .card{min-height:56px}
+  .btn{font-size:12.8px;padding:11px 6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <div class="hd-top">
+      <div>
+        <div class="hd-t">⚖️ 판례 결론 · 주체 1분 짝짓기</div>
+        <div class="hd-sub" id="hdsub">민법 판례 · 관계법규 주체 — 5쌍을 1분 안에</div>
+      </div>
+      <a class="hd-badge" href="index.html">CBT로 ↗</a>
+    </div>
+  </header>
+
+  <div class="filters">
+    <div class="chips" id="chips" role="tablist" aria-label="과목 필터">
+      <button type="button" class="chip on" data-f="all" role="tab" aria-selected="true">전체 <em id="cntAll"></em></button>
+      <button type="button" class="chip" data-f="civil" role="tab" aria-selected="false">민법 판례 <em id="cntCivil"></em></button>
+      <button type="button" class="chip" data-f="law" role="tab" aria-selected="false">관계법규 주체 <em id="cntLaw"></em></button>
+    </div>
+  </div>
+
+  <main class="main">
+    <section class="hud" aria-label="점수판">
+      <div class="hud-cell clock"><span class="hlbl">남은 시간</span><span class="hval" id="clock">1:00</span></div>
+      <div class="hud-cell"><span class="hlbl">맞춘 쌍</span><span class="hval" id="matchedTxt">0 / 5</span></div>
+      <div class="hud-cell"><span class="hlbl">정확도</span><span class="hval" id="accTxt">—</span></div>
+    </section>
+
+    <div class="hint" id="hint">왼쪽 <b>사례·사항</b> 카드를 누르고 오른쪽 <b>결론·주체</b>를 누르면 <b>1분 타이머</b>가 시작됩니다.</div>
+
+    <section id="play">
+      <div class="boardhead">
+        <div class="bh left">사례 · 사항</div>
+        <div class="bh right">결론 · 주체</div>
+      </div>
+      <div class="board" id="board">
+        <div class="col left" id="colLeft"></div>
+        <div class="col right" id="colRight"></div>
+      </div>
+      <div class="fb" id="fb" hidden></div>
+      <div class="playbtns">
+        <button type="button" class="btn" id="btnNew">🔄 새 5쌍 뽑기</button>
+      </div>
+    </section>
+
+    <section id="result" hidden>
+      <div class="rescard">
+        <div class="resbig" id="resBig">0 / 5</div>
+        <div class="ressum" id="resSum"></div>
+        <div class="resmsg" id="resMsg"></div>
+        <div class="resacts" id="resActs"></div>
+        <div class="reslist" id="resList"></div>
+      </div>
+    </section>
+
+    <p class="foot">
+      민법 판례·관계법규 주체 기출 해설에서 뽑은 <b id="footCnt">짝</b> — 왼쪽 사례에 맞는 오른쪽 결론을 1분 안에 짝지어 보세요.<br>
+      <a href="index.html">← 5과목 CBT 홈으로</a>
+    </p>
+  </main>
+</div>
+
+<script>
+window.MATCH_DATA = [{"id":"c01","subj":"civil","g":"cancel","left":"13세가 법정대리인의 동의 없이 부모 몰래 매매계약을 맺었다. 이 계약은?","right":"취소할 수 있다","why":"제한능력자가 동의 없이 한 법률행위는 취소할 수 있다(제5조).","src":"r20-005 · 제5조"},{"id":"c02","subj":"civil","g":"cancel","left":"피성년후견인이 성년후견인의 동의를 얻어 부동산을 매도했다. 이 매도는?","right":"취소할 수 있다","why":"동의를 얻었더라도 취소할 수 있다. 성년후견인에게는 동의권이 없다(제10조).","src":"r21-010 · 제10조"},{"id":"c03","subj":"civil","g":"voidlike","left":"이사의 대표권 제한을 정관에 기재하지 않았다. 그 제한은?","right":"효력이 없다","why":"대표권 제한은 정관에 기재하지 않으면 효력이 없다(제60조).","src":"r24-011 · 제60조"},{"id":"c04","subj":"civil","g":"nofight","left":"이사의 대표권 제한을 등기하지 않았다. 악의의 제3자에게 대항할 수 있는가?","right":"대항할 수 없다","why":"제3자에 악의자도 포함되어, 등기 없는 제한은 누구에게도 대항할 수 없다(판례).","src":"r25-008"},{"id":"c05","subj":"civil","g":"voidlike","left":"진의 아닌 의사표시를 했는데 상대방이 그 진의 아님을 알았거나 알 수 있었다. 그 의사표시는?","right":"무효이다","why":"상대방이 진의 아님을 알았거나 알 수 있었을 때 무효다(제107조).","src":"r22-014 · r29-015 · 제107조"},{"id":"c06","subj":"civil","g":"valid","left":"통정허위표시로 증여를 매매로 가장했다. 숨은 증여계약의 효력은?","right":"유효하다","why":"가장행위만 무효이고 숨은 증여계약은 유효하다(제108조 제2항).","src":"r28-014 · 제108조 제2항"},{"id":"c07","subj":"civil","g":"nofight","left":"비진의 의사표시의 무효를 선의의 제3자에게 대항할 수 있는가?","right":"대항할 수 없다","why":"비진의 의사표시의 무효는 선의의 제3자에게 대항하지 못한다(제107조 제2항).","src":"r28-020 · 제107조 제2항"},{"id":"c08","subj":"civil","g":"cancel","left":"상대방이 착오를 알면서 이용했다. 표의자에게 중대한 과실이 있어도 취소할 수 있는가?","right":"취소할 수 있다","why":"상대방이 착오를 이용했으면 중과실이 있어도 취소할 수 있다(제109조 단서).","src":"r28-016 · r26-017"},{"id":"c09","subj":"civil","g":"cancel","left":"상대방이 유발한 동기의 착오는 동기를 표시하지 않았어도 취소할 수 있는가?","right":"취소할 수 있다","why":"상대방이 유발한 동기 착오는 표시하지 않아도 취소할 수 있다(판례).","src":"r24-017 · r20-021"},{"id":"c10","subj":"civil","g":"cancel","left":"적법하게 해제한 뒤 매수인이 착오를 이유로 계약을 취소할 수 있는가?","right":"취소할 수 있다","why":"해제 뒤에도 손해배상 불이익을 면하려고 착오 취소를 할 수 있다(판례).","src":"r25-021 · r26-017"},{"id":"c11","subj":"civil","g":"valid","left":"제109조 제1항(착오 취소)의 적용을 배제하는 약정의 효력은?","right":"유효하다","why":"제109조 제1항은 임의규정이라 배제 약정도 유효하다(판례).","src":"r24-019 · r21-020"},{"id":"c12","subj":"civil","g":"cancel","left":"상대방의 대리인이 나를 기망해 계약을 맺었다. 나는 이 계약을?","right":"취소할 수 있다","why":"상대방과 동일시할 수 있는 대리인의 사기는 제3자의 사기가 아니다(판례).","src":"r21-020 · r22-015"},{"id":"c13","subj":"civil","g":"voidlike","left":"강박으로 의사결정의 자유가 완전히 박탈된 상태에서 한 의사표시는?","right":"무효이다","why":"의사표시로서 가치가 없어 무효다. 단순한 강박은 취소 사유에 그친다(판례).","src":"r29-017 · r25-018"},{"id":"c14","subj":"civil","g":"voidlike","left":"법률행위의 일부가 무효이고 특별한 사정이 없으면 그 법률행위는?","right":"전부 무효","why":"일부 무효는 원칙적으로 전부 무효다(제137조).","src":"r25-012 · 제137조"},{"id":"c15","subj":"civil","g":"cancel","left":"가분적 법률행위의 일부에 취소사유가 있고 나머지를 유지하려는 당사자의 의사가 있으면?","right":"일부만 취소할 수 있다","why":"가분적 법률행위는 일부만 취소할 수도 있다(판례).","src":"r24-018"},{"id":"c16","subj":"civil","g":"voidlike","left":"성취할 수 없는 조건이 정지조건이면 그 법률행위는?","right":"무효이다","why":"불능조건이 정지조건이면 무효다(제151조).","src":"r21-022 · r22-021 · 제151조"},{"id":"c17","subj":"civil","g":"voidlike","left":"법률행위의 조건이 선량한 풍속에 반하는 경우?","right":"법률행위 전체가 무효","why":"조건이 사회질서에 위반하면 법률행위 전체가 무효다(제151조).","src":"r22-021 · 제151조"},{"id":"c18","subj":"civil","g":"nofight","left":"본인이 무권대리를 무권대리인에게만 추인했다. 상대방에게 대항할 수 있는가?","right":"대항할 수 없다","why":"추인은 상대방에게 하지 않으면 그 상대방에게 대항하지 못한다(제132조).","src":"r22-018 · 제132조"},{"id":"c19","subj":"civil","g":"voidlike","left":"무권대리행위의 일부만 추인했고 상대방의 동의도 없었다. 추인의 효력은?","right":"효력이 없다","why":"일부 추인은 상대방의 동의가 없으면 효력이 없다(판례).","src":"r23-020"},{"id":"c20","subj":"civil","g":"voidlike","left":"무권대리 사실을 알지 못한 채 한 추인의 효력은?","right":"효력이 없다","why":"추인은 무권대리행위가 있음을 알고 해야 한다(판례).","src":"r29-019"},{"id":"c21","subj":"civil","g":"voidlike","left":"대리인이 매도인의 배임행위에 적극 가담해 체결한 매매, 본인은 몰랐다. 그 매매는?","right":"무효이다","why":"대리인이 배임에 적극 가담한 매매는 본인이 몰라도 무효다(판례).","src":"r24-021"},{"id":"c22","subj":"civil","g":"voidlike","left":"대리인이 대리권을 남용했고 상대방이 그 사실을 알았다. 본인에게 효력이 있는가?","right":"효력이 없다","why":"제107조 단서를 유추해, 상대방이 알았으면 본인에게 효력이 없다(판례).","src":"r21-017"},{"id":"c23","subj":"civil","g":"voidlike","left":"대리인과 상대방이 통정한 허위의 의사표시로 계약을 맺었다. 그 계약은?","right":"무효이다","why":"대리인과 상대방의 통정허위표시는 무효다(제108조 제1항·제116조 제1항).","src":"r21-017 · 제108조"},{"id":"c24","subj":"civil","g":"etc_yuyong","left":"멸실된 건물의 등기를 그 대지에 새로 지은 건물의 등기로 유용할 수 있는가?","right":"유용할 수 없다","why":"멸실 건물의 등기를 신축 건물의 등기로 유용할 수 없다(판례).","src":"r21-025 · r20-026"},{"id":"c25","subj":"civil","g":"valid","left":"증여로 취득했는데 등기원인을 매매로 잘못 적었다. 그 등기의 효력은?","right":"유효하다","why":"등기원인이 틀려도 등기가 실체관계에 부합하면 유효하다(판례).","src":"r21-025"},{"id":"c26","subj":"civil","g":"voidlike","left":"토지거래허가구역에서 실제 당사자가 아닌 자 명의로 허가받아 마친 중간생략등기는?","right":"무효이다","why":"허가구역 안의 중간생략등기는 무효다(판례).","src":"r23-026 · r25-025"},{"id":"c27","subj":"civil","g":"etc_share","left":"공유자 1인이 다른 공유자의 동의 없이 공유 토지 전체를 매도해 타인 명의 등기를 마쳤다. 그 등기는?","right":"처분 지분만 유효, 나머지 무효","why":"처분한 공유자 지분 범위에서는 유효, 나머지 지분만 무효다(판례).","src":"r29-020 · r27-028"},{"id":"c28","subj":"civil","g":"voidlike","left":"사용·수익 권능을 배제하고 오로지 채권담보만을 위해 설정한 전세권의 효력은?","right":"무효이다","why":"전세권의 본질인 사용·수익 권능을 배제하면 무효다(판례).","src":"r29-020 · r28-030"},{"id":"c29","subj":"civil","g":"fight","left":"등기한 토지임차권은 제3자에게 대항할 수 있는가?","right":"대항할 수 있다","why":"등기한 토지임차권은 제3자에게 대항할 수 있다(제621조).","src":"r28-025 · 제621조"},{"id":"c30","subj":"civil","g":"fight","left":"건물 소유 목적의 토지임대차에서 임차인이 지상 건물을 등기했다. 임차권등기가 없어도 대항할 수 있는가?","right":"대항할 수 있다","why":"임차인이 지상 건물을 등기하면 제3자에게 대항할 수 있다(제622조).","src":"r25-037 · 제622조"},{"id":"c31","subj":"civil","g":"fight","left":"차임연체로 임대차계약을 해지했다. 전차인에게 통지하지 않으면 대항할 수 없는가?","right":"통지 없이 대항할 수 있다","why":"차임연체 해지는 전차인에게 통지하지 않아도 대항할 수 있다(판례).","src":"r29-037"},{"id":"c32","subj":"civil","g":"etc_claim","left":"임차인이 비용상환을 청구하지 않기로 약정했다. 유익비 상환을 청구할 수 있는가?","right":"청구할 수 없다","why":"제626조에 들지 않아 약정이 유효하고 유익비를 청구할 수 없다(판례).","src":"r21-038"},{"id":"c33","subj":"civil","g":"etc_mortgage","left":"1필지 토지의 일부에 저당권을 설정할 수 있는가?","right":"설정할 수 없다","why":"1필지 토지 일부에는 저당권을 설정할 수 없다(판례).","src":"r21-003"},{"id":"c34","subj":"civil","g":"voidlike","left":"계약 당시 이미 원시적·객관적으로 전부 이행할 수 없는 계약의 효력은?","right":"무효이다","why":"원시적·객관적 전부불능 계약은 무효다(제535조).","src":"r23-033 · 제535조"},{"id":"c35","subj":"civil","g":"nofight","left":"매매계약에 따라 매수인 앞으로 등기가 된 토지를 해제 전에 압류·등기한 자에게 해제의 소급효로 대항할 수 있는가?","right":"대항할 수 없다","why":"제548조 제1항 단서의 제3자로 보아 대항할 수 없다(판례).","src":"r20-035 · 제548조"},{"id":"c36","subj":"civil","g":"nofight","left":"매매로 채무자 책임재산이 된 부동산을 해제 전에 가압류한 채권자에게 해제의 소급효로 대항할 수 있는가?","right":"대항할 수 없다","why":"해제 전에 가압류한 채권자도 제3자에 해당한다(판례).","src":"r23-038"},{"id":"c37","subj":"civil","g":"fight","left":"채권양도 통지만 받은 채무자가 그 통지 전에 양도인에게 일부 변제했다. 양수인에게 대항할 수 있는가?","right":"대항할 수 있다","why":"양도통지만 받은 채무자는 통지 전 사유로 양수인에게 대항할 수 있다(제451조 제2항).","src":"r25-034 · 제451조 제2항"},{"id":"c38","subj":"civil","g":"valid","left":"양도금지특약에 반해 채권을 양도했는데 양수인이 선의·무과실이다. 그 양도의 효력은?","right":"유효하다","why":"양수인이 선의·무과실이면 채권양도는 유효하다(제449조 제2항).","src":"r25-034 · 제449조 제2항"},{"id":"c39","subj":"civil","g":"valid","left":"양수인이 양도인으로부터 위임받아 양도인의 대리인으로서 한 양도통지의 효력은?","right":"유효하다","why":"양수인이 양도인의 대리인으로서 한 통지도 유효하다(판례).","src":"r29-018 · r26-034"},{"id":"c40","subj":"civil","g":"voidlike","left":"영수증 소지자에게 변제할 권한이 없음을 알면서도 변제했다. 그 변제의 효력은?","right":"효력이 없다","why":"권한 없음을 알았거나 알 수 있었으면 변제의 효력이 없다(제471조 단서).","src":"r24-039 · 제471조"},{"id":"c41","subj":"civil","g":"etc_fullclaim","left":"공동불법행위자 한 명에게 손해배상채무를 면제해 주었다. 다른 공동불법행위자에게 전액 청구할 수 있는가?","right":"전액 청구할 수 있다","why":"부진정연대채무에서는 한 사람에 대한 면제가 다른 사람에게 효력이 없다(판례).","src":"r21-040"},{"id":"c42","subj":"civil","g":"cancel","left":"매매계약의 중요부분에 착오가 있고 매도인의 하자담보책임도 성립한다. 매수인은 착오로 취소할 수 있는가?","right":"취소할 수 있다","why":"하자담보책임과 착오 취소는 경합할 수 있다(판례).","src":"r22-039 · r25-021"},{"id":"c43","subj":"civil","g":"cancel","left":"사기에 기한 취소와 매도인의 담보책임이 경합한다. 기망당한 매수인은?","right":"취소할 수 있다","why":"두 책임이 경합할 수 있어 사기로도 취소할 수 있다(판례).","src":"r27-020"},{"id":"c44","subj":"civil","g":"cancel","left":"乙의 사기로 착오에 빠져 계약을 체결했다. 착오 법리만 적용되고 사기 법리는 배제되는가?","right":"착오·사기 어느 쪽으로도 취소할 수 있다","why":"두 요건을 각각 갖추면 착오·사기 어느 쪽으로도 취소할 수 있다(판례).","src":"r23-016"},{"id":"c45","subj":"civil","g":"voidlike","left":"이미 매도된 부동산임을 알면서 매도인의 배임행위에 적극 가담해 저당권설정계약을 체결했다. 그 효력은?","right":"무효이다","why":"반사회질서의 법률행위로 무효다(판례).","src":"r28-013"},{"id":"c46","subj":"civil","g":"valid","left":"매도인이 부담할 공과금을 매수인이 책임지기로 한 특약의 효력은?","right":"유효하다","why":"비용 분담 약정일 뿐 사회질서에 반하지 않는다(판례).","src":"r23-013"},{"id":"c47","subj":"civil","g":"fight","left":"채무인수인은 전 채무자의 항변 사유로 채권자에게 대항할 수 있는가?","right":"대항할 수 있다","why":"인수인은 전채무자의 항변 사유로 채권자에게 대항할 수 있다.","src":"r21-034"},{"id":"c48","subj":"civil","g":"valid","left":"태아를 피보험자로 하는 상해보험계약의 효력은?","right":"유효하다","why":"출생 전 태아도 상해보험의 피보험자가 될 수 있다(판례).","src":"r22-003"},{"id":"l01","subj":"law","g":"A_입대의","left":"자치관리기구의 관리사무소장을 선임하는 주체는?","right":"입주자대표회의","why":"자치관리기구 관리사무소장은 입주자대표회의가 선임한다(시행령 제4조 제3항).","src":"2차 3대법 r21-008 · r24-006 · 시행령 제4조 제3항"},{"id":"l02","subj":"law","g":"A_입대의","left":"의무관리대상 공동주택을 위탁관리할 때 주택관리업자를 선정하는 주체는?","right":"입주자대표회의","why":"위탁관리 경우 입주자대표회의가 주택관리업자를 선정한다(법 제7조 제1항).","src":"2차 3대법 r28-052 · 법 제7조 제1항"},{"id":"l03","subj":"law","g":"A_사업주체","left":"공동주택 분양 후 최초의 관리규약 내용을 제안하는 주체는?","right":"사업주체","why":"최초 관리규약은 사업주체가 제안하고 해당 입주예정자 과반수 서면동의로 결정한다.","src":"2차 3대법 r21-011 · r26-008"},{"id":"l04","subj":"law","g":"A_관리인","left":"의무관리대상으로 전환된 공동주택의 관리규약 제정안을 제안하는 자는?","right":"관리인","why":"전환 공동주택의 관리규약 제정안은 관리인이 제안한다.","src":"2차 3대법 r26-008"},{"id":"l05","subj":"law","g":"A_사업주체","left":"입주예정자의 과반수가 입주할 때까지 공동주택을 관리하여야 하는 자는?","right":"사업주체","why":"사업주체가 입주예정자 과반수 입주 때까지 관리한다(법 제11조 제1항).","src":"2차 3대법 r20-007 · r22-006 · 법 제11조 제1항"},{"id":"l06","subj":"law","g":"A_관리소장","left":"안전관리계획을 3년마다 조정하는 자는?","right":"관리사무소장","why":"관리사무소장이 3년마다 조정한다. 입대의 구성원 과반수 서면동의가 있으면 조기에 조정할 수 있다.","src":"관리실무 23-32 · 27-65"},{"id":"l07","subj":"law","g":"A_관리주체","left":"입주자가 전유부분 안의 창틀 등 구조물을 교체하려 할 때 동의를 받아야 하는 자는?","right":"관리주체","why":"전유부분 내부의 창틀 등 구조물 교체는 관리주체의 동의를 받아야 한다.","src":"관리실무 27-28"},{"id":"l08","subj":"law","g":"A_소유자","left":"장기수선충당금을 징수·적립할 때 그 부담 주체는?","right":"소유자","why":"장기수선충당금은 소유자로부터 징수·적립한다(법 제30조).","src":"관리실무 21-36 · 법 제30조"},{"id":"l09","subj":"law","g":"A_사업주체","left":"분양되지 않은 세대의 장기수선충당금은 누가 부담하는가?","right":"사업주체","why":"분양되지 않은 세대의 장기수선충당금은 사업주체가 부담한다.","src":"관리실무 21-36"},{"id":"l10","subj":"law","g":"A_입주자등","left":"공동주택의 관리방법을 결정·변경하는 주체는?","right":"입주자등","why":"입대의 의결 제안 또는 입주자등 10분의 1 이상 제안 → 전체 입주자등 과반수 찬성으로 정한다(시행령 제3조).","src":"2차 3대법 r28-006 · r23-008 · 시행령 제3조"},{"id":"l11","subj":"law","g":"A_임대사업자","left":"건설임대주택 단지에서 공동주택관리법상 관리주체가 될 수 있는 자는?","right":"임대사업자","why":"관리주체는 관리사무소장·주택관리업자·사업주체·임대사업자 등이 될 수 있다.","src":"관리실무 27-28"},{"id":"l12","subj":"law","g":"A_주택관리사보","left":"500세대 미만 단지에서 관리사무소장으로 배치할 수 있는 자는?","right":"주택관리사보","why":"500세대 미만 단지에는 주택관리사보를 관리사무소장으로 배치할 수 있다.","src":"관리실무 27-65"},{"id":"l13","subj":"law","g":"A_시도","left":"관리규약의 준칙을 정하는 주체는?","right":"시·도지사","why":"관리규약준칙은 시·도지사가 정한다(2026.7.1.부터 통합특별시장 포함).","src":"2차 3대법 r22-007 · r27-007"},{"id":"l14","subj":"law","g":"A_시장","left":"주택관리업을 하려는 자가 등록해야 하는 관청은?","right":"시장·군수·구청장","why":"주택관리업 등록은 시장·군수·구청장에게 한다(법 제52조 제1항).","src":"2차 3대법 r20-010 · r29-008 · 법 제52조 제1항"},{"id":"l15","subj":"law","g":"A_시장","left":"입주자대표회의 구성원에 대한 교육을 실시하는 주체는?","right":"시장·군수·구청장","why":"시장·군수·구청장이 입주자대표회의 구성원에게 교육을 실시한다(법 제17조 제2항).","src":"2차 3대법 r21-001 · 법 제17조 제2항"},{"id":"l16","subj":"law","g":"A_시장","left":"관리규약이 제정·개정되면 신고서를 제출해야 하는 곳은?","right":"시장·군수·구청장","why":"입주자대표회의 회장이 제정·개정한 날부터 30일 이내에 신고서를 시장·군수·구청장에게 제출한다(시행령 제21조).","src":"2차 3대법 r20-054 · r21-011 · 시행령 제21조"},{"id":"l17","subj":"law","g":"A_국토","left":"공동주택관리 정보를 종합적으로 관리하는 공동주택관리정보시스템을 운영하는 주체는?","right":"국토교통부장관","why":"국토교통부장관이 공동주택관리정보시스템으로 공동주택관리 정보를 종합 관리한다(법 제88조 제1항).","src":"2차 3대법 r24-054 · 법 제88조 제1항"},{"id":"l18","subj":"law","g":"A_국토","left":"공동주택 관리비리 신고센터를 설치하는 주체는?","right":"국토교통부장관","why":"관리비리 신고센터는 국토교통부장관이 국토교통부에 설치한다.","src":"2차 3대법 r23-009"},{"id":"l19","subj":"law","g":"A_국토","left":"하자심사·분쟁조정위원회 위원장과 분과위원회 위원장을 임명하는 자는?","right":"국토교통부장관","why":"위원장과 분과위원장은 국토교통부장관이 임명한다.","src":"2차 3대법 r29-007"},{"id":"l20","subj":"law","g":"A_국토","left":"조정대상지역을 지정·해제하는 주체는?","right":"국토교통부장관","why":"주거정책심의위원회의 심의를 거쳐 국토교통부장관이 지정·해제한다.","src":"2차 3대법 r22-005"},{"id":"l22","subj":"law","g":"A_시장","left":"공동주택 리모델링 허가를 하는 주체는?","right":"시장·군수·구청장","why":"리모델링 허가는 시장·군수·구청장이 한다(주택법 제66조).","src":"2차 3대법 r28-001 · r20-005 · 주택법 제66조"},{"id":"l23","subj":"law","g":"A_시장","left":"주택조합의 설립인가를 하는 행정청은?","right":"시장·군수·구청장","why":"주택조합은 시장·군수·구청장의 인가를 받아 설립한다(주택법 제11조 제1항).","src":"2차 3대법 r20-005 · r22-002 · 주택법 제11조 제1항"},{"id":"l24","subj":"law","g":"A_시도","left":"화재예방강화지구를 지정·관리하는 주체는?","right":"시·도지사","why":"화재예방강화지구는 시·도지사가 지정·관리한다(화재예방법 제18조 제1항).","src":"2차 3대법 r21-017 · r20-024 · 화재예방법 제18조 제1항"},{"id":"l25","subj":"law","g":"A_시도","left":"승강기 설치공사업자가 설치를 마치면 신고해야 하는 곳은?","right":"시·도지사","why":"설치를 끝냈을 때 관할 시·도지사에게 신고해야 한다(승강기 안전관리법 제27조).","src":"2차 3대법 r21-020 · 승강기 안전관리법 제27조"},{"id":"l26","subj":"law","g":"A_국토","left":"주택상환사채 발행계획의 승인권자는?","right":"국토교통부장관","why":"발행계획을 수립해 국토교통부장관의 승인을 받아야 한다(주택법 제80조 제2항).","src":"2차 3대법 r25-002 · r27-004 · 주택법 제80조 제2항"},{"id":"l27","subj":"law","g":"A_국토","left":"입주자저축 취급기관을 지정하는 자는?","right":"국토교통부장관","why":"취급기관은 은행 중 국토교통부장관이 지정한다.","src":"2차 3대법 r28-003"},{"id":"l28","subj":"law","g":"A_국토","left":"지능형건축물 인증제도를 실시하는 주체는?","right":"국토교통부장관","why":"지능형건축물 인증제도는 국토교통부장관이 실시한다.","src":"2차 3대법 r23-014"},{"id":"l29","subj":"law","g":"A_국토","left":"시설물의 안전 및 유지관리 기본계획을 수립하는 주체는?","right":"국토교통부장관","why":"기본계획은 국토교통부장관이 5년마다 수립한다.","src":"2차 3대법 r24-016"},{"id":"l30","subj":"law","g":"A_시장","left":"관리사무소장의 배치 내용과 직인을 신고해야 하는 곳은?","right":"시장·군수·구청장","why":"관리사무소장의 배치 내용과 직인은 시장·군수·구청장에게 신고한다(법 제64조 제5항).","src":"2차 3대법 r20-009 · 법 제64조 제5항"},{"id":"l31","subj":"law","g":"A_시장","left":"민간임대사업자 등록을 신청하는 곳은?","right":"시장·군수·구청장","why":"임대사업자 등록은 시장·군수·구청장에게 신청한다(민간임대주택법 제5조).","src":"2차 3대법 r21-003 · 민간임대주택법 제5조"},{"id":"l32","subj":"law","g":"A_시장","left":"관리사무소장이 부당한 간섭을 받았을 때 사실 조사를 의뢰할 수 있는 곳은?","right":"시장·군수·구청장","why":"부당한 간섭이 있을 때 시장·군수·구청장에게 보고하고 사실 조사를 의뢰할 수 있다(법 제65조 제2항).","src":"2차 3대법 r20-009 · 법 제65조 제2항"},{"id":"l33","subj":"law","g":"F_소유자과반서면","left":"장기수선충당금을 장기수선계획과 다른 용도로 사용하려면?","right":"입주자 과반수의 서면동의","why":"입주자 과반수 서면동의가 있으면 조정·하자진단·감정 비용 등 다른 용도로도 사용할 수 있다(법 제30조 제2항).","src":"관리실무 r29-067 · 법 제30조 제2항"},{"id":"l34","subj":"law","g":"F_소유자과반서면","left":"장기수선계획을 3년이 지나기 전에 조정하려면?","right":"전체 입주자 과반수의 서면동의","why":"전체 입주자 과반수 서면동의를 받으면 3년 전에도 조정할 수 있다(법 제29조 제3항).","src":"관리실무 26-27 · 법 제29조 제3항"},{"id":"l35","subj":"law","g":"F_입주자등과반서면","left":"500세대 미만 공동주택에서 그해 회계감사를 받지 않으려면?","right":"입주자등 과반수의 서면동의","why":"500세대 미만 + 입주자등 과반수 서면동의일 때만 감사를 면제한다.","src":"관리실무 23-36 · 27-29"},{"id":"l36","subj":"law","g":"F_입주자등과반서면","left":"기존 주택관리업자의 입찰 참가를 제한하도록 요구하려면?","right":"전체 입주자등 과반수의 서면동의","why":"전체 입주자등 과반수 서면동의로 입찰 참가 제한을 요구할 수 있다.","src":"관리실무 24-32 · 28-32"},{"id":"l37","subj":"law","g":"F_입주자등과반서면","left":"공동주택을 공동관리하려면?","right":"단지별 입주자등 과반수의 서면동의","why":"단지별로 입주자등 과반수의 서면동의를 받아 공동관리를 정한다(법 제8조 제2항).","src":"2차 3대법 r22-006 · r28-006 · 법 제8조 제2항"},{"id":"l38","subj":"law","g":"F_소유자과반서면","left":"사용자인 동별 대표자가 입주자대표회의 회장이 되려면?","right":"전체 입주자 과반수의 서면동의","why":"입주자인 동별 대표자 중 회장 후보자가 없을 때 선출 전 전체 입주자 과반수 서면동의를 얻어야 한다.","src":"관리실무 23-29 · 24-33"},{"id":"l39","subj":"law","g":"F_입주예정자과반서면","left":"공동주택 분양 후 최초의 관리규약을 결정하려면?","right":"해당 입주예정자 과반수의 서면동의","why":"사업주체가 제안한 내용에 해당 입주예정자 과반수가 서면동의한다.","src":"2차 3대법 r21-011 · r26-008"},{"id":"l40","subj":"law","g":"F_입주자등과반서면","left":"의무관리대상 전환 공동주택의 관리규약을 결정하려면?","right":"전체 입주자등 과반수의 서면동의","why":"관리인이 제안한 제정안을 전체 입주자등 과반수 서면동의로 결정한다.","src":"2차 3대법 r26-008"},{"id":"l41","subj":"law","g":"F_입주예정자3/10","left":"입주자대표회의 구성 전에 시장·군수·구청장이 어린이집·다함께돌봄센터 임대계약을 사업주체에게 체결하게 하려면?","right":"입주예정자 10분의 3 이상의 서면동의","why":"2025.4.15. 개정으로 종전 과반수에서 입주예정자 10분의 3 이상 서면동의로 완화됐다.","src":"관리실무 25-67"},{"id":"l42","subj":"law","g":"F_임차인과반","left":"건설임대주택에서 주민공동시설을 위탁하려면?","right":"임대사업자 요청 또는 임차인 10분의 1 이상 요청 + 임차인 과반수 동의","why":"임대사업자 요청 또는 임차인 10분의 1 이상 요청으로 제안하고 임차인 과반수 동의를 받아 위탁한다.","src":"관리실무 27-66"},{"id":"l43","subj":"law","g":"F_감사요청2/10","left":"지방자치단체의 장에게 공동주택 감사를 요청하려면?","right":"전체 입주자등 10분의 2 이상의 동의","why":"2024.4.25. 시행 개정으로 10분의 3 이상에서 10분의 2 이상으로 낮아졌다.","src":"관리실무 26-35"},{"id":"l44","subj":"law","g":"F_감사인1/10연서","left":"입주자등이 회계감사인 선정을 요구(추천)하려면?","right":"입주자등 10분의 1 이상의 연서","why":"입주자등 10분의 1 이상 연서로 감사인 선정을 요구할 수 있다.","src":"관리실무 27-29"},{"id":"l45","subj":"law","g":"F_구성원과반","left":"입주자대표회의의 의결 정족수는?","right":"구성원 과반수의 찬성","why":"입주자대표회의는 구성원 과반수의 찬성으로 의결한다.","src":"관리실무 25-26"},{"id":"l46","subj":"law","g":"F_구성원과반","left":"자치관리기구 관리사무소장 선임·해임의 의결 정족수는?","right":"구성원 과반수의 찬성","why":"관리사무소장의 선임과 해임 모두 구성원 과반수 찬성으로 의결한다(시행령 제4조 제3항).","src":"관리실무 28-28 · 시행령 제4조 제3항"},{"id":"l47","subj":"law","g":"F_구성원과반","left":"입주자대표회의 이사를 선출하는 방법은?","right":"구성원 과반수 찬성 + 동수 시 추첨","why":"구성원 과반수 찬성으로 선출하고, 과반수 찬성으로 선출할 수 없으면서 최다득표자가 2인 이상이면 추첨한다.","src":"2차 3대법 r25-008"},{"id":"l48","subj":"law","g":"F_회장원칙","left":"입주자대표회의 회장을 원칙대로 선출하는 방법은?","right":"전체 입주자등 10분의 1 이상 투표 + 최다득표","why":"전체 입주자등의 보통·평등·직접·비밀선거로 선출하고, 후보자가 2명 이상이면 10분의 1 이상 투표로 최다득표자를 뽑는다.","src":"관리실무 21-67"},{"id":"l49","subj":"law","g":"F_구성원과반","left":"500세대 미만 단지에서 관리규약으로 정한 경우 회장 선출 방법은?","right":"구성원 과반수 찬성 + 동수 시 추첨","why":"500세대 미만에서 관리규약으로 정하면 구성원 과반수 찬성으로 선출하고 득표수가 같으면 추첨한다(시행령 제12조).","src":"2차 3대법 r24-007 · 시행령 제12조"},{"id":"l50","subj":"law","g":"F_동대표단수","left":"동별 대표자 선거에 후보자가 1명뿐일 때 선출 요건은?","right":"선거구 과반수 투표 + 투표자 과반수 찬성","why":"해당 선거구 전체 입주자등의 과반수가 투표하고 투표자 과반수의 찬성으로 선출한다.","src":"관리실무 25-26 · 27-31"},{"id":"l51","subj":"law","g":"F_제안과반","left":"공동주택의 관리방법을 결정·변경하는 요건은?","right":"전체 입주자등 10분의 1 제안 + 과반수 찬성","why":"입대의 의결 제안 또는 입주자등 10분의 1 이상 서면 제안 → 전체 입주자등 과반수 찬성(시행령 제3조).","src":"2차 3대법 r20-007 · r28-006 · 시행령 제3조"},{"id":"l52","subj":"law","g":"F_제안과반","left":"관리규약을 개정하는 요건은?","right":"전체 입주자등 10분의 1 제안 + 과반수 찬성","why":"찬성 요건은 투표자 과반수가 아니라 전체 입주자등 과반수다.","src":"관리실무 22-26"},{"id":"l53","subj":"law","g":"F_구성원과반","left":"입주자대표회의가 공동주택 관리방법의 제안을 의결하는 정족수는?","right":"구성원 과반수의 찬성","why":"관리방법의 제안에 관한 입대의 의결은 구성원 과반수 찬성으로 한다.","src":"2차 3대법 r27-006"},{"id":"l54","subj":"law","g":"F_구성원과반","left":"입주자대표회의가 공동체 생활의 활성화 및 질서유지에 관한 사항을 의결하는 정족수는?","right":"구성원 과반수의 찬성","why":"공동체 생활 활성화·질서유지에 관한 사항은 구성원 과반수 찬성으로 의결한다.","src":"관리실무 24-33"},{"id":"l55","subj":"law","g":"F_매도청구4/3","left":"주택법상 사용검사 후 매도청구 소송을 제기하는 대표자를 선정하는 동의율은?","right":"소유자 4분의 3 이상의 동의","why":"주택 소유자 4분의 3 이상의 동의로 선정한 대표자가 소송을 제기한다(주택법 제62조).","src":"2차 3대법 r20-002 · 주택법 제62조"},{"id":"l56","subj":"law","g":"F_쟁의행위","left":"쟁의행위를 결정하는 데 필요한 조합원 찬성 요건은?","right":"조합원 과반수의 찬성","why":"쟁의행위는 조합원의 직접·비밀·무기명투표에 의한 조합원 과반수의 찬성으로 결정한다.","src":"관리실무 23-27 · 26-69"},{"id":"l57","subj":"law","g":"F_회장자격","left":"사용자인 동별 대표자가 입주자대표회의 회장이 될 수 있는 경우는?","right":"입주자인 동별 대표자 중 회장 후보자가 없는 경우","why":"그 경우 선출 전 전체 입주자 과반수 서면동의를 얻어야 회장이 될 수 있다.","src":"2차 3대법 r27-006 · 관리실무 24-33"}];
+</script>
+<script>
+/* ⚖️ 판례 결론 · 주체 1분 짝짓기 (2026-12-16) */
+(function(){
+  var DATA = (window.MATCH_DATA || []).slice();
+  var byId = {};
+  DATA.forEach(function(x){ byId[x.id] = x; });
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function shuffle(a){
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function fmtTime(sec){
+    sec = Math.max(0, Math.ceil(sec));
+    return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2);
+  }
+
+  var state = {
+    filter: 'all',
+    phase: 'ready',          // ready | playing | ending | done
+    round: [],               // items in this round
+    left: [], right: [],     // shuffled display order
+    matched: {},             // id -> true
+    misses: {},              // id -> true (at least one wrong attempt)
+    sel: null,               // {side:'L'|'R', id}
+    attempts: 0,
+    hits: 0,
+    t0: 0,
+    timeLeft: 60,
+    lock: false,
+    recent: [],
+    elapsedAtClear: 0,
+    lastResult: null,
+    roundMode: 'normal'
+  };
+  var timerId = null;
+  var endTimer = null;
+
+  function pool(){
+    return DATA.filter(function(x){ return state.filter === 'all' || x.subj === state.filter; });
+  }
+  function matchedCount(){
+    var n = 0;
+    for (var i = 0; i < state.round.length; i++) if (state.matched[state.round[i].id]) n++;
+    return n;
+  }
+  function accuracy(){
+    return state.attempts ? Math.round(state.hits / state.attempts * 100) : 0;
+  }
+
+  /* ── 라운드 뽑기 ─────────────────────────────────────────── */
+  function groupOf(arr){
+    var g = {};
+    arr.forEach(function(x){ (g[x.g] = g[x.g] || []).push(x); });
+    return g;
+  }
+  function groupWeight(items){
+    var fresh = 0;
+    for (var i = 0; i < items.length; i++) if (state.recent.indexOf(items[i].id) < 0) fresh++;
+    return 0.35 + fresh;
+  }
+  function pickGroups(groups, n){
+    var keys = Object.keys(groups), out = [];
+    while (out.length < n && keys.length) {
+      var total = 0, i;
+      for (i = 0; i < keys.length; i++) total += groupWeight(groups[keys[i]]);
+      var r = Math.random() * total, acc = 0, pick = keys[0];
+      for (i = 0; i < keys.length; i++) {
+        acc += groupWeight(groups[keys[i]]);
+        if (r <= acc) { pick = keys[i]; break; }
+      }
+      out.push(pick);
+      keys.splice(keys.indexOf(pick), 1);
+    }
+    return out;
+  }
+  function pickItem(items){
+    var fresh = items.filter(function(x){ return state.recent.indexOf(x.id) < 0; });
+    var arr = fresh.length ? fresh : items;
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+  function buildRound(forcedIds){
+    if (forcedIds && forcedIds.length) {
+      state.roundMode = 'retry';
+      return forcedIds.map(function(id){ return byId[id]; }).filter(Boolean);
+    }
+    state.roundMode = 'normal';
+    var p = pool();
+    var groups = groupOf(p);
+    var gs = pickGroups(groups, Math.min(5, Object.keys(groups).length));
+    var items = gs.map(function(g){ return pickItem(groups[g]); });
+    return items;
+  }
+
+  function startRound(forcedIds){
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    if (endTimer) { clearTimeout(endTimer); endTimer = null; }
+    var items = buildRound(forcedIds);
+    if (!items.length) return;
+    state.round = items;
+    state.left = shuffle(items.slice());
+    state.right = shuffle(items.slice());
+    state.matched = {};
+    state.misses = {};
+    state.sel = null;
+    state.attempts = 0;
+    state.hits = 0;
+    state.t0 = 0;
+    state.timeLeft = 60;
+    state.lock = false;
+    state.elapsedAtClear = 0;
+    state.phase = 'ready';
+    state.lastResult = null;
+    if (!forcedIds) {
+      items.forEach(function(x){ state.recent.push(x.id); });
+      while (state.recent.length > 36) state.recent.shift();
+    }
+    $('result').hidden = true;
+    $('play').hidden = false;
+    $('hint').style.display = '';
+    $('fb').hidden = true;
+    $('fb').innerHTML = '';
+    $('clock').textContent = '1:00';
+    $('clock').classList.remove('warn');
+    var hint = $('hint');
+    hint.className = 'hint';
+    hint.innerHTML = state.roundMode === 'retry'
+      ? '틀린 쌍 <b>' + items.length + '쌍</b>만 다시 — 카드를 누르면 <b>1분 타이머</b>가 시작됩니다.'
+      : '왼쪽 <b>사례·사항</b> 카드를 누르고 오른쪽 <b>결론·주체</b>를 누르면 <b>1분 타이머</b>가 시작됩니다.';
+    renderBoard();
+    updateHud();
+    window.scrollTo(0, 0);
+  }
+
+  /* ── 보드 렌더 ──────────────────────────────────────────── */
+  function makeCard(it, side){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'card ' + (side === 'L' ? 'left' : 'right');
+    b.setAttribute('data-id', it.id);
+    b.setAttribute('data-side', side);
+    b.setAttribute('aria-pressed', 'false');
+    var tx = document.createElement('span');
+    tx.className = 'tx';
+    tx.textContent = side === 'L' ? it.left : it.right;
+    var mk = document.createElement('span');
+    mk.className = 'mk';
+    mk.textContent = '✓';
+    mk.setAttribute('aria-hidden', 'true');
+    b.appendChild(tx);
+    b.appendChild(mk);
+    b.addEventListener('click', function(){ onCard(side, it.id); });
+    return b;
+  }
+  function renderBoard(){
+    var cl = $('colLeft'), cr = $('colRight');
+    cl.innerHTML = ''; cr.innerHTML = '';
+    state.left.forEach(function(it){ cl.appendChild(makeCard(it, 'L')); });
+    state.right.forEach(function(it){ cr.appendChild(makeCard(it, 'R')); });
+  }
+  function paint(){
+    var cards = document.querySelectorAll('#board .card');
+    for (var i = 0; i < cards.length; i++) {
+      var b = cards[i], id = b.getAttribute('data-id'), side = b.getAttribute('data-side');
+      var m = !!state.matched[id];
+      var selected = !!state.sel && state.sel.side === side && state.sel.id === id;
+      b.classList.toggle('matched', m);
+      b.classList.toggle('sel', selected);
+      b.disabled = m || state.phase === 'ending' || state.phase === 'done';
+      b.setAttribute('aria-pressed', selected ? 'true' : 'false');
+    }
+  }
+  function cardEl(side, id){
+    return document.querySelector('#board .card[data-side="' + side + '"][data-id="' + id + '"]');
+  }
+  function showFb(cls, head, it){
+    var fb = $('fb');
+    fb.hidden = false;
+    fb.className = 'fb ' + cls;
+    fb.innerHTML = '<div class="fhl">' + esc(head) + '</div>' +
+      '<div class="fwhy">' + esc(it.why) + '</div>' +
+      '<div class="fsrc">출처 · ' + esc(it.src) + '</div>';
+  }
+
+  /* ── 타이머 ─────────────────────────────────────────────── */
+  function tick(){
+    if (state.phase !== 'playing') return;
+    var el = (Date.now() - state.t0) / 1000;
+    var rem = Math.max(0, 60 - el);
+    state.timeLeft = rem;
+    $('clock').textContent = fmtTime(rem);
+    $('clock').classList.toggle('warn', rem <= 10);
+    if (rem <= 0) finish('timeup');
+  }
+  function startTimer(){
+    if (state.phase !== 'ready') return;
+    state.phase = 'playing';
+    state.t0 = Date.now();
+    state.timeLeft = 60;
+    if (timerId) clearInterval(timerId);
+    timerId = setInterval(tick, 100);
+    var hint = $('hint');
+    hint.className = 'hint play';
+    hint.innerHTML = '짝을 지어 보세요 — 틀리면 바로 <b>근거·조문 해설</b>이 나옵니다.';
+    updateHud();
+  }
+  function stopTimer(){
+    if (timerId) { clearInterval(timerId); timerId = null; }
+  }
+
+  /* ── 카드 선택·짝짓기 ───────────────────────────────────── */
+  function onCard(side, id){
+    if (state.phase === 'done' || state.phase === 'ending' || state.lock) return;
+    if (state.matched[id]) return;
+    if (state.phase === 'ready') startTimer();
+    if (!state.sel) {
+      state.sel = { side: side, id: id };
+      paint();
+      return;
+    }
+    if (state.sel.side === side) {
+      state.sel = (state.sel.id === id) ? null : { side: side, id: id };
+      paint();
+      return;
+    }
+    var leftId = side === 'L' ? id : state.sel.id;
+    var rightId = side === 'R' ? id : state.sel.id;
+    if (leftId === rightId) correct(leftId);
+    else wrong(leftId, rightId);
+  }
+
+  function correct(id){
+    var it = byId[id];
+    state.attempts++;
+    state.hits++;
+    state.matched[id] = true;
+    state.sel = null;
+    paint();
+    updateHud();
+    showFb('ok', '⭕ 정답 — ' + it.right, it);
+    if (matchedCount() === state.round.length) {
+      state.elapsedAtClear = Math.min(60, (Date.now() - state.t0) / 1000);
+      stopTimer();
+      state.phase = 'ending';
+      paint();
+      endTimer = setTimeout(function(){ finish('clear'); }, 650);
+    }
+  }
+
+  function wrong(leftId, rightId){
+    var it = byId[leftId];
+    state.attempts++;
+    state.misses[leftId] = true;
+    state.sel = null;
+    state.lock = true;
+    var le = cardEl('L', leftId), re = cardEl('R', rightId);
+    if (le) le.classList.add('wrong');
+    if (re) re.classList.add('wrong');
+    paint();
+    showFb('ng', '❌ 정답은 ' + it.right, it);
+    updateHud();
+    setTimeout(function(){
+      if (le) le.classList.remove('wrong');
+      if (re) re.classList.remove('wrong');
+      state.lock = false;
+    }, 470);
+  }
+
+  function updateHud(){
+    $('matchedTxt').textContent = matchedCount() + ' / ' + state.round.length;
+    $('accTxt').textContent = state.attempts ? accuracy() + '%' : '—';
+  }
+
+  /* ── 결과 ──────────────────────────────────────────────── */
+  function finish(reason){
+    if (state.phase === 'done') return;
+    state.phase = 'done';
+    stopTimer();
+    if (endTimer) { clearTimeout(endTimer); endTimer = null; }
+    var total = state.round.length;
+    var matched = matchedCount();
+    var elapsed = reason === 'timeup' ? 60 : state.elapsedAtClear;
+    var wrongIds = state.round.filter(function(x){
+      return !state.matched[x.id] || state.misses[x.id];
+    }).map(function(x){ return x.id; });
+    var rows = state.round.map(function(it){
+      var m = !!state.matched[it.id], miss = !!state.misses[it.id];
+      var cls = (m && !miss) ? 'ok' : (m ? 'part' : 'bad');
+      var mark = cls === 'ok' ? '✓' : (cls === 'part' ? '△' : '✗');
+      return { id: it.id, cls: cls, mark: mark, left: it.left, right: it.right, why: it.why, src: it.src };
+    });
+    state.lastResult = {
+      reason: reason, total: total, matched: matched,
+      accuracy: state.attempts ? accuracy() : null,
+      elapsed: elapsed, wrongIds: wrongIds, rows: rows
+    };
+    renderResult();
+  }
+
+  function renderResult(){
+    var r = state.lastResult;
+    if (!r) return;
+    $('play').hidden = true;
+    $('result').hidden = false;
+    $('hint').style.display = 'none';
+    $('resBig').textContent = r.matched + ' / ' + r.total;
+    $('resSum').textContent = (r.reason === 'timeup' ? '⏰ 1분 시간 종료' : '소요 시간 ' + fmtTime(r.elapsed)) +
+      (r.accuracy === null ? '' : ' · 정확도 ' + r.accuracy + '%') +
+      (r.reason === 'timeup' ? ' · ' + r.matched + '쌍 맞춤' : '');
+    var msg = '', bad = false;
+    if (r.reason === 'timeup') { msg = '⏰ 시간 종료! ' + r.matched + '쌍 맞춤 — 다시 도전!'; bad = true; }
+    else if (r.matched === r.total && r.wrongIds.length === 0) msg = '완벽하다! ' + r.total + '쌍 모두 첫 시도에 정답';
+    else if (r.matched === r.total) msg = '모두 맞췄다 — 틀린 쌍만 다시 보자';
+    else if (r.matched === r.total - 1) msg = '한 쌍만 남았다 — 다시 도전!';
+    else { msg = '결론 기준을 다시 정리해 보자'; bad = true; }
+    $('resMsg').textContent = msg;
+    $('resMsg').className = 'resmsg' + (bad ? ' bad' : '');
+
+    var acts = '';
+    if (r.wrongIds.length) acts += '<button type="button" class="btn primary" id="resRetry">틀린 쌍만 다시 (' + r.wrongIds.length + '쌍)</button>';
+    acts += '<button type="button" class="btn' + (r.wrongIds.length ? '' : ' primary') + '" id="resNew">새 5쌍 뽑기</button>';
+    $('resActs').innerHTML = acts;
+    var rb = $('resRetry');
+    if (rb) rb.addEventListener('click', function(){ startRound(r.wrongIds.slice()); });
+    $('resNew').addEventListener('click', function(){ startRound(null); });
+
+    var html = '<div class="reslh">이번 라운드 정리</div>';
+    r.rows.forEach(function(row){
+      html += '<div class="rrow ' + row.cls + '">' +
+        '<div class="rl"><span class="rm">' + row.mark + '</span>' + esc(row.left) + '</div>' +
+        '<div class="rr">→ ' + esc(row.right) + '</div>' +
+        '<div class="rw">' + esc(row.why) + ' <span class="rsrc">· ' + esc(row.src) + '</span></div>' +
+        '</div>';
+    });
+    $('resList').innerHTML = html;
+    window.scrollTo(0, 0);
+  }
+
+  /* ── 필터 ──────────────────────────────────────────────── */
+  function setFilter(f){
+    state.filter = f;
+    var chips = document.querySelectorAll('#chips .chip');
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute('data-f') === f;
+      chips[i].classList.toggle('on', on);
+      chips[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    state.recent = [];
+    startRound(null);
+  }
+
+  var chipEls = document.querySelectorAll('#chips .chip');
+  for (var ci = 0; ci < chipEls.length; ci++) {
+    (function(c){ c.addEventListener('click', function(){ setFilter(c.getAttribute('data-f')); }); })(chipEls[ci]);
+  }
+  $('btnNew').addEventListener('click', function(){ startRound(null); });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { state.sel = null; paint(); }
+  });
+
+  /* ── 초기화 ────────────────────────────────────────────── */
+  var nCivil = DATA.filter(function(x){ return x.subj === 'civil'; }).length;
+  var nLaw = DATA.filter(function(x){ return x.subj === 'law'; }).length;
+  $('cntAll').textContent = DATA.length;
+  $('cntCivil').textContent = nCivil;
+  $('cntLaw').textContent = nLaw;
+  $('hdsub').textContent = '민법 판례 ' + nCivil + ' · 관계법규 주체 ' + nLaw + ' — 5쌍을 1분 안에';
+  $('footCnt').textContent = DATA.length + '쌍';
+
+  startRound(null);
+
+  /* QA용 상태 노출 (읽기 전용) */
+  window.__matching = {
+    counts: function(){ return { all: DATA.length, civil: nCivil, law: nLaw }; },
+    item: function(id){ return byId[id]; },
+    snapshot: function(){
+      return {
+        filter: state.filter, phase: state.phase, roundMode: state.roundMode,
+        roundIds: state.round.map(function(x){ return x.id; }),
+        leftIds: state.left.map(function(x){ return x.id; }),
+        rightIds: state.right.map(function(x){ return x.id; }),
+        roundGroups: state.round.map(function(x){ return x.g; }),
+        matched: Object.keys(state.matched),
+        misses: Object.keys(state.misses),
+        sel: state.sel, attempts: state.attempts, hits: state.hits,
+        accuracy: accuracy(), timeLeft: state.timeLeft,
+        clock: $('clock').textContent,
+        lastResult: state.lastResult,
+        fbText: $('fb').hidden ? '' : $('fb').innerText
+      };
+    }
+  };
+})();
+</script>
+</body>
+</html>
