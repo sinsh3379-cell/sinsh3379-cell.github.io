@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0c2542">
+<title>과태료·벌칙·기한 암기표 — 주택관리사 2차 법규·실무</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --navy:#123a63;--navy-d:#0c2542;--navy-l:#1d4f80;
+  --on-bg:#123a63;--on-fg:#ffffff;
+  --ink:#1b2536;--ink2:#33405a;--grey:#6b7787;--grey2:#8b95a4;
+  --line:#e3e9f3;--line2:#eef2f8;--bg:#f4f6fa;--card:#ffffff;
+  --input-bg:#f8fafd;--val-bg:#f3f6fb;--blue-bg:#edf4fc;
+  --fine:#9a3c12;--fine-bg:#fdf1e8;--fine-ln:#f3d3bd;
+  --pen:#7a1c2c;--pen-bg:#fcecef;--pen-ln:#f0c8d0;
+  --per:#135c39;--per-bg:#e9f6ee;--per-ln:#c4e3d0;
+  --sb-law-fg:#17487a;--sb-law-bg:#e8f1fc;
+  --sb-prac-fg:#0e5c67;--sb-prac-bg:#e6f4f5;
+  --mask-bg:#fffaf0;--mask-ln:#e2c877;--mask-fg:#8a6100;
+  --dot:#c3ccd9;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --navy:#7fb1e6;--navy-l:#93c2f0;--on-bg:#2c6aa3;--on-fg:#ffffff;
+    --ink:#e8eef8;--ink2:#c6d2e2;--grey:#9aa9bd;--grey2:#7f8ea4;
+    --line:#29374c;--line2:#1f2b3d;--bg:#0d1522;--card:#162132;
+    --input-bg:#1b283b;--val-bg:#1d2c41;--blue-bg:#182a3f;
+    --fine:#f0a978;--fine-bg:#2c1d14;--fine-ln:#4a3121;
+    --pen:#f29aaa;--pen-bg:#2e1720;--pen-ln:#4d2632;
+    --per:#86d2a8;--per-bg:#12291f;--per-ln:#234a36;
+    --sb-law-fg:#9cc4f2;--sb-law-bg:#1b3050;
+    --sb-prac-fg:#8ed6dc;--sb-prac-bg:#15323a;
+    --mask-bg:#2b2716;--mask-ln:#6a5a25;--mask-fg:#e8c877;
+    --dot:#3a4a60;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Noto Sans KR','Apple SD Gothic Neo',system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input{font-family:inherit}
+[hidden]{display:none !important}
+.wrap{max-width:470px;margin:0 auto;padding-bottom:28px}
+
+/* 헤더 */
+.hd{position:sticky;top:0;z-index:30;background:linear-gradient(160deg,#0c2542 0%,#123a63 62%,#17487a 100%);
+  padding:12px 16px 11px;box-shadow:0 2px 12px rgba(12,37,66,.18)}
+.hd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.hd-t{color:#fff;font-size:16.5px;font-weight:800;letter-spacing:-.5px;line-height:1.3;word-break:keep-all}
+.hd-sub{margin-top:3px;color:#a9c2dd;font-size:11.5px;letter-spacing:-.1px;word-break:keep-all;line-height:1.5}
+.hd-sub b{color:#dbe9f7;font-weight:800}
+.hd-home{flex:none;margin-top:1px;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.24);color:#eaf2fb;font-size:12px;font-weight:800;letter-spacing:-.2px;
+  white-space:nowrap;text-decoration:none;line-height:1.35}
+.hd-home:active{background:rgba(255,255,255,.24)}
+
+/* 검색·필터 */
+.controls{background:var(--card);border-bottom:1px solid var(--line);padding:10px 14px 11px;
+  box-shadow:0 1px 3px rgba(18,58,99,.04);transition:background .15s}
+.searchwrap{position:relative}
+.search{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 40px 10px 34px;font-size:13.5px;
+  font-weight:600;color:var(--ink);background:var(--input-bg);outline:none;letter-spacing:-.2px;line-height:1.4}
+.search::placeholder{color:var(--grey2);font-weight:600}
+.search:focus{border-color:var(--navy-l);background:var(--card);box-shadow:0 0 0 3px rgba(29,79,128,.12)}
+.searchico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.55;pointer-events:none}
+.searchclr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;
+  background:transparent;color:var(--grey2);font-size:16px;cursor:pointer;display:none;border-radius:8px;line-height:30px;padding:0}
+.searchclr.on{display:block}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:9px;padding-bottom:1px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  font-size:12px;font-weight:800;letter-spacing:-.3px;cursor:pointer;white-space:nowrap;line-height:1.35}
+.chip em{font-style:normal;font-weight:700;color:var(--grey2);font-size:10.5px;margin-left:2px}
+.chip.on{background:var(--on-bg);border-color:var(--on-bg);color:var(--on-fg);box-shadow:0 2px 6px rgba(18,58,99,.22)}
+.chip.on em{color:#cfe1f5}
+.chips.sub{margin-top:6px}
+.chip.s-chip{padding:5px 10px;font-size:11.5px;background:var(--input-bg)}
+.chip.s-chip.on{background:var(--on-bg)}
+.tools{display:flex;align-items:center;gap:8px;margin-top:10px}
+.maskbtn{flex:none;display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:10px;
+  border:1.5px solid var(--mask-ln);background:var(--mask-bg);color:var(--mask-fg);font-size:12px;font-weight:800;
+  letter-spacing:-.3px;cursor:pointer;white-space:nowrap;line-height:1.35}
+.maskbtn .mic{font-size:13px;line-height:1}
+.maskbtn.on{background:var(--on-bg);border-color:var(--on-bg);color:var(--on-fg);box-shadow:0 2px 6px rgba(18,58,99,.22)}
+.summary{flex:1;min-width:0;text-align:right;font-size:11.5px;color:var(--grey);font-weight:700;
+  letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.summary b{color:var(--navy-l);font-weight:900}
+.hint{margin-top:9px;padding:7px 10px;border-radius:9px;background:var(--blue-bg);border-left:3px solid var(--navy-l);
+  color:var(--ink2);font-size:11.5px;line-height:1.55;letter-spacing:-.2px;word-break:keep-all}
+.hint b{color:var(--navy-l);font-weight:800}
+
+/* 목록 */
+.main{padding:11px 12px 0}
+.grp{margin:2px 0 16px}
+.grp-h{display:flex;align-items:center;gap:7px;margin:4px 2px 8px}
+.gdot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--dot)}
+.grp.t-fine .gdot{background:var(--fine)}
+.grp.t-pen .gdot{background:var(--pen)}
+.grp.t-period .gdot{background:var(--per)}
+.grp-h h2{flex:1;min-width:0;margin:0;font-size:13px;font-weight:900;letter-spacing:-.35px;color:var(--ink);line-height:1.35;word-break:keep-all}
+.grp.t-fine .grp-h h2{color:var(--fine)}
+.grp.t-pen .grp-h h2{color:var(--pen)}
+.grp.t-period .grp-h h2{color:var(--per)}
+.gcount{flex:none;padding:1px 7px;border-radius:999px;background:var(--val-bg);border:1px solid var(--line);
+  color:var(--grey);font-size:10.5px;font-weight:800}
+.cards{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--dot);border-radius:13px;
+  padding:9px 11px 9px 10px;box-shadow:0 1px 2px rgba(18,58,99,.05),0 6px 14px -12px rgba(18,58,99,.25)}
+.grp.t-fine .card{border-left-color:var(--fine)}
+.grp.t-pen .card{border-left-color:var(--pen)}
+.grp.t-period .card{border-left-color:var(--per)}
+.c-top{display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;margin-bottom:4px}
+.tag{flex:none;display:inline-block;font-size:10px;font-weight:900;padding:2px 6px;border-radius:6px;
+  letter-spacing:-.1px;line-height:1.4}
+.tt{background:var(--val-bg);color:var(--ink2)}
+.grp.t-fine .tt{background:var(--fine-bg);color:var(--fine)}
+.grp.t-pen .tt{background:var(--pen-bg);color:var(--pen)}
+.grp.t-period .tt{background:var(--per-bg);color:var(--per)}
+.sb-law{background:var(--sb-law-bg);color:var(--sb-law-fg)}
+.sb-prac{background:var(--sb-prac-bg);color:var(--sb-prac-fg)}
+.c-basis{margin-left:auto;min-width:0;font-size:10.5px;font-weight:700;color:var(--grey2);letter-spacing:-.2px;
+  text-align:right;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.c-title{margin:0;font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.4px;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+.c-answer{margin-top:5px}
+.c-val{position:relative;display:inline-block;max-width:100%;margin:0;padding:3px 8px;border:0;border-radius:7px;
+  background:var(--val-bg);color:var(--ink);font-size:14.5px;font-weight:900;letter-spacing:-.3px;line-height:1.45;
+  text-align:left;cursor:default;word-break:keep-all;overflow-wrap:anywhere;white-space:normal}
+.grp.t-fine .c-val{color:var(--fine)}
+.grp.t-pen .c-val{color:var(--pen)}
+.grp.t-period .c-val{color:var(--per)}
+.c-note{margin:5px 0 0;font-size:11.5px;color:var(--grey);line-height:1.5;letter-spacing:-.1px;word-break:keep-all;overflow-wrap:anywhere}
+
+/* 가리기 모드 */
+.list.masked .card{cursor:pointer}
+.list.masked .card:not(.revealed) .c-val{color:transparent !important;text-shadow:none;user-select:none;cursor:pointer;
+  background:var(--val-bg);box-shadow:inset 0 0 0 1px var(--line)}
+.list.masked .card:not(.revealed) .c-val::after{content:"••• 눌러서 확인";position:absolute;left:4px;right:4px;top:0;bottom:0;
+  display:flex;align-items:center;justify-content:center;color:var(--grey2);font-size:11.5px;font-weight:800;
+  letter-spacing:-.2px;white-space:nowrap}
+.list.masked .card:not(.revealed) .c-val{min-width:112px}
+.list.masked .card.revealed{box-shadow:0 0 0 1.5px var(--navy-l),0 6px 14px -12px rgba(18,58,99,.25)}
+.empty{margin:26px 0;text-align:center;color:var(--grey2);font-size:12.5px;line-height:1.7}
+.empty b{display:block;color:var(--ink2);font-size:13px}
+.empty button{margin-top:8px;padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+  color:var(--ink2);font-size:12px;font-weight:800;cursor:pointer}
+.foot{margin:16px 2px 0;color:var(--grey2);font-size:10.5px;line-height:1.7;letter-spacing:-.2px;text-align:center;word-break:keep-all}
+.foot a{color:var(--grey);text-decoration:none;border-bottom:1px solid var(--line)}
+.foot b{color:var(--grey);font-weight:800}
+@media (prefers-reduced-motion:reduce){*{transition:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <div class="hd-top">
+      <div>
+        <div class="hd-t">⚖️ 과태료·벌칙·기한 암기표</div>
+        <div class="hd-sub" id="hdsub">2차 관계법규·관리실무 · 2026.12 현행법<br>과태료 <b>126</b> · 벌칙 <b>33</b> · 기한·기간 <b>82</b> · 총 <b>241</b>항목</div>
+      </div>
+      <a class="hd-home" href="index.html" aria-label="홈으로 — 5과목 CBT">🏠 홈</a>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="searchwrap">
+      <span class="searchico" aria-hidden="true">🔍</span>
+      <input type="search" class="search" id="q" placeholder="법령·위반행위·금액·기간 검색 (예: 500, 30일)" autocomplete="off" aria-label="과태료·벌칙·기한 검색">
+      <button type="button" class="searchclr" id="qclr" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="chips" id="typechips" role="group" aria-label="분류 필터">
+      <button type="button" class="chip on" data-t="all" aria-pressed="true">전체 <em>241</em></button>
+      <button type="button" class="chip" data-t="fine" aria-pressed="false">과태료 <em>126</em></button>
+      <button type="button" class="chip" data-t="pen" aria-pressed="false">벌칙 <em>33</em></button>
+      <button type="button" class="chip" data-t="period" aria-pressed="false">기한·기간 <em>82</em></button>
+    </div>
+    <div class="chips sub" id="subchips" role="group" aria-label="과목 필터">
+      <button type="button" class="chip s-chip on" data-s="all" aria-pressed="true">전체 <em>241</em></button>
+      <button type="button" class="chip s-chip" data-s="법규" aria-pressed="false">법규 <em>239</em></button>
+      <button type="button" class="chip s-chip" data-s="실무" aria-pressed="false">실무 <em>156</em></button>
+    </div>
+    <div class="tools">
+      <button type="button" class="maskbtn" id="maskbtn" aria-pressed="false"><span class="mic" aria-hidden="true">🙈</span><span class="mtx">금액·형량·일수 가리기</span></button>
+      <div class="summary" id="sum">표시 <b>241</b>건 / 전체 241건</div>
+    </div>
+    <div class="hint">표의 금액·형량은 법 조문의 <b>법정 상한</b>입니다. 실제 과태료는 시행령 별표 9(2026.6.3 개정)의 개별기준·가중·감경에 따라 달라집니다. <b>가리기</b>를 켜면 금액·형량·일수가 가려지고, 카드를 누르면 그 항목만 보입니다.</div>
+  </div>
+
+  <main class="main">
+    <div class="list" id="list">
+<section class="grp t-fine" data-group="fine-3000">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>과태료 · 3,000만원 이하</h2><span class="gcount">5</span></div>
+  <div class="cards">
+<article class="card" data-id="f3000-01" data-type="fine" data-subs="법규" data-s="정밀안전진단미실시3,000만원이하시설물안전법제67조①1제12조①~③정밀안전진단대상과태료·3,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">시설물안전법 제67조①1</span></div>
+  <h3 class="c-title">정밀안전진단 미실시</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3,000만원 이하</button></div>
+  <p class="c-note">제12조①~③ 정밀안전진단 대상</p>
+</article>
+<article class="card" data-id="f3000-02" data-type="fine" data-subs="법규" data-s="긴급안전점검미실시3,000만원이하시설물안전법제67조①2제13조①과태료·3,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">시설물안전법 제67조①2</span></div>
+  <h3 class="c-title">긴급안전점검 미실시</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3,000만원 이하</button></div>
+  <p class="c-note">제13조①</p>
+</article>
+<article class="card" data-id="f3000-03" data-type="fine" data-subs="법규" data-s="성능평가미실시3,000만원이하시설물안전법제67조①3제40조①과태료·3,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">시설물안전법 제67조①3</span></div>
+  <h3 class="c-title">성능평가 미실시</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3,000만원 이하</button></div>
+  <p class="c-note">제40조①</p>
+</article>
+<article class="card" data-id="f3000-04" data-type="fine" data-subs="법규,실무" data-s="민간임대주택임대의무기간위반등3,000만원이하민간임대주택법제67조①임대의무기간중미임대·무허가양도,공공지원민간임대주택최초임대료기준위반,임대료증액비율초과청구(4호)과태료·3,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조①</span></div>
+  <h3 class="c-title">민간임대주택 임대의무기간 위반 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3,000만원 이하</button></div>
+  <p class="c-note">임대의무기간 중 미임대·무허가 양도, 공공지원민간임대주택 최초 임대료 기준 위반, 임대료 증액비율 초과 청구(4호)</p>
+</article>
+<article class="card" data-id="f3000-05" data-type="fine" data-subs="법규,실무" data-s="임대보증금보증미가입임대보증금의10%이하(상한3,000만원)민간임대주택법제67조⑤제49조보증가입의무위반과태료·3,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조⑤</span></div>
+  <h3 class="c-title">임대보증금 보증 미가입</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">임대보증금의 10% 이하 (상한 3,000만원)</button></div>
+  <p class="c-note">제49조 보증 가입 의무 위반</p>
+</article>
+  </div>
+</section>
+<section class="grp t-fine" data-group="fine-2000">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>과태료 · 2,000만원 이하</h2><span class="gcount">9</span></div>
+  <div class="cards">
+<article class="card" data-id="f2000-01" data-type="fine" data-subs="법규,실무" data-s="하자보수보증금용도외사용2,000만원이하공동주택관리법제102조①제38조②위반과태료·2,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조①</span></div>
+  <h3 class="c-title">하자보수보증금 용도 외 사용</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2,000만원 이하</button></div>
+  <p class="c-note">제38조② 위반</p>
+</article>
+<article class="card" data-id="f2000-02" data-type="fine" data-subs="법규" data-s="안전점검미실시2,000만원이하시설물안전법제67조②1제11조①(시장·군수·구청장실시분제외)과태료·2,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">시설물안전법 제67조②1</span></div>
+  <h3 class="c-title">안전점검 미실시</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2,000만원 이하</button></div>
+  <p class="c-note">제11조① (시장·군수·구청장 실시분 제외)</p>
+</article>
+<article class="card" data-id="f2000-03" data-type="fine" data-subs="법규" data-s="내진성능평가미실시2,000만원이하시설물안전법제67조②2제12조④과태료·2,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">시설물안전법 제67조②2</span></div>
+  <h3 class="c-title">내진성능평가 미실시</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2,000만원 이하</button></div>
+  <p class="c-note">제12조④</p>
+</article>
+<article class="card" data-id="f2000-04" data-type="fine" data-subs="법규" data-s="안전점검·정밀안전진단결과보고서미통보·미제출2,000만원이하시설물안전법제67조②2의3제17조①·④과태료·2,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">시설물안전법 제67조②2의3</span></div>
+  <h3 class="c-title">안전점검·정밀안전진단 결과보고서 미통보·미제출</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2,000만원 이하</button></div>
+  <p class="c-note">제17조①·④</p>
+</article>
+<article class="card" data-id="f2000-05" data-type="fine" data-subs="법규" data-s="위험표지미설치·주민미고지2,000만원이하시설물안전법제67조②5제25조①과태료·2,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">시설물안전법 제67조②5</span></div>
+  <h3 class="c-title">위험표지 미설치·주민 미고지</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2,000만원 이하</button></div>
+  <p class="c-note">제25조①</p>
+</article>
+<article class="card" data-id="f2000-06" data-type="fine" data-subs="법규" data-s="사전방문미실시2,000만원이하주택법제106조①1제48조의2①과태료·2,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제106조①1</span></div>
+  <h3 class="c-title">사전방문 미실시</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2,000만원 이하</button></div>
+  <p class="c-note">제48조의2①</p>
+</article>
+<article class="card" data-id="f2000-07" data-type="fine" data-subs="법규" data-s="품질점검단점검거부·기피·방해2,000만원이하주택법제106조①2제48조의3③과태료·2,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제106조①2</span></div>
+  <h3 class="c-title">품질점검단 점검 거부·기피·방해</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2,000만원 이하</button></div>
+  <p class="c-note">제48조의3③</p>
+</article>
+<article class="card" data-id="f2000-08" data-type="fine" data-subs="법규" data-s="표준임대차계약서미사용·내용미이행2,000만원이하주택법제106조①3제78조③토지임대부분양주택과태료·2,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제106조①3</span></div>
+  <h3 class="c-title">표준임대차계약서 미사용·내용 미이행</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2,000만원 이하</button></div>
+  <p class="c-note">제78조③ 토지임대부 분양주택</p>
+</article>
+<article class="card" data-id="f2000-09" data-type="fine" data-subs="법규" data-s="토지임대료기준위반2,000만원이하주택법제106조①4제78조⑤과태료·2,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제106조①4</span></div>
+  <h3 class="c-title">토지 임대료 기준 위반</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2,000만원 이하</button></div>
+  <p class="c-note">제78조⑤</p>
+</article>
+  </div>
+</section>
+<section class="grp t-fine" data-group="fine-1000">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>과태료 · 1,000만원 이하</h2><span class="gcount">26</span></div>
+  <div class="cards">
+<article class="card" data-id="f1000-01" data-type="fine" data-subs="법규,실무" data-s="관리업무미인계1,000만원이하공동주택관리법제102조②1제13조위반—지연1개월미만500·이상1,000(별표9)과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조②1</span></div>
+  <h3 class="c-title">관리업무 미인계</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제13조 위반 — 지연 1개월 미만 500·이상 1,000(별표 9)</p>
+</article>
+<article class="card" data-id="f1000-02" data-type="fine" data-subs="법규,실무" data-s="장기수선계획에따른주요시설미교체·미보수1,000만원이하공동주택관리법제102조②4제29조②위반—1차500·2차700·3차1,000과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조②4</span></div>
+  <h3 class="c-title">장기수선계획에 따른 주요시설 미교체·미보수</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제29조② 위반 — 1차 500·2차 700·3차 1,000</p>
+</article>
+<article class="card" data-id="f1000-03" data-type="fine" data-subs="법규,실무" data-s="판정받은하자미보수1,000만원이하공동주택관리법제102조②5제43조③과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조②5</span></div>
+  <h3 class="c-title">판정받은 하자 미보수</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제43조③</p>
+</article>
+<article class="card" data-id="f1000-04" data-type="fine" data-subs="법규,실무" data-s="유사명칭사용1,000만원이하공동주택관리법제102조②6제52조⑤과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조②6</span></div>
+  <h3 class="c-title">유사명칭 사용</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제52조⑤</p>
+</article>
+<article class="card" data-id="f1000-05" data-type="fine" data-subs="법규,실무" data-s="감독보고·자료제출명령위반1,000만원이하공동주택관리법제102조②7제93조①과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조②7</span></div>
+  <h3 class="c-title">감독 보고·자료제출 명령 위반</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제93조①</p>
+</article>
+<article class="card" data-id="f1000-06" data-type="fine" data-subs="법규,실무" data-s="관리사무소장해임·해임요구1,000만원이하공동주택관리법제102조②8제65조⑤—1차500·2차700·3차1,000과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조②8</span></div>
+  <h3 class="c-title">관리사무소장 해임·해임 요구</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제65조⑤ — 1차 500·2차 700·3차 1,000</p>
+</article>
+<article class="card" data-id="f1000-07" data-type="fine" data-subs="법규,실무" data-s="관리비·사용료·장기수선충당금용도외사용1,000만원이하공동주택관리법제102조②9제90조③—위반금액에따라50만~1,000만차등과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조②9</span></div>
+  <h3 class="c-title">관리비·사용료·장기수선충당금 용도 외 사용</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제90조③ — 위반금액에 따라 50만~1,000만 차등</p>
+</article>
+<article class="card" data-id="f1000-08" data-type="fine" data-subs="법규,실무" data-s="임대사업자변경신고미신고1,000만원이하민간임대주택법제67조②1제42조④과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조②1</span></div>
+  <h3 class="c-title">임대사업자 변경신고 미신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제42조④</p>
+</article>
+<article class="card" data-id="f1000-09" data-type="fine" data-subs="법규,실무" data-s="임대차계약해제·해지·재계약거절1,000만원이하민간임대주택법제67조②4제45조과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조②4</span></div>
+  <h3 class="c-title">임대차계약 해제·해지·재계약 거절</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제45조</p>
+</article>
+<article class="card" data-id="f1000-10" data-type="fine" data-subs="법규,실무" data-s="임대차계약신고미신고·거짓1,000만원이하민간임대주택법제67조②5제46조—3개월이내과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조②5</span></div>
+  <h3 class="c-title">임대차계약 신고 미신고·거짓</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제46조 — 3개월 이내</p>
+</article>
+<article class="card" data-id="f1000-11" data-type="fine" data-subs="법규,실무" data-s="표준임대차계약서미사용1,000만원이하민간임대주택법제67조②6제47조과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조②6</span></div>
+  <h3 class="c-title">표준임대차계약서 미사용</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제47조</p>
+</article>
+<article class="card" data-id="f1000-12" data-type="fine" data-subs="법규,실무" data-s="준주택주거외용도사용1,000만원이하민간임대주택법제67조②7제50조과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조②7</span></div>
+  <h3 class="c-title">준주택 주거 외 용도 사용</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제50조</p>
+</article>
+<article class="card" data-id="f1000-13" data-type="fine" data-subs="법규,실무" data-s="특별수선충당금미적립·미인계1,000만원이하민간임대주택법제67조②8제53조①·②과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조②8</span></div>
+  <h3 class="c-title">특별수선충당금 미적립·미인계</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제53조①·②</p>
+</article>
+<article class="card" data-id="f1000-14" data-type="fine" data-subs="법규,실무" data-s="승강기안전부품정기심사미이수1,000만원이하승강기안전관리법제82조①2제13조①과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조①2</span></div>
+  <h3 class="c-title">승강기안전부품 정기심사 미이수</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제13조①</p>
+</article>
+<article class="card" data-id="f1000-15" data-type="fine" data-subs="법규,실무" data-s="승강기정기심사미이수1,000만원이하승강기안전관리법제82조①4제19조①과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조①4</span></div>
+  <h3 class="c-title">승강기 정기심사 미이수</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제19조①</p>
+</article>
+<article class="card" data-id="f1000-16" data-type="fine" data-subs="법규,실무" data-s="자체점검자격없는자에게수행하게함1,000만원이하승강기안전관리법제82조①5제31조⑤과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조①5</span></div>
+  <h3 class="c-title">자체점검 자격 없는 자에게 수행하게 함</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제31조⑤</p>
+</article>
+<article class="card" data-id="f1000-17" data-type="fine" data-subs="법규,실무" data-s="자료제출·보고미이행/거짓,검사거부·방해·기피1,000만원이하승강기안전관리법제82조①6·7제75조과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조①6·7</span></div>
+  <h3 class="c-title">자료제출·보고 미이행/거짓, 검사 거부·방해·기피</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제75조</p>
+</article>
+<article class="card" data-id="f1000-18" data-type="fine" data-subs="법규,실무" data-s="인증표시없는승강기안전부품판매·대여·수입·진열·보관1,000만원이하승강기안전관리법제82조①3제15조①과태료·1,000만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조①3</span></div>
+  <h3 class="c-title">인증표시 없는 승강기안전부품 판매·대여·수입·진열·보관</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제15조①</p>
+</article>
+<article class="card" data-id="f1000-19" data-type="fine" data-subs="법규" data-s="서류열람·사본교부요청불응1,000만원이하시설물안전법제67조③1제10조③과태료·1,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">시설물안전법 제67조③1</span></div>
+  <h3 class="c-title">서류 열람·사본 교부 요청 불응</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제10조③</p>
+</article>
+<article class="card" data-id="f1000-20" data-type="fine" data-subs="법규" data-s="안전점검대행자부적격선정1,000만원이하시설물안전법제67조③2의2제26조③과태료·1,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">시설물안전법 제67조③2의2</span></div>
+  <h3 class="c-title">안전점검 대행자 부적격 선정</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제26조③</p>
+</article>
+<article class="card" data-id="f1000-21" data-type="fine" data-subs="법규" data-s="시정요청불응1,000만원이하시설물안전법제67조③3제59조③과태료·1,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">시설물안전법 제67조③3</span></div>
+  <h3 class="c-title">시정 요청 불응</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제59조③</p>
+</article>
+<article class="card" data-id="f1000-22" data-type="fine" data-subs="법규" data-s="표준임대차계약서미사용1,000만원이하공공주택특별법제60조②1제49조의2①과태료·1,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">공공주택특별법 제60조②1</span></div>
+  <h3 class="c-title">표준임대차계약서 미사용</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제49조의2①</p>
+</article>
+<article class="card" data-id="f1000-23" data-type="fine" data-subs="법규" data-s="특별수선충당금미적립·미인계1,000만원이하공공주택특별법제60조②2제50조의4과태료·1,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">공공주택특별법 제60조②2</span></div>
+  <h3 class="c-title">특별수선충당금 미적립·미인계</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제50조의4</p>
+</article>
+<article class="card" data-id="f1000-24" data-type="fine" data-subs="법규" data-s="점검반현장조사거부·기피·방해1,000만원이하도시정비법제140조①1제113조②과태료·1,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">도시정비법 제140조①1</span></div>
+  <h3 class="c-title">점검반 현장조사 거부·기피·방해</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제113조②</p>
+</article>
+<article class="card" data-id="f1000-25" data-type="fine" data-subs="법규" data-s="시공과무관한제안1,000만원이하도시정비법제140조①2제132조②과태료·1,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">도시정비법 제140조①2</span></div>
+  <h3 class="c-title">시공과 무관한 제안</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제132조②</p>
+</article>
+<article class="card" data-id="f1000-26" data-type="fine" data-subs="법규" data-s="사실과다른정보제공1,000만원이하도시정비법제140조①3제132조의3①과태료·1,000만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">도시정비법 제140조①3</span></div>
+  <h3 class="c-title">사실과 다른 정보 제공</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1,000만원 이하</button></div>
+  <p class="c-note">제132조의3①</p>
+</article>
+  </div>
+</section>
+<section class="grp t-fine" data-group="fine-500">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>과태료 · 500만원 이하</h2><span class="gcount">40</span></div>
+  <div class="cards">
+<article class="card" data-id="f500-01" data-type="fine" data-subs="법규,실무" data-s="주택관리업자·사업자선정기준위반500만원이하공동주택관리법제102조③2제7조①·제25조—위반금액100만원미만50~150,이상200~500과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③2</span></div>
+  <h3 class="c-title">주택관리업자·사업자 선정기준 위반</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제7조①·제25조 — 위반금액 100만원 미만 50~150, 이상 200~500</p>
+</article>
+<article class="card" data-id="f500-02" data-type="fine" data-subs="법규,실무" data-s="회의록미작성·미보관500만원이하공동주택관리법제102조③4제14조⑧—200·300·500과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③4</span></div>
+  <h3 class="c-title">회의록 미작성·미보관</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제14조⑧ — 200·300·500</p>
+</article>
+<article class="card" data-id="f500-03" data-type="fine" data-subs="법규,실무" data-s="회의록열람·복사요구불응500만원이하공동주택관리법제102조③4의2제14조⑨후단—200·300·500과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③4의2</span></div>
+  <h3 class="c-title">회의록 열람·복사 요구 불응</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제14조⑨ 후단 — 200·300·500</p>
+</article>
+<article class="card" data-id="f500-04" data-type="fine" data-subs="법규,실무" data-s="회계감사결과미보고·미공개500만원이하공동주택관리법제102조③6제26조③위반—거짓보고·공개포함(별표9:300)과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③6</span></div>
+  <h3 class="c-title">회계감사 결과 미보고·미공개</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제26조③ 위반 — 거짓 보고·공개 포함(별표 9: 300)</p>
+</article>
+<article class="card" data-id="f500-05" data-type="fine" data-subs="법규,실무" data-s="회계감사결과미제출·미공개(감사인)500만원이하공동주택관리법제102조③6의2제26조⑥위반(별표9:300)과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③6의2</span></div>
+  <h3 class="c-title">회계감사 결과 미제출·미공개(감사인)</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제26조⑥ 위반(별표 9: 300)</p>
+</article>
+<article class="card" data-id="f500-06" data-type="fine" data-subs="법규,실무" data-s="장부·증빙서류열람·복사요구불응500만원이하공동주택관리법제102조③8제27조③—200·300·500과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③8</span></div>
+  <h3 class="c-title">장부·증빙서류 열람·복사 요구 불응</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제27조③ — 200·300·500</p>
+</article>
+<article class="card" data-id="f500-07" data-type="fine" data-subs="법규,실무" data-s="계약서미공개·거짓공개500만원이하공동주택관리법제102조③9제28조—계약체결일부터1개월이내과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③9</span></div>
+  <h3 class="c-title">계약서 미공개·거짓 공개</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제28조 — 계약 체결일부터 1개월 이내</p>
+</article>
+<article class="card" data-id="f500-08" data-type="fine" data-subs="법규,실무" data-s="장기수선계획미수립·미검토·미기록보관500만원이하공동주택관리법제102조③10제29조—200·300·500과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③10</span></div>
+  <h3 class="c-title">장기수선계획 미수립·미검토·미기록보관</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제29조 — 200·300·500</p>
+</article>
+<article class="card" data-id="f500-09" data-type="fine" data-subs="법규,실무" data-s="설계도서미보관·기록보관유지위반500만원이하공동주택관리법제102조③12제31조—200·300·500과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③12</span></div>
+  <h3 class="c-title">설계도서 미보관·기록보관유지 위반</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제31조 — 200·300·500</p>
+</article>
+<article class="card" data-id="f500-10" data-type="fine" data-subs="법규,실무" data-s="안전점검미실시·미통보·미보고·미조치500만원이하공동주택관리법제102조③14제33조—200·300·500과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③14</span></div>
+  <h3 class="c-title">안전점검 미실시·미통보·미보고·미조치</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제33조 — 200·300·500</p>
+</article>
+<article class="card" data-id="f500-11" data-type="fine" data-subs="법규,실무" data-s="행위허가대상신고미신고500만원이하공동주택관리법제102조③15제35조①—100·200·300과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③15</span></div>
+  <h3 class="c-title">행위허가 대상 신고 미신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제35조① — 100·200·300</p>
+</article>
+<article class="card" data-id="f500-12" data-type="fine" data-subs="법규,실무" data-s="하자보수시정명령미이행500만원이하공동주택관리법제102조③15의2제37조⑤—300·400·500과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③15의2</span></div>
+  <h3 class="c-title">하자보수 시정명령 미이행</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제37조⑤ — 300·400·500</p>
+</article>
+<article class="card" data-id="f500-13" data-type="fine" data-subs="법규,실무" data-s="하자보수보증금신고미신고·거짓500만원이하공동주택관리법제102조③16제38조②과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③16</span></div>
+  <h3 class="c-title">하자보수보증금 신고 미신고·거짓</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제38조②</p>
+</article>
+<article class="card" data-id="f500-14" data-type="fine" data-subs="법규,실무" data-s="하자보수청구서류미보관·미제공·미인계500만원이하공동주택관리법제102조③16의2~16의4제38조의2—미보관·미제공200~500,미인계500과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③16의2~16의4</span></div>
+  <h3 class="c-title">하자보수청구 서류 미보관·미제공·미인계</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제38조의2 — 미보관·미제공 200~500, 미인계 500</p>
+</article>
+<article class="card" data-id="f500-15" data-type="fine" data-subs="법규,실무" data-s="감독결과미공개·거짓/열람·복사불응500만원이하공동주택관리법제102조③27제93조⑧·제94조③—200·300·500과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조③27</span></div>
+  <h3 class="c-title">감독 결과 미공개·거짓 / 열람·복사 불응</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제93조⑧·제94조③ — 200·300·500</p>
+</article>
+<article class="card" data-id="f500-16" data-type="fine" data-subs="법규" data-s="주택조합서류·자료미제출500만원이하주택법제106조③1제12조④과태료·500만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제106조③1</span></div>
+  <h3 class="c-title">주택조합 서류·자료 미제출</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제12조④</p>
+</article>
+<article class="card" data-id="f500-17" data-type="fine" data-subs="법규" data-s="착공신고미신고500만원이하주택법제106조③2제16조②과태료·500만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제106조③2</span></div>
+  <h3 class="c-title">착공신고 미신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제16조②</p>
+</article>
+<article class="card" data-id="f500-18" data-type="fine" data-subs="법규" data-s="감리자보고미보고·거짓500만원이하주택법제106조③3·3의2·4제44조②③·제45조②과태료·500만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제106조③3·3의2·4</span></div>
+  <h3 class="c-title">감리자 보고 미보고·거짓</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제44조②③·제45조②</p>
+</article>
+<article class="card" data-id="f500-19" data-type="fine" data-subs="법규" data-s="사전방문보수공사조치미이행500만원이하주택법제106조③4의2제48조의2③과태료·500만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제106조③4의2</span></div>
+  <h3 class="c-title">사전방문 보수공사 조치 미이행</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제48조의2③</p>
+</article>
+<article class="card" data-id="f500-20" data-type="fine" data-subs="법규" data-s="품질점검단자료제출불응·조치명령미이행500만원이하주택법제106조③4의4·4의5제48조의3④·⑦과태료·500만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제106조③4의4·4의5</span></div>
+  <h3 class="c-title">품질점검단 자료제출 불응·조치명령 미이행</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제48조의3④·⑦</p>
+</article>
+<article class="card" data-id="f500-21" data-type="fine" data-subs="법규" data-s="보고·검사명령위반500만원이하주택법제106조③7제93조①과태료·500만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제106조③7</span></div>
+  <h3 class="c-title">보고·검사 명령 위반</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제93조①</p>
+</article>
+<article class="card" data-id="f500-22" data-type="fine" data-subs="법규,실무" data-s="부기등기미이행500만원이하민간임대주택법제67조③1제5조의2과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조③1</span></div>
+  <h3 class="c-title">부기등기 미이행</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제5조의2</p>
+</article>
+<article class="card" data-id="f500-23" data-type="fine" data-subs="법규,실무" data-s="설명·확인의무위반500만원이하민간임대주택법제67조③2제5조의4과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조③2</span></div>
+  <h3 class="c-title">설명·확인 의무 위반</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제5조의4</p>
+</article>
+<article class="card" data-id="f500-24" data-type="fine" data-subs="법규,실무" data-s="주택임대관리업자변경·말소신고미신고500만원이하민간임대주택법제67조③3제7조과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조③3</span></div>
+  <h3 class="c-title">주택임대관리업자 변경·말소신고 미신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제7조</p>
+</article>
+<article class="card" data-id="f500-25" data-type="fine" data-subs="법규,실무" data-s="주택임대관리업자현황신고미신고500만원이하민간임대주택법제67조③4제12조과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조③4</span></div>
+  <h3 class="c-title">주택임대관리업자 현황신고 미신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제12조</p>
+</article>
+<article class="card" data-id="f500-26" data-type="fine" data-subs="법규,실무" data-s="임대사업자설명·확인·정보제공의무위반500만원이하민간임대주택법제67조③5제48조과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조③5</span></div>
+  <h3 class="c-title">임대사업자 설명·확인·정보제공 의무 위반</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제48조</p>
+</article>
+<article class="card" data-id="f500-27" data-type="fine" data-subs="법규,실무" data-s="보고·자료제출·검사거부·방해·기피·거짓500만원이하민간임대주택법제67조③6제50조②·제60조·제61조과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조③6</span></div>
+  <h3 class="c-title">보고·자료제출·검사 거부·방해·기피·거짓</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제50조②·제60조·제61조</p>
+</article>
+<article class="card" data-id="f500-28" data-type="fine" data-subs="법규,실무" data-s="임차인대표회의와관리규약협의미이행500만원이하민간임대주택법제67조③7제52조④과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조③7</span></div>
+  <h3 class="c-title">임차인대표회의와 관리규약 협의 미이행</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제52조④</p>
+</article>
+<article class="card" data-id="f500-29" data-type="fine" data-subs="법규" data-s="회계감사미이수·부정500만원이하집합건물법제66조①1제26조의2①·③과태료·500만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제66조①1</span></div>
+  <h3 class="c-title">회계감사 미이수·부정</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제26조의2①·③</p>
+</article>
+<article class="card" data-id="f500-30" data-type="fine" data-subs="법규" data-s="회계감사방해500만원이하집합건물법제66조①2제26조의2⑥과태료·500만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제66조①2</span></div>
+  <h3 class="c-title">회계감사 방해</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제26조의2⑥</p>
+</article>
+<article class="card" data-id="f500-31" data-type="fine" data-subs="법규,실무" data-s="승강기설치사실미신고500만원이하승강기안전관리법제82조②11제27조과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조②11</span></div>
+  <h3 class="c-title">승강기 설치사실 미신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제27조</p>
+</article>
+<article class="card" data-id="f500-32" data-type="fine" data-subs="법규,실무" data-s="책임보험미가입500만원이하승강기안전관리법제82조②12제30조①과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조②12</span></div>
+  <h3 class="c-title">책임보험 미가입</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제30조①</p>
+</article>
+<article class="card" data-id="f500-33" data-type="fine" data-subs="법규,실무" data-s="자체점검미실시500만원이하승강기안전관리법제82조②13제31조①—월1회이상과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조②13</span></div>
+  <h3 class="c-title">자체점검 미실시</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제31조① — 월 1회 이상</p>
+</article>
+<article class="card" data-id="f500-34" data-type="fine" data-subs="법규,실무" data-s="자체점검결과정보망미입력·거짓500만원이하승강기안전관리법제82조②14제31조①—실시일부터10일이내과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조②14</span></div>
+  <h3 class="c-title">자체점검 결과 정보망 미입력·거짓</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제31조① — 실시일부터 10일 이내</p>
+</article>
+<article class="card" data-id="f500-35" data-type="fine" data-subs="법규,실무" data-s="유지관리업변경등록미신고500만원이하승강기안전관리법제82조②16제39조①후단과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조②16</span></div>
+  <h3 class="c-title">유지관리업 변경등록 미신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제39조① 후단</p>
+</article>
+<article class="card" data-id="f500-36" data-type="fine" data-subs="법규,실무" data-s="장애인용승강기운행요청거부·기피500만원이하승강기안전관리법제82조②18제47조과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조②18</span></div>
+  <h3 class="c-title">장애인용 승강기 운행요청 거부·기피</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제47조</p>
+</article>
+<article class="card" data-id="f500-37" data-type="fine" data-subs="법규,실무" data-s="중대사고현장훼손500만원이하승강기안전관리법제82조②20제48조②과태료·500만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조②20</span></div>
+  <h3 class="c-title">중대사고 현장 훼손</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제48조②</p>
+</article>
+<article class="card" data-id="f500-38" data-type="fine" data-subs="법규" data-s="시설물관리계획미수립·미보고500만원이하시설물안전법제67조④1제6조①·④·⑤과태료·500만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">시설물안전법 제67조④1</span></div>
+  <h3 class="c-title">시설물관리계획 미수립·미보고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제6조①·④·⑤</p>
+</article>
+<article class="card" data-id="f500-39" data-type="fine" data-subs="법규" data-s="안전점검·정밀안전진단결과보고서·기초자료미보존500만원이하시설물안전법제67조④6제17조②3과태료·500만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">시설물안전법 제67조④6</span></div>
+  <h3 class="c-title">안전점검·정밀안전진단 결과보고서·기초자료 미보존</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제17조②3</p>
+</article>
+<article class="card" data-id="f500-40" data-type="fine" data-subs="법규" data-s="전자조달시스템미이용계약500만원이하도시정비법제140조②1제29조②과태료·500만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">도시정비법 제140조②1</span></div>
+  <h3 class="c-title">전자조달시스템 미이용 계약</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">500만원 이하</button></div>
+  <p class="c-note">제29조②</p>
+</article>
+  </div>
+</section>
+<section class="grp t-fine" data-group="fine-300">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>과태료 · 300만원 이하</h2><span class="gcount">31</span></div>
+  <div class="cards">
+<article class="card" data-id="f300-01" data-type="fine" data-subs="법규,실무" data-s="자치관리기구미구성300만원이하공동주택관리법제102조④1제6조①—2025.12.2신설(2026시행)과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조④1</span></div>
+  <h3 class="c-title">자치관리기구 미구성</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제6조① — 2025.12.2 신설(2026 시행)</p>
+</article>
+<article class="card" data-id="f300-02" data-type="fine" data-subs="법규,실무" data-s="의무관리대상전환·제외등신고미신고300만원이하공동주택관리법제102조④2전환·제외,관리방법결정·변경,관리규약제·개정,입주자대표회의구성·변경등과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조④2</span></div>
+  <h3 class="c-title">의무관리대상 전환·제외 등 신고 미신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">전환·제외, 관리방법 결정·변경, 관리규약 제·개정, 입주자대표회의 구성·변경 등</p>
+</article>
+<article class="card" data-id="f300-03" data-type="fine" data-subs="법규,실무" data-s="관리비등내역미공개·거짓300만원이하공동주택관리법제102조④3제23조④·⑤—150·200·250과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조④3</span></div>
+  <h3 class="c-title">관리비 등 내역 미공개·거짓</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제23조④·⑤ — 150·200·250</p>
+</article>
+<article class="card" data-id="f300-04" data-type="fine" data-subs="법규,실무" data-s="장기수선충당금미적립300만원이하공동주택관리법제102조④4제30조—200과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조④4</span></div>
+  <h3 class="c-title">장기수선충당금 미적립</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제30조 — 200</p>
+</article>
+<article class="card" data-id="f300-05" data-type="fine" data-subs="법규,실무" data-s="안전관리계획미수립·미시행·교육미이수300만원이하공동주택관리법제102조④5제32조—100·150과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조④5</span></div>
+  <h3 class="c-title">안전관리계획 미수립·미시행·교육 미이수</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제32조 — 100·150</p>
+</article>
+<article class="card" data-id="f300-06" data-type="fine" data-subs="법규,실무" data-s="주택관리업등록사항변경신고미신고·거짓300만원이하공동주택관리법제102조④6제52조①—50·100·150과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조④6</span></div>
+  <h3 class="c-title">주택관리업 등록사항 변경신고 미신고·거짓</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제52조① — 50·100·150</p>
+</article>
+<article class="card" data-id="f300-07" data-type="fine" data-subs="법규,실무" data-s="관리사무소장배치내용·직인신고미신고300만원이하공동주택관리법제102조④7제64조⑤—50·100과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조④7</span></div>
+  <h3 class="c-title">관리사무소장 배치내용·직인 신고 미신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제64조⑤ — 50·100</p>
+</article>
+<article class="card" data-id="f300-08" data-type="fine" data-subs="법규,실무" data-s="보증보험등가입서류미제출300만원이하공동주택관리법제102조④8제66조③—150과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조④8</span></div>
+  <h3 class="c-title">보증보험 등 가입 서류 미제출</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제66조③ — 150</p>
+</article>
+<article class="card" data-id="f300-09" data-type="fine" data-subs="법규,실무" data-s="교육미이수300만원이하공동주택관리법제102조④9제70조—150과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제102조④9</span></div>
+  <h3 class="c-title">교육 미이수</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제70조 — 150</p>
+</article>
+<article class="card" data-id="f300-10" data-type="fine" data-subs="법규" data-s="분양가상한제주택매입신청미신청300만원이하주택법제106조④1제57조의2②·⑧과태료·300만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제106조④1</span></div>
+  <h3 class="c-title">분양가상한제 주택 매입신청 미신청</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제57조의2②·⑧</p>
+</article>
+<article class="card" data-id="f300-11" data-type="fine" data-subs="법규" data-s="서류제출거부·출입·조사·질문방해·기피300만원이하주택법제106조④2제57조의3①과태료·300만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제106조④2</span></div>
+  <h3 class="c-title">서류 제출 거부·출입·조사·질문 방해·기피</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제57조의3①</p>
+</article>
+<article class="card" data-id="f300-12" data-type="fine" data-subs="법규" data-s="회계감사결과미보고·거짓300만원이하집합건물법제66조②1제26조의2④과태료·300만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제66조②1</span></div>
+  <h3 class="c-title">회계감사 결과 미보고·거짓</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제26조의2④</p>
+</article>
+<article class="card" data-id="f300-13" data-type="fine" data-subs="법규" data-s="회계감사보고·자료제출명령위반300만원이하집합건물법제66조②1의2제26조의5①과태료·300만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제66조②1의2</span></div>
+  <h3 class="c-title">회계감사 보고·자료제출 명령 위반</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제26조의5①</p>
+</article>
+<article class="card" data-id="f300-14" data-type="fine" data-subs="법규,실무" data-s="승강기관리교육미이수300만원이하승강기안전관리법제82조③1제29조⑤과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조③1</span></div>
+  <h3 class="c-title">승강기관리교육 미이수</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제29조⑤</p>
+</article>
+<article class="card" data-id="f300-15" data-type="fine" data-subs="법규,실무" data-s="불합격후안전검사미재검사300만원이하승강기안전관리법제82조③2제32조②후단—4개월이내과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조③2</span></div>
+  <h3 class="c-title">불합격 후 안전검사 미재검사</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제32조② 후단 — 4개월 이내</p>
+</article>
+<article class="card" data-id="f300-16" data-type="fine" data-subs="법규,실무" data-s="운행금지·운행정지표지미부착300만원이하승강기안전관리법제82조③3·4제34조③·제50조④과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조③3·4</span></div>
+  <h3 class="c-title">운행금지·운행정지 표지 미부착</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제34조③·제50조④</p>
+</article>
+<article class="card" data-id="f300-17" data-type="fine" data-subs="법규,실무" data-s="경력신고미신고·거짓300만원이하승강기안전관리법제82조③5제51조①과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조③5</span></div>
+  <h3 class="c-title">경력 신고 미신고·거짓</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제51조①</p>
+</article>
+<article class="card" data-id="f300-18" data-type="fine" data-subs="법규,실무" data-s="한국승강기안전공단유사명칭사용300만원이하승강기안전관리법제82조③8제63조과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조③8</span></div>
+  <h3 class="c-title">한국승강기안전공단 유사명칭 사용</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제63조</p>
+</article>
+<article class="card" data-id="f300-19" data-type="fine" data-subs="법규,실무" data-s="소방시설화재안전기준미설치·미관리300만원이하소방시설법제61조①1제12조①과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제61조①1</span></div>
+  <h3 class="c-title">소방시설 화재안전기준 미설치·미관리</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제12조①</p>
+</article>
+<article class="card" data-id="f300-20" data-type="fine" data-subs="법규,실무" data-s="임시소방시설미설치·미관리300만원이하소방시설법제61조①2제15조①과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제61조①2</span></div>
+  <h3 class="c-title">임시소방시설 미설치·미관리</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제15조①</p>
+</article>
+<article class="card" data-id="f300-21" data-type="fine" data-subs="법규,실무" data-s="피난시설·방화구획·방화시설폐쇄·훼손·변경300만원이하소방시설법제61조①3제16조①과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제61조①3</span></div>
+  <h3 class="c-title">피난시설·방화구획·방화시설 폐쇄·훼손·변경</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제16조①</p>
+</article>
+<article class="card" data-id="f300-22" data-type="fine" data-subs="법규,실무" data-s="방염대상물품방염성능기준미설치300만원이하소방시설법제61조①4제20조①과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제61조①4</span></div>
+  <h3 class="c-title">방염대상물품 방염성능기준 미설치</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제20조①</p>
+</article>
+<article class="card" data-id="f300-23" data-type="fine" data-subs="법규,실무" data-s="점검능력평가미이수관리업자300만원이하소방시설법제61조①5제22조①전단과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제61조①5</span></div>
+  <h3 class="c-title">점검능력 평가 미이수 관리업자</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제22조① 전단</p>
+</article>
+<article class="card" data-id="f300-24" data-type="fine" data-subs="법규,실무" data-s="자체점검결과미제출300만원이하소방시설법제61조①6제22조①후단—점검끝난날부터10일이내과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제61조①6</span></div>
+  <h3 class="c-title">자체점검 결과 미제출</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제22조① 후단 — 점검 끝난 날부터 10일 이내</p>
+</article>
+<article class="card" data-id="f300-25" data-type="fine" data-subs="법규,실무" data-s="자체점검결과미보고·거짓300만원이하소방시설법제61조①8제23조③—점검끝난날부터15일이내과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제61조①8</span></div>
+  <h3 class="c-title">자체점검 결과 미보고·거짓</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제23조③ — 점검 끝난 날부터 15일 이내</p>
+</article>
+<article class="card" data-id="f300-26" data-type="fine" data-subs="법규,실무" data-s="점검기록표미기록·미게시300만원이하소방시설법제61조①10제24조①과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제61조①10</span></div>
+  <h3 class="c-title">점검기록표 미기록·미게시</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제24조①</p>
+</article>
+<article class="card" data-id="f300-27" data-type="fine" data-subs="법규,실무" data-s="보고·자료제출명령위반·출입·검사거부300만원이하소방시설법제61조①15제52조①과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제61조①15</span></div>
+  <h3 class="c-title">보고·자료제출 명령 위반·출입·검사 거부</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제52조①</p>
+</article>
+<article class="card" data-id="f300-28" data-type="fine" data-subs="법규,실무" data-s="소방안전관리업무미수행300만원이하화재예방법제52조①3제24조⑤과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">화재예방법 제52조①3</span></div>
+  <h3 class="c-title">소방안전관리 업무 미수행</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제24조⑤</p>
+</article>
+<article class="card" data-id="f300-29" data-type="fine" data-subs="법규,실무" data-s="소방안전관리자겸임위반300만원이하화재예방법제52조①2제24조②과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">화재예방법 제52조①2</span></div>
+  <h3 class="c-title">소방안전관리자 겸임 위반</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제24조②</p>
+</article>
+<article class="card" data-id="f300-30" data-type="fine" data-subs="법규,실무" data-s="소방훈련·교육미실시300만원이하화재예방법제52조①7제37조①과태료·300만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">화재예방법 제52조①7</span></div>
+  <h3 class="c-title">소방훈련·교육 미실시</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제37조①</p>
+</article>
+<article class="card" data-id="f300-31" data-type="fine" data-subs="법규" data-s="보고·자료제출미이행·거짓300만원이하공공주택특별법제60조③3제54조①과태료·300만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">공공주택특별법 제60조③3</span></div>
+  <h3 class="c-title">보고·자료제출 미이행·거짓</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하</button></div>
+  <p class="c-note">제54조①</p>
+</article>
+  </div>
+</section>
+<section class="grp t-fine" data-group="fine-200">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>과태료 · 200만원 이하</h2><span class="gcount">8</span></div>
+  <div class="cards">
+<article class="card" data-id="f200-01" data-type="fine" data-subs="법규" data-s="건축물대장기재내용변경미신청200만원이하건축법제113조①1제19조③과태료·200만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제113조①1</span></div>
+  <h3 class="c-title">건축물대장 기재내용 변경 미신청</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">200만원 이하</button></div>
+  <p class="c-note">제19조③</p>
+</article>
+<article class="card" data-id="f200-02" data-type="fine" data-subs="법규" data-s="건축허가표지판미설치200만원이하건축법제113조①3제24조⑤과태료·200만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제113조①3</span></div>
+  <h3 class="c-title">건축허가 표지판 미설치</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">200만원 이하</button></div>
+  <p class="c-note">제24조⑤</p>
+</article>
+<article class="card" data-id="f200-03" data-type="fine" data-subs="법규" data-s="점검거부·방해·기피200만원이하건축법제113조①4제52조의3②·제52조의6④과태료·200만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제113조①4</span></div>
+  <h3 class="c-title">점검 거부·방해·기피</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">200만원 이하</button></div>
+  <p class="c-note">제52조의3②·제52조의6④</p>
+</article>
+<article class="card" data-id="f200-04" data-type="fine" data-subs="법규" data-s="조사·검사·시험거부·방해·기피200만원이하건축법제113조①6제79조⑤·제87조①과태료·200만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제113조①6</span></div>
+  <h3 class="c-title">조사·검사·시험 거부·방해·기피</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">200만원 이하</button></div>
+  <p class="c-note">제79조⑤·제87조①</p>
+</article>
+<article class="card" data-id="f200-05" data-type="fine" data-subs="법규" data-s="관리단집회통지미이행200만원이하집합건물법제66조③1제9조의3③과태료·200만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제66조③1</span></div>
+  <h3 class="c-title">관리단집회 통지 미이행</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">200만원 이하</button></div>
+  <p class="c-note">제9조의3③</p>
+</article>
+<article class="card" data-id="f200-06" data-type="fine" data-subs="법규" data-s="관리단집회미소집200만원이하집합건물법제66조③2제9조의3④과태료·200만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제66조③2</span></div>
+  <h3 class="c-title">관리단집회 미소집</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">200만원 이하</button></div>
+  <p class="c-note">제9조의3④</p>
+</article>
+<article class="card" data-id="f200-07" data-type="fine" data-subs="법규" data-s="관리인선임·변경신고미신고200만원이하집합건물법제66조③3제24조⑥과태료·200만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제66조③3</span></div>
+  <h3 class="c-title">관리인 선임·변경 신고 미신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">200만원 이하</button></div>
+  <p class="c-note">제24조⑥</p>
+</article>
+<article class="card" data-id="f200-08" data-type="fine" data-subs="법규" data-s="의사록미작성·누락·거짓200만원이하집합건물법제66조③7제39조②·③과태료·200만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제66조③7</span></div>
+  <h3 class="c-title">의사록 미작성·누락·거짓</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">200만원 이하</button></div>
+  <p class="c-note">제39조②·③</p>
+</article>
+  </div>
+</section>
+<section class="grp t-fine" data-group="fine-100">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>과태료 · 100만원 이하</h2><span class="gcount">6</span></div>
+  <div class="cards">
+<article class="card" data-id="f100-01" data-type="fine" data-subs="법규,실무" data-s="위·수탁계약서작성·교부·보관의무위반100만원이하민간임대주택법제67조④2제13조①·②과태료·100만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조④2</span></div>
+  <h3 class="c-title">위·수탁계약서 작성·교부·보관의무 위반</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">100만원 이하</button></div>
+  <p class="c-note">제13조①·②</p>
+</article>
+<article class="card" data-id="f100-02" data-type="fine" data-subs="법규,실무" data-s="임차인대표회의구성통지미통지100만원이하민간임대주택법제67조④3제52조②—과반입주후30일이내과태료·100만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제67조④3</span></div>
+  <h3 class="c-title">임차인대표회의 구성 통지 미통지</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">100만원 이하</button></div>
+  <p class="c-note">제52조② — 과반 입주 후 30일 이내</p>
+</article>
+<article class="card" data-id="f100-03" data-type="fine" data-subs="법규" data-s="공사감리자보고미보고100만원이하건축법제113조②1제25조④과태료·100만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제113조②1</span></div>
+  <h3 class="c-title">공사감리자 보고 미보고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">100만원 이하</button></div>
+  <p class="c-note">제25조④</p>
+</article>
+<article class="card" data-id="f100-04" data-type="fine" data-subs="법규" data-s="자료제출·보고미이행·거짓100만원이하건축법제113조②9제87조①과태료·100만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제113조②9</span></div>
+  <h3 class="c-title">자료 제출·보고 미이행·거짓</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">100만원 이하</button></div>
+  <p class="c-note">제87조①</p>
+</article>
+<article class="card" data-id="f100-05" data-type="fine" data-subs="법규,실무" data-s="안전관리자선임·변경미통보100만원이하승강기안전관리법제82조④1제29조③—30일이내과태료·100만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조④1</span></div>
+  <h3 class="c-title">안전관리자 선임·변경 미통보</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">100만원 이하</button></div>
+  <p class="c-note">제29조③ — 30일 이내</p>
+</article>
+<article class="card" data-id="f100-06" data-type="fine" data-subs="법규,실무" data-s="검사합격증명서미부착100만원이하승강기안전관리법제82조④2제34조③과태료·100만원이하과태료법규실무">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제82조④2</span></div>
+  <h3 class="c-title">검사합격증명서 미부착</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">100만원 이하</button></div>
+  <p class="c-note">제34조③</p>
+</article>
+  </div>
+</section>
+<section class="grp t-fine" data-group="fine-50">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>과태료 · 50만원 이하</h2><span class="gcount">1</span></div>
+  <div class="cards">
+<article class="card" data-id="f50-01" data-type="fine" data-subs="법규" data-s="현장관리인공정·안전관리미수행·현장이탈50만원이하건축법제113조③제24조⑥과태료·50만원이하과태료법규">
+  <div class="c-top"><span class="tag tt">과태료</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제113조③</span></div>
+  <h3 class="c-title">현장관리인 공정·안전관리 미수행·현장 이탈</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">50만원 이하</button></div>
+  <p class="c-note">제24조⑥</p>
+</article>
+  </div>
+</section>
+<section class="grp t-pen" data-group="pen-10">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>벌칙 · 징역 10년·무기</h2><span class="gcount">2</span></div>
+  <div class="cards">
+<article class="card" data-id="p10-01" data-type="pen" data-subs="법규" data-s="설계·시공·감리위반→내력구조부중대하자로일반인위험10년이하징역(사망·상해시무기또는3년이상)주택법제98조①·②위반자는설계자·시공자·감리자·건축구조기술사·사업주체벌칙·징역10년·무기벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제98조①·②</span></div>
+  <h3 class="c-title">설계·시공·감리 위반 → 내력구조부 중대 하자로 일반인 위험</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">10년 이하 징역 (사망·상해 시 무기 또는 3년 이상)</button></div>
+  <p class="c-note">위반자는 설계자·시공자·감리자·건축구조기술사·사업주체</p>
+</article>
+<article class="card" data-id="p10-02" data-type="pen" data-subs="법규" data-s="부실설계·시공·감리·자재→기초·주요구조부중대손괴10년이하징역(사망·상해시무기또는3년이상)건축법제106조①·②설계자·감리자·시공자·제조업자·유통업자·건축주등벌칙·징역10년·무기벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제106조①·②</span></div>
+  <h3 class="c-title">부실 설계·시공·감리·자재 → 기초·주요구조부 중대 손괴</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">10년 이하 징역 (사망·상해 시 무기 또는 3년 이상)</button></div>
+  <p class="c-note">설계자·감리자·시공자·제조업자·유통업자·건축주 등</p>
+</article>
+  </div>
+</section>
+<section class="grp t-pen" data-group="pen-5">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>벌칙 · 징역 5년</h2><span class="gcount">8</span></div>
+  <div class="cards">
+<article class="card" data-id="p5-01" data-type="pen" data-subs="법규" data-s="업무상과실—내력구조부중대하자(주택법)5년이하징역·금고또는5천만원이하벌금주택법제99조①벌칙·징역5년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제99조①</span></div>
+  <h3 class="c-title">업무상 과실 — 내력구조부 중대 하자(주택법)</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">5년 이하 징역·금고 또는 5천만원 이하 벌금</button></div>
+  
+</article>
+<article class="card" data-id="p5-02" data-type="pen" data-subs="법규" data-s="업무상과실—사망·상해(주택법)10년이하징역·금고또는1억원이하벌금주택법제99조②벌칙·징역5년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제99조②</span></div>
+  <h3 class="c-title">업무상 과실 — 사망·상해(주택법)</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">10년 이하 징역·금고 또는 1억원 이하 벌금</button></div>
+  
+</article>
+<article class="card" data-id="p5-03" data-type="pen" data-subs="법규" data-s="정보·자료사용·제공·누설(주택법)5년이하징역또는5천만원이하벌금주택법제100조제55조⑤·제56조⑩·제57조의3④위반벌칙·징역5년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제100조</span></div>
+  <h3 class="c-title">정보·자료 사용·제공·누설(주택법)</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">5년 이하 징역 또는 5천만원 이하 벌금</button></div>
+  <p class="c-note">제55조⑤·제56조⑩·제57조의3④ 위반</p>
+</article>
+<article class="card" data-id="p5-04" data-type="pen" data-subs="법규" data-s="업무상과실—기초·주요구조부중대손괴(건축법)5년이하징역·금고또는5억원이하벌금건축법제107조①벌칙·징역5년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제107조①</span></div>
+  <h3 class="c-title">업무상 과실 — 기초·주요구조부 중대 손괴(건축법)</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">5년 이하 징역·금고 또는 5억원 이하 벌금</button></div>
+  
+</article>
+<article class="card" data-id="p5-05" data-type="pen" data-subs="법규" data-s="업무상과실—사망·상해(건축법)10년이하징역·금고또는10억원이하벌금건축법제107조②벌칙·징역5년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제107조②</span></div>
+  <h3 class="c-title">업무상 과실 — 사망·상해(건축법)</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">10년 이하 징역·금고 또는 10억원 이하 벌금</button></div>
+  
+</article>
+<article class="card" data-id="p5-06" data-type="pen" data-subs="법규,실무" data-s="정보·자료사용·제공·누설(민간임대)5년이하징역또는5천만원이하벌금민간임대주택법제65조①제42조의7③·제59조의2③·제60조⑤위반벌칙·징역5년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제65조①</span></div>
+  <h3 class="c-title">정보·자료 사용·제공·누설(민간임대)</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">5년 이하 징역 또는 5천만원 이하 벌금</button></div>
+  <p class="c-note">제42조의7③·제59조의2③·제60조⑤ 위반</p>
+</article>
+<article class="card" data-id="p5-07" data-type="pen" data-subs="법규,실무" data-s="소방시설폐쇄·차단5년이하징역또는5천만원이하벌금소방시설법제56조①제12조③본문위반벌칙·징역5년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제56조①</span></div>
+  <h3 class="c-title">소방시설 폐쇄·차단</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">5년 이하 징역 또는 5천만원 이하 벌금</button></div>
+  <p class="c-note">제12조③ 본문 위반</p>
+</article>
+<article class="card" data-id="p5-08" data-type="pen" data-subs="법규,실무" data-s="소방시설폐쇄·차단→상해·사망상해:7년이하징역또는7천만원이하벌금/사망:10년이하징역또는1억원이하벌금소방시설법제56조②벌칙·징역5년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제56조②</span></div>
+  <h3 class="c-title">소방시설 폐쇄·차단 → 상해·사망</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">상해: 7년 이하 징역 또는 7천만원 이하 벌금 / 사망: 10년 이하 징역 또는 1억원 이하 벌금</button></div>
+  
+</article>
+  </div>
+</section>
+<section class="grp t-pen" data-group="pen-3">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>벌칙 · 징역 3년</h2><span class="gcount">7</span></div>
+  <div class="cards">
+<article class="card" data-id="p3-01" data-type="pen" data-subs="법규,실무" data-s="공모하여부정하게재물·재산상이익취득·제공3년이하징역또는3천만원이하벌금(이익50%가3천만원초과시이익의2배이하벌금)공동주택관리법제97조제90조①위반벌칙·징역3년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제97조</span></div>
+  <h3 class="c-title">공모하여 부정하게 재물·재산상 이익 취득·제공</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3년 이하 징역 또는 3천만원 이하 벌금 (이익 50%가 3천만원 초과 시 이익의 2배 이하 벌금)</button></div>
+  <p class="c-note">제90조① 위반</p>
+</article>
+<article class="card" data-id="p3-02" data-type="pen" data-subs="법규" data-s="전매·알선,조합업무대행위반,거주의무위반양도등3년이하징역또는3천만원이하벌금(이익3배)주택법제101조제2·3호는이익의3배가3천만원초과시그이익의3배이하벌금벌칙·징역3년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제101조</span></div>
+  <h3 class="c-title">전매·알선, 조합업무 대행 위반, 거주의무 위반 양도 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3년 이하 징역 또는 3천만원 이하 벌금 (이익 3배)</button></div>
+  <p class="c-note">제2·3호는 이익의 3배가 3천만원 초과 시 그 이익의 3배 이하 벌금</p>
+</article>
+<article class="card" data-id="p3-03" data-type="pen" data-subs="법규" data-s="도시지역무허가건축·대수선·용도변경등3년이하징역또는5억원이하벌금(병과가능)건축법제108조①·②허가·신고없이건축하거나설계·시공한자벌칙·징역3년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제108조①·②</span></div>
+  <h3 class="c-title">도시지역 무허가 건축·대수선·용도변경 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3년 이하 징역 또는 5억원 이하 벌금 (병과 가능)</button></div>
+  <p class="c-note">허가·신고 없이 건축하거나 설계·시공한 자</p>
+</article>
+<article class="card" data-id="p3-04" data-type="pen" data-subs="법규,실무" data-s="명령위반,관리업무등록,형식승인위반등3년이하징역또는3천만원이하벌금소방시설법제57조소방용품형식승인·제품검사위반포함벌칙·징역3년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제57조</span></div>
+  <h3 class="c-title">명령 위반, 관리업 무등록, 형식승인 위반 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3년 이하 징역 또는 3천만원 이하 벌금</button></div>
+  <p class="c-note">소방용품 형식승인·제품검사 위반 포함</p>
+</article>
+<article class="card" data-id="p3-05" data-type="pen" data-subs="법규,실무" data-s="무등록제조·수입,인증·검사위반,불합격승강기운행등3년이하징역또는3천만원이하벌금승강기안전관리법제80조①제80조①1~28호벌칙·징역3년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제80조①</span></div>
+  <h3 class="c-title">무등록 제조·수입, 인증·검사 위반, 불합격 승강기 운행 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3년 이하 징역 또는 3천만원 이하 벌금</button></div>
+  <p class="c-note">제80조① 1~28호</p>
+</article>
+<article class="card" data-id="p3-06" data-type="pen" data-subs="법규,실무" data-s="조치명령·선임명령위반3년이하징역또는3천만원이하벌금화재예방법제50조①벌칙·징역3년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">화재예방법 제50조①</span></div>
+  <h3 class="c-title">조치명령·선임명령 위반</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3년 이하 징역 또는 3천만원 이하 벌금</button></div>
+  
+</article>
+<article class="card" data-id="p3-07" data-type="pen" data-subs="법규" data-s="경계표지·건물번호표지훼손3년이하징역또는1천만원이하벌금집합건물법제65조①벌칙·징역3년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제65조①</span></div>
+  <h3 class="c-title">경계표지·건물번호표지 훼손</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3년 이하 징역 또는 1천만원 이하 벌금</button></div>
+  
+</article>
+  </div>
+</section>
+<section class="grp t-pen" data-group="pen-2">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>벌칙 · 징역 2년</h2><span class="gcount">7</span></div>
+  <div class="cards">
+<article class="card" data-id="p2-01" data-type="pen" data-subs="법규,실무" data-s="무등록·부정등록주택관리업,제90조②위반2년이하징역또는2천만원이하벌금(이익2배)공동주택관리법제98조제3호는이익50%가2천만원초과시그이익의2배이하벌금벌칙·징역2년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제98조</span></div>
+  <h3 class="c-title">무등록·부정등록 주택관리업, 제90조② 위반</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2년 이하 징역 또는 2천만원 이하 벌금 (이익 2배)</button></div>
+  <p class="c-note">제3호는 이익 50%가 2천만원 초과 시 그 이익의 2배 이하 벌금</p>
+</article>
+<article class="card" data-id="p2-02" data-type="pen" data-subs="법규" data-s="무등록사업,승인없이사업시행,무자격감리등2년이하징역또는2천만원이하벌금주택법제102조제5·18호는이익50%가2천만원초과시이익의2배이하벌금벌칙·징역2년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제102조</span></div>
+  <h3 class="c-title">무등록 사업, 승인 없이 사업 시행, 무자격 감리 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2년 이하 징역 또는 2천만원 이하 벌금</button></div>
+  <p class="c-note">제5·18호는 이익 50%가 2천만원 초과 시 이익의 2배 이하 벌금</p>
+</article>
+<article class="card" data-id="p2-03" data-type="pen" data-subs="법규" data-s="고의로잘못된분양가심사2년이하징역또는2천만원이하벌금주택법제103조제59조④위반벌칙·징역2년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제103조</span></div>
+  <h3 class="c-title">고의로 잘못된 분양가 심사</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2년 이하 징역 또는 2천만원 이하 벌금</button></div>
+  <p class="c-note">제59조④ 위반</p>
+</article>
+<article class="card" data-id="p2-04" data-type="pen" data-subs="법규" data-s="거짓보고2년이하징역또는2억원이하벌금건축법제109조제27조②·제87조의2①1호보고·확인·점검거짓벌칙·징역2년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제109조</span></div>
+  <h3 class="c-title">거짓 보고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2년 이하 징역 또는 2억원 이하 벌금</button></div>
+  <p class="c-note">제27조②·제87조의2①1호 보고·확인·점검 거짓</p>
+</article>
+<article class="card" data-id="p2-05" data-type="pen" data-subs="법규" data-s="도시지역밖무허가건축등2년이하징역또는1억원이하벌금건축법제110조벌칙·징역2년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제110조</span></div>
+  <h3 class="c-title">도시지역 밖 무허가 건축 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2년 이하 징역 또는 1억원 이하 벌금</button></div>
+  
+</article>
+<article class="card" data-id="p2-06" data-type="pen" data-subs="법규,실무" data-s="조합원모집,가입비미예치,주택임대관리업무등록등2년이하징역또는2천만원이하벌금민간임대주택법제65조②제5조의3·제5조의5·제7조·제14조·제16조위반등벌칙·징역2년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제65조②</span></div>
+  <h3 class="c-title">조합원 모집, 가입비 미예치, 주택임대관리업 무등록 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2년 이하 징역 또는 2천만원 이하 벌금</button></div>
+  <p class="c-note">제5조의3·제5조의5·제7조·제14조·제16조 위반 등</p>
+</article>
+<article class="card" data-id="p2-07" data-type="pen" data-subs="법규" data-s="건축사·측량기술자측량성과거짓기재2년이하징역또는500만원이하벌금집합건물법제65조②제56조②평면도벌칙·징역2년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제65조②</span></div>
+  <h3 class="c-title">건축사·측량기술자 측량성과 거짓 기재</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2년 이하 징역 또는 500만원 이하 벌금</button></div>
+  <p class="c-note">제56조② 평면도</p>
+</article>
+  </div>
+</section>
+<section class="grp t-pen" data-group="pen-1">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>벌칙 · 징역 1년</h2><span class="gcount">6</span></div>
+  <div class="cards">
+<article class="card" data-id="p1-01" data-type="pen" data-subs="법규,실무" data-s="회계감사미이수·방해,장부미작성·거짓,비밀누설,무자격관리사무소장,명의대여,조사·감사거부등1년이하징역또는1천만원이하벌금공동주택관리법제99조제99조1~8호벌칙·징역1년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제99조</span></div>
+  <h3 class="c-title">회계감사 미이수·방해, 장부 미작성·거짓, 비밀누설, 무자격 관리사무소장, 명의대여, 조사·감사 거부 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1년 이하 징역 또는 1천만원 이하 벌금</button></div>
+  <p class="c-note">제99조 1~8호</p>
+</article>
+<article class="card" data-id="p1-02" data-type="pen" data-subs="법규" data-s="영업정지중영업,감리보고위반등1년이하징역또는1천만원이하벌금주택법제104조벌칙·징역1년벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제104조</span></div>
+  <h3 class="c-title">영업정지 중 영업, 감리 보고 위반 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1년 이하 징역 또는 1천만원 이하 벌금</button></div>
+  
+</article>
+<article class="card" data-id="p1-03" data-type="pen" data-subs="법규,실무" data-s="시행자지정부정,허가없이건축,공공지원민간임대주택부정공급등1년이하징역또는1천만원이하벌금민간임대주택법제65조③벌칙·징역1년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제65조③</span></div>
+  <h3 class="c-title">시행자 지정 부정, 허가 없이 건축, 공공지원민간임대주택 부정 공급 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1년 이하 징역 또는 1천만원 이하 벌금</button></div>
+  
+</article>
+<article class="card" data-id="p1-04" data-type="pen" data-subs="법규,실무" data-s="자체점검미이수,자격증대여,영업정지중영업등1년이하징역또는1천만원이하벌금소방시설법제58조벌칙·징역1년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제58조</span></div>
+  <h3 class="c-title">자체점검 미이수, 자격증 대여, 영업정지 중 영업 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1년 이하 징역 또는 1천만원 이하 벌금</button></div>
+  
+</article>
+<article class="card" data-id="p1-05" data-type="pen" data-subs="법규,실무" data-s="검사미이수운행,유지관리하도급등1년이하징역또는1천만원이하벌금승강기안전관리법제80조②벌칙·징역1년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제80조②</span></div>
+  <h3 class="c-title">검사 미이수 운행, 유지관리 하도급 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1년 이하 징역 또는 1천만원 이하 벌금</button></div>
+  
+</article>
+<article class="card" data-id="p1-06" data-type="pen" data-subs="법규,실무" data-s="조치명령·선임명령위반등1년이하징역또는1천만원이하벌금화재예방법제50조②벌칙·징역1년벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">화재예방법 제50조②</span></div>
+  <h3 class="c-title">조치명령·선임명령 위반 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1년 이하 징역 또는 1천만원 이하 벌금</button></div>
+  
+</article>
+  </div>
+</section>
+<section class="grp t-pen" data-group="pen-f">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>벌칙 · 벌금형만</h2><span class="gcount">3</span></div>
+  <div class="cards">
+<article class="card" data-id="pf-01" data-type="pen" data-subs="법규,실무" data-s="기술인력·장비미갖춤관리,주택관리사등미배치1천만원이하벌금공동주택관리법제100조제6조①·제64조①위반벌칙·벌금형만벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제100조</span></div>
+  <h3 class="c-title">기술인력·장비 미갖춤 관리, 주택관리사등 미배치</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1천만원 이하 벌금</button></div>
+  <p class="c-note">제6조①·제64조① 위반</p>
+</article>
+<article class="card" data-id="pf-02" data-type="pen" data-subs="법규" data-s="신고·신청미이행,공사시공자위반등5천만원이하벌금건축법제111조벌칙·벌금형만벌칙법규">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제111조</span></div>
+  <h3 class="c-title">신고·신청 미이행, 공사시공자 위반 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">5천만원 이하 벌금</button></div>
+  
+</article>
+<article class="card" data-id="pf-03" data-type="pen" data-subs="법규,실무" data-s="비밀누설,방염합격표시위조,중대위반미조치등300만원이하벌금소방시설법제59조벌칙·벌금형만벌칙법규실무">
+  <div class="c-top"><span class="tag tt">벌칙</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제59조</span></div>
+  <h3 class="c-title">비밀누설, 방염 합격표시 위조, 중대위반 미조치 등</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300만원 이하 벌금</button></div>
+  
+</article>
+  </div>
+</section>
+<section class="grp t-period" data-group="per-keep">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>기한 · 보관·보존</h2><span class="gcount">8</span></div>
+  <div class="cards">
+<article class="card" data-id="t-keep-01" data-type="period" data-subs="법규,실무" data-s="회계서류(장부·증빙)보관회계연도종료일부터5년공동주택관리법제27조①1관리비등모든거래행위의월별장부·증빙기한·보관·보존기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제27조①1</span></div>
+  <h3 class="c-title">회계서류(장부·증빙) 보관</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">회계연도 종료일부터 5년</button></div>
+  <p class="c-note">관리비등 모든 거래 행위의 월별 장부·증빙</p>
+</article>
+<article class="card" data-id="t-keep-02" data-type="period" data-subs="법규,실무" data-s="주택관리업자·사업자선정증빙보관계약체결일부터5년공동주택관리법제27조①2제7조·제25조선정관련기한·보관·보존기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제27조①2</span></div>
+  <h3 class="c-title">주택관리업자·사업자 선정 증빙 보관</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">계약 체결일부터 5년</button></div>
+  <p class="c-note">제7조·제25조 선정 관련</p>
+</article>
+<article class="card" data-id="t-keep-03" data-type="period" data-subs="법규,실무" data-s="하자보수청구서류보관하자보수청구한날부터10년공동주택관리법시행령제45조의2③하자관리정보시스템등록포함기한·보관·보존기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제45조의2③</span></div>
+  <h3 class="c-title">하자보수청구 서류 보관</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">하자보수 청구한 날부터 10년</button></div>
+  <p class="c-note">하자관리정보시스템 등록 포함</p>
+</article>
+<article class="card" data-id="t-keep-04" data-type="period" data-subs="법규,실무" data-s="cctv영상보관30일이상공동주택관리법시행규칙제8조②3컴퓨터보안시스템설치기한·보관·보존기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행규칙 제8조②3</span></div>
+  <h3 class="c-title">CCTV 영상 보관</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">30일 이상</button></div>
+  <p class="c-note">컴퓨터보안시스템 설치</p>
+</article>
+<article class="card" data-id="t-keep-05" data-type="period" data-subs="법규,실무" data-s="소방시설자체점검결과보관점검끝난날부터2년소방시설법시행규칙제23조④자체점검실시결과보고서·점검표기한·보관·보존기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 시행규칙 제23조④</span></div>
+  <h3 class="c-title">소방시설 자체점검 결과 보관</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">점검 끝난 날부터 2년</button></div>
+  <p class="c-note">자체점검 실시결과 보고서·점검표</p>
+</article>
+<article class="card" data-id="t-keep-06" data-type="period" data-subs="법규,실무" data-s="소방훈련·교육기록부보관실시한날부터2년화재예방법시행규칙제36조④기한·보관·보존기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">화재예방법 시행규칙 제36조④</span></div>
+  <h3 class="c-title">소방훈련·교육 기록부 보관</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">실시한 날부터 2년</button></div>
+  
+</article>
+<article class="card" data-id="t-keep-07" data-type="period" data-subs="법규,실무" data-s="자위소방대교육·훈련기록부보관실시한날부터2년화재예방법시행규칙제11조⑦기한·보관·보존기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">화재예방법 시행규칙 제11조⑦</span></div>
+  <h3 class="c-title">자위소방대 교육·훈련 기록부 보관</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">실시한 날부터 2년</button></div>
+  
+</article>
+<article class="card" data-id="t-keep-08" data-type="period" data-subs="실무" data-s="근로자명부·교육확인서류보존3년근로기준법제42조·남녀고용평등법계약갱신등근로계약중요서류포함기한·보관·보존기한실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-prac">실무</span><span class="c-basis">근로기준법 제42조·남녀고용평등법</span></div>
+  <h3 class="c-title">근로자 명부·교육확인서류 보존</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3년</button></div>
+  <p class="c-note">계약 갱신 등 근로계약 중요 서류 포함</p>
+</article>
+  </div>
+</section>
+<section class="grp t-period" data-group="per-defect">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>기한 · 하자·담보</h2><span class="gcount">12</span></div>
+  <div class="cards">
+<article class="card" data-id="t-def-01" data-type="period" data-subs="법규,실무" data-s="내력구조부·지반공사담보책임10년공동주택관리법시행령제36조①·별표4비고기초공사·지정공사등지반공사포함기한·하자·담보기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제36조①·별표4 비고</span></div>
+  <h3 class="c-title">내력구조부·지반공사 담보책임</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">10년</button></div>
+  <p class="c-note">기초공사·지정공사 등 지반공사 포함</p>
+</article>
+<article class="card" data-id="t-def-02" data-type="period" data-subs="법규,실무" data-s="마감공사담보책임2년공동주택관리법시행령별표41번미장·수장·도장·도배·타일·석(건물내부)·옥내가구·주방기구·가전제품기한·하자·담보기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 별표4 1번</span></div>
+  <h3 class="c-title">마감공사 담보책임</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2년</button></div>
+  <p class="c-note">미장·수장·도장·도배·타일·석(건물 내부)·옥내가구·주방기구·가전제품</p>
+</article>
+<article class="card" data-id="t-def-03" data-type="period" data-subs="법규,실무" data-s="옥외급수·위생~잡공사담보책임3년공동주택관리법시행령별표42~15번급·배수,난방·냉방·환기,가스,창호,조경,전기,신재생,정보통신,홈네트워크,소방,단열,잡공사기한·하자·담보기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 별표4 2~15번</span></div>
+  <h3 class="c-title">옥외급수·위생 ~ 잡공사 담보책임</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3년</button></div>
+  <p class="c-note">급·배수, 난방·냉방·환기, 가스, 창호, 조경, 전기, 신재생, 정보통신, 홈네트워크, 소방, 단열, 잡공사</p>
+</article>
+<article class="card" data-id="t-def-04" data-type="period" data-subs="법규,실무" data-s="대지조성~방수공사담보책임5년공동주택관리법시행령별표416~21번대지조성·철근콘크리트·철골·조적·지붕·방수기한·하자·담보기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 별표4 16~21번</span></div>
+  <h3 class="c-title">대지조성 ~ 방수공사 담보책임</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">5년</button></div>
+  <p class="c-note">대지조성·철근콘크리트·철골·조적·지붕·방수</p>
+</article>
+<article class="card" data-id="t-def-05" data-type="period" data-subs="법규,실무" data-s="하자보수보증금반환비율2년15%·3년40%·5년25%·10년20%공동주택관리법시행령제45조①사용검사일기준순차반환(합계100%)기한·하자·담보기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제45조①</span></div>
+  <h3 class="c-title">하자보수보증금 반환 비율</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2년 15% · 3년 40% · 5년 25% · 10년 20%</button></div>
+  <p class="c-note">사용검사일 기준 순차 반환(합계 100%)</p>
+</article>
+<article class="card" data-id="t-def-06" data-type="period" data-subs="법규,실무" data-s="하자보수보증금사용내역신고사용후30일이내공동주택관리법제38조②시장·군수·구청장에게신고기한·하자·담보기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제38조②</span></div>
+  <h3 class="c-title">하자보수보증금 사용내역 신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">사용 후 30일 이내</button></div>
+  <p class="c-note">시장·군수·구청장에게 신고</p>
+</article>
+<article class="card" data-id="t-def-07" data-type="period" data-subs="법규,실무" data-s="하자보수보증금지급청구일부터30일이내공동주택관리법시행령제44조②이의가있으면분쟁조정·재정후지급기한·하자·담보기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제44조②</span></div>
+  <h3 class="c-title">하자보수보증금 지급</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">청구일부터 30일 이내</button></div>
+  <p class="c-note">이의가 있으면 분쟁조정·재정 후 지급</p>
+</article>
+<article class="card" data-id="t-def-08" data-type="period" data-subs="법규,실무" data-s="하자보수청구대응청구받은날부터15일이내보수또는보수계획통보(보수기간은특별한사유없으면60일이내)공동주택관리법시행령제38조③하자가아니면그이유를서면통보기한·하자·담보기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제38조③</span></div>
+  <h3 class="c-title">하자보수 청구 대응</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">청구받은 날부터 15일 이내 보수 또는 보수계획 통보 (보수기간은 특별한 사유 없으면 60일 이내)</button></div>
+  <p class="c-note">하자가 아니면 그 이유를 서면 통보</p>
+</article>
+<article class="card" data-id="t-def-09" data-type="period" data-subs="법규,실무" data-s="하자분쟁조정처리기간하자심사·분쟁조정60일(공용90일)·분쟁재정150일(공용180일),1회30일연장공동주택관리법제45조①③흠결보정기간·하자감정기간은제외기한·하자·담보기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제45조①③</span></div>
+  <h3 class="c-title">하자분쟁조정 처리기간</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">하자심사·분쟁조정 60일(공용 90일) · 분쟁재정 150일(공용 180일), 1회 30일 연장</button></div>
+  <p class="c-note">흠결보정기간·하자감정기간은 제외</p>
+</article>
+<article class="card" data-id="t-def-10" data-type="period" data-subs="법규,실무" data-s="담보책임기간기산일전유부분=인도일/공용부분=사용검사일공동주택관리법제36조③임시사용승인일·분할(동별)사용검사일포함기한·하자·담보기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제36조③</span></div>
+  <h3 class="c-title">담보책임기간 기산일</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">전유부분 = 인도일 / 공용부분 = 사용검사일</button></div>
+  <p class="c-note">임시 사용승인일·분할(동별) 사용검사일 포함</p>
+</article>
+<article class="card" data-id="t-def-11" data-type="period" data-subs="법규" data-s="집합건물담보책임존속기간주요구조부·지반10년/그외5년범위집합건물법제9조의2①하자중대성·내구연한·교체가능성고려기한·하자·담보기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제9조의2①</span></div>
+  <h3 class="c-title">집합건물 담보책임 존속기간</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">주요구조부·지반 10년 / 그 외 5년 범위</button></div>
+  <p class="c-note">하자 중대성·내구연한·교체가능성 고려</p>
+</article>
+<article class="card" data-id="t-def-12" data-type="period" data-subs="법규" data-s="하자로건물이멸실·훼손된경우멸실·훼손된날부터1년이내집합건물법제9조의2③기한·하자·담보기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제9조의2③</span></div>
+  <h3 class="c-title">하자로 건물이 멸실·훼손된 경우</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">멸실·훼손된 날부터 1년 이내</button></div>
+  
+</article>
+  </div>
+</section>
+<section class="grp t-period" data-group="per-report">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>기한 · 신고·보고·통지</h2><span class="gcount">26</span></div>
+  <div class="cards">
+<article class="card" data-id="t-rep-01" data-type="period" data-subs="법규,실무" data-s="관리규약제·개정,입주자대표회의구성·변경신고30일이내공동주택관리법시행령제21조관리규약제정·개정일또는입대의구성·변경일부터기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제21조</span></div>
+  <h3 class="c-title">관리규약 제·개정, 입주자대표회의 구성·변경 신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">30일 이내</button></div>
+  <p class="c-note">관리규약 제정·개정일 또는 입대의 구성·변경일부터</p>
+</article>
+<article class="card" data-id="t-rep-02" data-type="period" data-subs="법규,실무" data-s="관리방법결정·변경신고결정일부터30일이내공동주택관리법시행령제9조기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제9조</span></div>
+  <h3 class="c-title">관리방법 결정·변경 신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">결정일부터 30일 이내</button></div>
+  
+</article>
+<article class="card" data-id="t-rep-03" data-type="period" data-subs="법규,실무" data-s="관리규약신고수리통지신고받은날부터7일이내공동주택관리법제19조②미통지시처리기간종료다음날수리간주기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제19조②</span></div>
+  <h3 class="c-title">관리규약 신고 수리 통지</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">신고받은 날부터 7일 이내</button></div>
+  <p class="c-note">미통지 시 처리기간 종료 다음 날 수리 간주</p>
+</article>
+<article class="card" data-id="t-rep-04" data-type="period" data-subs="법규,실무" data-s="관리업무인계사유발생일부터1개월이내공동주택관리법시행령제10조①기존관리주체는종료일(또는새관리주체선정일)부터1개월이내기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제10조①</span></div>
+  <h3 class="c-title">관리업무 인계</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">사유 발생일부터 1개월 이내</button></div>
+  <p class="c-note">기존 관리주체는 종료일(또는 새 관리주체 선정일)부터 1개월 이내</p>
+</article>
+<article class="card" data-id="t-rep-05" data-type="period" data-subs="법규,실무" data-s="관리사무소장배치·직인신고배치된날부터15일이내공동주택관리법시행규칙제30조②주택관리사단체에제출기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행규칙 제30조②</span></div>
+  <h3 class="c-title">관리사무소장 배치·직인 신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">배치된 날부터 15일 이내</button></div>
+  <p class="c-note">주택관리사단체에 제출</p>
+</article>
+<article class="card" data-id="t-rep-06" data-type="period" data-subs="법규,실무" data-s="계약서공개계약체결일부터1개월이내공동주택관리법제28조인터넷홈페이지·동별게시판기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제28조</span></div>
+  <h3 class="c-title">계약서 공개</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">계약 체결일부터 1개월 이내</button></div>
+  <p class="c-note">인터넷 홈페이지·동별 게시판</p>
+</article>
+<article class="card" data-id="t-rep-07" data-type="period" data-subs="법규,실무" data-s="회계감사결과보고·공개제출받은날부터1개월이내공동주택관리법제26조③감사인은완료일부터1개월이내시·군·구제출·시스템공개(⑥)기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제26조③</span></div>
+  <h3 class="c-title">회계감사 결과 보고·공개</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">제출받은 날부터 1개월 이내</button></div>
+  <p class="c-note">감사인은 완료일부터 1개월 이내 시·군·구 제출·시스템 공개(⑥)</p>
+</article>
+<article class="card" data-id="t-rep-08" data-type="period" data-subs="법규,실무" data-s="회계감사실시매회계연도종료후9개월이내공동주택관리법시행령제27조①감사인은감사받은날부터1개월이내감사보고서제출(⑥)기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제27조①</span></div>
+  <h3 class="c-title">회계감사 실시</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">매 회계연도 종료 후 9개월 이내</button></div>
+  <p class="c-note">감사인은 감사받은 날부터 1개월 이내 감사보고서 제출(⑥)</p>
+</article>
+<article class="card" data-id="t-rep-09" data-type="period" data-subs="법규,실무" data-s="감독통보내용공개통보받은날부터10일이내,7일이상공개공동주택관리법시행령제96조②인터넷홈페이지·동별게시판기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제96조②</span></div>
+  <h3 class="c-title">감독 통보 내용 공개</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">통보받은 날부터 10일 이내, 7일 이상 공개</button></div>
+  <p class="c-note">인터넷 홈페이지·동별 게시판</p>
+</article>
+<article class="card" data-id="t-rep-10" data-type="period" data-subs="법규,실무" data-s="지방자치단체감사요청동의율전체입주자등의10분의2이상공동주택관리법제93조②종전10분의3→10분의2기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제93조②</span></div>
+  <h3 class="c-title">지방자치단체 감사 요청 동의율</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">전체 입주자등의 10분의 2 이상</button></div>
+  <p class="c-note">종전 10분의 3 → 10분의 2</p>
+</article>
+<article class="card" data-id="t-rep-11" data-type="period" data-subs="법규" data-s="주택법사용검사신청일부터15일이내주택법시행령제54조④관계기관의견제시는10일이내(⑤)기한·신고·보고·통지기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 시행령 제54조④</span></div>
+  <h3 class="c-title">주택법 사용검사</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">신청일부터 15일 이내</button></div>
+  <p class="c-note">관계기관 의견 제시는 10일 이내(⑤)</p>
+</article>
+<article class="card" data-id="t-rep-12" data-type="period" data-subs="법규" data-s="주택법착공신고처리신고받은날부터20일이내통지주택법제16조③기한·신고·보고·통지기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제16조③</span></div>
+  <h3 class="c-title">주택법 착공신고 처리</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">신고 받은 날부터 20일 이내 통지</button></div>
+  
+</article>
+<article class="card" data-id="t-rep-13" data-type="period" data-subs="법규,실무" data-s="민간임대임대차계약신고체결·변경일부터3개월이내(100세대이상변경은1개월전)민간임대주택법제46조①·②조정권고시통지받은날부터10일이내재신고(④)기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제46조①·②</span></div>
+  <h3 class="c-title">민간임대 임대차계약 신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">체결·변경일부터 3개월 이내 (100세대 이상 변경은 1개월 전)</button></div>
+  <p class="c-note">조정권고 시 통지받은 날부터 10일 이내 재신고(④)</p>
+</article>
+<article class="card" data-id="t-rep-14" data-type="period" data-subs="법규,실무" data-s="민간임대등록사항변경신고수리통지신고받은날부터7일이내민간임대주택법제5조④기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제5조④</span></div>
+  <h3 class="c-title">민간임대 등록사항 변경신고 수리 통지</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">신고받은 날부터 7일 이내</button></div>
+  
+</article>
+<article class="card" data-id="t-rep-15" data-type="period" data-subs="법규" data-s="주택조합회계감사설립인가3개월지난날등부터30일이내(감사인통보15일이내)주택법시행령제26조사업계획승인3개월지난날·사용검사신청일도기산기한·신고·보고·통지기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 시행령 제26조</span></div>
+  <h3 class="c-title">주택조합 회계감사</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">설립인가 3개월 지난 날 등부터 30일 이내 (감사인 통보 15일 이내)</button></div>
+  <p class="c-note">사업계획승인 3개월 지난 날·사용검사 신청일도 기산</p>
+</article>
+<article class="card" data-id="t-rep-16" data-type="period" data-subs="법규" data-s="주택조합가입철회가입비예치일부터30일이내(반환요청7일·반환10일)주택법제11조의6②·④·⑤위약금·손해배상청구불가기한·신고·보고·통지기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제11조의6②·④·⑤</span></div>
+  <h3 class="c-title">주택조합 가입 철회</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">가입비 예치일부터 30일 이내 (반환요청 7일·반환 10일)</button></div>
+  <p class="c-note">위약금·손해배상 청구 불가</p>
+</article>
+<article class="card" data-id="t-rep-17" data-type="period" data-subs="법규,실무" data-s="소방안전관리자선임신고선임한날부터14일이내화재예방법제26조①기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">화재예방법 제26조①</span></div>
+  <h3 class="c-title">소방안전관리자 선임 신고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">선임한 날부터 14일 이내</button></div>
+  
+</article>
+<article class="card" data-id="t-rep-18" data-type="period" data-subs="법규,실무" data-s="소방시설자체점검결과보고점검끝난날부터15일이내(관리업자는관계인에게10일이내)소방시설법시행규칙제23조①·②공휴일·토요일은보고기간에불산입(③)기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 시행규칙 제23조①·②</span></div>
+  <h3 class="c-title">소방시설 자체점검 결과 보고</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">점검 끝난 날부터 15일 이내 (관리업자는 관계인에게 10일 이내)</button></div>
+  <p class="c-note">공휴일·토요일은 보고기간에 불산입(③)</p>
+</article>
+<article class="card" data-id="t-rep-19" data-type="period" data-subs="법규,실무" data-s="소방시설자체점검기록표게시보고한날부터10일이내소방시설법시행규칙제25조다음기록표게시전까지기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 시행규칙 제25조</span></div>
+  <h3 class="c-title">소방시설 자체점검기록표 게시</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">보고한 날부터 10일 이내</button></div>
+  <p class="c-note">다음 기록표 게시 전까지</p>
+</article>
+<article class="card" data-id="t-rep-20" data-type="period" data-subs="법규,실무" data-s="소방훈련·교육실시결과제출실시한날부터30일이내화재예방법시행규칙제37조기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">화재예방법 시행규칙 제37조</span></div>
+  <h3 class="c-title">소방훈련·교육 실시 결과 제출</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">실시한 날부터 30일 이내</button></div>
+  
+</article>
+<article class="card" data-id="t-rep-21" data-type="period" data-subs="법규,실무" data-s="승강기안전관리자선임·변경통보30일이내승강기안전관리법제29조③공단에제출기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제29조③</span></div>
+  <h3 class="c-title">승강기 안전관리자 선임·변경 통보</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">30일 이내</button></div>
+  <p class="c-note">공단에 제출</p>
+</article>
+<article class="card" data-id="t-rep-22" data-type="period" data-subs="법규,실무" data-s="승강기자체점검결과정보망입력실시일부터10일이내승강기안전관리법시행령제29조③승강기안전종합정보망기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 시행령 제29조③</span></div>
+  <h3 class="c-title">승강기 자체점검 결과 정보망 입력</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">실시일부터 10일 이내</button></div>
+  <p class="c-note">승강기안전종합정보망</p>
+</article>
+<article class="card" data-id="t-rep-23" data-type="period" data-subs="법규,실무" data-s="승강기인증·검사결과정보망입력5일이내승강기안전관리법시행령제59조기한·신고·보고·통지기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 시행령 제59조</span></div>
+  <h3 class="c-title">승강기 인증·검사 결과 정보망 입력</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">5일 이내</button></div>
+  
+</article>
+<article class="card" data-id="t-rep-24" data-type="period" data-subs="법규" data-s="건축착공신고수리통지신고받은날부터3일이내건축법제21조③미통지시다음날수리간주(④)기한·신고·보고·통지기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제21조③</span></div>
+  <h3 class="c-title">건축 착공신고 수리 통지</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">신고받은 날부터 3일 이내</button></div>
+  <p class="c-note">미통지 시 다음 날 수리 간주(④)</p>
+</article>
+<article class="card" data-id="t-rep-25" data-type="period" data-subs="법규" data-s="건축임시사용승인서교부신청서받은날부터7일이내건축법시행규칙제17조④기한·신고·보고·통지기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 시행규칙 제17조④</span></div>
+  <h3 class="c-title">건축 임시사용승인서 교부</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">신청서 받은 날부터 7일 이내</button></div>
+  
+</article>
+<article class="card" data-id="t-rep-26" data-type="period" data-subs="법규" data-s="집합건물건축물대장변경등록신청소유자변경된날부터1개월이내집합건물법제58조새소유자가신청기한·신고·보고·통지기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제58조</span></div>
+  <h3 class="c-title">집합건물 건축물대장 변경등록 신청</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">소유자 변경된 날부터 1개월 이내</button></div>
+  <p class="c-note">새 소유자가 신청</p>
+</article>
+  </div>
+</section>
+<section class="grp t-period" data-group="per-check">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>기한 · 검사·점검·교육</h2><span class="gcount">22</span></div>
+  <div class="cards">
+<article class="card" data-id="t-chk-01" data-type="period" data-subs="법규,실무" data-s="공동주택안전점검반기마다공동주택관리법시행령제34조①15층이하·30년경과또는c·d·e등급은시행령이정하는자가실시기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제34조①</span></div>
+  <h3 class="c-title">공동주택 안전점검</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">반기마다</button></div>
+  <p class="c-note">15층 이하·30년 경과 또는 C·D·E등급은 시행령이 정하는 자가 실시</p>
+</article>
+<article class="card" data-id="t-chk-02" data-type="period" data-subs="법규,실무" data-s="장기수선계획검토3년마다공동주택관리법제29조②입주자과반수서면동의시3년전조정가능(③)기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제29조②</span></div>
+  <h3 class="c-title">장기수선계획 검토</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3년마다</button></div>
+  <p class="c-note">입주자 과반수 서면동의 시 3년 전 조정 가능(③)</p>
+</article>
+<article class="card" data-id="t-chk-03" data-type="period" data-subs="법규,실무" data-s="장기수선충당금적립개시사용검사일부터1년이경과한날이속하는달부터매달공동주택관리법시행령제31조⑥분양전환건설임대는관리업무인계일이속하는달부터기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제31조⑥</span></div>
+  <h3 class="c-title">장기수선충당금 적립 개시</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">사용검사일부터 1년이 경과한 날이 속하는 달부터 매달</button></div>
+  <p class="c-note">분양전환 건설임대는 관리업무 인계일이 속하는 달부터</p>
+</article>
+<article class="card" data-id="t-chk-04" data-type="period" data-subs="법규,실무" data-s="관리사무소장보수교육3년마다(배치후3개월이내최초교육,24시간)공동주택관리법제70조③·시행규칙제33조교육미이수시제102조④9적용(별표9:150)기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제70조③·시행규칙 제33조</span></div>
+  <h3 class="c-title">관리사무소장 보수교육</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3년마다 (배치 후 3개월 이내 최초교육, 24시간)</button></div>
+  <p class="c-note">교육 미이수 시 제102조④9 적용(별표 9: 150)</p>
+</article>
+<article class="card" data-id="t-chk-05" data-type="period" data-subs="법규,실무" data-s="입주자대표회의구성원교육매년4시간공동주택관리법시행령제18조②운영·윤리교육기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제18조②</span></div>
+  <h3 class="c-title">입주자대표회의 구성원 교육</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">매년 4시간</button></div>
+  <p class="c-note">운영·윤리교육</p>
+</article>
+<article class="card" data-id="t-chk-06" data-type="period" data-subs="실무" data-s="방범·안전교육연2회이내(시장·군수·구청장실시횟수),매회4시간공동주택관리법시행규칙제12조①경비책임자·시설물안전관리책임자기한·검사·점검·교육기한실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행규칙 제12조①</span></div>
+  <h3 class="c-title">방범·안전교육</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">연 2회 이내(시장·군수·구청장 실시 횟수), 매회 4시간</button></div>
+  <p class="c-note">경비책임자·시설물 안전관리책임자</p>
+</article>
+<article class="card" data-id="t-chk-07" data-type="period" data-subs="법규,실무" data-s="승강기자체점검월1회이상승강기안전관리법제31조①결과는실시일부터10일이내정보망입력기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제31조①</span></div>
+  <h3 class="c-title">승강기 자체점검</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">월 1회 이상</button></div>
+  <p class="c-note">결과는 실시일부터 10일 이내 정보망 입력</p>
+</article>
+<article class="card" data-id="t-chk-08" data-type="period" data-subs="법규,실무" data-s="승강기정기검사주기1년(25년경과6개월,화물용·자동차용·소형화물용·단독주택2년),도래일전후각30일이내승강기안전관리법시행규칙제54조법제32조①1은&#x27;2년이하&#x27;범위기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 시행규칙 제54조</span></div>
+  <h3 class="c-title">승강기 정기검사 주기</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">1년 (25년 경과 6개월, 화물용·자동차용·소형화물용·단독주택 2년), 도래일 전후 각 30일 이내</button></div>
+  <p class="c-note">법 제32조①1은 &#x27;2년 이하&#x27; 범위</p>
+</article>
+<article class="card" data-id="t-chk-09" data-type="period" data-subs="법규,실무" data-s="승강기정밀안전검사설치검사일부터15년경과시,이후3년마다승강기안전관리법제32조①3중대한사고·고장시에도실시기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 제32조①3</span></div>
+  <h3 class="c-title">승강기 정밀안전검사</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">설치검사일부터 15년 경과 시, 이후 3년마다</button></div>
+  <p class="c-note">중대한 사고·고장 시에도 실시</p>
+</article>
+<article class="card" data-id="t-chk-10" data-type="period" data-subs="법규,실무" data-s="승강기안전검사불합격후재검사불합격한날부터4개월이내승강기안전관리법시행규칙제56조기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 시행규칙 제56조</span></div>
+  <h3 class="c-title">승강기 안전검사 불합격 후 재검사</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">불합격한 날부터 4개월 이내</button></div>
+  
+</article>
+<article class="card" data-id="t-chk-11" data-type="period" data-subs="법규,실무" data-s="승강기관리교육정기3년마다/신규는3개월이내승강기안전관리법시행규칙제52조3년경과시신규교육재이수기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 시행규칙 제52조</span></div>
+  <h3 class="c-title">승강기관리교육</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">정기 3년마다 / 신규는 3개월 이내</button></div>
+  <p class="c-note">3년 경과 시 신규교육 재이수</p>
+</article>
+<article class="card" data-id="t-chk-12" data-type="period" data-subs="법규,실무" data-s="승강기기술·직무교육3년주기승강기안전관리법시행규칙제73조②출석90%이상·성적60점이상기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">승강기안전관리법 시행규칙 제73조②</span></div>
+  <h3 class="c-title">승강기 기술·직무교육</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3년 주기</button></div>
+  <p class="c-note">출석 90% 이상·성적 60점 이상</p>
+</article>
+<article class="card" data-id="t-chk-13" data-type="period" data-subs="법규,실무" data-s="소방시설자체점검(신설)사용할수있게된날부터60일소방시설법제22조①1그외기간·횟수는시행규칙별표3기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">소방시설법 제22조①1</span></div>
+  <h3 class="c-title">소방시설 자체점검(신설)</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">사용할 수 있게 된 날부터 60일</button></div>
+  <p class="c-note">그 외 기간·횟수는 시행규칙 별표 3</p>
+</article>
+<article class="card" data-id="t-chk-14" data-type="period" data-subs="법규,실무" data-s="소방안전관리자실무교육선임된날부터6개월이내,이후2년마다화재예방법시행규칙제29조③기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">화재예방법 시행규칙 제29조③</span></div>
+  <h3 class="c-title">소방안전관리자 실무교육</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">선임된 날부터 6개월 이내, 이후 2년마다</button></div>
+  
+</article>
+<article class="card" data-id="t-chk-15" data-type="period" data-subs="법규,실무" data-s="소방훈련·교육연1회이상화재예방법시행규칙제36조①소방서장요청시2회범위추가기한·검사·점검·교육기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">화재예방법 시행규칙 제36조①</span></div>
+  <h3 class="c-title">소방훈련·교육</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">연 1회 이상</button></div>
+  <p class="c-note">소방서장 요청 시 2회 범위 추가</p>
+</article>
+<article class="card" data-id="t-chk-16" data-type="period" data-subs="법규" data-s="건축법이행강제금최초시정명령일기준1년에2회이내건축법제80조⑤다음연도부터가중,영리·상습위반50~100%가중(②)기한·검사·점검·교육기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제80조⑤</span></div>
+  <h3 class="c-title">건축법 이행강제금</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">최초 시정명령일 기준 1년에 2회 이내</button></div>
+  <p class="c-note">다음 연도부터 가중, 영리·상습 위반 50~100% 가중(②)</p>
+</article>
+<article class="card" data-id="t-chk-17" data-type="period" data-subs="법규" data-s="위반건축물실태조사연1회이상정기조사건축법제79조⑤2026.8.11개정기한·검사·점검·교육기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제79조⑤</span></div>
+  <h3 class="c-title">위반 건축물 실태조사</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">연 1회 이상 정기 조사</button></div>
+  <p class="c-note">2026.8.11 개정</p>
+</article>
+<article class="card" data-id="t-chk-18" data-type="period" data-subs="법규" data-s="건축허가후착공허가일부터2년이내(연장1년)건축법제11조⑦1공장은3년기한·검사·점검·교육기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제11조⑦1</span></div>
+  <h3 class="c-title">건축허가 후 착공</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">허가일부터 2년 이내 (연장 1년)</button></div>
+  <p class="c-note">공장은 3년</p>
+</article>
+<article class="card" data-id="t-chk-19" data-type="period" data-subs="법규" data-s="건축임시사용승인기간2년이내건축법시행령제17조④대형·장기공사는연장가능기한·검사·점검·교육기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 시행령 제17조④</span></div>
+  <h3 class="c-title">건축 임시사용승인 기간</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2년 이내</button></div>
+  <p class="c-note">대형·장기 공사는 연장 가능</p>
+</article>
+<article class="card" data-id="t-chk-20" data-type="period" data-subs="법규" data-s="집합건물정기관리단집회회계연도종료후3개월이내집합건물법제32조기한·검사·점검·교육기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제32조</span></div>
+  <h3 class="c-title">집합건물 정기 관리단집회</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">회계연도 종료 후 3개월 이내</button></div>
+  
+</article>
+<article class="card" data-id="t-chk-21" data-type="period" data-subs="법규" data-s="집합건물관리단집회소집통지집회일1주일전집합건물법제34조①규약으로다른기간정할수있음기한·검사·점검·교육기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제34조①</span></div>
+  <h3 class="c-title">집합건물 관리단집회 소집통지</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">집회일 1주일 전</button></div>
+  <p class="c-note">규약으로 다른 기간 정할 수 있음</p>
+</article>
+<article class="card" data-id="t-chk-22" data-type="period" data-subs="법규" data-s="집합건물관리단집회소집청구구분소유자5분의1이상집합건물법제33조②청구후1주일내미소집시법원허가(③)기한·검사·점검·교육기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">집합건물법 제33조②</span></div>
+  <h3 class="c-title">집합건물 관리단집회 소집청구</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">구분소유자 5분의 1 이상</button></div>
+  <p class="c-note">청구 후 1주일 내 미소집 시 법원 허가(③)</p>
+</article>
+  </div>
+</section>
+<section class="grp t-period" data-group="per-lease">
+  <div class="grp-h"><span class="gdot" aria-hidden="true"></span><h2>기한 · 임대·공급·회의</h2><span class="gcount">14</span></div>
+  <div class="cards">
+<article class="card" data-id="t-lease-01" data-type="period" data-subs="법규,실무" data-s="민간임대주택임대의무기간공공지원·장기일반10년이상/단기6년이상민간임대주택법제2조4·5·6의2기한·임대·공급·회의기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제2조4·5·6의2</span></div>
+  <h3 class="c-title">민간임대주택 임대의무기간</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">공공지원·장기일반 10년 이상 / 단기 6년 이상</button></div>
+  
+</article>
+<article class="card" data-id="t-lease-02" data-type="period" data-subs="법규,실무" data-s="민간임대임대료증액5%범위,증액후1년이내재증액불가민간임대주택법제44조②·③100세대이상단지는물가지수변동률(5%범위·조례)기한·임대·공급·회의기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제44조②·③</span></div>
+  <h3 class="c-title">민간임대 임대료 증액</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">5% 범위, 증액 후 1년 이내 재증액 불가</button></div>
+  <p class="c-note">100세대 이상 단지는 물가지수 변동률(5% 범위·조례)</p>
+</article>
+<article class="card" data-id="t-lease-03" data-type="period" data-subs="법규,실무" data-s="민간임대특별수선충당금사용검사일부터1년이지난날이속하는달부터매달민간임대주택법시행령제43조③표준건축비의1만분의1요율기한·임대·공급·회의기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 시행령 제43조③</span></div>
+  <h3 class="c-title">민간임대 특별수선충당금</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">사용검사일부터 1년이 지난 날이 속하는 달부터 매달</button></div>
+  <p class="c-note">표준건축비의 1만분의 1 요율</p>
+</article>
+<article class="card" data-id="t-lease-04" data-type="period" data-subs="법규,실무" data-s="민간임대임차인대표회의20세대이상구성가능·300세대이상단지의무,과반입주후30일내통지,소집5일전민간임대주택법제52조·시행령제42조동별대표자자격:6개월이상계속거주기한·임대·공급·회의기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">민간임대주택법 제52조·시행령 제42조</span></div>
+  <h3 class="c-title">민간임대 임차인대표회의</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">20세대 이상 구성 가능 · 300세대 이상 단지 의무, 과반 입주 후 30일 내 통지, 소집 5일 전</button></div>
+  <p class="c-note">동별 대표자 자격: 6개월 이상 계속 거주</p>
+</article>
+<article class="card" data-id="t-lease-05" data-type="period" data-subs="법규,실무" data-s="동별대표자임기2년,1회중임(보궐·재선6개월미만은횟수불산입)공동주택관리법시행령제13조기한·임대·공급·회의기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제13조</span></div>
+  <h3 class="c-title">동별 대표자 임기</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">2년, 1회 중임 (보궐·재선 6개월 미만은 횟수 불산입)</button></div>
+  
+</article>
+<article class="card" data-id="t-lease-06" data-type="period" data-subs="법규,실무" data-s="동별대표자거주요건3개월이상공동주택관리법시행령제11조③주민등록을마친후계속거주기한·임대·공급·회의기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제11조③</span></div>
+  <h3 class="c-title">동별 대표자 거주 요건</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">3개월 이상</button></div>
+  <p class="c-note">주민등록을 마친 후 계속 거주</p>
+</article>
+<article class="card" data-id="t-lease-07" data-type="period" data-subs="법규,실무" data-s="입주자대표회의소집청구일부터14일이내공동주택관리법시행령제14조④구성원1/3이상·입주자등1/10이상요청시기한·임대·공급·회의기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 시행령 제14조④</span></div>
+  <h3 class="c-title">입주자대표회의 소집</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">청구일부터 14일 이내</button></div>
+  <p class="c-note">구성원 1/3 이상·입주자등 1/10 이상 요청 시</p>
+</article>
+<article class="card" data-id="t-lease-08" data-type="period" data-subs="법규" data-s="분양가상한제거주의무기간공공택지5년(80%미만)·3년/공공택지외3년·2년/토지임대부5년주택법시행령제60조의2기한·임대·공급·회의기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 시행령 제60조의2</span></div>
+  <h3 class="c-title">분양가상한제 거주의무기간</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">공공택지 5년(80% 미만)·3년 / 공공택지 외 3년·2년 / 토지임대부 5년</button></div>
+  
+</article>
+<article class="card" data-id="t-lease-09" data-type="period" data-subs="법규" data-s="주택전매제한기간10년이내범위주택법제64조①지역별대통령령별표3기한·임대·공급·회의기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제64조①</span></div>
+  <h3 class="c-title">주택 전매제한기간</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">10년 이내 범위</button></div>
+  <p class="c-note">지역별 대통령령 별표 3</p>
+</article>
+<article class="card" data-id="t-lease-10" data-type="period" data-subs="법규" data-s="주택법입주예정자현장점검사용검사전,입주예정자과반수요청시주택법제49조⑤2026.2.3신설기한·임대·공급·회의기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제49조⑤</span></div>
+  <h3 class="c-title">주택법 입주예정자 현장점검</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">사용검사 전, 입주예정자 과반수 요청 시</button></div>
+  <p class="c-note">2026.2.3 신설</p>
+</article>
+<article class="card" data-id="t-lease-11" data-type="period" data-subs="법규" data-s="공사비검증조합원1/5이상요청,증액10%(승인전)·5%(승인후),검증후3%주택법제14조의5①검증결과공개·증액계약전총회의결(③·④)기한·임대·공급·회의기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제14조의5①</span></div>
+  <h3 class="c-title">공사비 검증</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">조합원 1/5 이상 요청, 증액 10%(승인 전)·5%(승인 후), 검증 후 3%</button></div>
+  <p class="c-note">검증 결과 공개·증액 계약 전 총회 의결(③·④)</p>
+</article>
+<article class="card" data-id="t-lease-12" data-type="period" data-subs="법규" data-s="주택조합해산사용검사일부터1년이내해산총회,그기간경과후6개월내미의결시인가취소주택법제14조의2③·⑤설립인가3년내사업계획승인미이행시해산여부총회의결(①)·총회7일전통지,조합원1/5이상요구(④·⑥)기한·임대·공급·회의기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">주택법 제14조의2③·⑤</span></div>
+  <h3 class="c-title">주택조합 해산</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">사용검사일부터 1년 이내 해산 총회, 그 기간 경과 후 6개월 내 미의결 시 인가취소</button></div>
+  <p class="c-note">설립인가 3년 내 사업계획승인 미이행 시 해산 여부 총회 의결(①) · 총회 7일 전 통지, 조합원 1/5 이상 요구(④·⑥)</p>
+</article>
+<article class="card" data-id="t-lease-13" data-type="period" data-subs="법규,실무" data-s="공동주택회계감사면제동의300세대이상3분의2/300세대미만과반수서면동의공동주택관리법제26조①미동의시매년1회이상회계감사기한·임대·공급·회의기한법규실무">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="tag sb sb-prac">실무</span><span class="c-basis">공동주택관리법 제26조①</span></div>
+  <h3 class="c-title">공동주택 회계감사 면제 동의</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">300세대 이상 3분의 2 / 300세대 미만 과반수 서면동의</button></div>
+  <p class="c-note">미동의 시 매년 1회 이상 회계감사</p>
+</article>
+<article class="card" data-id="t-lease-14" data-type="period" data-subs="법규" data-s="건축법이행강제금가중영리·상습위반50%~100%가중건축법제80조②2026.8.11개정—하한50%기한·임대·공급·회의기한법규">
+  <div class="c-top"><span class="tag tt">기한</span><span class="tag sb sb-law">법규</span><span class="c-basis">건축법 제80조②</span></div>
+  <h3 class="c-title">건축법 이행강제금 가중</h3>
+  <div class="c-answer"><button type="button" class="c-val" aria-label="값 보기">영리·상습 위반 50%~100% 가중</button></div>
+  <p class="c-note">2026.8.11 개정 — 하한 50%</p>
+</article>
+  </div>
+</section>
+    </div>
+    <div class="empty" id="empty" hidden>
+      <b>조건에 맞는 항목이 없습니다</b>
+      검색어나 분류·과목 필터를 바꿔 보세요.<br>
+      <button type="button" id="resetBtn">전체 보기</button>
+    </div>
+
+    <p class="foot">
+      주택관리사 2차 <b>관계법규·관리실무</b> 과태료·벌칙·기한 암기표 — 공동주택관리법(시행 2026.7.1)·주택법(2026.9.8)·건축법(2026.11.12)·민간임대주택법·집합건물법·소방시설법·승강기안전관리법 등 현행 조문 기준.<br>
+      <span><a href="index.html">← 5과목 CBT 홈으로</a> · <a href="numbers.html">계산공식·숫자 총정리</a> · <a href="compare-pairs.html">헷갈리는 쌍 비교</a> · <a href="daily.html">오늘의 문제</a></span>
+    </p>
+  </main>
+</div>
+
+<script>
+window.__PEN_DATA__ = {"total": 241, "types": {"fine": 126, "pen": 33, "period": 82}, "subs": {"법규": 239, "실무": 156}};
+</script>
+<script>
+/* ⚖️ 과태료·벌칙·기한 암기표 (2026-12-17) */
+(function(){
+  'use strict';
+  var listEl = document.getElementById('list');
+  var cards = Array.prototype.slice.call(listEl.querySelectorAll('.card'));
+  var sections = Array.prototype.slice.call(listEl.querySelectorAll('.grp'));
+  var qEl = document.getElementById('q');
+  var qclr = document.getElementById('qclr');
+  var sumEl = document.getElementById('sum');
+  var emptyEl = document.getElementById('empty');
+  var maskBtn = document.getElementById('maskbtn');
+  var typeChips = Array.prototype.slice.call(document.querySelectorAll('#typechips .chip'));
+  var subChips = Array.prototype.slice.call(document.querySelectorAll('#subchips .chip'));
+  var state = {type:'all', sub:'all'};
+
+  function norm(s){ return String(s).toLowerCase().replace(/\s+/g, ''); }
+  function matchesSub(card){
+    if(state.sub === 'all') return true;
+    return (',' + card.getAttribute('data-subs') + ',').indexOf(',' + state.sub + ',') >= 0;
+  }
+  function apply(){
+    var toks = qEl.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(norm);
+    var shown = 0;
+    cards.forEach(function(c){
+      var ok = (state.type === 'all' || c.getAttribute('data-type') === state.type) && matchesSub(c);
+      if(ok && toks.length){
+        var hay = c.getAttribute('data-s') || '';
+        for(var i=0;i<toks.length;i++){ if(hay.indexOf(toks[i]) < 0){ ok = false; break; } }
+      }
+      if(ok){ c.removeAttribute('hidden'); shown++; } else { c.setAttribute('hidden',''); }
+    });
+    sections.forEach(function(sec){
+      var vis = sec.querySelectorAll('.card:not([hidden])').length;
+      if(vis) sec.removeAttribute('hidden'); else sec.setAttribute('hidden','');
+    });
+    sumEl.innerHTML = '표시 <b>' + shown + '</b>건 / 전체 ' + cards.length + '건';
+    if(shown) emptyEl.setAttribute('hidden',''); else emptyEl.removeAttribute('hidden');
+    qclr.classList.toggle('on', qEl.value.length > 0);
+  }
+
+  qEl.addEventListener('input', apply);
+  qclr.addEventListener('click', function(){ qEl.value = ''; qEl.focus(); apply(); });
+
+  typeChips.forEach(function(b){
+    b.addEventListener('click', function(){
+      state.type = b.getAttribute('data-t');
+      typeChips.forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  subChips.forEach(function(b){
+    b.addEventListener('click', function(){
+      state.sub = b.getAttribute('data-s');
+      subChips.forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    qEl.value = ''; state.type = 'all'; state.sub = 'all';
+    typeChips.forEach(function(x){ var on = x.getAttribute('data-t') === 'all'; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    subChips.forEach(function(x){ var on = x.getAttribute('data-s') === 'all'; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    apply();
+  });
+
+  /* 가리기 모드 */
+  function setMasked(on){
+    listEl.classList.toggle('masked', on);
+    maskBtn.classList.toggle('on', on);
+    maskBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    maskBtn.querySelector('.mic').textContent = on ? '👁' : '🙈';
+    maskBtn.querySelector('.mtx').textContent = on ? '가리기 해제' : '금액·형량·일수 가리기';
+    cards.forEach(function(c){ c.classList.remove('revealed'); });
+  }
+  maskBtn.addEventListener('click', function(){
+    setMasked(!listEl.classList.contains('masked'));
+  });
+  listEl.addEventListener('click', function(e){
+    if(!listEl.classList.contains('masked')) return;
+    var c = e.target.closest ? e.target.closest('.card') : null;
+    if(!c || !listEl.contains(c)) return;
+    c.classList.toggle('revealed');
+  });
+
+  window.__pen = { total: cards.length, state: state, apply: apply, setMasked: setMasked };
+  apply();
+})();
+</script>
+</body>
+</html>
