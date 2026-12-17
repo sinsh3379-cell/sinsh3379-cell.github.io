@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="ko" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f2f55">
+<title>📅 목표 회독 계산기</title>
+<style>
+:root{
+  --bg:#f4f7fb; --card:#ffffff; --ink:#12233a; --ink2:#48607c; --ink3:#7d8ea6;
+  --line:#dbe5f1; --line2:#eef3f9; --head:#0f2f55; --headink:#ffffff;
+  --accent:#1e63b8; --accent2:#e8f1fd; --sel:#123a63;
+  --off:#14724a; --offbg:#e6f6ee; --work:#a86400; --workbg:#fdf3e2;
+  --late:#c62828; --latebg:#fdecec; --ok:#14724a; --okbg:#e6f6ee;
+  --shadow:0 1px 2px rgba(15,47,85,.06),0 6px 16px rgba(15,47,85,.05);
+}
+@media (prefers-color-scheme: dark){
+  html[data-theme="auto"]{
+    --bg:#0b1420; --card:#131f2e; --ink:#e8eef7; --ink2:#a9bacd; --ink3:#7e91a8;
+    --line:#26374b; --line2:#1c2a3a; --head:#0a1a2b; --headink:#e8eef7;
+    --accent:#5aa0f0; --accent2:#172b43; --sel:#2f6da8;
+    --off:#63d29a; --offbg:#12301f; --work:#f0b53f; --workbg:#3a2e15;
+    --late:#ff8a80; --latebg:#3a1d1d; --ok:#63d29a; --okbg:#12301f;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.3);
+  }
+}
+html[data-theme="dark"]{
+  --bg:#0b1420; --card:#131f2e; --ink:#e8eef7; --ink2:#a9bacd; --ink3:#7e91a8;
+  --line:#26374b; --line2:#1c2a3a; --head:#0a1a2b; --headink:#e8eef7;
+  --accent:#5aa0f0; --accent2:#172b43; --sel:#2f6da8;
+  --off:#63d29a; --offbg:#12301f; --work:#f0b53f; --workbg:#3a2e15;
+  --late:#ff8a80; --latebg:#3a1d1d; --ok:#63d29a; --okbg:#12301f;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 16px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); overflow-x:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  font-size:14px; line-height:1.45; letter-spacing:-.2px;
+  padding-bottom:calc(28px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust:100%;
+}
+a{color:inherit;text-decoration:none}
+.top{
+  position:sticky; top:0; z-index:20; background:var(--head); color:var(--headink);
+  display:flex; align-items:center; gap:8px; padding:10px 12px;
+  padding-top:calc(10px + env(safe-area-inset-top));
+  box-shadow:0 2px 10px rgba(10,26,43,.18);
+}
+.top h1{font-size:15px; font-weight:800; margin:0; flex:1 1 auto; min-width:0;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.home{flex:0 0 auto; display:inline-flex; align-items:center; gap:4px;
+  font-size:12.5px; font-weight:800; background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.22); color:var(--headink);
+  border-radius:999px; padding:6px 11px; min-height:32px}
+.home:active{background:rgba(255,255,255,.26)}
+.themebtn{flex:0 0 auto; width:34px; height:34px; border-radius:999px; cursor:pointer;
+  background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22);
+  color:var(--headink); font-size:15px; line-height:1; padding:0}
+.wrap{padding:10px 12px 0; max-width:640px; margin:0 auto}
+
+/* ── 카드 공통 ───────────────────────────────── */
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px;
+  padding:11px 12px; box-shadow:var(--shadow); margin-bottom:10px}
+.sumhead{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:9px}
+.sumhead b{font-size:13.5px; font-weight:800}
+.sumhead span{font-size:11.5px; color:var(--ink3); font-weight:700; text-align:right; font-variant-numeric:tabular-nums}
+.grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px}
+.cell{background:var(--line2); border-radius:10px; padding:7px 5px 6px; text-align:center; min-width:0}
+.cell .k{display:block; font-size:10.5px; color:var(--ink3); font-weight:700; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis}
+.cell .v{display:block; font-size:15px; font-weight:800; color:var(--ink);
+  font-variant-numeric:tabular-nums; letter-spacing:-.4px; white-space:nowrap}
+.cell .v small{font-size:10.5px; font-weight:700; color:var(--ink3); letter-spacing:0}
+.prog{height:7px; border-radius:99px; background:var(--line2); overflow:hidden; margin-top:9px}
+.prog i{display:block; height:100%; border-radius:99px;
+  background:linear-gradient(90deg,#2f7de1,#123a63); transition:width .25s ease}
+.status{margin-top:7px; font-size:11.5px; color:var(--ink3); display:flex; align-items:center; gap:6px;
+  flex-wrap:wrap; min-height:16px}
+.status.warn{color:var(--late)}
+.retry{appearance:none; border:1px solid var(--line); background:var(--card); color:var(--accent);
+  border-radius:8px; padding:2px 8px; font-size:11px; font-weight:800; cursor:pointer; min-height:24px}
+
+/* ── 학습 조건 ──────────────────────────────── */
+.condhead{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-bottom:8px}
+.condhead b{font-size:13px; font-weight:800}
+.condhead span{font-size:11.5px; color:var(--accent); font-weight:800; font-variant-numeric:tabular-nums}
+.row{display:flex; align-items:center; gap:8px; margin:7px 0}
+.row .lab{flex:0 0 68px; font-size:11.5px; font-weight:800; color:var(--ink2)}
+.seg{display:flex; background:var(--line2); border-radius:10px; padding:3px; gap:2px; flex:1 1 auto; min-width:0}
+.seg button{flex:1 1 0; min-width:0; appearance:none; border:0; background:transparent; color:var(--ink2);
+  font-size:12px; font-weight:800; padding:7px 4px; border-radius:8px; cursor:pointer; white-space:nowrap;
+  overflow:hidden; text-overflow:ellipsis}
+.seg button[aria-pressed="true"]{background:var(--card); color:var(--ink); box-shadow:var(--shadow)}
+.seg2{display:flex; background:var(--line2); border-radius:10px; padding:3px; gap:2px; flex:1 1 auto}
+.seg2 button{flex:1 1 0; appearance:none; border:0; background:transparent; color:var(--ink2);
+  font-size:12px; font-weight:800; padding:7px 4px; border-radius:8px; cursor:pointer}
+.seg2 button[aria-pressed="true"][data-shift="work"]{background:var(--workbg); color:var(--work)}
+.seg2 button[aria-pressed="true"][data-shift="off"]{background:var(--offbg); color:var(--off)}
+.wrap-r{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px}
+input[type=range]{width:100%; margin:0; accent-color:var(--accent); height:26px}
+.scale{display:flex; justify-content:space-between; font-size:10px; color:var(--ink3); font-weight:700;
+  margin:-2px 0 4px 76px}
+.hint{margin:6px 0 0; font-size:11px; color:var(--ink3); line-height:1.5; word-break:keep-all}
+
+/* ── 시험 블록 ─────────────────────────────── */
+.ex{padding:11px 12px 10px}
+.exh{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+.ext b{display:block; font-size:14px; font-weight:900; letter-spacing:-.3px}
+.ext span{display:block; font-size:11.5px; color:var(--ink3); font-weight:700; margin-top:1px;
+  font-variant-numeric:tabular-nums}
+.exd{flex:0 0 auto; font-size:11px; font-weight:800; color:var(--accent); background:var(--accent2);
+  border-radius:8px; padding:3px 8px; white-space:nowrap; font-variant-numeric:tabular-nums}
+.rsegwrap{display:flex; align-items:center; gap:8px; margin:9px 0 0}
+.rsegwrap .lab{flex:0 0 56px; font-size:11.5px; font-weight:800; color:var(--ink2)}
+.crow{display:flex; align-items:center; gap:6px; margin:7px 0 0; padding-left:64px}
+.crow[hidden]{display:none}
+.crow input{width:66px; appearance:none; border:1px solid var(--line); background:var(--card); color:var(--ink);
+  border-radius:9px; padding:7px 8px; font-size:13px; font-weight:800; text-align:center;
+  font-variant-numeric:tabular-nums}
+.crow span{font-size:11.5px; color:var(--ink2); font-weight:700}
+.crow button{appearance:none; border:1px solid var(--accent); background:var(--accent); color:#fff;
+  border-radius:9px; padding:7px 12px; font-size:12px; font-weight:800; cursor:pointer}
+.exsum{display:flex; flex-wrap:wrap; gap:3px 12px; margin:9px 0 2px; font-size:11.5px; color:var(--ink2);
+  font-variant-numeric:tabular-nums}
+.exsum b{color:var(--ink); font-weight:800}
+.rows{margin-top:6px}
+.sr{display:block; border:1px solid var(--line); border-radius:12px; padding:8px 10px 7px;
+  margin-bottom:6px; background:var(--card)}
+.sr:active{background:var(--line2)}
+.r1{display:flex; align-items:center; gap:6px}
+.r1 .ico{flex:0 0 auto; font-size:14px; line-height:1}
+.r1 .nm{flex:1 1 auto; min-width:0; font-size:13px; font-weight:800; letter-spacing:-.3px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.r1 .dn{flex:0 0 auto; font-size:11px; font-weight:800; color:var(--ink3); font-variant-numeric:tabular-nums}
+.r1 .go{flex:0 0 auto; font-size:14px; color:var(--ink3); font-weight:800; margin-left:1px}
+.bar{height:4px; border-radius:99px; background:var(--line2); overflow:hidden; margin:6px 0 6px}
+.bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#2f7de1,#123a63)}
+.r2{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px}
+.kv{background:var(--line2); border-radius:8px; padding:5px 4px 4px; text-align:center; min-width:0}
+.kv em{display:block; font-style:normal; font-size:10px; font-weight:800; color:var(--ink3); white-space:nowrap}
+.kv b{font-size:14px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-.3px}
+.kv .un{font-size:10px; font-weight:700; color:var(--ink3); margin-left:1px}
+.kv .rest{font-size:11.5px; font-weight:800; color:var(--ink3)}
+.r3{margin-top:5px; font-size:10.5px; color:var(--ink3); font-weight:700; font-variant-numeric:tabular-nums;
+  line-height:1.4; word-break:keep-all}
+.r3 b{color:var(--ink2)}
+.exfoot{margin-top:7px; padding-top:7px; border-top:1px dashed var(--line); font-size:11.5px;
+  color:var(--ink2); line-height:1.55; font-variant-numeric:tabular-nums; word-break:keep-all}
+.exfoot b{color:var(--ink); font-weight:800}
+.exfoot .late{color:var(--late)}
+.exfoot .ok{color:var(--ok)}
+.exfoot .lk{color:var(--accent); font-weight:800}
+
+.foot{margin:14px 0 0; font-size:11.5px; color:var(--ink3); line-height:1.65}
+.foot summary{cursor:pointer; font-weight:800; color:var(--ink2); padding:6px 0; font-size:12px}
+.foot p{margin:6px 0}
+.foot b{color:var(--ink2)}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="home" href="index.html">🏠 홈</a>
+  <h1>📅 목표 회독 계산기</h1>
+  <button class="themebtn" id="themeBtn" type="button" aria-label="다크 모드 전환" title="다크 모드 전환">🌙</button>
+</div>
+
+<div class="wrap">
+  <section class="card sum" aria-label="요약">
+    <div class="sumhead"><b>제30회 주택관리사보</b><span id="todayTxt">–</span></div>
+    <div class="grid">
+      <div class="cell"><span class="k">오늘 권장</span><span class="v" id="vToday">–</span></div>
+      <div class="cell"><span class="k">이번 주</span><span class="v" id="vWeek">–</span></div>
+      <div class="cell"><span class="k">남은 회독량</span><span class="v" id="vLeft">–</span></div>
+      <div class="cell"><span class="k">목표 진도</span><span class="v" id="vPct">–</span></div>
+    </div>
+    <div class="prog" aria-hidden="true"><i id="pg" style="width:0"></i></div>
+    <div class="status" id="status" aria-live="polite">☁️ 내 풀이 기록을 불러오는 중…</div>
+  </section>
+
+  <section class="card cond" aria-label="학습 조건">
+    <div class="condhead"><b>학습 조건</b><span id="condSum">–</span></div>
+    <div class="row">
+      <span class="lab">공부 일수</span>
+      <div class="seg" id="daysSeg" role="group" aria-label="주당 공부 일수">
+        <button type="button" data-days="3">3일</button>
+        <button type="button" data-days="4">4일</button>
+        <button type="button" data-days="5">5일</button>
+        <button type="button" data-days="6">6일</button>
+        <button type="button" data-days="7">7일</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lab">근무일 비중</span>
+      <div class="wrap-r">
+        <input type="range" id="wRange" min="0" max="100" step="5" value="35" aria-label="근무일 비중">
+        <div class="scale"><span>비번일만</span><span>비번일 집중</span><span>매일 균등</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <span class="lab">오늘 근무</span>
+      <div class="seg2" id="shiftSeg" role="group" aria-label="오늘 근무 상태">
+        <button type="button" data-shift="work">근무일</button>
+        <button type="button" data-shift="off">비번일</button>
+      </div>
+    </div>
+    <p class="hint" id="condHint">–</p>
+  </section>
+
+  <div id="blocks"></div>
+
+  <details class="foot">
+    <summary>계산 기준 · 데이터 안내</summary>
+    <p><b>회독 총량</b> — 과목 문항 수 × 목표 회독입니다. 5과목 2,018문항(회계 400 · 시설 400 · 민법 400 · 관계법규 418 · 실무 400).</p>
+    <p><b>이미 푼 문항</b> — 채점한 문항(정답·오답)은 회독 총량에서 빼고 계산합니다(문항별 1회 기준). 회독 모드에서 읽기만 한 문항은 넣지 않습니다.</p>
+    <p><b>남은 오답</b> — 오답 기록이 남아 아직 졸업하지 않은 문항으로, 회독과 별도로 한 번 더 훑는 몫(+1회)으로 더합니다.</p>
+    <p><b>남은 학습일</b> — 오늘부터 시험 전날까지, 주당 공부 일수와 근무일 비중을 반영한 실제 공부일 수입니다.</p>
+    <p><b>가중치</b> — 비번일 100%, 근무일은 조절값(기본 35%)입니다. 주당 공부 일수가 7일보다 적으면 그 주에서 비중이 큰 날부터 고릅니다.</p>
+    <p><b>오늘·이번 주 권장</b> — 남은 회독량 × (그날 가중치 ÷ 남은 총 가중치)입니다. 이번 주는 오늘부터 일요일까지입니다.</p>
+    <p><b>하루 시간</b> — 문항당 풀이 1.25분(모의고사 50분 ÷ 40문항 기준), 해설까지 확인하면 약 2.5분으로 봅니다. 화면의 시간은 풀이 기준입니다.</p>
+    <p><b>완료 예정일</b> — 최근 14일 동안 채점한 문항 수 ÷ 14일을 지금 속도로 보고, 남은 회독량을 그 속도로 나눈 날입니다. 기록이 모자라면 목표일까지 고르게 나눈 권장 페이스로 계산합니다.</p>
+    <p><b>근무표</b> — 24시간 격일 교대 기준으로 2026.12.16(수) 근무일에서 하루씩 번갈아 계산합니다. 실제 근무표가 바뀌면 <b>오늘 근무</b> 버튼을 눌러 맞춰 주세요(이 기기에만 저장).</p>
+    <p><b>풀이 기록</b> — 클라우드에서 <b>읽기만</b> 합니다(쓰기 요청 없음). 못 불러오면 이 기기에 저장된 마지막 기록으로 계산합니다.</p>
+  </details>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ── 상수 ─────────────────────────────────────────────── */
+  var DAY = 86400000;
+  var WD = ['일','월','화','수','목','금','토'];
+  var EXAM = {
+    one: { n:'1차', s:'2027.06.26 (토)', u: Date.UTC(2027,5,26) },
+    two: { n:'2차', s:'2027.09.25 (토)', u: Date.UTC(2027,8,25) }
+  };
+  /* 5과목 2,018문항 — 1차 3과목(회계·시설·민법) / 2차 2과목(관계법규·실무) */
+  var SUBJ = [
+    { k:'accounting', n:'회계원리', f:'my-accounting.html', sid:'accounting', t:400, ex:'one', ic:'🧮' },
+    { k:'facilities', n:'시설개론', f:'facilities.html',    sid:'facilities', t:400, ex:'one', ic:'🏗️' },
+    { k:'minbeop',    n:'민법',     f:'minbeop.html',       sid:'minbeop',    t:400, ex:'one', ic:'📘' },
+    { k:'3law',       n:'관계법규', f:'2nd-3laws.html',     sid:'3law',       t:418, ex:'two', ic:'⚖️' },
+    { k:'practice',   n:'관리실무', f:'practice.html',      sid:'practice',   t:400, ex:'two', ic:'🏢' }
+  ];
+  var MIN_Q = 1.25;     /* 문항당 풀이 시간(분) — 모의고사 50분 ÷ 40문항 */
+  var MIN_Q_EX = 2.5;   /* 문항당 해설 확인까지 */
+  var CFG_KEY = 'pace_planner_cfg_v1';
+  var REC_KEY = 'pace_planner_rec_v1';
+  var THEME_KEY = 'pace_planner_theme_v1';
+  var CLOUD = 'https://mantledb.sh/v2/sin-cbt-8f63a95fe0dabf99ceeaf55a/s/';
+
+  function kstDay(ts){ var d = new Date(ts + 9*3600000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+  var TODAY = kstDay(Date.now());
+  var THIS_WEEK_END = TODAY + ((7 - new Date(TODAY).getUTCDay()) % 7) * DAY;
+
+  /* ── 설정(이 기기에만 저장) ───────────────────────────── */
+  var cfg = { r1:5, r2:5, days:7, ww:35, anchor: Date.UTC(2026,11,16), aoff:false };
+  try {
+    var saved = JSON.parse(localStorage.getItem(CFG_KEY) || 'null');
+    if (saved && typeof saved === 'object'){
+      if (saved.r1 >= 1 && saved.r1 <= 20) cfg.r1 = saved.r1 | 0;
+      if (saved.r2 >= 1 && saved.r2 <= 20) cfg.r2 = saved.r2 | 0;
+      if (saved.days >= 3 && saved.days <= 7) cfg.days = saved.days | 0;
+      if (saved.ww >= 0 && saved.ww <= 100) cfg.ww = saved.ww | 0;
+      if (typeof saved.anchor === 'number' && saved.anchor > 1e11) cfg.anchor = saved.anchor;
+      if (typeof saved.aoff === 'boolean') cfg.aoff = saved.aoff;
+    }
+  } catch(e){}
+  function saveCfg(){ try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch(e){} }
+
+  /* ── 작은 도구들 ──────────────────────────────────────── */
+  function el(id){ return document.getElementById(id); }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function dstr(u){ var d = new Date(u); return d.getUTCFullYear() + '.' + pad2(d.getUTCMonth()+1) + '.' + pad2(d.getUTCDate()); }
+  function dstrK(u){ return dstr(u) + ' (' + WD[new Date(u).getUTCDay()] + ')'; }
+  function ymdU(s){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s));
+    return m ? Date.UTC(+m[1], +m[2]-1, +m[3]) : null;
+  }
+  function uYmd(u){ var d = new Date(u); return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth()+1) + '-' + pad2(d.getUTCDate()); }
+  function mins(n){ return Math.round(n * MIN_Q); }
+  function hhmm(min){
+    if (min <= 0) return '0분';
+    var h = Math.floor(min / 60), m = Math.round(min % 60);
+    if (!h) return m + '분';
+    return h + '시간' + (m ? ' ' + m + '분' : '');
+  }
+
+  /* ── 근무표(격일 교대) ──────────────────────────────────── */
+  function isOff(u){
+    var n = Math.round((u - cfg.anchor) / DAY);
+    n = ((n % 2) + 2) % 2;
+    return n === 0 ? !!cfg.aoff : !cfg.aoff;
+  }
+
+  /* ── 학습일 가중치 표 ──────────────────────────────────── */
+  function buildDates(){
+    var end = EXAM.two.u - DAY;
+    var ww = cfg.ww / 100;
+    var out = [], u = TODAY;
+    while (u <= end){
+      var we = u + ((7 - new Date(u).getUTCDay()) % 7) * DAY;
+      if (we > end) we = end;
+      var week = [], x;
+      for (x = u; x <= we; x += DAY) week.push(x);
+      var items = week.map(function(d){ return { d:d, base: isOff(d) ? 1 : ww }; });
+      var k = Math.min(cfg.days, items.length);
+      var order = items.slice().sort(function(a,b){ return (b.base - a.base) || (a.d - b.d); });
+      var keep = {};
+      for (var i = 0; i < k; i++) keep[order[i].d] = 1;
+      items.forEach(function(it){
+        out.push({ d: it.d, off: isOff(it.d), w: keep[it.d] ? it.base : 0 });
+      });
+      u = we + DAY;
+    }
+    return out;
+  }
+
+  /* ── 클라우드 읽기(전부 GET · 쓰기 없음) ─────────────────── */
+  var REC = {}, SRC = 'none', MISS = [], LOADED_AT = 0;
+
+  function b64bytes(b64){
+    var bin = atob(b64), n = bin.length, out = new Uint8Array(n);
+    for (var i = 0; i < n; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function decodeDoc(o){
+    if (!o) return null;
+    if (o.z && o.d && typeof o.d === 'string'){
+      if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('no DecompressionStream'));
+      var stream = new Blob([b64bytes(o.d)]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Response(stream).text().then(function(t){ return JSON.parse(t); });
+    }
+    var raw = (o.raw !== undefined && o.raw !== null) ? o.raw : o;
+    if (typeof raw === 'string') { try { raw = JSON.parse(raw); } catch(e){ return null; } }
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    return raw;
+  }
+  function slim(doc){
+    return { ans: doc.ans || {}, mis: doc.mis || {}, ws: doc.ws || {}, day: doc.day || {} };
+  }
+  function getDoc(sid){
+    return fetch(CLOUD + sid, { cache: 'no-store' }).then(function(r){
+      if (r.status === 404) return null;
+      if (!r.ok) throw new Error('GET ' + r.status);
+      return r.json().then(decodeDoc);
+    }).then(function(doc){ return doc ? slim(doc) : null; });
+  }
+
+  function loadCache(){
+    try {
+      var c = JSON.parse(localStorage.getItem(REC_KEY) || 'null');
+      if (c && c.d && c.t) return c;
+    } catch(e){}
+    return null;
+  }
+  function saveCache(){
+    try { localStorage.setItem(REC_KEY, JSON.stringify({ t: LOADED_AT || Date.now(), d: REC })); } catch(e){}
+  }
+
+  function load(){
+    if (SRC !== 'cache') setStatus('load');
+    var jobs = SUBJ.map(function(s){
+      return getDoc(s.sid).then(function(doc){ return { sid:s.sid, d:doc, ok:true }; })
+        .catch(function(){ return { sid:s.sid, d:null, ok:false }; });
+    });
+    Promise.all(jobs).then(function(res){
+      var ok = 0, miss = [];
+      res.forEach(function(r){
+        if (r.ok){ ok++; if (r.d) REC[r.sid] = r.d; }
+        else miss.push(r.sid);
+      });
+      MISS = miss;
+      if (ok){
+        SRC = 'live'; LOADED_AT = Date.now();
+        if (miss.length === 0) saveCache();
+      } else {
+        SRC = REC && Object.keys(REC).length ? 'cache' : 'none';
+      }
+      setStatus(ok ? (miss.length ? 'part' : 'live') : 'fail');
+      render();
+    }).catch(function(){
+      SRC = Object.keys(REC).length ? 'cache' : 'none';
+      setStatus('fail');
+      render();
+    });
+  }
+
+  function setStatus(kind){
+    var s = el('status');
+    if (!s) return;
+    s.className = 'status' + (kind === 'fail' || kind === 'part' ? ' warn' : '');
+    if (kind === 'load'){
+      s.innerHTML = '☁️ 내 풀이 기록을 불러오는 중…';
+    } else if (kind === 'live'){
+      var d = new Date(LOADED_AT);
+      s.innerHTML = '☁️ 오늘 ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ' 기록 반영 · 읽기만 합니다';
+    } else if (kind === 'part'){
+      s.innerHTML = '⚠️ 일부 과목 기록을 못 읽었습니다 · 나머지로 계산 <button class="retry" type="button" data-retry="1">다시</button>';
+    } else if (kind === 'cache'){
+      s.innerHTML = '💾 저장된 기록으로 계산 · <button class="retry" type="button" data-retry="1">새로고침</button>';
+    } else {
+      s.innerHTML = '⚠️ 클라우드 기록을 못 불러왔습니다 — 푼 문항 0으로 계산 <button class="retry" type="button" data-retry="1">다시</button>';
+    }
+  }
+
+  /* ── 과목별 기록 집계 ─────────────────────────────────── */
+  function statOf(s){
+    var d = REC[s.sid] || {};
+    var ans = d.ans || {}, mis = d.mis || {}, ws = d.ws || {}, daym = d.day || {};
+    var done = 0, wrong = 0, k, a;
+    for (k in ans){
+      a = ans[k];
+      if (a && a.length > 1 && (a[1] === 1 || a[1] === 0 || a[1] === -1)) done++;
+    }
+    for (k in mis){
+      if ((mis[k] | 0) > 0 && !(ws[k] && ws[k][1] === 1)) wrong++;
+    }
+    /* 최근 14일 속도 — 날짜별로 채점한 문항(반복 풀이는 1문항) */
+    var since = TODAY - 13 * DAY, per = {}, ds, ids, u0, u1;
+    for (ds in daym){
+      u0 = ymdU(ds);
+      if (u0 === null || u0 < since || u0 > TODAY) continue;
+      ids = daym[ds] || {};
+      per[ds] = per[ds] || {};
+      for (k in ids) per[ds][k] = 1;
+    }
+    for (k in ans){
+      a = ans[k];
+      if (!a || a.length < 3) continue;
+      var ts = a[2];
+      if (typeof ts !== 'number' || ts < 1e11 || ts > 2.2e12) continue;
+      u1 = kstDay(ts);
+      if (u1 < since || u1 > TODAY) continue;
+      var dk = uYmd(u1);
+      per[dk] = per[dk] || {};
+      per[dk][k] = 1;
+    }
+    var cnt = 0;
+    for (ds in per) cnt += Object.keys(per[ds]).length;
+    return { done: done, wrong: wrong, pace: cnt / 14 };
+  }
+
+  /* ── 계산 ─────────────────────────────────────────────── */
+  var RES = {};
+  function compute(){
+    var rows = buildDates();
+    var total = { today:0, week:0, left:0, total:0, done:0, pace:0 };
+
+    ['one','two'].forEach(function(ex){
+      var list = rows.filter(function(x){ return x.d < EXAM[ex].u; });
+      var W = 0, eff = 0, todayW = 0;
+      list.forEach(function(x){
+        W += x.w;
+        if (x.w > 0) eff++;
+        if (x.d === TODAY) todayW = x.w;
+      });
+      var N = (ex === 'one') ? cfg.r1 : cfg.r2;
+      var sum = { today:0, week:0, left:0, need:0, total:0, done:0, pace:0 };
+      var subs = [];
+
+      SUBJ.forEach(function(s){
+        if (s.ex !== ex) return;
+        var st = statOf(s);
+        var d = Math.min(st.done, s.t);
+        var leftR = Math.max(0, s.t * N - d);
+        var need = leftR + st.wrong;
+        var today = 0, week = 0;
+        if (need > 0 && W > 0){
+          list.forEach(function(x){
+            if (x.w <= 0) return;
+            var r = Math.round(need * x.w / W);
+            if (x.d === TODAY) today = r;
+            if (x.d <= THIS_WEEK_END) week += r;
+          });
+          if (todayW > 0 && today < 1) today = 1;
+        }
+        subs.push({
+          s: s, N: N, done: d, total: s.t, leftR: leftR, wrong: st.wrong, need: need,
+          today: today, week: week, pace: st.pace,
+          pct: s.t ? (d / s.t * 100) : 0,
+          avg: eff ? (need / eff) : 0
+        });
+        sum.today += today; sum.week += week; sum.left += leftR; sum.need += need;
+        sum.total += s.t * N; sum.done += d; sum.pace += st.pace;
+      });
+
+      var comp = null, diff = null;
+      if (sum.need <= 0){
+        comp = { u: null, done: true };
+      } else if (sum.pace > 0.3){
+        var days = Math.ceil(sum.need / sum.pace);
+        comp = { u: TODAY + days * DAY, days: days };
+        diff = Math.round((comp.u - EXAM[ex].u) / DAY);
+      }
+
+      RES[ex] = {
+        list: list, W: W, eff: eff, todayW: todayW, N: N, subs: subs, sum: sum, comp: comp, diff: diff
+      };
+
+      total.today += sum.today; total.week += sum.week; total.left += sum.left;
+      total.total += sum.total; total.done += sum.done; total.pace += sum.pace;
+    });
+
+    RES.all = total;
+  }
+
+  /* ── 화면 ─────────────────────────────────────────────── */
+  var openCustom = { one:false, two:false };
+
+  function blockHTML(ex){
+    var r = RES[ex], E = EXAM[ex];
+    var N = r.N;
+    var isStd = (N === 3 || N === 5 || N === 7);
+    var chips = [3,5,7].map(function(v){
+      return '<button type="button" data-ex="' + ex + '" data-r="' + v + '" aria-pressed="' + (N === v && !openCustom[ex]) + '">' + v + '회독</button>';
+    }).join('');
+    chips += '<button type="button" data-ex="' + ex + '" data-r="custom" aria-pressed="' + (!isStd || openCustom[ex]) + '">직접</button>';
+
+    var base = 0;
+    r.subs.forEach(function(o){ base += o.total; });
+
+    var rows = r.subs.map(function(o){
+      var pct = Math.max(0, Math.min(100, o.pct));
+      var todayTxt = (o.today > 0)
+        ? '<b>' + fmt(o.today) + '</b><span class="un">문항</span>'
+        : (r.todayW > 0 ? '<b>0</b><span class="un">문항</span>' : '<span class="rest">쉬는 날</span>');
+      var leftTxt;
+      if (o.need <= 0) leftTxt = '목표 회독 달성';
+      else if (o.wrong > 0) leftTxt = '남은 회독 ' + fmt(o.leftR) + ' + 오답 ' + fmt(o.wrong) + ' = <b>' + fmt(o.need) + '문항</b>';
+      else leftTxt = '남은 회독 <b>' + fmt(o.leftR) + '문항</b>';
+      return '<a class="sr" href="' + o.s.f + '">' +
+        '<div class="r1"><span class="ico">' + o.s.ic + '</span><b class="nm">' + o.s.n + '</b>' +
+          '<span class="dn">' + fmt(o.done) + '/' + fmt(o.total) + ' · ' + Math.round(o.pct) + '%</span>' +
+          '<span class="go">›</span></div>' +
+        '<div class="bar"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
+        '<div class="r2">' +
+          '<span class="kv"><em>오늘</em>' + todayTxt + '</span>' +
+          '<span class="kv"><em>이번 주</em><b>' + fmt(o.week) + '</b><span class="un">문항</span></span>' +
+          '<span class="kv"><em>오늘 시간</em><b>' + hhmm(mins(o.today)) + '</b></span>' +
+        '</div>' +
+        '<div class="r3">' + leftTxt + '</div>' +
+      '</a>';
+    }).join('');
+
+    var foot;
+    if (r.comp && r.comp.done){
+      foot = '✅ <b>' + N + '회독 목표를 이미 채웠습니다</b> — 남은 오답만 정리하면 됩니다.';
+    } else if (r.comp && r.comp.u){
+      var cmp = (r.diff > 0)
+        ? '목표일보다 <b class="late">' + fmt(r.diff) + '일 늦음</b>'
+        : (r.diff < 0 ? '목표일보다 <b class="ok">' + fmt(-r.diff) + '일 여유</b>' : '목표일과 같음');
+      foot = '완료 예정일 <b>' + dstrK(r.comp.u) + '</b> — 지난 14일 속도(하루 ' + (r.sum.pace).toFixed(1) + '문항) 기준 · ' + cmp +
+        '<br>권장 페이스대로면 <span class="lk">' + EXAM[ex].s + '에 완료</span> — 학습일 평균 <b>' + fmt(Math.ceil(r.sum.need / (r.eff || 1))) + '문항</b>이 필요합니다.';
+    } else {
+      foot = '완료 예정일 — 지난 14일 기록이 모자라 계산하지 못했습니다. 권장 페이스대로면 <span class="lk">' + EXAM[ex].s + '에 완료</span>' +
+        ' — 학습일 평균 <b>' + fmt(Math.ceil(r.sum.need / (r.eff || 1))) + '문항</b>이 필요합니다.';
+    }
+
+    return '<section class="card ex" id="blk-' + ex + '">' +
+      '<div class="exh">' +
+        '<div class="ext"><b>' + E.n + ' 시험</b><span>' + E.s + ' · D-' + Math.round((E.u - TODAY)/DAY) + '</span></div>' +
+        '<div class="exd">남은 학습일 ' + fmt(r.eff) + '일</div>' +
+      '</div>' +
+      '<div class="rsegwrap"><span class="lab">목표 회독</span><div class="seg" role="group" aria-label="' + E.n + ' 목표 회독">' + chips + '</div></div>' +
+      '<div class="crow" id="crow-' + ex + '"' + ((isStd && !openCustom[ex]) ? ' hidden' : '') + '>' +
+        '<input type="number" id="rin-' + ex + '" min="1" max="20" step="1" inputmode="numeric" value="' + N + '" aria-label="' + E.n + ' 목표 회독 직접 입력">' +
+        '<span>회독</span>' +
+        '<button type="button" data-ex="' + ex + '" data-apply="1">적용</button>' +
+      '</div>' +
+      '<div class="exsum">' +
+        '<span>' + fmt(base) + '문항 × <b>' + N + '</b>회독 = <b>' + fmt(base * N) + '</b>문항</span>' +
+        '<span>남은 <b>' + fmt(r.sum.need) + '</b> · 오늘 <b>' + fmt(r.sum.today) + '</b></span>' +
+      '</div>' +
+      '<div class="rows">' + rows + '</div>' +
+      '<div class="exfoot">' + foot + '</div>' +
+    '</section>';
+  }
+
+  function render(){
+    compute();
+
+    var a = RES.all;
+    el('todayTxt').textContent = dstrK(TODAY) + ' 기준';
+    el('vToday').innerHTML = fmt(a.today) + '<small>문항</small>';
+    el('vWeek').innerHTML = fmt(a.week) + '<small>문항</small>';
+    el('vLeft').innerHTML = fmt(a.left) + '<small>문항</small>';
+    var pct = a.total ? (a.done / a.total * 100) : 0;
+    el('vPct').innerHTML = (pct < 10 ? pct.toFixed(1) : Math.round(pct)) + '<small>%</small>';
+    el('pg').style.width = Math.max(0, Math.min(100, pct)).toFixed(1) + '%';
+
+    el('blocks').innerHTML = blockHTML('one') + blockHTML('two');
+
+    /* 학습 조건 상태 */
+    var ds = el('daysSeg');
+    if (ds){
+      var btns = ds.getElementsByTagName('button');
+      for (var i = 0; i < btns.length; i++){
+        btns[i].setAttribute('aria-pressed', (parseInt(btns[i].getAttribute('data-days'), 10) === cfg.days) ? 'true' : 'false');
+      }
+    }
+    var wr = el('wRange');
+    if (wr && String(wr.value) !== String(cfg.ww)) wr.value = String(cfg.ww);
+    var ss = el('shiftSeg');
+    if (ss){
+      var sb = ss.getElementsByTagName('button');
+      for (var j = 0; j < sb.length; j++){
+        var isWork = (sb[j].getAttribute('data-shift') === 'work');
+        sb[j].setAttribute('aria-pressed', (isWork !== isOff(TODAY)) ? 'true' : 'false');
+      }
+    }
+    el('condSum').textContent = '주 ' + cfg.days + '일 · 비번일 100 · 근무일 ' + cfg.ww;
+    el('condHint').innerHTML = (cfg.ww === 0)
+      ? '근무일 비중이 0%라 근무일은 공부일에서 빠집니다. 비번일만 계산합니다.'
+      : ('비번일은 100%, 근무일은 <b>' + cfg.ww + '%</b>로 계산합니다. 오늘은 <b>' +
+         (isOff(TODAY) ? '비번일' : '근무일') + '</b>입니다 — 24시간 격일 교대 기준(2026.12.16 근무일)이며, 근무표가 바뀌면 위 버튼으로 맞춰 주세요.');
+
+    /* 하루 시간 합계 안내 */
+    if (a.today > 0){
+      el('condHint').innerHTML += '<br>오늘 ' + fmt(a.today) + '문항 ≈ ' + hhmm(mins(a.today)) +
+        '(해설 포함 ' + hhmm(a.today * MIN_Q_EX) + ')';
+    }
+  }
+
+  /* ── 조작 ─────────────────────────────────────────────── */
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    if (!t || !t.closest) return;
+
+    var rt = t.closest('[data-retry]');
+    if (rt){ load(); return; }
+
+    var dbtn = t.closest('#daysSeg button');
+    if (dbtn){
+      var d = parseInt(dbtn.getAttribute('data-days'), 10);
+      if (d >= 3 && d <= 7 && d !== cfg.days){ cfg.days = d; saveCfg(); render(); }
+      return;
+    }
+
+    var sbtn = t.closest('#shiftSeg button');
+    if (sbtn){
+      var want = sbtn.getAttribute('data-shift') === 'off';
+      if (want !== isOff(TODAY)){
+        cfg.anchor = TODAY; cfg.aoff = want;
+        saveCfg(); render();
+      }
+      return;
+    }
+
+    var rbtn = t.closest('#blocks button[data-r]');
+    if (rbtn){
+      var ex = rbtn.getAttribute('data-ex'), v = rbtn.getAttribute('data-r');
+      if (v === 'custom'){
+        openCustom[ex] = true;
+        render();
+        var inp = el('rin-' + ex);
+        if (inp){ try { inp.focus(); inp.select(); } catch(e){} }
+        return;
+      }
+      var nv = parseInt(v, 10);
+      if (nv >= 1 && nv <= 20){
+        cfg[(ex === 'one') ? 'r1' : 'r2'] = nv;
+        openCustom[ex] = false;
+        saveCfg(); render();
+      }
+      return;
+    }
+
+    var abtn = t.closest('#blocks button[data-apply]');
+    if (abtn){
+      var ex2 = abtn.getAttribute('data-ex');
+      var inp2 = el('rin-' + ex2);
+      var val = parseInt(inp2 ? inp2.value : '', 10);
+      if (!(val >= 1)) val = 1;
+      if (val > 20) val = 20;
+      cfg[(ex2 === 'one') ? 'r1' : 'r2'] = val;
+      saveCfg(); render();
+      return;
+    }
+  });
+
+  var wrEl = el('wRange');
+  if (wrEl){
+    wrEl.addEventListener('input', function(){
+      var v = parseInt(wrEl.value, 10);
+      if (!(v >= 0)) v = 0;
+      if (v > 100) v = 100;
+      cfg.ww = v;
+      saveCfg();
+      render();
+    });
+  }
+
+  /* 다크 모드 — 저장값이 없으면 기기 설정을 따른다 */
+  (function theme(){
+    var savedT = null;
+    try { savedT = localStorage.getItem(THEME_KEY); } catch(e){}
+    if (savedT === 'dark' || savedT === 'light') document.documentElement.setAttribute('data-theme', savedT);
+    else document.documentElement.setAttribute('data-theme', 'auto');
+    function paint(){
+      var t = document.documentElement.getAttribute('data-theme');
+      var dark = t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      if (el('themeBtn')) el('themeBtn').textContent = dark ? '☀️' : '🌙';
+    }
+    el('themeBtn').addEventListener('click', function(){
+      var t = document.documentElement.getAttribute('data-theme');
+      var dark = t === 'dark' || (t === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      var next = dark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem(THEME_KEY, next); } catch(e){}
+      paint();
+    });
+    paint();
+  })();
+
+  /* 첫 화면 — 저장된 기록이 있으면 먼저 그리고, 이어서 클라우드에서 읽는다 */
+  (function boot(){
+    var c = loadCache();
+    if (c){
+      REC = c.d || {};
+      LOADED_AT = c.t || 0;
+      SRC = 'cache';
+    }
+    render();
+    if (c) setStatus('cache');
+    load();
+  })();
+
+  window.addEventListener('pageshow', function(ev){
+    if (ev && ev.persisted) render();
+  });
+})();
+</script>
+</body>
+</html>
