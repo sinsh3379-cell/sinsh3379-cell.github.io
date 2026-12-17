@@ -42,6 +42,11 @@ h1 small{display:block;margin-top:2px;color:#a9c2dd;font-size:11px;font-weight:6
   border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 9px;white-space:nowrap}
 .status.ok{background:rgba(52,199,123,.20);color:#c8f5dc;border-color:rgba(52,199,123,.35)}
 .status.warn{background:rgba(255,150,80,.25);color:#ffe2c8;border-color:rgba(255,180,120,.4)}
+/* 🏠 홈 — 상단 헤더에서 공부 홈(index.html)으로 (2026-12-17) */
+.hd-r{flex:none;display:flex;align-items:center;gap:6px}
+.hd-home{flex:none;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.14);color:#eaf2fb;
+  font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap;text-decoration:none;line-height:1.35}
+.hd-home:active{background:rgba(255,255,255,.26)}
 .searchbox{display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;
   padding:3px 7px 3px 12px;margin-top:9px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .searchbox:focus-within{box-shadow:0 0 0 3px rgba(242,194,0,.55),0 4px 14px rgba(0,0,0,.18)}
@@ -264,7 +269,10 @@ table.qtbl th{background:#eef2f8;font-weight:800}
   <div class="stick-in">
     <div class="hdrow">
       <h1>🔍 5과목 통합 1초 검색기<small>문항 · [핵심] · 해설 · 조문 · 용어까지 한 번에</small></h1>
-      <span class="status" id="status"><span class="spin"></span>불러오는 중</span>
+      <div class="hd-r">
+        <span class="status" id="status"><span class="spin"></span>불러오는 중</span>
+        <a class="hd-home" href="index.html" aria-label="홈으로 — 5과목 CBT">🏠 홈</a>
+      </div>
     </div>
     <div class="searchbox">
       <span class="sicon" aria-hidden="true">🔍</span>

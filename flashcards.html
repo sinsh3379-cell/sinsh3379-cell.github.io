@@ -40,6 +40,11 @@ button{font-family:inherit}
   font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap;cursor:pointer}
 .sync.ok{background:rgba(52,199,123,.20);color:#c8f5dc;border-color:rgba(52,199,123,.35)}
 .sync.fail{background:rgba(255,120,120,.22);color:#ffdada;border-color:rgba(255,120,120,.4)}
+/* 🏠 홈 — 상단 헤더에서 공부 홈(index.html)으로 (2026-12-17) */
+.hd-r{flex:none;display:flex;align-items:center;gap:6px}
+.hd-home{flex:none;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.14);color:#eaf2fb;
+  font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap;text-decoration:none;line-height:1.35}
+.hd-home:active{background:rgba(255,255,255,.26)}
 
 /* ───────── 필터 ───────── */
 .filters{background:#fff;border-bottom:1px solid var(--line);padding:8px 12px 9px;box-shadow:0 1px 3px rgba(18,58,99,.04)}
@@ -219,7 +224,10 @@ main{padding:7px 12px 0}
   <header class="hd">
     <div class="hd-top">
       <div class="hd-t">🃏 오답 핵심 암기 카드<span class="hd-sub" id="hdSub">클라우드 오답 기록 불러오는 중…</span></div>
-      <button class="sync" id="syncChip" type="button" title="탭하면 새로고침">불러오는 중…</button>
+      <div class="hd-r">
+        <button class="sync" id="syncChip" type="button" title="탭하면 새로고침">불러오는 중…</button>
+        <a class="hd-home" href="index.html" aria-label="홈으로 — 5과목 CBT">🏠 홈</a>
+      </div>
     </div>
   </header>
 

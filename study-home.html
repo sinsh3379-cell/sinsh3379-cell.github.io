@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c2542">
 <meta name="color-scheme" content="light">
-<meta name="description" content="2027 주택관리사보 공부 대문 — 오늘의 문제·5과목 CBT·복습 도구·1분 훈련을 한 화면에서">
-<title>2027 주택관리사보 공부 홈</title>
+<meta name="description" content="2027 주택관리사보 공부 대시보드 — 제30회 1·2차 D-Day, 5과목 클라우드 진도 요약, 오늘의 문제·5과목 CBT·요약·훈련 도구 통합 메뉴">
+<title>2027 주택관리사보 공부 홈 · 학습 대시보드</title>
 <style>
 :root{
   --navy:#123a63; --navy-d:#0c2542; --navy-l:#1d4f80;
@@ -26,7 +26,7 @@ body{
 a{color:inherit;text-decoration:none}
 .page{max-width:980px;margin:0 auto}
 
-/* ───────── 상단 헤더 ───────── */
+/* ───────── 상단 헤더 · D-Day ───────── */
 .hero{position:relative;overflow:hidden;color:#fff;
   background:linear-gradient(158deg,#0a2038 0%,#0f3055 48%,#17487a 100%);
   border-radius:0 0 26px 26px;
@@ -37,30 +37,24 @@ a{color:inherit;text-decoration:none}
 .hero:after{content:'';position:absolute;width:230px;height:230px;left:-90px;bottom:-140px;border-radius:50%;
   background:radial-gradient(circle,rgba(93,169,255,.20) 0%,rgba(93,169,255,0) 70%);pointer-events:none}
 .hero-in{position:relative;z-index:1;max-width:940px;margin:0 auto}
-.hero-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hero-row{display:flex;flex-direction:column;gap:13px}
+.hero-l{min-width:0}
 .hero-title{margin:0;display:flex;flex-direction:column;min-width:0;font-weight:900;letter-spacing:-.7px}
-.hero-title .t-small{font-size:clamp(15px,4.2vw,19px);font-weight:800;color:#bfd5ee;letter-spacing:-.15px;line-height:1.3}
+.hero-title .t-small{font-size:clamp(14px,4.1vw,19px);font-weight:800;color:#bfd5ee;letter-spacing:-.15px;line-height:1.3}
 .hero-title .t-big{font-size:clamp(27px,7.6vw,35px);font-weight:900;color:#fff;letter-spacing:-.9px;line-height:1.16;margin-top:2px}
-.dday{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  min-width:96px;padding:9px 12px 8px;border-radius:16px;
-  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
-.dday-k{font-size:10px;font-weight:800;color:#b8cfe8;letter-spacing:.1px;white-space:nowrap}
-.dday-n{font-size:26px;font-weight:900;color:var(--amber);letter-spacing:-.6px;line-height:1.14;
-  font-variant-numeric:tabular-nums;white-space:nowrap}
-.dday-d{font-size:10px;font-weight:700;color:#a9c2dd;white-space:nowrap}
-.hero-sub{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;margin-top:10px;
+.hero-sub{display:flex;align-items:center;flex-wrap:wrap;gap:4px 7px;margin-top:7px;
   color:#b9d0e8;font-size:11.5px;font-weight:700;letter-spacing:-.1px}
 .hero-sub .hsep{opacity:.55}
-.cloudbar{display:inline-flex;align-items:center;margin-top:11px;max-width:100%;
-  border-radius:999px;background:rgba(8,25,45,.34);
-  border:1px solid rgba(255,255,255,.16);padding:6px 4px}
-.cb-item{display:inline-flex;align-items:baseline;gap:5px;padding:0 10px;
-  font-size:11.5px;font-weight:800;color:#cfe0f3;white-space:nowrap}
-.cb-item b{font-size:13.5px;font-weight:900;color:#fff;letter-spacing:-.2px;font-variant-numeric:tabular-nums}
-.cb-item .cb-k{color:#a9c2dd}
-.cb-item .cb-of{color:#9db8d4;font-weight:700}
-.cb-div{flex:none;width:1px;height:12px;background:rgba(255,255,255,.22)}
+.ddays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dday{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;
+  padding:9px 6px 8px;border-radius:16px;
+  background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.dday-two{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+.dday-k{font-size:10.5px;font-weight:800;color:#b8cfe8;letter-spacing:.1px;white-space:nowrap}
+.dday-n{font-size:25px;font-weight:900;color:var(--amber);letter-spacing:-.6px;line-height:1.14;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.dday-d{font-size:10px;font-weight:700;color:#a9c2dd;white-space:nowrap}
 
 /* ───────── 본문 · 섹션 ───────── */
 main{padding:16px 14px 26px}
@@ -70,6 +64,47 @@ main{padding:16px 14px 26px}
   background:#e7eefa;color:var(--navy);font-size:11px;font-weight:900;letter-spacing:.2px}
 .sec-head h2{margin:0;font-size:14.5px;font-weight:900;color:var(--navy-d);letter-spacing:-.35px;white-space:nowrap}
 .sec-line{flex:1;height:1px;min-width:8px;background:linear-gradient(90deg,var(--line),rgba(227,233,243,0))}
+
+/* ───────── 학습 진도 대시보드 ───────── */
+.dash .sec-head{flex-wrap:wrap;row-gap:4px}
+.dash-state{margin-left:auto;font-size:11px;font-weight:800;color:var(--grey);letter-spacing:-.1px;white-space:nowrap}
+.dash-state.ok{color:#1f6b41}
+.dash-state.warn{color:#a15c00}
+.dash-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:11px;
+  box-shadow:0 2px 10px rgba(18,58,99,.05)}
+.dstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dstat{display:flex;flex-direction:column;gap:3px;padding:10px 11px 9px;border-radius:13px;
+  background:#f6f9fd;border:1px solid #e8eef7;min-width:0}
+.dk{font-size:10.5px;font-weight:800;color:var(--grey);letter-spacing:-.1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dv{display:flex;align-items:baseline;gap:3px;min-width:0}
+.dv strong{font-size:21px;font-weight:900;color:var(--navy-d);letter-spacing:-.5px;line-height:1.15;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.do{font-size:11px;font-weight:800;color:var(--grey2);white-space:nowrap}
+.dstat.weak .dv strong{font-size:15.5px;letter-spacing:-.3px}
+.dstat.weak .do{color:#b4410b;font-weight:900}
+.dstat.weak .do:empty{display:none}
+.sbars{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.srow{display:block;padding:8px 10px 9px;border-radius:13px;background:#fbfcff;border:1px solid #e6edf6;
+  transition:border-color .15s,background .15s}
+.srow:hover{border-color:#c6d6ea;background:#f5f9ff}
+.srow:active{background:#eef4fc}
+.srow:focus-visible{outline:3px solid #8fb2e2;outline-offset:2px}
+.srow.miss{opacity:.72}
+.srow-h{display:flex;align-items:baseline;gap:6px}
+.snm{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;white-space:nowrap}
+.sico{margin-right:4px;font-size:12.5px}
+.scnt{margin-left:auto;font-size:11px;font-weight:700;color:var(--grey);font-variant-numeric:tabular-nums;white-space:nowrap}
+.scnt b{font-weight:900;color:var(--ink2)}
+.sacc{flex:none;width:46px;text-align:right;font-size:12px;font-weight:900;color:var(--navy);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.sbar{display:block;margin-top:5px;height:8px;border-radius:99px;background:#e7eef7;overflow:hidden}
+.sfill{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--c1,#1d4f80),var(--c2,#5d8ce8));transition:width .5s ease}
+.dash-foot{display:flex;align-items:center;gap:8px;margin-top:9px;padding:0 2px}
+.dash-note{font-size:10.5px;font-weight:700;color:var(--grey2);letter-spacing:-.1px}
+.dretry{margin-left:auto;flex:none;appearance:none;border:1px solid #cbd8ea;background:#fff;color:var(--navy);
+  border-radius:999px;padding:5px 11px;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit}
+.dretry:active{background:#eef4fc}
 
 /* ───────── 타일 ───────── */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -95,6 +130,15 @@ main{padding:16px 14px 26px}
   box-shadow:0 3px 12px rgba(160,120,10,.09)}
 .tile.daily:hover{border-color:#e4cb88}
 
+/* 마지막 타일이 홀로 남으면 한 줄 전체로 펼쳐 정리 (02:7개 · 03:10개) */
+@media (max-width:639px){
+  .grid > .tile:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;
+    min-height:64px;padding:11px 13px}
+  .grid > .tile:last-child:nth-child(odd) .tile-ico{width:36px;height:36px;font-size:19px;border-radius:11px}
+  .grid > .tile:last-child:nth-child(odd) .tile-t{flex:1 1 auto}
+  .grid > .tile:last-child:nth-child(odd) .tile-go{position:static;margin-left:0}
+}
+
 /* ───────── 푸터 ───────── */
 .foot{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;
   padding:4px 14px calc(22px + env(safe-area-inset-bottom));
@@ -104,25 +148,31 @@ main{padding:16px 14px 26px}
 /* ───────── 태블릿(640px~) · 넓은 화면 ───────── */
 @media (min-width:640px){
   .hero{padding:26px 24px 24px;border-radius:0 0 30px 30px}
+  .hero-row{flex-direction:row;align-items:center;justify-content:space-between;gap:20px}
+  .ddays{flex:none;display:flex;gap:10px}
+  .dday{min-width:112px;padding:11px 14px 10px}
+  .dday-n{font-size:29px}
+  .dday-k,.dday-d{font-size:11px}
+  .hero-sub{font-size:12.5px;margin-top:9px}
   main{padding:22px 20px 34px}
   .sec + .sec{margin-top:26px}
   .sec-head{padding-bottom:12px}
   .sec-head h2{font-size:16px}
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .grid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tile{min-height:120px;padding:15px 15px 14px;gap:10px}
   .tile-ico{width:44px;height:44px;font-size:23px;border-radius:13px}
   .tile-t{font-size:15px}
   .tile .cnt{font-size:12px}
   .tile-go{top:14px;right:13px}
-  .dday{min-width:112px;padding:11px 14px 10px}
-  .dday-n{font-size:29px}
-  .dday-k,.dday-d{font-size:11px}
-  .hero-sub{font-size:12.5px;margin-top:11px}
-  .cloudbar{margin-top:13px}
-}
-@media (min-width:1080px){
-  .grid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .dstats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .dash-card{padding:14px}
+  .dv strong{font-size:23px}
+  .sbars{gap:8px;margin-top:12px}
+  .grid > .tile:last-child:nth-child(3n+1){grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;
+    min-height:64px;padding:13px 15px}
+  .grid > .tile:last-child:nth-child(3n+1) .tile-ico{width:38px;height:38px;font-size:20px;border-radius:12px}
+  .grid > .tile:last-child:nth-child(3n+1) .tile-t{flex:1 1 auto}
+  .grid > .tile:last-child:nth-child(3n+1) .tile-go{position:static;margin-left:0}
 }
 @media (max-width:350px){
   main{padding-left:11px;padding-right:11px}
@@ -130,14 +180,16 @@ main{padding:16px 14px 26px}
   .tile{padding:11px 11px 10px;min-height:104px;border-radius:16px}
   .tile-t{font-size:13px}
   .tile-ico{width:36px;height:36px;font-size:19px}
-  .dday{min-width:88px;padding:8px 10px 7px}
-  .dday-n{font-size:23px}
-  .cloudbar{padding:5px 2px}
-  .cb-item{padding:0 7px;font-size:10.5px;gap:4px}
-  .cb-item b{font-size:12.5px}
+  .ddays{gap:6px}
+  .dday{padding:7px 4px 6px;border-radius:14px}
+  .dday-n{font-size:22px}
+  .dday-k,.dday-d{font-size:9.5px}
+  .dash-card{padding:9px}
+  .dstat{padding:8px 9px 8px}
+  .dv strong{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){
-  .tile{transition:none}
+  .tile,.sfill{transition:none}
 }
 </style>
 </head>
@@ -146,34 +198,112 @@ main{padding:16px 14px 26px}
   <header class="hero">
     <div class="hero-in">
       <div class="hero-row">
-        <h1 class="hero-title"><span class="t-small">2027 주택관리사보</span><span class="t-big">공부 홈</span></h1>
-        <div class="dday" role="timer" aria-label="2027년 6월 26일 1차 시험까지 남은 날">
-          <span class="dday-k">1차 시험까지</span>
-          <strong class="dday-n" id="ddayNum">D-192</strong>
-          <span class="dday-d">2027.06.26 (토)</span>
+        <div class="hero-l">
+          <h1 class="hero-title"><span class="t-small">2027 제30회 주택관리사보</span><span class="t-big">공부 홈</span></h1>
+          <div class="hero-sub">
+            <span id="todayTxt">오늘</span>
+            <span class="hsep" aria-hidden="true">·</span>
+            <span>5과목 2,018문항</span>
+          </div>
         </div>
-      </div>
-      <div class="hero-sub">
-        <span id="todayTxt">오늘</span>
-        <span class="hsep" aria-hidden="true">·</span>
-        <span>5과목 2,018문항</span>
-      </div>
-      <div class="cloudbar" id="cloudBar" hidden aria-label="클라우드 학습 기록 요약">
-        <span class="cb-item"><span class="cb-k"><span aria-hidden="true">☁️</span> 전체 푼 문항</span><b id="cbDone">0</b><span class="cb-of">/ <span id="cbTotal">2,018</span></span></span>
-        <span class="cb-div" aria-hidden="true"></span>
-        <span class="cb-item"><span class="cb-k">남은 오답</span><b id="cbWrong">0</b></span>
+        <div class="ddays" aria-label="시험까지 남은 날">
+          <div class="dday" role="timer" aria-label="2027년 6월 26일 제30회 1차 시험까지 남은 날">
+            <span class="dday-k">제30회 1차</span>
+            <strong class="dday-n" id="dday1">D-191</strong>
+            <span class="dday-d">2027.06.26 (토)</span>
+          </div>
+          <div class="dday dday-two" role="timer" aria-label="2027년 9월 25일 제30회 2차 시험까지 남은 날">
+            <span class="dday-k">제30회 2차</span>
+            <strong class="dday-n" id="dday2">D-282</strong>
+            <span class="dday-d">2027.09.25 (토)</span>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
   <main>
+    <!-- ═══ 학습 진도 대시보드 — 클라우드 기록은 읽기 전용 GET 만 ═══ -->
+    <section class="sec dash" id="dash" aria-labelledby="dashH">
+      <div class="sec-head">
+        <h2 id="dashH">📊 학습 진도 대시보드</h2>
+        <span class="dash-state" id="dashState">☁️ 불러오는 중…</span>
+      </div>
+      <div class="dash-card">
+        <div class="dstats">
+          <div class="dstat">
+            <span class="dk">☁️ 전체 푼 문항</span>
+            <span class="dv"><strong id="dDone">–</strong><span class="do">/ <span id="dTotal">2,018</span></span></span>
+          </div>
+          <div class="dstat">
+            <span class="dk">전체 정답률</span>
+            <span class="dv"><strong id="dAcc">–</strong><span class="do" id="dAccU">%</span></span>
+          </div>
+          <div class="dstat">
+            <span class="dk">남은 오답 수</span>
+            <span class="dv"><strong id="dWrong">–</strong><span class="do">문항</span></span>
+          </div>
+          <div class="dstat weak">
+            <span class="dk">가장 약한 과목</span>
+            <span class="dv"><strong id="dWeak">–</strong><span class="do" id="dWeakAcc"></span></span>
+          </div>
+        </div>
+        <div class="sbars" aria-label="과목별 진행률 — 누르면 해당 과목으로 이동">
+          <a class="srow" href="my-accounting.html" data-sid="accounting" style="--c1:#2f5fd0;--c2:#7aa2ee">
+            <span class="srow-h">
+              <span class="snm"><span class="sico" aria-hidden="true">🧮</span>회계원리</span>
+              <span class="scnt"><b id="dn-accounting">–</b> / <span id="dt-accounting">400</span></span>
+              <span class="sacc" id="acc-accounting">–</span>
+            </span>
+            <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-accounting"></span></span>
+          </a>
+          <a class="srow" href="facilities.html" data-sid="facilities" style="--c1:#0f766e;--c2:#4bb3a4">
+            <span class="srow-h">
+              <span class="snm"><span class="sico" aria-hidden="true">🏗️</span>시설개론</span>
+              <span class="scnt"><b id="dn-facilities">–</b> / <span id="dt-facilities">400</span></span>
+              <span class="sacc" id="acc-facilities">–</span>
+            </span>
+            <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-facilities"></span></span>
+          </a>
+          <a class="srow" href="minbeop.html" data-sid="minbeop" style="--c1:#6d3fd8;--c2:#a488f0">
+            <span class="srow-h">
+              <span class="snm"><span class="sico" aria-hidden="true">📘</span>민법</span>
+              <span class="scnt"><b id="dn-minbeop">–</b> / <span id="dt-minbeop">400</span></span>
+              <span class="sacc" id="acc-minbeop">–</span>
+            </span>
+            <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-minbeop"></span></span>
+          </a>
+          <a class="srow" href="2nd-3laws.html" data-sid="3law" style="--c1:#b45309;--c2:#e0964a">
+            <span class="srow-h">
+              <span class="snm"><span class="sico" aria-hidden="true">⚖️</span>관계법규</span>
+              <span class="scnt"><b id="dn-3law">–</b> / <span id="dt-3law">418</span></span>
+              <span class="sacc" id="acc-3law">–</span>
+            </span>
+            <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-3law"></span></span>
+          </a>
+          <a class="srow" href="practice.html" data-sid="practice" style="--c1:#be123c;--c2:#e86a8a">
+            <span class="srow-h">
+              <span class="snm"><span class="sico" aria-hidden="true">🏢</span>관리실무</span>
+              <span class="scnt"><b id="dn-practice">–</b> / <span id="dt-practice">400</span></span>
+              <span class="sacc" id="acc-practice">–</span>
+            </span>
+            <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-practice"></span></span>
+          </a>
+        </div>
+        <div class="dash-foot">
+          <span class="dash-note">클라우드 기록은 읽기만 합니다 · 5과목 2,018문항 기준</span>
+          <button type="button" class="dretry" id="dashRetry" hidden>다시 불러오기</button>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" aria-labelledby="sec1">
       <div class="sec-head">
         <span class="sec-no" aria-hidden="true">01</span>
-        <h2 id="sec1">매일 · 5과목 기본 CBT</h2>
+        <h2 id="sec1">매일·5과목 CBT</h2>
         <span class="sec-line" aria-hidden="true"></span>
       </div>
-      <div class="grid g6">
+      <div class="grid">
         <a class="tile daily" href="daily.html" style="--chip:#ffe9b3;--wash:rgba(245,180,30,.16)">
           <span class="tile-ico" aria-hidden="true">📅</span>
           <span class="tile-t">오늘의 문제 <span class="cnt">(매일 44문항)</span></span>
@@ -210,18 +340,23 @@ main{padding:16px 14px 26px}
     <section class="sec" aria-labelledby="sec2">
       <div class="sec-head">
         <span class="sec-no" aria-hidden="true">02</span>
-        <h2 id="sec2">복습 · 검색 · 요약</h2>
+        <h2 id="sec2">요약·검색·암기</h2>
         <span class="sec-line" aria-hidden="true"></span>
       </div>
-      <div class="grid g4">
+      <div class="grid">
         <a class="tile" href="export-notes.html" style="--chip:#dff3e9;--wash:rgba(15,122,74,.08)">
           <span class="tile-ico" aria-hidden="true">🖨️</span>
           <span class="tile-t">5과목 오답·형광펜 요약집</span>
           <span class="tile-go" aria-hidden="true">›</span>
         </a>
-        <a class="tile" href="flashcards.html" style="--chip:#fff0c9;--wash:rgba(214,158,0,.10)">
+        <a class="tile" href="one-liners.html" style="--chip:#fff0c9;--wash:rgba(214,158,0,.10)">
+          <span class="tile-ico" aria-hidden="true">📌</span>
+          <span class="tile-t">핵심 한 줄 초압축집</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="flashcards.html" style="--chip:#e8eaff;--wash:rgba(67,56,202,.09)">
           <span class="tile-ico" aria-hidden="true">🃏</span>
-          <span class="tile-t">오답 핵심 암기 플래시카드</span>
+          <span class="tile-t">오답 핵심 플래시카드</span>
           <span class="tile-go" aria-hidden="true">›</span>
         </a>
         <a class="tile" href="search-all.html" style="--chip:#e2edff;--wash:rgba(29,79,128,.09)">
@@ -234,24 +369,44 @@ main{padding:16px 14px 26px}
           <span class="tile-t">공식·숫자 총정리</span>
           <span class="tile-go" aria-hidden="true">›</span>
         </a>
+        <a class="tile" href="penalties.html" style="--chip:#fde8e8;--wash:rgba(180,35,42,.08)">
+          <span class="tile-ico" aria-hidden="true">🚨</span>
+          <span class="tile-t">과태료·벌칙·기한 암기표</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="mindmap.html" style="--chip:#efe8ff;--wash:rgba(124,58,237,.08)">
+          <span class="tile-ico" aria-hidden="true">🧠</span>
+          <span class="tile-t">5과목 뼈대 마인드맵</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
       </div>
     </section>
 
     <section class="sec" aria-labelledby="sec3">
       <div class="sec-head">
         <span class="sec-no" aria-hidden="true">03</span>
-        <h2 id="sec3">1분 집중 훈련 · 분석</h2>
+        <h2 id="sec3">약점·실전 훈련</h2>
         <span class="sec-line" aria-hidden="true"></span>
       </div>
-      <div class="grid g4">
+      <div class="grid">
+        <a class="tile" href="unit-radar.html" style="--chip:#ffe3d6;--wash:rgba(234,88,12,.10)">
+          <span class="tile-ico" aria-hidden="true">🎯</span>
+          <span class="tile-t">단원별 약점·회독 공략판</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="exam-trend.html" style="--chip:#e1f3e8;--wash:rgba(15,122,74,.08)">
+          <span class="tile-ico" aria-hidden="true">📊</span>
+          <span class="tile-t">10개년 출제 비중</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
         <a class="tile" href="compare-pairs.html" style="--chip:#e8eaff;--wash:rgba(67,56,202,.09)">
-          <span class="tile-ico" aria-hidden="true">⚖️</span>
+          <span class="tile-ico" aria-hidden="true">🆚</span>
           <span class="tile-t">헷갈리는 쌍 1:1 비교표</span>
           <span class="tile-go" aria-hidden="true">›</span>
         </a>
-        <a class="tile" href="matching.html" style="--chip:#fff0c9;--wash:rgba(180,83,9,.09)">
-          <span class="tile-ico" aria-hidden="true">⚖️</span>
-          <span class="tile-t">판례 결론·주체 1분 짝짓기</span>
+        <a class="tile" href="spot-error.html" style="--chip:#fde8e8;--wash:rgba(220,38,38,.08)">
+          <span class="tile-ico" aria-hidden="true">🔎</span>
+          <span class="tile-t">틀린 단어 짚어내기</span>
           <span class="tile-go" aria-hidden="true">›</span>
         </a>
         <a class="tile" href="trap-verbs.html" style="--chip:#fde8e8;--wash:rgba(180,35,42,.08)">
@@ -259,9 +414,29 @@ main{padding:16px 14px 26px}
           <span class="tile-t">어미·예외 낚시 훈련</span>
           <span class="tile-go" aria-hidden="true">›</span>
         </a>
-        <a class="tile" href="exam-trend.html" style="--chip:#e1f3e8;--wash:rgba(15,122,74,.08)">
-          <span class="tile-ico" aria-hidden="true">📊</span>
-          <span class="tile-t">10개년 단원별 출제 비중</span>
+        <a class="tile" href="matching.html" style="--chip:#fff0c9;--wash:rgba(180,83,9,.09)">
+          <span class="tile-ico" aria-hidden="true">🧩</span>
+          <span class="tile-t">판례·주체 1분 짝짓기</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="speed-drill.html" style="--chip:#e2edff;--wash:rgba(29,79,128,.09)">
+          <span class="tile-ico" aria-hidden="true">⏱️</span>
+          <span class="tile-t">부등호 5초·10초 선별</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="traps50.html" style="--chip:#fde8e8;--wash:rgba(180,35,42,.08)">
+          <span class="tile-ico" aria-hidden="true">⚠️</span>
+          <span class="tile-t">킬러 함정 50선</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="pareto.html" style="--chip:#fff0c9;--wash:rgba(214,158,0,.10)">
+          <span class="tile-ico" aria-hidden="true">🏆</span>
+          <span class="tile-t">고빈도 파레토 요약</span>
+          <span class="tile-go" aria-hidden="true">›</span>
+        </a>
+        <a class="tile" href="pace-planner.html" style="--chip:#dff3ee;--wash:rgba(15,118,110,.08)">
+          <span class="tile-ico" aria-hidden="true">📅</span>
+          <span class="tile-t">목표 회독 계산기</span>
           <span class="tile-go" aria-hidden="true">›</span>
         </a>
       </div>
@@ -269,7 +444,9 @@ main{padding:16px 14px 26px}
   </main>
 
   <footer class="foot">
-    <span>2027.06.26 (토) 1차 시험</span>
+    <span>2027.06.26 (토) 1차</span>
+    <span class="fdot" aria-hidden="true">·</span>
+    <span>2027.09.25 (토) 2차</span>
     <span class="fdot" aria-hidden="true">·</span>
     <span>5과목 2,018문항</span>
   </footer>
@@ -287,17 +464,22 @@ var QIDS = {
   "practice": "20-25 20-26 20-27 20-28 20-29 20-30 20-31 20-32 20-33 20-34 20-35 20-36 20-37 20-38 20-39 20-40 20-41 20-42 20-43 20-44 20-45 20-46 20-47 20-48 20-65 20-66 20-67 20-68 20-69 20-70 20-71 20-72 20-73 20-74 20-75 20-76 20-77 20-78 20-79 20-80 21-25 21-26 21-27 21-28 21-29 21-30 21-31 21-32 21-33 21-34 21-35 21-36 21-37 21-38 21-39 21-40 21-41 21-42 21-43 21-44 21-45 21-46 21-47 21-48 21-65 21-66 21-67 21-68 21-69 21-70 21-71 21-72 21-73 21-74 21-75 21-76 21-77 21-78 21-79 21-80 22-25 22-26 22-27 22-28 22-29 22-30 22-31 22-32 22-33 22-34 22-35 22-36 22-37 22-38 22-39 22-40 22-41 22-42 22-43 22-44 22-45 22-46 22-47 22-48 22-65 22-66 22-67 22-68 22-69 22-70 22-71 22-72 22-73 22-74 22-75 22-76 22-77 22-78 22-79 22-80 23-25 23-26 23-27 23-28 23-29 23-30 23-31 23-32 23-33 23-34 23-35 23-36 23-37 23-38 23-39 23-40 23-41 23-42 23-43 23-44 23-45 23-46 23-47 23-48 23-65 23-66 23-67 23-68 23-69 23-70 23-71 23-72 23-73 23-74 23-75 23-76 23-77 23-78 23-79 23-80 24-25 24-26 24-27 24-28 24-29 24-30 24-31 24-32 24-33 24-34 24-35 24-36 24-37 r29-077 24-38 24-39 24-40 24-41 24-42 24-43 24-44 24-45 24-46 24-47 24-48 24-65 24-66 24-67 24-68 24-69 24-70 24-71 24-72 24-73 24-74 24-75 24-76 24-77 24-78 24-79 24-80 25-25 25-26 25-27 25-28 25-29 25-30 25-31 25-32 25-33 25-34 25-35 25-36 25-37 25-38 25-39 25-40 25-41 25-42 25-43 25-44 25-45 25-46 25-47 25-48 25-65 25-66 25-67 25-68 25-69 25-70 25-71 25-72 25-73 25-74 25-75 25-76 25-77 25-78 25-79 25-80 26-25 26-26 26-27 26-28 26-29 26-30 26-31 26-32 26-33 26-34 26-35 26-36 26-37 26-38 26-39 26-40 26-41 26-42 26-43 26-44 26-45 26-46 26-47 26-48 26-65 26-66 26-67 26-68 26-69 26-70 26-71 26-72 26-73 26-74 26-75 26-76 26-77 26-78 26-79 26-80 27-25 27-26 27-27 27-28 27-29 27-30 27-31 27-32 27-33 27-34 27-35 27-36 27-37 27-38 27-39 r29-039 r29-067 27-40 27-41 27-42 27-43 27-44 27-45 27-46 27-47 27-48 27-65 r29-029 r29-065 r29-066 27-66 27-67 27-68 27-69 27-70 27-71 27-72 27-73 27-74 27-75 27-76 27-77 27-78 27-79 27-80 28-25 28-26 28-27 28-28 28-29 r29-030 r29-068 28-30 28-31 r29-027 28-32 r29-025 r29-026 r29-028 28-33 28-34 28-35 28-36 r29-034 r29-035 r29-036 28-37 28-38 28-39 28-40 28-41 28-42 r29-041 r29-044 28-43 28-44 28-45 28-46 28-47 28-48 r29-043 r29-079 28-65 28-66 28-67 28-68 r29-042 r29-080 28-69 r29-031 28-70 28-71 r29-032 r29-069 28-72 r29-033 r29-070 r29-071 r29-072 28-73 28-74 28-75 r29-037 r29-038 r29-040 r29-048 r29-074 r29-075 28-76 28-77 r29-045 r29-046 r29-078 28-78 r29-073 r29-076 28-79 28-80 r29-047".split(" ")
 };
 
+
 "use strict";
 /* ═══════════════════════════════════════════════════════════════════════════
-   2027 주택관리사보 공부 홈 (study-home.html) — 단독 대문 페이지
-   · D-day : 2027-06-26 1차 시험까지 남은 날 (한국시간 날짜 기준 매번 계산)
-   · 클라우드 요약 : export-notes.html 과 같은 MantleDB 문서를 읽어(읽기만)
-                     '전체 푼 문항 / 남은 오답' 을 배지에 표시.
-                     하나라도 받지 못하면 안내 없이 배지를 숨긴다.
+   2027 주택관리사보 공부 홈 — 학습 진도 대시보드 + 통합 메뉴
+   · D-day : 제30회 1차 2027-06-26 · 2차 2027-09-25 (한국시간 날짜 기준 매번 계산)
+   · 클라우드 진도 요약 : MantleDB 문서를 읽어(GET 만 · 쓰기 없음)
+       전체 푼 문항 / 2,018 · 전체 정답률 · 남은 오답 수 · 가장 약한 과목
+       과목별 진행률 막대(누르면 해당 과목 CBT로 이동)
+     하나도 못 읽으면 숫자를 바꾸지 않고 '못 불러왔습니다' 안내와 다시 버튼을 보여 준다.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function(){
-  /* ── 1. D-day ─────────────────────────────────────────────────────── */
-  var EXAM_Y = 2027, EXAM_M = 6, EXAM_D = 26;
+  /* ── 1. D-day (1차 · 2차) ─────────────────────────────────────────── */
+  var EXAMS = [
+    { id:'dday1', y:2027, m:6, d:26 },
+    { id:'dday2', y:2027, m:9, d:25 }
+  ];
   var WD = ['일','월','화','수','목','금','토'];
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
   function kstNow(){ return new Date(Date.now() + 9 * 3600 * 1000); }   /* KST = UTC+9 */
@@ -305,10 +487,12 @@ var QIDS = {
     var n = kstNow();
     var ty = n.getUTCFullYear(), tm = n.getUTCMonth() + 1, td = n.getUTCDate();
     var todayU = Date.UTC(ty, tm - 1, td);
-    var examU  = Date.UTC(EXAM_Y, EXAM_M - 1, EXAM_D);
-    var days = Math.round((examU - todayU) / 86400000);
-    var el = document.getElementById('ddayNum');
-    if (el) el.textContent = days > 0 ? ('D-' + days) : (days === 0 ? 'D-DAY' : ('D+' + (-days)));
+    EXAMS.forEach(function(ex){
+      var examU = Date.UTC(ex.y, ex.m - 1, ex.d);
+      var days = Math.round((examU - todayU) / 86400000);
+      var el = document.getElementById(ex.id);
+      if (el) el.textContent = days > 0 ? ('D-' + days) : (days === 0 ? 'D-DAY' : ('D+' + (-days)));
+    });
     var tt = document.getElementById('todayTxt');
     if (tt) tt.textContent = '오늘 ' + ty + '.' + pad2(tm) + '.' + pad2(td) + ' (' + WD[new Date(todayU).getUTCDay()] + ')';
   }
@@ -316,21 +500,26 @@ var QIDS = {
   setInterval(renderDDay, 60000);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden) renderDDay(); });
 
-  /* ── 2. 클라우드 요약 배지 (MantleDB · 읽기만) ───────────────────── */
+  /* ── 2. 클라우드 진도 대시보드 (MantleDB · 읽기 전용 GET) ─────────── */
   var NS = 'sin-cbt-8f63a95fe0dabf99ceeaf55a';
   var CLOUD = 'https://mantledb.sh/v2/' + NS + '/s/';
   var SUBJECTS = [
-    { sid:'accounting', ids: QIDS.accounting },
-    { sid:'facilities', ids: QIDS.facilities },
-    { sid:'minbeop',    ids: QIDS.minbeop    },
-    { sid:'3law',       ids: QIDS['3law']    },
-    { sid:'practice',   ids: QIDS.practice   }
+    { sid:'accounting', key:'accounting', name:'회계원리', ids: QIDS.accounting },
+    { sid:'facilities', key:'facilities', name:'시설개론', ids: QIDS.facilities },
+    { sid:'minbeop',    key:'minbeop',    name:'민법',     ids: QIDS.minbeop    },
+    { sid:'3law',       key:'3law',       name:'관계법규', ids: QIDS['3law']    },
+    { sid:'practice',   key:'practice',   name:'관리실무', ids: QIDS.practice   }
   ];
   var TOTAL_Q = 0;
-  SUBJECTS.forEach(function(s){ s.set = new Set(s.ids); TOTAL_Q += s.ids.length; });
+  SUBJECTS.forEach(function(s){ s.set = new Set(s.ids); s.total = s.ids.length; TOTAL_Q += s.total; });
 
   function isObj(o){ return o && typeof o === 'object' && !Array.isArray(o); }
   function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function pctText(correct, done){
+    if (!done) return null;
+    var v = Math.round(correct / done * 1000) / 10;
+    return (v % 1 === 0) ? v.toFixed(0) : v.toFixed(1);
+  }
   function b64ToU8(str){
     var s = atob(str), a = new Uint8Array(s.length);
     for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
@@ -368,57 +557,113 @@ var QIDS = {
       return r.json();
     }).then(unpack);
   }
-  function isGraded(g){ return g === 1 || g === true || g === 0 || g === false; }
   function isTrue(v){ return v === 1 || v === true; }
-  function summarize(docs){
-    var done = 0, wrongLeft = 0;
-    SUBJECTS.forEach(function(s, idx){
-      var d = docs[idx] || {};      /* docs 는 SUBJECTS 와 같은 순서의 배열 */
-      var ans = d.ans || {}, mis = d.mis || {}, ws = d.ws || {};
-      /* 푼 문항 = 채점 완료(맞음/틀림). -1/-2/-3 은 제외 */
-      Object.keys(ans).forEach(function(k){
-        if (!s.set.has(k)) return;
-        var v = ans[k];
-        if (!Array.isArray(v) || v.length < 2 || !isGraded(v[1])) return;
-        done++;
-      });
-      /* 남은 오답 = mis>0 이면서 오답 졸업(ws g=1)이 아닌 문항 */
-      Object.keys(mis).forEach(function(k){
-        if (!s.set.has(k)) return;
-        var n = +mis[k];
-        if (!(n > 0)) return;
-        var e = ws[k], grad = false;
-        if (Array.isArray(e) && e.length > 1) grad = isTrue(e[1]);
-        else if (isObj(e)) grad = !!e.g;
-        if (!grad) wrongLeft++;
-      });
+  function isFalse(v){ return v === 0 || v === false; }
+  /* 과목 한 곳의 기록 집계 — 푼 문항 = 채점 완료(맞음/틀림), -1·-2·-3 은 제외 */
+  function statOf(s, d){
+    d = d || {};
+    var ans = d.ans || {}, mis = d.mis || {}, ws = d.ws || {};
+    var done = 0, correct = 0, wrongLeft = 0;
+    Object.keys(ans).forEach(function(k){
+      if (!s.set.has(k)) return;
+      var v = ans[k];
+      if (!Array.isArray(v) || v.length < 2) return;
+      if (isTrue(v[1])){ done++; correct++; }
+      else if (isFalse(v[1])){ done++; }
     });
-    return { done: done, wrongLeft: wrongLeft };
+    /* 남은 오답 = mis>0 이면서 오답 졸업(ws g=1)이 아닌 문항 */
+    Object.keys(mis).forEach(function(k){
+      if (!s.set.has(k)) return;
+      var n = +mis[k];
+      if (!(n > 0)) return;
+      var e = ws[k], grad = false;
+      if (Array.isArray(e) && e.length > 1) grad = isTrue(e[1]);
+      else if (isObj(e)) grad = !!e.g;
+      if (!grad) wrongLeft++;
+    });
+    return { done: done, correct: correct, wrongLeft: wrongLeft, pct: pctText(correct, done) };
   }
-  function showSummary(docs){
-    var bar = document.getElementById('cloudBar');
-    if (!bar) return;
-    var sum = summarize(docs);
-    var doneEl = document.getElementById('cbDone');
-    var wrongEl = document.getElementById('cbWrong');
-    var totalEl = document.getElementById('cbTotal');
-    if (doneEl) doneEl.textContent = fmt(sum.done);
-    if (totalEl) totalEl.textContent = fmt(TOTAL_Q);
-    if (wrongEl) wrongEl.textContent = fmt(sum.wrongLeft);
-    bar.hidden = false;
+  function setText(id, txt){ var el = document.getElementById(id); if (el) el.textContent = txt; }
+  function setState(kind){
+    var el = document.getElementById('dashState');
+    var retry = document.getElementById('dashRetry');
+    if (el){
+      el.className = 'dash-state' + (kind === 'live' ? ' ok' : ((kind === 'fail' || kind === 'part') ? ' warn' : ''));
+      el.textContent = kind === 'load' ? '☁️ 불러오는 중…' :
+                       kind === 'live' ? '☁️ 실시간 반영' :
+                       kind === 'part' ? '⚠️ 일부 과목 못 읽음' :
+                                         '⚠️ 기록을 못 불러왔습니다';
+    }
+    if (retry) retry.hidden = !(kind === 'fail' || kind === 'part');
   }
-  function loadSummary(){
+  function renderDash(docs){
+    var tDone = 0, tCorrect = 0, tWrong = 0, weakest = null;
+    SUBJECTS.forEach(function(s, i){
+      var doc = docs[i];
+      var row = document.querySelector('.srow[data-sid="' + s.sid + '"]');
+      if (doc === null){
+        /* 이 과목만 못 읽음 — 숫자를 지우고 '–' */
+        setText('dn-' + s.key, '–');
+        setText('dt-' + s.key, fmt(s.total));
+        setText('acc-' + s.key, '–');
+        var f0 = document.getElementById('bar-' + s.key);
+        if (f0) f0.style.width = '0%';
+        if (row){ row.classList.add('miss'); row.removeAttribute('aria-label'); }
+        return;
+      }
+      var st = statOf(s, doc);
+      tDone += st.done; tCorrect += st.correct; tWrong += st.wrongLeft;
+      setText('dn-' + s.key, fmt(st.done));
+      setText('dt-' + s.key, fmt(s.total));
+      setText('acc-' + s.key, st.pct === null ? '–' : st.pct + '%');
+      var fill = document.getElementById('bar-' + s.key);
+      if (fill) fill.style.width = (s.total ? Math.min(100, st.done / s.total * 100) : 0).toFixed(1) + '%';
+      if (row){
+        row.classList.remove('miss');
+        row.setAttribute('aria-label', s.name + ' — 푼 문항 ' + st.done + '/' + s.total +
+          ', 정답률 ' + (st.pct === null ? '기록 없음' : st.pct + '%') + ' · 누르면 이동');
+      }
+      if (st.done > 0){
+        var ratio = st.correct / st.done;
+        if (!weakest || ratio < weakest.ratio ||
+            (ratio === weakest.ratio && st.wrongLeft > weakest.st.wrongLeft)){
+          weakest = { s: s, st: st, ratio: ratio };
+        }
+      }
+    });
+    var totalPct = pctText(tCorrect, tDone);
+    setText('dTotal', fmt(TOTAL_Q));
+    setText('dDone', fmt(tDone));
+    setText('dAcc', totalPct === null ? '–' : totalPct);
+    setText('dAccU', totalPct === null ? '' : '%');
+    setText('dWrong', fmt(tWrong));
+    if (weakest){
+      setText('dWeak', weakest.s.name);
+      setText('dWeakAcc', weakest.st.pct + '%');
+    } else {
+      setText('dWeak', '–');
+      setText('dWeakAcc', '');
+    }
+  }
+  function loadDash(){
+    setState('load');
     var jobs = SUBJECTS.map(function(s){
-      return fetchDoc(s.sid).catch(function(){ return null; });
+      return fetchDoc(s.sid).then(function(doc){ return { ok: true, doc: doc || {} }; })
+                           .catch(function(){ return { ok: false, doc: null }; });
     });
-    Promise.all(jobs).then(function(docs){
-      /* 한 과목이라도 못 받으면 반쪽 숫자가 되므로 배지를 그냥 숨긴다(안내 없음) */
-      for (var i = 0; i < docs.length; i++){ if (docs[i] === null) return; }
-      showSummary(docs);
-    }).catch(function(){ /* 실패: 숨김 유지 */ });
+    Promise.all(jobs).then(function(res){
+      var okCount = 0, docs = [];
+      res.forEach(function(r){ if (r.ok) okCount++; docs.push(r.ok ? r.doc : null); });
+      if (okCount === 0){ setState('fail'); return; }       /* 하나도 못 읽으면 숫자는 '–' 그대로 */
+      renderDash(docs);
+      setState(okCount === SUBJECTS.length ? 'live' : 'part');
+    }).catch(function(){ setState('fail'); });
   }
-  loadSummary();
+  var retryBtn = document.getElementById('dashRetry');
+  if (retryBtn) retryBtn.addEventListener('click', loadDash);
+  loadDash();
 })();
+
 </script>
 </body>
 </html>
