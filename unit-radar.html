@@ -416,7 +416,7 @@ const SUBJ = [{"k":"accounting","n":"회계원리","f":"my-accounting.html","sid
       box.innerHTML = '<div class="empty">조건에 맞는 단원이 없습니다.<br>「미완료만」을 끄면 전체 단원이 보입니다.</div>';
       return;
     }
-    var html = '', lastPart = null, curSubj = null;
+    var html = '';
     if (state.tab === 'ALL'){
       /* 전체 탭 — 정렬이 과목을 섞으므로 과목 머리글 대신 카드마다 과목 태그를 붙인다 */
       sortRows(rows).forEach(function(x){ html += unitHTML(x, true); });
@@ -425,17 +425,27 @@ const SUBJ = [{"k":"accounting","n":"회계원리","f":"my-accounting.html","sid
     }
     var subj = SUBJ.filter(function(s){ return s.k === state.tab; })[0];
     var ordered2 = sortRows(rows);
-    /* 과목 안에서는 PART 순서를 유지하되, 정렬 결과를 PART별로 나눠 담는다 */
+    /* PART는 한 번씩만 머리글로 나오게 — 약점 우선이면 PART 평균 정답률이 낮은 순,
+       비중 순이면 PART 문항 수가 많은 순으로 PART 자체를 먼저 줄 세운다. */
+    var byPart = {};
     ordered2.forEach(function(x){
-      var pn = subj.parts[x.r.u.p] || '전체';
-      if (pn !== lastPart){
-        var pr = ordered2.filter(function(y){ return (subj.parts[y.r.u.p] || '전체') === pn; });
-        var ps = sumUp(pr.map(function(y){ return y.r; }));
-        html += '<div class="part"><h2>' + esc(pn) + '</h2><span>' + ps.units + '단원 · ' +
-          (ps.rate === null ? '미시작' : ps.rate + '%') + '</span></div>';
-        lastPart = pn;
-      }
-      html += unitHTML(x, false);
+      var pi = x.r.u.p;
+      (byPart[pi] = byPart[pi] || []).push(x);
+    });
+    var partKeys = Object.keys(byPart).map(Number);
+    partKeys.sort(function(a, b){
+      var sa = sumUp(byPart[a].map(function(y){ return y.r; })), sb = sumUp(byPart[b].map(function(y){ return y.r; }));
+      if (state.sort === 'weight') return (sb.total - sa.total) || (a - b);
+      var ra = sa.rate === null ? 999 : sa.rate, rb = sb.rate === null ? 999 : sb.rate;
+      return (ra - rb) || (sb.wrong - sa.wrong) || (a - b);
+    });
+    partKeys.forEach(function(pi){
+      var pr = byPart[pi];
+      var ps = sumUp(pr.map(function(y){ return y.r; }));
+      var pn = subj.parts[pi] || '전체';
+      html += '<div class="part"><h2>' + esc(pn) + '</h2><span>' + ps.units + '단원 · ' + fmt(ps.total) + '문항 · ' +
+        (ps.rate === null ? '미시작' : ps.rate + '%') + '</span></div>';
+      pr.forEach(function(x){ html += unitHTML(x, false); });
     });
     box.innerHTML = html;
   }
