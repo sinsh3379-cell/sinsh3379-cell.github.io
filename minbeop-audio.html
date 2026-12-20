@@ -90,10 +90,20 @@ button{font-family:inherit}
 .speed{flex:1 1 0;border:1px solid var(--line);background:var(--card);color:var(--grey);
   border-radius:10px;padding:8px 0;font-size:13px;font-weight:800;cursor:pointer;font-variant-numeric:tabular-nums}
 .speed.on{background:var(--navy-l);color:#fff;border-color:var(--navy-l)}
+
+/* 오프라인 저장 */
+.offline-row{margin-top:10px}
+.off-btn{width:100%;border:1px solid #bfd6ee;background:var(--soft);color:var(--navy-l);
+  border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:800;letter-spacing:-.2px;cursor:pointer}
+.off-btn:active{background:var(--soft2)}
+.off-btn.on{background:var(--chgbg);border-color:#b8dcc4;color:var(--chg)}
+.off-btn:disabled{opacity:.55}
+.off-note{margin:6px 0 0;font-size:11px;line-height:1.5;color:var(--grey);text-align:center;letter-spacing:-.1px;word-break:keep-all}
+
 .status{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600;text-align:center;
   letter-spacing:-.1px;min-height:18px;word-break:keep-all}
 
-/* 대본 목록 */
+/* 대본·기출 목록 */
 .script{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
 .script summary{list-style:none;cursor:pointer;padding:14px 14px;font-size:14.5px;font-weight:800;
   letter-spacing:-.3px;display:flex;align-items:center;justify-content:space-between;gap:8px;word-break:keep-all}
@@ -101,12 +111,24 @@ button{font-family:inherit}
 .script summary::after{content:'▾';flex:none;font-size:14px;color:var(--grey);transition:transform .15s}
 .script[open] summary::after{transform:rotate(180deg)}
 .script summary .sg{font-size:11px;font-weight:700;color:var(--grey);margin-left:auto;white-space:nowrap}
-.slist{margin:0;padding:0 14px 14px;list-style:none}
-.slist li{padding:11px 0;border-top:1px solid var(--line2)}
-.sq{margin:0;font-size:13.5px;font-weight:800;line-height:1.55;color:var(--ink);letter-spacing:-.2px;word-break:keep-all}
-.sq .no{display:inline-block;min-width:22px;color:var(--navy-l);font-weight:800}
-.sa{margin:5px 0 0;font-size:13px;line-height:1.6;color:var(--ink2);letter-spacing:-.15px;word-break:keep-all}
-.sa b{color:var(--chg);font-weight:800;margin-right:4px}
+.qlist{padding:0 12px 12px}
+.qcard{border:1px solid var(--line2);border-radius:12px;padding:12px 12px 11px;margin-top:10px;background:var(--bg)}
+.qcard:first-child{margin-top:0}
+.qmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}
+.qno{display:inline-block;padding:3px 8px;border-radius:8px;background:var(--navy-l);color:#fff;font-size:11px;font-weight:800;letter-spacing:-.2px}
+:root[data-theme="dark"] .qno{color:#0c2542}
+.qid{font-size:11.5px;font-weight:800;color:var(--ink2);letter-spacing:-.1px}
+.qunit{font-size:10.5px;font-weight:700;color:var(--grey);margin-left:auto;white-space:nowrap}
+.qstem{margin:0;font-size:13.5px;font-weight:800;line-height:1.55;color:var(--ink);letter-spacing:-.2px;word-break:keep-all}
+.qconv{margin:4px 0 0;font-size:11px;line-height:1.5;color:var(--grey);letter-spacing:-.1px;word-break:keep-all}
+.clist{margin:8px 0 0;padding:0;list-style:none}
+.clist li{padding:9px 0;border-top:1px solid var(--line)}
+.ct{margin:0;font-size:13px;font-weight:700;line-height:1.55;color:var(--ink);letter-spacing:-.15px;word-break:keep-all}
+.cn{display:inline-block;min-width:20px;color:var(--navy-l);font-weight:800}
+.cr{margin:4px 0 0;font-size:12px;line-height:1.55;color:var(--ink2);letter-spacing:-.1px;word-break:keep-all}
+.cr b{color:var(--chg);font-weight:800;margin-right:4px}
+.qkey{margin:8px 0 0;padding:8px 10px;border-radius:9px;background:var(--soft);font-size:12px;line-height:1.55;color:var(--ink2);letter-spacing:-.1px;word-break:keep-all}
+.qkey b{display:inline-block;color:var(--navy-l);font-weight:800;margin-right:4px}
 
 .foot{margin:12px 4px 0;font-size:11.5px;line-height:1.6;color:var(--grey);text-align:center;word-break:keep-all}
 .foot a{color:var(--navy-l);font-weight:800;text-decoration:none}
@@ -119,7 +141,7 @@ button{font-family:inherit}
     <div class="hd-top">
       <div>
         <div class="hd-t">🎧 민법총칙 핵심 지문 오디오북</div>
-        <div class="hd-sub">1편 · 옳은 법리 <b>18개</b> · 약 <b>4분 37초</b> · 잠금화면 이어듣기</div>
+        <div class="hd-sub">1편 · 대표 기출 <b>5문제</b> · 옳은 지문 <b>25개</b> · 약 <b>5분 57초</b> · 잠금화면 이어듣기</div>
       </div>
       <div class="hd-btns">
         <button type="button" class="hd-ico" id="themeBtn" aria-label="밝기 전환">🌙</button>
@@ -133,7 +155,7 @@ button{font-family:inherit}
       <div class="hero">
         <div class="hero-art" aria-hidden="true">🎧</div>
         <div class="hero-txt">
-          <div class="track-t">민법총칙 핵심 지문 18선</div>
+          <div class="track-t">민법총칙 대표 기출 5문제 · 25지문</div>
           <div class="track-s">질문자 · 해설 2인 대화 낭독</div>
         </div>
       </div>
@@ -160,85 +182,87 @@ button{font-family:inherit}
         <button type="button" class="speed" data-rate="1.5" aria-label="1.5배속">1.5x</button>
       </div>
 
+      <div class="offline-row">
+        <button type="button" class="off-btn" id="offBtn" aria-pressed="false">📥 오프라인 저장</button>
+        <p class="off-note" id="offNote">크롬 저장소에만 저장됩니다 · 다운로드 폴더에 파일이 생기지 않습니다.</p>
+      </div>
+
       <div class="status" id="status" role="status" aria-live="polite">재생 버튼을 누르면 시작됩니다.</div>
     </section>
 
     <details class="script" id="scriptBox">
-      <summary>📖 핵심 지문 대본 18개 <span class="sg">펼쳐서 눈으로 확인</span></summary>
-      <ol class="slist">
-        <li>
-          <p class="sq"><span class="no">1.</span>태아는 유류분권에 관하여 이미 출생한 것으로 본다.</p>
-          <p class="sa"><b>정답</b>태아는 상속순위에서 이미 출생한 것으로 보아 상속인이 되므로, 유류분권도 가집니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">2.</span>태아는 불법행위로 인한 손해배상청구권과 상속, 유증에 관하여 이미 출생한 것으로 본다.</p>
-          <p class="sa"><b>정답</b>민법은 손해배상청구와 상속, 유증 등 명문이 있는 경우에만 태아를 출생한 것으로 보며, 채무불이행이나 증여는 포함되지 않습니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">3.</span>미성년자가 상대방에게 자신이 능력자라고 말했더라도, 법정대리인의 동의 없이 한 행위는 취소할 수 있다.</p>
-          <p class="sa"><b>정답</b>단순히 능력자라고 말한 것은 속임수가 아니므로, 취소권이 그대로 남습니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">4.</span>특정후견인이 선임되어도 피특정후견인의 행위능력은 제한되지 않는다.</p>
-          <p class="sa"><b>정답</b>특정후견은 특정 사무를 후원하는 제도로, 행위능력을 제한하는 규정이 없습니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">5.</span>진의 아닌 의사표시는 원칙적으로 유효하고, 상대방이 진의 아님을 알았거나 알 수 있었을 때 무효이다.</p>
-          <p class="sa"><b>정답</b>상대방 보호를 위해 원칙은 유효이고, 상대방이 알았거나 알 수 있었을 때만 무효입니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">6.</span>통정허위표시의 제3자는 특별한 사정이 없는 한 선의로 추정된다.</p>
-          <p class="sa"><b>정답</b>악의라는 사실은 무효를 주장하는 자가 증명해야 합니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">7.</span>통정허위표시에서 제3자가 악의여도 전득자가 선의이면, 그 전득자에게 무효를 주장할 수 없다.</p>
-          <p class="sa"><b>정답</b>제3자에는 전득자도 포함되므로, 선의의 전득자는 보호됩니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">8.</span>표의자에게 중대한 과실이 있었는지는 취소를 막으려는 상대방이 증명해야 한다.</p>
-          <p class="sa"><b>정답</b>착오를 이유로 한 취소에서 중대한 과실은 상대방이 주장하고 증명합니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">9.</span>상대방이 착오를 알면서 이용했다면, 표의자에게 중대한 과실이 있어도 취소할 수 있다.</p>
-          <p class="sa"><b>정답</b>상대방이 착오를 이용한 때에는 중대한 과실이 있어도 취소할 수 있습니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">10.</span>상대방의 대리인이 한 기망행위는 제3자의 사기가 아니므로, 표의자는 바로 사기를 이유로 취소할 수 있다.</p>
-          <p class="sa"><b>정답</b>상대방의 대리인은 상대방과 동일시되는 자라서 제3자의 사기가 아닙니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">11.</span>강박으로 의사결정의 자유가 완전히 박탈된 상태에서 한 의사표시는 무효이다.</p>
-          <p class="sa"><b>정답</b>자유가 완전히 박탈된 의사표시는 무효이고, 단순한 강박은 취소 사유에 그칩니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">12.</span>대리권 남용의 경우에도 진의 아닌 의사표시에 관한 규정이 유추적용될 수 있다.</p>
-          <p class="sa"><b>정답</b>판례는 특별한 사정이 없는 한 대리권 남용에도 진의 아닌 의사표시 규정을 유추적용합니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">13.</span>표현대리가 성립하면 상대방에게 과실이 있어도, 본인의 책임을 과실상계로 줄일 수 없다.</p>
-          <p class="sa"><b>정답</b>표현대리가 성립하면 본인은 전적인 책임을 지고, 과실상계를 유추적용할 수 없습니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">14.</span>무권대리행위의 추인은 다른 의사표시가 없으면 계약을 한 때에 소급하여 효력이 생긴다.</p>
-          <p class="sa"><b>정답</b>무권대리행위의 추인은 원칙적으로 계약 시로 소급합니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">15.</span>성취할 수 없는 조건이 정지조건이면 그 법률행위는 무효이고, 해제조건이면 조건 없는 법률행위가 된다.</p>
-          <p class="sa"><b>정답</b>정지조건은 권리 발생을 막으므로 무효이고, 해제조건이면 조건이 없는 것과 같습니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">16.</span>매달 지급되는 집합건물의 관리비 채권의 소멸시효기간은 3년이다.</p>
-          <p class="sa"><b>정답</b>한 달 이내의 기간으로 정한 금전채권이라, 3년의 단기소멸시효가 적용됩니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">17.</span>채권은 10년간 행사하지 않으면 소멸시효가 완성되지만, 소유권은 소멸시효에 걸리지 않는다.</p>
-          <p class="sa"><b>정답</b>소멸시효는 채권 등 재산권에 적용되고, 소유권에는 적용되지 않습니다.</p>
-        </li>
-        <li>
-          <p class="sq"><span class="no">18.</span>최고 후 6개월 안에 가압류하면 그 최고로 시효가 중단된다.</p>
-          <p class="sa"><b>정답</b>최고는 6개월 안에 재판상의 청구나 압류, 가압류, 가처분 등을 해야 시효중단의 효력이 생깁니다.</p>
-        </li>
-      </ol>
+      <summary>📖 대표 기출 5문제 · 옳은 지문 25개 <span class="sg">펼쳐서 눈으로 확인</span></summary>
+      <div class="qlist">
+        <section class="qcard" data-qid="r22-003">
+          <div class="qmeta"><span class="qno">문제 1</span><span class="qid">제22회 3번 · r22-003</span><span class="qunit">CHAPTER 01 자연인</span></div>
+          <p class="qstem">태아의 권리능력에 관한 설명으로 옳은 것은? (다툼이 있으면 판례에 따름)</p>
+          <p class="qconv">원문은 ‘옳은 것’을 고르는 문제 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+          <ol class="clist">
+            <li><p class="ct"><span class="cn">①</span>태아는 유류분권에 관하여 이미 출생한 것으로 본다.</p><p class="cr"><b>핵심</b>태아는 상속인이 되고, 유류분은 상속인의 권리라서 태아도 유류분권을 가집니다.</p></li>
+            <li><p class="ct"><span class="cn">②</span>태아인 동안에는 법정대리인이 없으므로, 모가 태아를 대리하여 법률행위를 할 수 없다.</p><p class="cr"><b>핵심</b>태아는 살아서 출생할 때 권리능력을 소급 취득하므로, 태아인 동안에는 법정대리인이 없습니다.</p></li>
+            <li><p class="ct"><span class="cn">③</span>태아가 타인의 불법행위로 사산되면, 권리능력을 취득하지 못하므로 손해배상청구권이 생기지 않는다.</p><p class="cr"><b>핵심</b>사산되면 권리능력을 취득하지 못하므로, 손해배상청구권은 생기지 않습니다.</p></li>
+            <li><p class="ct"><span class="cn">④</span>태아를 피보험자로 하는 상해보험계약도 계약자유의 원칙상 유효하다.</p><p class="cr"><b>핵심</b>출생 전 태아도 상해보험의 피보험자로 삼을 수 있습니다.</p></li>
+            <li><p class="ct"><span class="cn">⑤</span>방식을 갖추지 못하여 무효인 태아에 대한 유증은 증여로서의 효력도 없다.</p><p class="cr"><b>핵심</b>증여는 계약이라 태아에게 증여의 권리능력이 없어, 유증을 증여로 살릴 수 없습니다.</p></li>
+          </ol>
+          <p class="qkey"><b>핵심 포인트</b>태아 = 상속·대습상속·유증·유류분·불법행위 손해배상에서만 「이미 출생」, 증여·법정대리는 안 된다.</p>
+        </section>
+
+        <section class="qcard" data-qid="r22-014">
+          <div class="qmeta"><span class="qno">문제 2</span><span class="qid">제22회 14번 · r22-014</span><span class="qunit">CHAPTER 03 의사표시</span></div>
+          <p class="qstem">의사와 표시의 불일치에 관한 설명으로 옳은 것은? (다툼이 있으면 판례에 따름)</p>
+          <p class="qconv">원문은 ‘옳은 것’을 고르는 문제 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+          <ol class="clist">
+            <li><p class="ct"><span class="cn">①</span>진의 아닌 의사표시에서 진의란, 특정한 내용의 의사표시를 하고자 하는 표의자의 생각을 뜻한다.</p><p class="cr"><b>핵심</b>진의란 특정한 내용의 의사표시를 하고자 하는 표의자의 생각입니다.</p></li>
+            <li><p class="ct"><span class="cn">②</span>진의 아닌 의사표시는 상대방이 진의 아님을 알았거나 알 수 있었을 때 무효이므로, 상대방의 과실도 효력에 영향을 미친다.</p><p class="cr"><b>핵심</b>상대방이 알았거나 알 수 있었을 때 무효이므로, 과실도 효력에 영향을 줍니다.</p></li>
+            <li><p class="ct"><span class="cn">③</span>통정허위표시에 기초하여 새로운 이해관계를 맺은 제3자는 특별한 사정이 없는 한 선의로 추정된다.</p><p class="cr"><b>핵심</b>악의라는 사실은 무효를 주장하는 자가 증명해야 합니다.</p></li>
+            <li><p class="ct"><span class="cn">④</span>부동산의 가장양수인으로부터 소유권이전등기청구권 보전의 가등기를 받은 자도 통정허위표시의 제3자에 해당한다.</p><p class="cr"><b>핵심</b>허위표시를 기초로 새로운 법률상 이해관계를 맺은 제3자에 해당합니다.</p></li>
+            <li><p class="ct"><span class="cn">⑤</span>채무자의 법률행위가 채권자취소권의 대상이 되더라도, 통정허위표시의 요건을 갖추면 무효이다.</p><p class="cr"><b>핵심</b>통정허위표시로 무효인 행위도 채권자취소권의 대상이 됩니다.</p></li>
+          </ol>
+          <p class="qkey"><b>핵심 포인트</b>통정허위표시 제3자 = 선의 추정 · 가장양수인에게서 가등기 받은 자도 제3자.</p>
+        </section>
+
+        <section class="qcard" data-qid="r22-015">
+          <div class="qmeta"><span class="qno">문제 3</span><span class="qid">제22회 15번 · r22-015</span><span class="qunit">CHAPTER 03 의사표시</span></div>
+          <p class="qstem">착오 또는 사기에 의한 의사표시에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+          <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문제 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+          <ol class="clist">
+            <li><p class="ct"><span class="cn">①</span>당사자의 합의로 착오의 의사표시 취소에 관한 민법 제109조 제1항의 적용을 배제할 수 있다.</p><p class="cr"><b>핵심</b>제109조 제1항은 임의규정이므로, 합의로 적용을 배제할 수 있습니다.</p></li>
+            <li><p class="ct"><span class="cn">②</span>상대방의 대리인의 기망행위는 제3자의 기망행위가 아니므로, 표의자는 민법 제110조 제1항에 따라 바로 취소할 수 있다.</p><p class="cr"><b>핵심</b>상대방의 대리인 등 동일시할 수 있는 자의 사기는 제3자의 사기가 아닙니다.</p></li>
+            <li><p class="ct"><span class="cn">③</span>출연재산이 재단법인의 기본재산인지 여부는 착오에 의한 출연행위의 취소에 영향을 주지 않는다.</p><p class="cr"><b>핵심</b>출연행위에 중요부분의 착오가 있으면, 기본재산인지와 관계없이 취소할 수 있습니다.</p></li>
+            <li><p class="ct"><span class="cn">④</span>제3자의 기망행위로 불법행위가 성립한 경우, 피해자는 계약을 취소하지 않고도 제3자에게 손해배상을 청구할 수 있다.</p><p class="cr"><b>핵심</b>제3자의 사기로 불법행위가 성립하면, 계약을 취소하지 않고도 배상을 청구할 수 있습니다.</p></li>
+            <li><p class="ct"><span class="cn">⑤</span>착오로 표의자가 경제적인 불이익을 입지 않았다면, 법률행위 내용의 중요 부분의 착오라고 할 수 없다.</p><p class="cr"><b>핵심</b>착오로 경제적인 불이익을 입지 않았다면, 중요부분의 착오에 해당하지 않습니다.</p></li>
+          </ol>
+          <p class="qkey"><b>핵심 포인트</b>상대방의 대리인이 속임 = 상대방이 속인 것 → 제110조 제1항으로 바로 취소.</p>
+        </section>
+
+        <section class="qcard" data-qid="r21-019">
+          <div class="qmeta"><span class="qno">문제 4</span><span class="qid">제21회 19번 · r21-019</span><span class="qunit">CHAPTER 04 법률행위의 대리</span></div>
+          <p class="qstem">표현대리에 관한 설명으로 옳은 것은? (다툼이 있으면 판례에 따름)</p>
+          <p class="qconv">원문은 ‘옳은 것’을 고르는 문제 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+          <ol class="clist">
+            <li><p class="ct"><span class="cn">①</span>대리행위가 강행법규에 위반하여 무효인 경우에는 표현대리의 법리가 적용될 여지가 없다.</p><p class="cr"><b>핵심</b>강행법규 위반으로 무효인 대리행위에는 표현대리가 적용되지 않습니다.</p></li>
+            <li><p class="ct"><span class="cn">②</span>표현대리가 성립하는 경우, 과실상계의 법리를 유추적용하여 본인의 책임을 경감할 수 없다.</p><p class="cr"><b>핵심</b>표현대리가 성립하면 본인이 전적인 책임을 지고, 과실상계로 줄일 수 없습니다.</p></li>
+            <li><p class="ct"><span class="cn">③</span>유권대리의 주장 속에 표현대리의 주장이 포함되어 있다고 볼 수 없으므로, 표현대리는 따로 주장되어야 한다.</p><p class="cr"><b>핵심</b>유권대리의 주장에 표현대리의 주장이 포함된다고 볼 수 없으므로, 따로 주장되어야 합니다.</p></li>
+            <li><p class="ct"><span class="cn">④</span>대리권소멸 후의 표현대리에 관한 규정은 법정대리인의 대리권 소멸에도 적용된다.</p><p class="cr"><b>핵심</b>제129조의 표현대리는 법정대리인의 대리권 소멸에도 적용됩니다.</p></li>
+            <li><p class="ct"><span class="cn">⑤</span>대리권 소멸 후 선임된 복대리인의 대리행위에도, 상대방이 선의 무과실이면 표현대리가 성립할 수 있다.</p><p class="cr"><b>핵심</b>이 경우에도 상대방이 선의 무과실이면 표현대리가 성립합니다.</p></li>
+          </ol>
+          <p class="qkey"><b>핵심 포인트</b>표현대리 = 과실상계 × · 강행법규 위반 무효에 적용 × · 유권대리 주장에 포함 ×.</p>
+        </section>
+
+        <section class="qcard" data-qid="r25-014">
+          <div class="qmeta"><span class="qno">문제 5</span><span class="qid">제25회 14번 · r25-014</span><span class="qunit">CHAPTER 07 기간과 소멸시효</span></div>
+          <p class="qstem">소멸시효에 관한 설명으로 옳은 것은? (다툼이 있으면 판례에 따름)</p>
+          <p class="qconv">원문은 ‘옳은 것’을 고르는 문제 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+          <ol class="clist">
+            <li><p class="ct"><span class="cn">①</span>소멸시효의 이익은 미리 포기할 수 없다.</p><p class="cr"><b>핵심</b>소멸시효의 이익은 미리 포기하지 못합니다.</p></li>
+            <li><p class="ct"><span class="cn">②</span>1개월 단위로 지급되는 집합건물의 관리비채권의 소멸시효기간은 3년이다.</p><p class="cr"><b>핵심</b>1년 이내의 기간으로 정한 금전채권이라 3년의 단기소멸시효가 적용됩니다.</p></li>
+            <li><p class="ct"><span class="cn">③</span>부작위를 목적으로 하는 채권의 소멸시효는 계약체결 시가 아니라, 위반행위를 한 때부터 진행한다.</p><p class="cr"><b>핵심</b>부작위 채권은 의무를 어긴 때부터 시효가 진행됩니다.</p></li>
+            <li><p class="ct"><span class="cn">④</span>근저당권설정약정에 의한 근저당권설정등기청구권은 피담보채권과 별개로 소멸시효에 걸린다.</p><p class="cr"><b>핵심</b>근저당권설정등기청구권은 피담보채권과 별개로 소멸시효에 걸립니다.</p></li>
+            <li><p class="ct"><span class="cn">⑤</span>당사자가 본래와 다른 소멸시효 기산일을 주장하면, 법원은 그 주장한 기산일을 기준으로 계산해야 한다.</p><p class="cr"><b>핵심</b>변론주의상 법원은 당사자가 주장하는 기산일로 계산하며, 본래의 기산일로는 계산할 수 없습니다.</p></li>
+          </ol>
+          <p class="qkey"><b>핵심 포인트</b>1개월 단위로 지급되는 관리비채권은 3년의 단기소멸시효가 적용된다.</p>
+        </section>
+      </div>
     </details>
 
     <p class="foot">화면을 끄거나 잠가도 크롬 미디어 컨트롤에서 재생·일시정지·15초 이동이 됩니다.<br>마지막 위치와 재생 속도는 자동 저장됩니다. · <a href="minbeop.html">민법 CBT 열기</a></p>
@@ -261,10 +285,15 @@ button{font-family:inherit}
   var resumeRow = document.getElementById('resumeRow');
   var resumeBtn = document.getElementById('resumeBtn');
   var themeBtn = document.getElementById('themeBtn');
+  var offBtn = document.getElementById('offBtn');
+  var offNote = document.getElementById('offNote');
   var speedBtns = Array.prototype.slice.call(document.querySelectorAll('.speed'));
   var K_POS = 'mba1_pos', K_RATE = 'mba1_rate', K_THEME = 'mba_theme';
   var RATES = [0.9, 1, 1.2, 1.5];
+  var OFFLINE_CACHE = 'cbt-audio-v1';
+  var AUDIO_URL = new URL('audio/minbeop_01.mp3', document.baseURI).href;
   var savedPos = 0, seeking = false, lastSave = -1;
+  var offlineSaved = false, blobUrl = null, usingBlob = false, resumeAfterMeta = false;
 
   function fmt(sec){
     if (!isFinite(sec) || sec < 0) sec = 0;
@@ -285,6 +314,10 @@ button{font-family:inherit}
   }
   function savePos(force){
     if (!dur()) return;
+    if (audio.ended) {
+      try { localStorage.setItem(K_POS, '0'); } catch (e) {}
+      return;
+    }
     var t = audio.currentTime;
     if (!force && Math.abs(t - lastSave) < 0.9) return;
     lastSave = t;
@@ -333,7 +366,7 @@ button{font-family:inherit}
   }
 
   function showResume(t){
-    if (t > 3 && (!dur() || t < dur() - 3)) {
+    if (t > 0 && (!dur() || t < dur())) {
       savedPos = t;
       resumeBtn.textContent = '▶ 이어 듣기 (' + fmt(t) + ')';
       resumeRow.hidden = false;
@@ -345,7 +378,7 @@ button{font-family:inherit}
   function restore(){
     try {
       var p = parseFloat(localStorage.getItem(K_POS));
-      if (isFinite(p) && p > 3 && dur() && p < dur() - 3) {
+      if (isFinite(p) && p > 0 && dur() && p < dur()) {
         audio.currentTime = p;
         savedPos = p;
         showResume(p);
@@ -415,6 +448,11 @@ button{font-family:inherit}
   audio.addEventListener('loadedmetadata', function(){
     durEl.textContent = fmt(audio.duration);
     restore();
+    if (resumeAfterMeta) {
+      resumeAfterMeta = false;
+      var p = audio.play();
+      if (p && p.catch) p.catch(function(){});
+    }
     updateUI();
     updatePlayBtn();
   });
@@ -435,11 +473,77 @@ button{font-family:inherit}
   window.addEventListener('pagehide', function(){ savePos(true); });
   document.addEventListener('visibilitychange', function(){ if (document.hidden) savePos(true); });
 
+  /* 오프라인 저장 — 브라우저 Cache Storage(cbt-audio-v1)에만 저장 */
+  function setOfflineUI(saved, note){
+    offlineSaved = !!saved;
+    offBtn.textContent = saved ? '✅ 오프라인 저장됨 (삭제 가능)' : '📥 오프라인 저장';
+    offBtn.classList.toggle('on', !!saved);
+    offBtn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+    if (note) offNote.textContent = note;
+  }
+  function checkOfflineOnLoad(){
+    if (!('caches' in window)) {
+      offBtn.disabled = true;
+      offNote.textContent = '이 브라우저는 오프라인 저장을 지원하지 않습니다.';
+      return;
+    }
+    caches.open(OFFLINE_CACHE).then(function(cache){
+      return cache.match(AUDIO_URL);
+    }).then(function(res){
+      if (!res) { setOfflineUI(false); return; }
+      setOfflineUI(true, '오프라인 저장본으로 준비되었습니다 · 인터넷 없이도 재생됩니다.');
+      return res.blob().then(function(blob){
+        if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }
+        blobUrl = URL.createObjectURL(blob);
+        usingBlob = true;
+        audio.src = blobUrl;
+        audio.load();
+      });
+    }).catch(function(){});
+  }
+  function deleteOffline(){
+    offBtn.disabled = true;
+    caches.open(OFFLINE_CACHE).then(function(cache){
+      return cache.delete(AUDIO_URL);
+    }).then(function(){
+      setOfflineUI(false, '오프라인 저장본을 삭제했습니다 · 이제 인터넷에서 스트리밍합니다.');
+      if (usingBlob) {
+        savePos(true);
+        var wasPlaying = !audio.paused && !audio.ended;
+        usingBlob = false;
+        if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} blobUrl = null; }
+        resumeAfterMeta = wasPlaying;
+        audio.src = AUDIO_URL;
+        audio.load();
+      }
+    }).catch(function(){
+      offNote.textContent = '삭제에 실패했습니다. 다시 시도해 주세요.';
+    }).then(function(){ offBtn.disabled = false; });
+  }
+  offBtn.addEventListener('click', function(){
+    if (!('caches' in window)) return;
+    if (offlineSaved) { deleteOffline(); return; }
+    offBtn.disabled = true;
+    offNote.textContent = '오프라인 저장 중...';
+    var cacheRef = null;
+    caches.open(OFFLINE_CACHE).then(function(cache){
+      cacheRef = cache;
+      return fetch(AUDIO_URL, {cache: 'no-store'});
+    }).then(function(res){
+      if (!res || !res.ok) throw new Error('http ' + (res ? res.status : 'x'));
+      return cacheRef.put(AUDIO_URL, res.clone());
+    }).then(function(){
+      setOfflineUI(true, '오프라인 저장 완료 · 인터넷 없이도 재생됩니다.');
+    }).catch(function(){
+      setOfflineUI(false, '오프라인 저장에 실패했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+    }).then(function(){ offBtn.disabled = false; });
+  });
+
   /* Media Session — 잠금화면·알림창·화면 꺼짐 제어 */
   if ('mediaSession' in navigator) {
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: '민법총칙 핵심 지문 18선',
+        title: '민법총칙 대표 기출 5문제 · 25지문',
         artist: '주택관리사보 수험 오디오북',
         album: '민법총칙 오디오북 1편'
       });
@@ -467,6 +571,7 @@ button{font-family:inherit}
 
   /* 초기화 */
   readSaved();
+  checkOfflineOnLoad();
   if (audio.readyState >= 1) { durEl.textContent = fmt(audio.duration); restore(); updateUI(); }
   updatePlayBtn();
 })();
