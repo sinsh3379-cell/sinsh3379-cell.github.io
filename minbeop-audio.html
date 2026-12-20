@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0c2542">
+<title>🎧 민법총칙 핵심 지문 오디오북 1편 — 주택관리사보</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('mba_theme')}catch(e){}if(!t){t=(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<style>
+:root{
+  color-scheme:light dark;
+  --navy:#123a63;--navy-d:#0c2542;--navy-l:#1d4f80;
+  --ink:#1b2536;--ink2:#33405a;--grey:#6b7787;--grey2:#8b95a4;
+  --line:#e3e9f3;--line2:#eef2f8;--bg:#f4f6fa;--card:#ffffff;
+  --soft:#edf4fc;--soft2:#e3eefb;--chg:#1f6b41;--chgbg:#e8f5ec;
+  --shadow:0 6px 20px rgba(20,40,70,.07);
+}
+:root[data-theme="dark"]{
+  --navy:#7fb1e6;--navy-d:#0c2542;--navy-l:#93c2f0;
+  --ink:#e8eef8;--ink2:#c6d2e2;--grey:#9aa9bd;--grey2:#7f8ea4;
+  --line:#29374c;--line2:#1f2b3d;--bg:#0d1522;--card:#162132;
+  --soft:#182a3f;--soft2:#1d3250;--chg:#8ed3a9;--chgbg:#15301f;
+  --shadow:0 6px 20px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Noto Sans KR','Noto Sans CJK KR',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit}
+.wrap{max-width:470px;margin:0 auto;padding-bottom:28px;min-height:100vh}
+
+/* 헤더 */
+.hd{position:sticky;top:0;z-index:30;background:linear-gradient(160deg,#0c2542 0%,#123a63 62%,#17487a 100%);
+  padding:11px 14px 13px;box-shadow:0 2px 12px rgba(12,37,66,.18)}
+.hd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.hd-t{color:#fff;font-size:16px;font-weight:800;letter-spacing:-.5px;line-height:1.3;word-break:keep-all}
+.hd-sub{margin-top:4px;color:#a9c2dd;font-size:11.5px;letter-spacing:-.1px;line-height:1.5;word-break:keep-all}
+.hd-sub b{color:#dbe9f7;font-weight:800}
+.hd-btns{flex:none;display:flex;align-items:center;gap:6px;margin-top:1px}
+.hd-home{flex:none;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.24);color:#eaf2fb;font-size:12px;font-weight:800;letter-spacing:-.2px;
+  white-space:nowrap;text-decoration:none;line-height:1.35}
+.hd-home:active{background:rgba(255,255,255,.26)}
+.hd-ico{flex:none;width:31px;height:31px;padding:0;border-radius:9px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);color:#dbe9f7;font-size:14px;line-height:1;cursor:pointer}
+.hd-ico:active{background:rgba(255,255,255,.26)}
+
+/* 본문 */
+.main{padding:12px 12px 0}
+.player{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px 14px;
+  box-shadow:var(--shadow);margin-bottom:12px}
+.hero{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.hero-art{flex:none;width:56px;height:56px;border-radius:14px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid var(--line2)}
+.hero-txt{min-width:0}
+.track-t{font-size:16px;font-weight:800;letter-spacing:-.4px;line-height:1.35;word-break:keep-all}
+.track-s{margin-top:2px;font-size:12px;color:var(--grey);font-weight:600;letter-spacing:-.1px}
+
+.resume-row{margin:0 0 10px}
+.resume-btn{width:100%;border:1px solid #bfd6ee;background:var(--soft);color:var(--navy-l);
+  border-radius:12px;padding:10px 12px;font-size:14px;font-weight:800;letter-spacing:-.2px;cursor:pointer}
+.resume-btn:active{background:var(--soft2)}
+
+/* 진행바 */
+.progress-wrap{margin:0 1px 8px}
+.seek{width:100%;height:28px;margin:0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;display:block}
+.seek::-webkit-slider-runnable-track{height:7px;border-radius:99px;
+  background:linear-gradient(to right,var(--navy-l) 0%,var(--navy-l) var(--pct,0%),var(--line) var(--pct,0%),var(--line) 100%)}
+.seek::-moz-range-track{height:7px;border-radius:99px;background:var(--line)}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin-top:-6.5px;border-radius:50%;
+  background:var(--navy-l);border:3px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.seek::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--navy-l);border:3px solid var(--card)}
+.times{display:flex;justify-content:space-between;font-size:12px;color:var(--grey);font-weight:700;
+  font-variant-numeric:tabular-nums;letter-spacing:0}
+
+/* 컨트롤 */
+.controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 12px}
+.ctrl{flex:1 1 0;max-width:112px;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:12px;padding:11px 4px;font-size:12.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;white-space:nowrap}
+.ctrl:active{background:var(--soft)}
+.play{flex:none;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(160deg,#1d4f80,#123a63);color:#fff;font-size:26px;line-height:1;
+  box-shadow:0 4px 14px rgba(18,58,99,.35);display:flex;align-items:center;justify-content:center;padding:0}
+.play:active{transform:scale(.96)}
+:root[data-theme="dark"] .play{background:linear-gradient(160deg,#4d8bcc,#2c6aa3);color:#fff}
+
+.speedrow{display:flex;gap:6px}
+.speed{flex:1 1 0;border:1px solid var(--line);background:var(--card);color:var(--grey);
+  border-radius:10px;padding:8px 0;font-size:13px;font-weight:800;cursor:pointer;font-variant-numeric:tabular-nums}
+.speed.on{background:var(--navy-l);color:#fff;border-color:var(--navy-l)}
+.status{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600;text-align:center;
+  letter-spacing:-.1px;min-height:18px;word-break:keep-all}
+
+/* 대본 목록 */
+.script{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.script summary{list-style:none;cursor:pointer;padding:14px 14px;font-size:14.5px;font-weight:800;
+  letter-spacing:-.3px;display:flex;align-items:center;justify-content:space-between;gap:8px;word-break:keep-all}
+.script summary::-webkit-details-marker{display:none}
+.script summary::after{content:'▾';flex:none;font-size:14px;color:var(--grey);transition:transform .15s}
+.script[open] summary::after{transform:rotate(180deg)}
+.script summary .sg{font-size:11px;font-weight:700;color:var(--grey);margin-left:auto;white-space:nowrap}
+.slist{margin:0;padding:0 14px 14px;list-style:none}
+.slist li{padding:11px 0;border-top:1px solid var(--line2)}
+.sq{margin:0;font-size:13.5px;font-weight:800;line-height:1.55;color:var(--ink);letter-spacing:-.2px;word-break:keep-all}
+.sq .no{display:inline-block;min-width:22px;color:var(--navy-l);font-weight:800}
+.sa{margin:5px 0 0;font-size:13px;line-height:1.6;color:var(--ink2);letter-spacing:-.15px;word-break:keep-all}
+.sa b{color:var(--chg);font-weight:800;margin-right:4px}
+
+.foot{margin:12px 4px 0;font-size:11.5px;line-height:1.6;color:var(--grey);text-align:center;word-break:keep-all}
+.foot a{color:var(--navy-l);font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hd">
+    <div class="hd-top">
+      <div>
+        <div class="hd-t">🎧 민법총칙 핵심 지문 오디오북</div>
+        <div class="hd-sub">1편 · 옳은 법리 <b>18개</b> · 약 <b>4분 37초</b> · 잠금화면 이어듣기</div>
+      </div>
+      <div class="hd-btns">
+        <button type="button" class="hd-ico" id="themeBtn" aria-label="밝기 전환">🌙</button>
+        <a class="hd-home" href="index.html" aria-label="홈으로 — 5과목 CBT">🏠 홈</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="player" aria-label="오디오 플레이어">
+      <div class="hero">
+        <div class="hero-art" aria-hidden="true">🎧</div>
+        <div class="hero-txt">
+          <div class="track-t">민법총칙 핵심 지문 18선</div>
+          <div class="track-s">질문자 · 해설 2인 대화 낭독</div>
+        </div>
+      </div>
+
+      <div class="resume-row" id="resumeRow" hidden>
+        <button type="button" class="resume-btn" id="resumeBtn">▶ 이어 듣기 (00:00)</button>
+      </div>
+
+      <div class="progress-wrap">
+        <input type="range" class="seek" id="seek" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
+        <div class="times"><span id="cur">00:00</span><span id="dur">00:00</span></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="ctrl" id="back15" aria-label="15초 뒤로">↺ 15초</button>
+        <button type="button" class="play" id="playBtn" aria-label="재생">▶</button>
+        <button type="button" class="ctrl" id="fwd15" aria-label="15초 앞으로">15초 ↻</button>
+      </div>
+
+      <div class="speedrow" role="group" aria-label="재생 속도">
+        <button type="button" class="speed" data-rate="0.9" aria-label="0.9배속">0.9x</button>
+        <button type="button" class="speed on" data-rate="1" aria-label="1.0배속">1.0x</button>
+        <button type="button" class="speed" data-rate="1.2" aria-label="1.2배속">1.2x</button>
+        <button type="button" class="speed" data-rate="1.5" aria-label="1.5배속">1.5x</button>
+      </div>
+
+      <div class="status" id="status" role="status" aria-live="polite">재생 버튼을 누르면 시작됩니다.</div>
+    </section>
+
+    <details class="script" id="scriptBox">
+      <summary>📖 핵심 지문 대본 18개 <span class="sg">펼쳐서 눈으로 확인</span></summary>
+      <ol class="slist">
+        <li>
+          <p class="sq"><span class="no">1.</span>태아는 유류분권에 관하여 이미 출생한 것으로 본다.</p>
+          <p class="sa"><b>정답</b>태아는 상속순위에서 이미 출생한 것으로 보아 상속인이 되므로, 유류분권도 가집니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">2.</span>태아는 불법행위로 인한 손해배상청구권과 상속, 유증에 관하여 이미 출생한 것으로 본다.</p>
+          <p class="sa"><b>정답</b>민법은 손해배상청구와 상속, 유증 등 명문이 있는 경우에만 태아를 출생한 것으로 보며, 채무불이행이나 증여는 포함되지 않습니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">3.</span>미성년자가 상대방에게 자신이 능력자라고 말했더라도, 법정대리인의 동의 없이 한 행위는 취소할 수 있다.</p>
+          <p class="sa"><b>정답</b>단순히 능력자라고 말한 것은 속임수가 아니므로, 취소권이 그대로 남습니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">4.</span>특정후견인이 선임되어도 피특정후견인의 행위능력은 제한되지 않는다.</p>
+          <p class="sa"><b>정답</b>특정후견은 특정 사무를 후원하는 제도로, 행위능력을 제한하는 규정이 없습니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">5.</span>진의 아닌 의사표시는 원칙적으로 유효하고, 상대방이 진의 아님을 알았거나 알 수 있었을 때 무효이다.</p>
+          <p class="sa"><b>정답</b>상대방 보호를 위해 원칙은 유효이고, 상대방이 알았거나 알 수 있었을 때만 무효입니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">6.</span>통정허위표시의 제3자는 특별한 사정이 없는 한 선의로 추정된다.</p>
+          <p class="sa"><b>정답</b>악의라는 사실은 무효를 주장하는 자가 증명해야 합니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">7.</span>통정허위표시에서 제3자가 악의여도 전득자가 선의이면, 그 전득자에게 무효를 주장할 수 없다.</p>
+          <p class="sa"><b>정답</b>제3자에는 전득자도 포함되므로, 선의의 전득자는 보호됩니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">8.</span>표의자에게 중대한 과실이 있었는지는 취소를 막으려는 상대방이 증명해야 한다.</p>
+          <p class="sa"><b>정답</b>착오를 이유로 한 취소에서 중대한 과실은 상대방이 주장하고 증명합니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">9.</span>상대방이 착오를 알면서 이용했다면, 표의자에게 중대한 과실이 있어도 취소할 수 있다.</p>
+          <p class="sa"><b>정답</b>상대방이 착오를 이용한 때에는 중대한 과실이 있어도 취소할 수 있습니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">10.</span>상대방의 대리인이 한 기망행위는 제3자의 사기가 아니므로, 표의자는 바로 사기를 이유로 취소할 수 있다.</p>
+          <p class="sa"><b>정답</b>상대방의 대리인은 상대방과 동일시되는 자라서 제3자의 사기가 아닙니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">11.</span>강박으로 의사결정의 자유가 완전히 박탈된 상태에서 한 의사표시는 무효이다.</p>
+          <p class="sa"><b>정답</b>자유가 완전히 박탈된 의사표시는 무효이고, 단순한 강박은 취소 사유에 그칩니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">12.</span>대리권 남용의 경우에도 진의 아닌 의사표시에 관한 규정이 유추적용될 수 있다.</p>
+          <p class="sa"><b>정답</b>판례는 특별한 사정이 없는 한 대리권 남용에도 진의 아닌 의사표시 규정을 유추적용합니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">13.</span>표현대리가 성립하면 상대방에게 과실이 있어도, 본인의 책임을 과실상계로 줄일 수 없다.</p>
+          <p class="sa"><b>정답</b>표현대리가 성립하면 본인은 전적인 책임을 지고, 과실상계를 유추적용할 수 없습니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">14.</span>무권대리행위의 추인은 다른 의사표시가 없으면 계약을 한 때에 소급하여 효력이 생긴다.</p>
+          <p class="sa"><b>정답</b>무권대리행위의 추인은 원칙적으로 계약 시로 소급합니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">15.</span>성취할 수 없는 조건이 정지조건이면 그 법률행위는 무효이고, 해제조건이면 조건 없는 법률행위가 된다.</p>
+          <p class="sa"><b>정답</b>정지조건은 권리 발생을 막으므로 무효이고, 해제조건이면 조건이 없는 것과 같습니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">16.</span>매달 지급되는 집합건물의 관리비 채권의 소멸시효기간은 3년이다.</p>
+          <p class="sa"><b>정답</b>한 달 이내의 기간으로 정한 금전채권이라, 3년의 단기소멸시효가 적용됩니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">17.</span>채권은 10년간 행사하지 않으면 소멸시효가 완성되지만, 소유권은 소멸시효에 걸리지 않는다.</p>
+          <p class="sa"><b>정답</b>소멸시효는 채권 등 재산권에 적용되고, 소유권에는 적용되지 않습니다.</p>
+        </li>
+        <li>
+          <p class="sq"><span class="no">18.</span>최고 후 6개월 안에 가압류하면 그 최고로 시효가 중단된다.</p>
+          <p class="sa"><b>정답</b>최고는 6개월 안에 재판상의 청구나 압류, 가압류, 가처분 등을 해야 시효중단의 효력이 생깁니다.</p>
+        </li>
+      </ol>
+    </details>
+
+    <p class="foot">화면을 끄거나 잠가도 크롬 미디어 컨트롤에서 재생·일시정지·15초 이동이 됩니다.<br>마지막 위치와 재생 속도는 자동 저장됩니다. · <a href="minbeop.html">민법 CBT 열기</a></p>
+  </main>
+</div>
+
+<audio id="audio" preload="auto" src="audio/minbeop_01.mp3"></audio>
+
+<script>
+(function(){
+  'use strict';
+  var audio = document.getElementById('audio');
+  var playBtn = document.getElementById('playBtn');
+  var back15 = document.getElementById('back15');
+  var fwd15 = document.getElementById('fwd15');
+  var seek = document.getElementById('seek');
+  var curEl = document.getElementById('cur');
+  var durEl = document.getElementById('dur');
+  var statusEl = document.getElementById('status');
+  var resumeRow = document.getElementById('resumeRow');
+  var resumeBtn = document.getElementById('resumeBtn');
+  var themeBtn = document.getElementById('themeBtn');
+  var speedBtns = Array.prototype.slice.call(document.querySelectorAll('.speed'));
+  var K_POS = 'mba1_pos', K_RATE = 'mba1_rate', K_THEME = 'mba_theme';
+  var RATES = [0.9, 1, 1.2, 1.5];
+  var savedPos = 0, seeking = false, lastSave = -1;
+
+  function fmt(sec){
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    sec = Math.floor(sec);
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function dur(){ return (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : 0; }
+
+  function readSaved(){
+    try {
+      var p = parseFloat(localStorage.getItem(K_POS));
+      if (isFinite(p) && p > 0) savedPos = p;
+      var r = parseFloat(localStorage.getItem(K_RATE));
+      if (RATES.indexOf(r) >= 0) { audio.playbackRate = r; audio.defaultPlaybackRate = r; }
+    } catch (e) {}
+    paintSpeed();
+  }
+  function savePos(force){
+    if (!dur()) return;
+    var t = audio.currentTime;
+    if (!force && Math.abs(t - lastSave) < 0.9) return;
+    lastSave = t;
+    try {
+      localStorage.setItem(K_POS, String(Math.round(t * 10) / 10));
+      localStorage.setItem(K_RATE, String(audio.playbackRate));
+    } catch (e) {}
+  }
+
+  function updateMediaPos(){
+    if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+    if (!dur()) return;
+    try {
+      navigator.mediaSession.setPositionState({
+        duration: dur(),
+        playbackRate: audio.playbackRate,
+        position: Math.min(Math.max(audio.currentTime, 0), dur())
+      });
+    } catch (e) {}
+  }
+
+  function updateUI(){
+    var d = dur();
+    curEl.textContent = fmt(audio.currentTime);
+    durEl.textContent = d ? fmt(d) : '00:00';
+    if (!seeking && d) {
+      var v = Math.round(audio.currentTime / d * 1000);
+      seek.value = String(v);
+      seek.style.setProperty('--pct', (v / 10) + '%');
+    }
+    updateMediaPos();
+  }
+
+  function updatePlayBtn(){
+    var playing = !audio.paused && !audio.ended;
+    playBtn.textContent = playing ? '⏸' : '▶';
+    playBtn.setAttribute('aria-label', playing ? '일시정지' : '재생');
+    try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'; } catch (e) {}
+  }
+
+  function paintSpeed(){
+    var r = Math.round(audio.playbackRate * 10) / 10;
+    speedBtns.forEach(function(b){
+      b.classList.toggle('on', Math.abs(parseFloat(b.dataset.rate) - r) < 0.01);
+    });
+  }
+
+  function showResume(t){
+    if (t > 3 && (!dur() || t < dur() - 3)) {
+      savedPos = t;
+      resumeBtn.textContent = '▶ 이어 듣기 (' + fmt(t) + ')';
+      resumeRow.hidden = false;
+    } else {
+      resumeRow.hidden = true;
+    }
+  }
+
+  function restore(){
+    try {
+      var p = parseFloat(localStorage.getItem(K_POS));
+      if (isFinite(p) && p > 3 && dur() && p < dur() - 3) {
+        audio.currentTime = p;
+        savedPos = p;
+        showResume(p);
+        statusEl.textContent = '이어 듣기 지점부터 준비되었습니다 (' + fmt(p) + ')';
+        updateUI();
+      } else {
+        resumeRow.hidden = true;
+        statusEl.textContent = '재생 버튼을 누르면 시작됩니다.';
+      }
+    } catch (e) {}
+  }
+
+  function jump(delta){
+    if (!dur()) return;
+    var t = Math.min(Math.max(audio.currentTime + delta, 0), Math.max(dur() - 0.05, 0));
+    audio.currentTime = t;
+    updateUI();
+    savePos(true);
+  }
+
+  playBtn.addEventListener('click', function(){
+    if (audio.paused || audio.ended) {
+      if (audio.ended) audio.currentTime = 0;
+      var p = audio.play();
+      if (p && p.catch) p.catch(function(){ statusEl.textContent = '재생을 시작하지 못했습니다. 다시 눌러 주세요.'; });
+    } else {
+      audio.pause();
+    }
+  });
+  back15.addEventListener('click', function(){ jump(-15); });
+  fwd15.addEventListener('click', function(){ jump(15); });
+
+  resumeBtn.addEventListener('click', function(){
+    if (savedPos > 0 && dur()) audio.currentTime = savedPos;
+    resumeRow.hidden = true;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function(){});
+  });
+
+  seek.addEventListener('input', function(){
+    seeking = true;
+    if (dur()) {
+      audio.currentTime = (parseInt(seek.value, 10) / 1000) * dur();
+      curEl.textContent = fmt(audio.currentTime);
+      seek.style.setProperty('--pct', (parseInt(seek.value, 10) / 10) + '%');
+    }
+  });
+  seek.addEventListener('change', function(){
+    seeking = false;
+    savePos(true);
+    updateMediaPos();
+  });
+
+  speedBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var r = parseFloat(b.dataset.rate);
+      if (RATES.indexOf(r) < 0) return;
+      audio.playbackRate = r;
+      audio.defaultPlaybackRate = r;
+      try { localStorage.setItem(K_RATE, String(r)); } catch (e) {}
+      paintSpeed();
+      updateMediaPos();
+      statusEl.textContent = '재생 속도 ' + (r === 1 ? '1.0' : r) + '배속';
+    });
+  });
+
+  audio.addEventListener('loadedmetadata', function(){
+    durEl.textContent = fmt(audio.duration);
+    restore();
+    updateUI();
+    updatePlayBtn();
+  });
+  audio.addEventListener('timeupdate', function(){
+    updateUI();
+    if (!audio.paused) savePos(false);
+  });
+  audio.addEventListener('play', function(){ updatePlayBtn(); statusEl.textContent = '재생 중'; });
+  audio.addEventListener('pause', function(){ savePos(true); updatePlayBtn(); if (!audio.ended) statusEl.textContent = '일시정지 · 위치가 저장되었습니다'; });
+  audio.addEventListener('ended', function(){
+    try { localStorage.setItem(K_POS, '0'); } catch (e) {}
+    resumeRow.hidden = true;
+    updatePlayBtn();
+    updateUI();
+    statusEl.textContent = '1편을 모두 들었습니다. 수고하셨습니다.';
+  });
+  audio.addEventListener('ratechange', paintSpeed);
+  window.addEventListener('pagehide', function(){ savePos(true); });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) savePos(true); });
+
+  /* Media Session — 잠금화면·알림창·화면 꺼짐 제어 */
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: '민법총칙 핵심 지문 18선',
+        artist: '주택관리사보 수험 오디오북',
+        album: '민법총칙 오디오북 1편'
+      });
+    } catch (e) {}
+    try { navigator.mediaSession.setActionHandler('play', function(){ audio.play().catch(function(){}); }); } catch (e) {}
+    try { navigator.mediaSession.setActionHandler('pause', function(){ audio.pause(); }); } catch (e) {}
+    try { navigator.mediaSession.setActionHandler('seekbackward', function(d){ jump(-((d && d.seekOffset) || 15)); }); } catch (e) {}
+    try { navigator.mediaSession.setActionHandler('seekforward', function(d){ jump((d && d.seekOffset) || 15); }); } catch (e) {}
+    try { navigator.mediaSession.setActionHandler('seekto', function(d){ if (d && typeof d.seekTime === 'number') { audio.currentTime = d.seekTime; updateUI(); savePos(true); } }); } catch (e) {}
+  }
+
+  /* 밝기 전환 */
+  function paintTheme(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+    themeBtn.setAttribute('aria-label', dark ? '밝게 보기' : '어둡게 보기');
+  }
+  themeBtn.addEventListener('click', function(){
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem(K_THEME, next); } catch (e) {}
+    paintTheme();
+  });
+  paintTheme();
+
+  /* 초기화 */
+  readSaved();
+  if (audio.readyState >= 1) { durEl.textContent = fmt(audio.duration); restore(); updateUI(); }
+  updatePlayBtn();
+})();
+</script>
+</body>
+</html>
