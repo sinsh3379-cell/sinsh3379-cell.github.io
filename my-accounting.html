@@ -1220,6 +1220,26 @@ body.cb4filter .card{padding-bottom:66px}
   .cb4hd .t{font-size:13px}
   .cb4ban{bottom:10px;font-size:11.5px}
 }
+/* ═══ [2026-12-20] 모의고사 페이스·회독 공략·키워드 강조 (기존 버튼·기록 무변경) ═══ */
+.expacenote{display:none;flex:1 1 100%;order:9;text-align:center;font-size:11px;font-weight:800;
+  letter-spacing:.01em;color:#ffe2a6;opacity:.74;line-height:1.3;padding-top:1px;pointer-events:none;user-select:none;-webkit-user-select:none}
+.expacenote.on{display:block;animation:expacein .45s ease}
+@keyframes expacein{from{opacity:0}to{opacity:.74}}
+/* 📖 회독 모드 — 바뀌기 쉬운 핵심 요소 은은한 강조(사용자 형광펜 .user-hl과 별개) */
+.rbkw{border-bottom:1.5px solid rgba(196,138,0,.5);
+  background:linear-gradient(180deg,transparent 58%,rgba(255,214,84,.30) 58%);
+  border-radius:2px;padding:0 .4px}
+/* 📖 회독 모드 — 과목별 1줄 공략 체크 */
+.rcard .rstrat{margin:0 0 9px;border:1px solid #d7e5f5;background:linear-gradient(180deg,#f6faff,#eff6ff);
+  border-radius:9px;padding:6px 10px;font-size:12px;font-weight:800;color:#1a426f;line-height:1.45;
+  word-break:keep-all;overflow-wrap:anywhere}
+/* 🎯 회독 목표 패널 — 30회 시험 대비 안내 줄 */
+.goalbox .gbprep{margin-top:6px;border:1px solid #d5e6fa;background:#eaf3ff;border-radius:8px;
+  padding:4px 8px;font-size:11.5px;font-weight:800;color:#14508f;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:430px){
+  .rcard .rstrat{font-size:11.5px;padding:5px 8px}
+  .goalbox .gbprep{font-size:11px;padding:4px 7px}
+}
 </style>
 </head>
 <body>
@@ -1253,13 +1273,14 @@ body.cb4filter .card{padding-bottom:66px}
 
 <div class="examrow" id="examBar">
   <div class="exin">
-    <span class="exclock" id="exClock">50:00</span>
+    <span class="exclock" id="exClock">65:00</span>
     <span class="excnt" id="exCnt">0/40</span>
     <span class="exsp">일시정지</span>
     <span class="exspacer"></span>
     <button type="button" class="exbtn" id="exPause">⏸ 일시정지</button>
     <button type="button" class="exbtn go" id="exSubmit">제출하기</button>
     <button type="button" class="exbtn out" id="exExit">나가기</button>
+    <span class="expacenote" id="exPaceNote" aria-live="off">⏱️ 오래 걸리면 표시 후 넘기기</span>
   </div>
 </div>
 </div>
@@ -1287,15 +1308,16 @@ body.cb4filter .card{padding-bottom:66px}
 <!-- 🎯 오늘 목표 진도 1줄 배지 (2026-12-05) — 누르면 ≡ 목록의 2월 말 목표판이 열린다.
      스크롤해도 상단 헤더 바로 아래에 고정된다(.goalstick · sticky). -->
 <div class="goalstick">
-<button type="button" class="goalbadge" id="goalBadge" title="눌러서 ☰ 목록의 2월 말 회독 목표판을 봅니다"><span id="goalBadgeTxt">🎯 오늘 목표</span><span class="gbchev">›</span></button>
+<button type="button" class="goalbadge" id="goalBadge" title="눌러서 ☰ 목록의 30회 회독 목표판을 봅니다"><span id="goalBadgeTxt">🎯 오늘 목표</span><span class="gbchev">›</span></button>
 </div>
   <section class="card" id="card"></section>
 </main>
 
 <aside class="drawer">
 <!-- 🎯 2월 말 회독 목표 패널 (2026-12-04) — ≡ 목록 서랍 안 상단 -->
-<div class="goalbox" id="goalBox" aria-label="2월 말 회독 목표">
-  <div class="gbhead"><span id="goalTitle">🎯 2월 말 2회독 목표</span><span class="gbk" id="goalKind">오늘</span></div>
+<div class="goalbox" id="goalBox" aria-label="제30회 1차 6/26 회독 목표">
+  <div class="gbhead"><span id="goalTitle">🎯 1차 6/26 대비 2회독 목표</span><span class="gbk" id="goalKind">오늘</span></div>
+  <div class="gbprep" id="goalPrep">🎯 1차 6/26 대비 (10년 기출 70점+ 목표)</div>
   <div class="gbrr" id="goalRRbtns" role="group" aria-label="목표 회독 수">
     <button type="button" data-rr="2" aria-pressed="true">2회독</button>
     <button type="button" data-rr="3" aria-pressed="false">3회독</button>
@@ -1305,7 +1327,7 @@ body.cb4filter .card{padding-bottom:66px}
   <div class="gbl1"><span><span id="goalSeenLbl">읽은</span> <b id="goalSeen">0</b> / <span id="goalTot">0</span></span><span id="goalRemain">남은 0</span></div>
   <div class="gbl2" id="goalPer">오늘 권장 0문항</div>
   <div class="gbl2 gbtoday" id="goalToday">오늘 0 / 0문항</div>
-  <div class="gbl3" id="goalDays">2월 말까지 0일</div>
+  <div class="gbl3" id="goalDays">1차 6/26까지 0일</div>
   <div class="gbscore">합격 목표 <b id="goalScore">—</b><span id="goalStrat">—</span></div>
   <div class="gbnote" id="goalNote"></div>
 </div>
@@ -2662,6 +2684,24 @@ function paintReadHL(){
   }
 }
 /* 정답 안내 줄 — 선지형은 정답 기호와 그 지문, 빈칸형은 정답 단어 */
+/* ═══ [2026-12-20] 📖 회독 모드 — 바뀌기 쉬운 핵심 요소 은은한 강조 + 과목별 1줄 공략 ═══
+   · 숫자·기간·금액·비율, 주체/기관, 할 수 있다/없다, 하여야 한다, 이내/이상/이하/초과/미만, 유효/무효만
+     <span class="rbkw">로 감싼다. 글자는 한 글자도 바꾸지 않아 형광펜 오프셋·드래그·저장·지우기가 그대로다. */
+var READ_STRAT = '📌 계산은 손풀이 3회+ · 이론은 기출 지문 키워드 암기';
+var RB_KW_RE = /(?:할\s*수\s*(?:있다|없다|있으며|없으며|있고|없고|있습니다|없습니다|있는|없는)|하여야\s*(?:한다|하며|하고|합니다|할|하는)|해야\s*(?:한다|하며|하고|합니다)|이내|이상|이하|초과|미만|유효|무효|국토교통부장관|행정안전부장관|법무부장관|보건복지부장관|교육부장관|산업통상자원부장관|기획재정부장관|환경부장관|고용노동부장관|시·도지사|시·군·구청장|시장·군수·구청장|시장·군수|특별시장|광역시장|도지사|구청장|군수|관리사무소장|입주자대표회의|소방서장|소방본부장|행정청|지방자치단체|중앙행정기관|법원|교육감|감사원|헌법재판소|소유자|점유자|임차인|임대인|세대주|입주민|입주자|관리인|사업자|시공자|도급인|수급인|감리자|설계자|건축주|대표자|이해관계인|권리자|의무자|(?:제\s*)?\d+(?:[.,]\d+)?\s*(?:개월|시간|개소|만원|천원|억원|퍼센트|세대|회차|주일|개년|분의|㎡|m²|㎥|m³|mm|cm|km|kg|kW|kw|Hz|년|월|일|분|초|주|회|차|층|개|명|인|호|세|점|배|%|원|조|항|목|m|L|ℓ|도|톤|실|동|g|t))/g;
+function rbKw(text){
+  var str = String(text == null ? '' : text);
+  if (!str) return '';
+  RB_KW_RE.lastIndex = 0;
+  var out = '', last = 0, m, guard = 0;
+  while ((m = RB_KW_RE.exec(str)) && guard++ < 600){
+    if (!m[0]) { RB_KW_RE.lastIndex++; continue; }
+    out += esc(str.slice(last, m.index)) + '<span class="rbkw">' + esc(m[0]) + '</span>';
+    last = m.index + m[0].length;
+  }
+  if (!last) return esc(str);
+  return out + esc(str.slice(last));
+}
 function readAnsLine(q){
   if (q.short) {
     const v = (q.blanks || []).map(blankMain).join(' / ');
@@ -2670,7 +2710,7 @@ function readAnsLine(q){
   if (q.noAns) return '<div class="rans warn"><span class="lab">정답</span><span class="val">현행 기준 정답 없음</span></div>';
   const c = (q.choices || []).filter(x => x.ans)[0];
   if (c) return '<div class="rans"><span class="lab">정답</span><span class="val">' + esc(c.n) +
-    '</span><span class="tx hlz" data-hl="ansline">' + esc(c.text) + '</span></div>';
+    '</span><span class="tx hlz" data-hl="ansline">' + rbKw(c.text) + '</span></div>';
   return q.ansText ? '<div class="rans"><span class="lab">정답</span><span class="val">' + esc(q.ansText) + '</span></div>' : '';
 }
 /* 해설 묶음 — 풀이 화면(render)의 해설과 같은 순서·같은 형광펜 키를 쓴다 */
@@ -2733,7 +2773,7 @@ function readCardOf(q, i){
   if (q.bogi && q.bogi.length) {
     const items = q.bogi.map((p, bi) => {
       const k = p.mk ? '<span class="k">' + esc(p.mk) + '</span>' : '';
-      return '<div class="bi">' + k + '<span class="hlz" data-hl="bogi-' + bi + '">' + esc(p.tx) + '</span></div>';
+      return '<div class="bi">' + k + '<span class="hlz" data-hl="bogi-' + bi + '">' + rbKw(p.tx) + '</span></div>';
     }).join('');
     bogi = '<div class="bogi ' + (q.letters ? '' : 'law') + '">' + items + '</div>';
   } else if ((q.choices || []).length && !(q.tables || []).length && !q.img &&
@@ -2747,7 +2787,7 @@ function readCardOf(q, i){
       const cls = 'opt' + (c.ans ? ' correct' : '');
       const tag = c.ans ? '<span class="tag">정답</span>' : '';
       return '<div class="' + cls + '"><span class="num">' + c.n +
-        '</span><span class="txt hlz" data-hl="opt-' + ci + '">' + esc(c.text) + '</span>' + tag + '</div>';
+        '</span><span class="txt hlz" data-hl="opt-' + ci + '">' + rbKw(c.text) + '</span>' + tag + '</div>';
     }).join('') + '</div>';
   } else if (q.short) {
     opts = '<div class="shortbox">' + (q.blanks || ['']).map((b, bi) =>
@@ -2757,8 +2797,9 @@ function readCardOf(q, i){
 
   return '<section class="rcard" id="rq-' + i + '" data-qid="' + esc(q.id) + '">' +
     '<div class="rhead"><div class="rno">' + (i + 1) + '.</div><div class="rmeta">' + badges + '</div></div>' +
+    '<div class="rstrat" role="note">' + READ_STRAT + '</div>' +
     '<div class="stem hlz" data-hl="stem">' +
-      (q.stemBr ? esc(q.stem).replace(/○/g, '<br>○') : esc(q.stem)) + '</div>' +
+      (q.stemBr ? rbKw(q.stem).replace(/○/g, '<br>○') : rbKw(q.stem)) + '</div>' +
     intro + bogi + tables + img + opts +
     (q.diff === '상' ? '<div class="sang-tip">💣 <b>[킬러 PASS]</b> 70점 목표면 시간 아껴 과감히 넘겨도 되는 고난이도 문제입니다.</div>' : '') +
     readAnsLine(q) + readExp(q) +
@@ -4073,7 +4114,10 @@ if (readMode) {
 
 var HAS_CH   = !!(META.chapters && META.chapters.length);   /* 회계원리: PART→CHAPTER→세부 단원 */
 var EXAM_N   = 40;      /* 모의고사 문항 수 */
-var EXAM_SEC = 3000;    /* 50분 */
+var EXAM_SEC = 3900;    /* 65분 (1문항 약 97초 — 1교시 100분 중 시설 35분 제외) */
+var EXAM_PACE = 100;     /* 문항당 페이스 기준(초) — 넘기면 상단 바에 은은한 안내 */
+var EXAM_MINS = 65;     /* 모의고사 제한 시간(분) */
+var EXAM_TIP = '1문항 약 97초 · 1교시 100분 중 시설 35분 제외';
 var PASS_SEC  = 40;     /* 과락 기준 40점 */
 var PASS_LINE = 60;     /* 합격 기준 60점 */
 
@@ -4295,7 +4339,7 @@ function jumpTo(r){
    ═══════════════════════════════════════════════════════════════════════════ */
 var EX = {on: false, qs: [], pick: {}, i: 0, left: EXAM_SEC, endAt: 0, paused: false,
           timer: 0, submitted: false, res: null, prevRead: false, arm: 0, armT: 0, showGrid: false,
-          round: null};   /* null = 랜덤 40문항, 20~29 = 그 회차 기출 */
+          round: null, qElapsed: 0, qStart: 0};   /* null = 랜덤 40문항, 20~29 = 그 회차 기출 */
 
 function examPool(){
   return DATA.filter(function(q){
@@ -4347,7 +4391,7 @@ function mockHtml(){
       '<button type="button" class="mkrand" data-round="random">🎲 랜덤 40문항<i>회차와 상관없이 무작위로 뽑아 풉니다</i></button>' +
       (last ? '<div class="mkmeta">최근 모의고사 <b>' + (Math.round((last.score || 0) * 10) / 10) + '점</b> · ' +
         (last.right || 0) + '/' + (last.total || 0) + (last.round ? ' · 제' + last.round + '회' : '') + '</div>' : '') +
-      '<div class="mknf">회차를 고르면 50분 타이머로 시작합니다. 제출하면 100점 환산으로 채점하고 틀린 문항 해설을 모아 보여 줍니다.</div>' +
+      '<div class="mknf">회차를 고르면 ' + EXAM_MINS + '분 타이머(' + EXAM_TIP + ')로 시작합니다. 제출하면 100점 환산으로 채점하고 틀린 문항 해설을 모아 보여 줍니다.</div>' +
     '</div>';
 }
 function openMock(){
@@ -4433,6 +4477,7 @@ function startExam(round){
   EX.pick = {}; EX.i = 0;
   EX.paused = false; EX.submitted = false; EX.res = null; EX.left = EXAM_SEC;
   EX.arm = 0; EX.showGrid = false;
+  EX.qElapsed = 0; EX.qStart = Date.now();
   document.body.classList.add('exammode');
   document.body.classList.remove('exampaused');
   var c = $('card'); if (c) c.classList.remove('plain');
@@ -4440,7 +4485,7 @@ function startExam(round){
   exRender();
   window.scrollTo({top: 0, behavior: 'auto'});
   toast((isR ? '⏱️ 제' + round + '회 모의고사 — ' : '⏱️ 실전 모의고사 — ') + EX.qs.length +
-        '문항 · 50분. 고른 답은 표시만 되고, 제출해야 채점됩니다.', 3200);
+        '문항 · ' + EXAM_MINS + '분. 고른 답은 표시만 되고, 제출해야 채점됩니다.', 3200);
 }
 function exTickStart(){
   clearInterval(EX.timer);
@@ -4449,6 +4494,7 @@ function exTickStart(){
     if (!EX.on || EX.submitted || EX.paused) return;
     EX.left = Math.max(0, (EX.endAt - Date.now()) / 1000);
     exClock();
+    exPaceTick();
     if (EX.left <= 0) submitExam(true);
   }, 250);
 }
@@ -4462,6 +4508,22 @@ function exClock(){
   }
   cl.textContent = fmtT(EX.left);
   cl.classList.toggle('warn', EX.left <= 300);
+}
+function exQElapsed(){
+  return (EX.qElapsed || 0) + ((EX.qStart && EX.on && !EX.paused && !EX.submitted) ? (Date.now() - EX.qStart) : 0);
+}
+function exQReset(){
+  EX.qElapsed = 0; EX.qStart = (EX.on && !EX.paused && !EX.submitted) ? Date.now() : 0;
+  exPaceTick();
+}
+function exPauseQ(){
+  if (EX.qStart){ EX.qElapsed = (EX.qElapsed || 0) + (Date.now() - EX.qStart); EX.qStart = 0; }
+}
+function exResumeQ(){ if (!EX.qStart && EX.on && !EX.submitted) EX.qStart = Date.now(); }
+function exPaceTick(){
+  var el = $('exPaceNote'); if (!el) return;
+  var over = !!(EX.on && !EX.submitted && !EX.paused && exQElapsed() >= (EXAM_PACE || 60) * 1000);
+  if (el.classList.contains('on') !== over) el.classList.toggle('on', over);
 }
 function exBar(){
   exClock();
@@ -4481,12 +4543,14 @@ function exBar(){
   var xb = $('exExit');
   if (xb) xb.textContent = '나가기';
   if (typeof updateProgress === 'function') updateProgress();   /* 상단 진행 표시도 모의고사 기준 */
+  exPaceTick();
 }
 function exGo(d){
   if (!EX.on || EX.submitted) return;
   var n = EX.i + d;
   if (n < 0 || n >= EX.qs.length) return;
   EX.i = n; EX.showGrid = false;
+  exQReset();
   exRender();
   window.scrollTo({top: 0, behavior: 'auto'});
 }
@@ -4506,11 +4570,14 @@ function exTogglePause(){
     EX.paused = false;
     document.body.classList.remove('exampaused');
     EX.endAt = Date.now() + EX.left * 1000;
+    exResumeQ();
   } else {
     EX.paused = true;
     EX.left = Math.max(0, (EX.endAt - Date.now()) / 1000);
     document.body.classList.add('exampaused');
+    exPauseQ();
   }
+  exPaceTick();
   exRender();
 }
 
@@ -4597,7 +4664,7 @@ function exRender(){
   var cells = card.querySelectorAll('.exgrid .cell');
   for (var k = 0; k < cells.length; k++){
     cells[k].onclick = function(){
-      EX.i = +this.dataset.exjump; EX.showGrid = false; exRender();
+      EX.i = +this.dataset.exjump; EX.showGrid = false; exQReset(); exRender();
       window.scrollTo({top: 0, behavior: 'auto'});
     };
   }
@@ -4745,6 +4812,7 @@ function exitExam(quiet){
   clearInterval(EX.timer);
   var wasSubmitted = EX.submitted;
   EX.on = false; EX.submitted = false; EX.qs = []; EX.pick = {}; EX.res = null;
+  EX.qElapsed = 0; EX.qStart = 0; exPaceTick();
   EX.paused = false; EX.arm = 0; EX.showGrid = false;
   document.body.classList.remove('exammode');
   document.body.classList.remove('exampaused');
@@ -5377,10 +5445,10 @@ window.__cbtFull = {
    · 목표 회독 수(2·3·4)는 localStorage(cbt_goal_rr)에 저장해 7개 CBT가 함께 쓴다.
    · 교대: 2026-11-16 출근일 기준 24시간 격일. 출근일=민법·회계원리, 비번일=시설·법규·실무. */
 (function(){
-  var SUBJ = {name:'회계원리',kind:'work',score:'50~55점+ (20~22개+)',strat:'과락 방지 + 계산 손풀이'};
+  var SUBJ = {name:'회계원리',kind:'work',score:'50~55점+ (20~22개+)',strat:'과락 방지 + 계산 손풀이',prep:'🎯 1차 6/26 대비 (10년 기출 70점+ 목표)',exam:'1차 6/26'};
   var RRK = 'cbt_goal_rr';
   var CUMK = LS + '_goalread';
-  var END = Date.UTC(2027, 1, 28);          /* 2027-02-28 (2월 말) */
+  var END = Date.UTC(2027, 5, 26);          /* 2027-06-26 (제30회 1차) */
   var ANCHOR = Date.UTC(2026, 10, 16);      /* 2026-11-16 = 출근일 */
   var IDSET = {};
   for (var i = 0; i < DATA.length; i++) if (DATA[i] && DATA[i].id) IDSET[DATA[i].id] = 1;
@@ -5452,13 +5520,14 @@ window.__cbtFull = {
       var todayMine = G.todayMine, kindName = G.kindName;
       if (!box) { paintToday(G); return; }
 
-      set('goalTitle', '🎯 2월 말 ' + rr + '회독 목표');
+      set('goalTitle', '🎯 ' + SUBJ.exam + ' 대비 ' + rr + '회독 목표');
+      set('goalPrep', SUBJ.prep);
       set('goalKind', (todayMine ? '오늘 ' : '오늘은 ') + (isWork(todayMid()) ? '출근일' : '비번일'));
       set('goalSeen', String(seen));
       set('goalSeenLbl', CALC > 0 ? '진도' : '읽은');
       set('goalTot', String(goalTot));
       set('goalRemain', remain > 0 ? ('남은 ' + remain) : '남은 0 ✓');
-      set('goalDays', '2월 말까지 남은 ' + kindName + ' ' + days + '일' + (days <= 0 ? ' (지남)' : ''));
+      set('goalDays', SUBJ.exam + '까지 남은 ' + kindName + ' ' + days + '일' + (days <= 0 ? ' (지남)' : ''));
       set('goalScore', SUBJ.score);
       set('goalStrat', SUBJ.strat);
       set('goalNote', CALC > 0
@@ -5470,7 +5539,7 @@ window.__cbtFull = {
         perEl.className = 'gbl2';
         if (goalTot <= 0) perEl.textContent = '목표 회독을 먼저 골라 주세요';
         else if (remain <= 0) perEl.textContent = '🎉 ' + rr + '회독 완료 — 다음 회독으로 올려 보세요';
-        else if (days <= 0) { perEl.textContent = '2월 말이 지났습니다 · 남은 ' + remain + '문항'; perEl.className = 'gbl2 rest'; }
+        else if (days <= 0) { perEl.textContent = SUBJ.exam + '이 지났습니다 · 남은 ' + remain + '문항'; perEl.className = 'gbl2 rest'; }
         else if (todayMine) perEl.textContent = '오늘 권장 ' + per + '문항 (' + kindName + ')';
         else { perEl.textContent = '오늘은 ' + (isWork(todayMid()) ? '출근일' : '비번일') + ' — ' + kindName + '마다 ' + per + '문항'; perEl.className = 'gbl2 rest'; }
       }
