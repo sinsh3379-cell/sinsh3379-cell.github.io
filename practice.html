@@ -1096,6 +1096,15 @@ body.trapopen .trappan{display:block}
 .t123sl{font-weight:900;color:#22344c;margin-right:2px}
 .t123sv{color:#22344c}
 .t123sv b{color:#a2431f}
+/* ── ④ 💡 풀이 요령 (2026-12-20) ─────────────────────────────────── */
+.t123srow.tip{background:#fff8e6;border-top:1.5px solid #f3dfae;border-bottom:0}
+.t123srow.tip .t123sn{background:#c98410;font-size:12px}
+.t123srow.tip .t123sl{display:block;color:#7a5200;margin:0 0 4px}
+.t123srow.tip .t123sv{flex:1 1 auto;min-width:0}
+.t123stip{margin:0;padding-left:18px}
+.t123stip li{margin:0 0 7px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.t123stip li:last-child{margin-bottom:0}
+.t123stip b{color:#8a4b00;font-weight:800}
 /* ── ② 간이 계산기 ───────────────────────────────────────────────── */
 .t123cfab{position:fixed;right:12px;bottom:14px;z-index:78;width:48px;height:48px;border-radius:50%;
   border:none;background:#123a63;color:#fff;font-size:21px;line-height:1;
@@ -5925,7 +5934,7 @@ window.__cbtFull = {
 </script>
 
 <script>
-window.T123CFG = {quiz:true, case:false, steps:false, calc:true, quizTitle:'⚡ 주체·정족수 3초 퀴즈'};
+window.T123CFG = {quiz:true, case:false, steps:true, calc:true, quizTitle:'⚡ 주체·정족수 3초 퀴즈'};
 </script>
 <script>
 /* ═══ [2026-12-15] 2차 법규·실무 「주체·승인·정족수」 3초 퀴즈 데이터 (56문답) ═══
@@ -6205,10 +6214,24 @@ function $(id){ return document.getElementById(id); }
 function stepHtml(q){
   var d = (T.STEPS || {})[q && q.id];
   if (!d) return '';
+  function escB(s){
+    return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  }
   function row(n, cls, lab, val){
     return '<div class="t123srow ' + cls + '" data-r="' + n + '" hidden>' +
       '<span class="t123sn">' + ['①','②','③'][n-1] + '</span>' +
-      '<span class="t123sv"><span class="t123sl">' + lab + '</span> ' + esc(val) + '</span></div>';
+      '<span class="t123sv"><span class="t123sl">' + lab + '</span> ' + escB(val) + '</span></div>';
+  }
+  function tipRow(){
+    var t = d.tip || d.y;
+    if (!t) return '';
+    if (typeof t === 'string') t = [t];
+    var items = '';
+    for (var i = 0; i < t.length; i++) items += '<li>' + escB(t[i]) + '</li>';
+    return '<div class="t123srow tip" data-r="4" hidden>' +
+      '<span class="t123sn">💡</span>' +
+      '<span class="t123sv"><span class="t123sl">풀이 요령 · 이렇게 풉니다</span>' +
+      '<ol class="t123stip">' + items + '</ol></span></div>';
   }
   return '<div class="t123stp" data-t123step="0">' +
     '<button class="t123sbtn" type="button" aria-expanded="false">🧮 단계별 풀이 펼치기 ▾</button>' +
@@ -6216,6 +6239,7 @@ function stepHtml(q){
       row(1, 'r1', '적용 공식', d.f) +
       row(2, 'r2', '수치 대입', d.s) +
       row(3, 'r3', '최종 결과', d.r) +
+      tipRow() +
     '</div></div>';
 }
 T.stepHtml = stepHtml;
@@ -6225,7 +6249,8 @@ document.addEventListener('click', function(e){
   var b = e.target && e.target.closest ? e.target.closest('.t123sbtn') : null;
   if (b) {
     var box = b.closest('.t123stp'), body = box.querySelector('.t123sbody'), n = +(box.dataset.t123step || 0);
-    n = n >= 3 ? 0 : n + 1;                       /* 0 → ① → ② → ③ → 접기 */
+    var mx = box.querySelector('.t123srow.tip') ? 4 : 3;
+    n = n >= mx ? 0 : n + 1;                      /* 0 → ① → ② → ③ → (💡) → 접기 */
     box.dataset.t123step = n;
     body.hidden = n === 0;
     Array.prototype.forEach.call(box.querySelectorAll('.t123srow'), function(r){
@@ -6234,7 +6259,8 @@ document.addEventListener('click', function(e){
     if (n === 0)      b.textContent = '🧮 단계별 풀이 펼치기 ▾';
     else if (n === 1) b.textContent = '① 적용 공식 · 다음 단계 ② 수치 대입 ▸';
     else if (n === 2) b.textContent = '② 수치 대입 · 다음 단계 ③ 최종 결과 ▸';
-    else              b.textContent = '③ 최종 결과 — 풀이 접기 ▴';
+    else if (n === 3) b.textContent = mx === 4 ? '③ 최종 결과 · 다음 단계 💡 풀이 요령 ▸' : '③ 최종 결과 — 풀이 접기 ▴';
+    else              b.textContent = '💡 풀이 요령 — 풀이 접기 ▴';
     b.setAttribute('aria-expanded', n ? 'true' : 'false');
     e.preventDefault();
     return;
@@ -6507,6 +6533,222 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else wire();
 })();
 
+</script>
+<script>
+/* ═══ [2026-12-20] 2차 관리실무 「단계별 풀이 + 💡 풀이 요령」 데이터 (16문항) ═══
+   · 관리실무 400문항 계산문항 16문항: 20-40·20-43·20-47·21-37·21-80·22-46·22-48·23-39·23-40·
+     23-44·24-41·25-45·26-45·27-41·r29-041·28-48.
+   · 신명 「계산문제 5분특강」(1)~(17)의 공식·단위 함정·풀이 순서를 각 문항 tip에 반영.
+   · 계산 결과는 선택지·정답표와 대조해 확인했다. */
+window.T123 = window.T123 || {};
+window.T123.STEPS = {
+ "20-40": {
+  "f": "급탕부하 Q = 질량 × 비열 × 온도차 ÷ 3,600 (kW)",
+  "s": "3㎥/h × 1,000kg/㎥ = 3,000kg/h / 3,000 × 4.2 × (60 − 10) = 630,000kJ/h",
+  "r": "630,000 ÷ 3,600 = 175kW (①)",
+  "tip": [
+   "**㎥를 kg으로**: 3㎥/h × 1,000kg/㎥ = 3,000kg/h. 물 1㎥ = 1,000kg입니다.",
+   "**열량 공식**: 3,000 × 4.2 × (60−10 = 50) = 630,000kJ/h. 급탕·난방·공조 모두 같은 공식(밀도×비열×양×온도차)입니다.",
+   "**kJ/h → kW**: kW = kJ/s이므로 ÷3,600 = 175kW. 시간당 유량을 그대로 쓰면 3,600배 어긋납니다."
+  ]
+ },
+ "20-43": {
+  "f": "환기량 Q = 발열량 × 3,600 ÷ (공기 비중 × 비열 × 온도차), 환기횟수 = Q ÷ 실 체적",
+  "s": "체적 10 × 20 × 5 = 1,000㎥ / Q = 40 × 3,600 ÷ (1.2 × 1.0 × 10) = 12,000㎥/h",
+  "r": "12,000 ÷ 1,000 = 12회/h (②)",
+  "tip": [
+   "**실 체적 = 10 × 20 × 5 = 1,000㎥**. CO₂ 조건이 없으므로 발열량 공식으로 갑니다.",
+   "**열량 공식에서 환기량만 남기기**: 열량 = 비중×비열×환기량×온도차 → Q = 발열량×3,600 ÷ (1.2×1.0×10) = 12,000㎥/h. kW(초당 kJ)를 시간당으로 바꾸는 3,600을 빼먹지 않습니다.",
+   "**환기횟수 = Q ÷ 체적**: 12,000 ÷ 1,000 = 12회/h. 온도차는 28−18 = 10K."
+  ]
+ },
+ "20-47": {
+  "f": "필요압력 = 높이 수두 + 배관 마찰손실 + 기구 최소 필요압력",
+  "s": "높이 10m = 0.10MPa / 마찰손실 10m × 40% = 4m = 0.04MPa / 세면기 3mAq = 0.03MPa",
+  "r": "0.10 + 0.04 + 0.03 = 0.17MPa (③)",
+  "tip": [
+   "**수도직결방식은 위에서 아래로 3개를 더한다**: 수도 본관 최소 필요압력 = 높이 + 관내 마찰손실수두 + 위생기구 최소 필요압력.",
+   "**각각의 값**: 높이 10m = 0.10MPa, 마찰손실은 높이(수주) 10m의 40% = 4m = 0.04MPa, 세면기 3mAq = 0.03MPa.",
+   "**1mAq = 0.01MPa 환산 주의**: 0.10 + 0.04 + 0.03 = 0.17MPa. 소수점을 한 자리 옮기면 ④·⑤ 함정."
+  ]
+ },
+ "21-37": {
+  "f": "가스 소비량 = (질량 × 비열 × 온도차) ÷ 보일러 효율 ÷ 저위발열량",
+  "s": "500kg/h × 4.2 × (80 − 20) = 126,000kJ/h / ÷ 0.9 = 140,000kJ/h",
+  "r": "140,000 ÷ 20,000 = 7㎥/h (③)",
+  "tip": [
+   "**필요 열량 = 500 × 4.2 × (80−20 = 60) = 126,000kJ/h**.",
+   "**보일러 효율은 나누기**: 126,000 ÷ 0.9 = 140,000kJ/h(실제 공급해야 하는 열량).",
+   "**저위발열량으로 나누기**: 140,000 ÷ 20,000 = 7㎥/h. 가스량 = 열량 ÷ 효율 ÷ 발열량 순서로, 효율을 곱하면 5.67이 됩니다."
+  ]
+ },
+ "21-80": {
+  "f": "필요 외기도입량 = CO₂ 발생량 ÷ (실내 허용농도 − 외기농도)",
+  "s": "5명 × 0.024㎥/h = 0.12㎥/h / 1,000 − 400 = 600ppm = 0.0006",
+  "r": "0.12 ÷ 0.0006 = 200㎥/h (정답 200)",
+  "tip": [
+   "**CO₂ 조건이 있으면 이 공식**: 필요 외기도입량 = 총 CO₂ 발생량 ÷ (실내 허용농도 − 외기 CO₂ 농도). 총 발생량 = 5명 × 0.024㎥/h = 0.12㎥/h.",
+   "**농도차를 소수로**: 허용 1,000ppm − 외기 400ppm = 600ppm = 0.0006. 외기 농도는 반드시 빼줍니다.",
+   "**외기도입량 = 발생량 ÷ 농도차**: 0.12 ÷ 0.0006 = 200㎥/h. 주관식이므로 단위 ㎥/h까지 확인합니다."
+  ]
+ },
+ "22-46": {
+  "f": "가열기 용량 = 급탕부하 ÷ 가열기 효율",
+  "s": "150L/h × 1kg/L × 4.2 × (50 − 10) = 25,200kJ/h → ÷ 3,600 = 7.0kW",
+  "r": "7.0 ÷ 0.8 = 8.75kW (⑤)",
+  "tip": [
+   "**부하부터**: 150L/h × 1kg/L × 4.2 × (50−10 = 40) = 25,200kJ/h → ÷3,600 = 7.0kW. 시간당을 초당(kJ/s = kW)으로 바꿉니다.",
+   "**가열기 효율 80%는 나누기**: 7.0 ÷ 0.8 = 8.75kW. 효율·발열량 등 기계 계수는 공식에서 나누기(반비례)입니다.",
+   "**효율을 빼면 7.0kW대 함정**: \"용량\"은 효율을 반영한 실제 용량입니다."
+  ]
+ },
+ "22-48": {
+  "f": "전양정 = 실양정 + 배관·부속 손실양정 + 수전 필요압력",
+  "s": "실양정 30mAq / 손실 30 × 40% = 12mAq / 수전 7mAq → 30 + 12 + 7 = 49mAq",
+  "r": "49mAq × 0.01 = 0.49MPa (③)",
+  "tip": [
+   "**양정 세 가지**: 실양정 30mAq + 배관·부속 손실(30의 40% = 12mAq) + 수전 필요압력 7mAq.",
+   "**합산 후 MPa로**: 30 + 12 + 7 = 49mAq × 0.01 = 0.49MPa.",
+   "**손실률은 높이에만 적용**: 30의 40%가 12m입니다. 7mAq까지 더해 40%를 계산하지 않도록."
+  ]
+ },
+ "23-39": {
+  "f": "전기시설 최소 용량 = 3kW + 60㎡ 초과 10㎡마다 0.5kW",
+  "s": "80 − 60 = 20㎡ → 10㎡ 단위 2회 / 3 + 0.5 × 2",
+  "r": "3 + 1.0 = 4.0kW (③)",
+  "tip": [
+   "**기본 용량 3kW**에서 시작합니다.",
+   "**60㎡ 초과 10㎡마다 0.5kW 추가**: 80−60 = 20㎡ → 10㎡ 단위로 2회 → 0.5×2 = 1.0kW.",
+   "**3 + 1.0 = 4.0kW**. 60㎡ 이하로 보고 3.0kW(①)를 고르지 않도록."
+  ]
+ },
+ "23-40": {
+  "f": "조명기구 수 N = (평균조도 E × 면적 A × 감광보상률) ÷ (램프 광속 F × 조명률 U)",
+  "s": "400lx × 100㎡ × 1.3 = 52,000lm / 4,000lm × 0.5 = 2,000lm",
+  "r": "52,000 ÷ 2,000 = 26개 (③)",
+  "tip": [
+   "**광속법에서 개수만 남기기**: N = E×A×감광보상률 ÷ (F×조명률). 감광보상률 1.3은 분자에 곱합니다(보수율의 역수 관계).",
+   "**분자 400×100×1.3 = 52,000, 분모 4,000×0.5 = 2,000**.",
+   "**52,000 ÷ 2,000 = 26개**. 1.3을 빼먹으면 20개(①) 함정입니다."
+  ]
+ },
+ "23-44": {
+  "f": "전양정 = 실양정 + 손실양정 + 수전 필요압력 − 저수조 수위차",
+  "s": "실양정 50m / 손실 10m / 수전 70kPa = 7mAq / 저수조 수위차 5m",
+  "r": "50 + 10 + 7 − 5 = 62m (③)",
+  "tip": [
+   "**전양정 = 실양정 + 손실양정 + 수전 필요압력 − 저수조 수위차**.",
+   "**70kPa를 mAq로**: 1mAq = 10kPa → 70kPa = 7mAq.",
+   "**수위가 펌프보다 5m 높으면 빼기**: 50+10+7−5 = 62m. 더하면 72m(⑤) 함정입니다."
+  ]
+ },
+ "24-41": {
+  "f": "팽창량 ΔL = 길이 L × 선팽창계수 α × 온도차 ΔT",
+  "s": "50m × 0.2 × 10⁻⁴ × (60 − 20) = 50 × 0.00002 × 40 = 0.04m",
+  "r": "0.04m = 40mm (③)",
+  "tip": [
+   "**공식 ΔL = 길이 × 선팽창계수 × 온도차**.",
+   "**온도차는 60−20 = 40℃**, 계수 0.2×10⁻⁴ = 0.00002.",
+   "**m → mm 환산**: 50×0.00002×40 = 0.04m = 40mm. m로 끝내고 mm로 안 바꾸면 함정."
+  ]
+ },
+ "25-45": {
+  "f": "평균조도 E = (램프 광속 F × 램프 수 N × 조명률 U × 보수율 M) ÷ 면적 A",
+  "s": "4,000lm × 30개 × 0.5 × 0.8 = 48,000lm / 면적 10m × 12m = 120㎡",
+  "r": "48,000 ÷ 120 = 400lx (①)",
+  "tip": [
+   "**광속법 E = F×N×조명률×보수율 ÷ 면적**. 감광보상률로 주어지면 분자에 곱하고, 보수율은 분모에 나눕니다(역수).",
+   "**면적 10×12 = 120㎡**, 분자 4,000×30×0.5×0.8 = 48,000lm. 천장고 2.7m는 쓰지 않습니다.",
+   "**48,000 ÷ 120 = 400lx**. 조명률 0.6을 쓰면 ②(480lx) 함정입니다."
+  ]
+ },
+ "26-45": {
+  "f": "환기량 = 총 CO₂ 발생량 ÷ 농도차, 환기횟수 = 환기량 ÷ 실 체적",
+  "s": "8명 × 15L/h = 120L/h = 0.12㎥/h / (1,000 − 500)ppm = 0.0005 → 0.12 ÷ 0.0005 = 240㎥/h",
+  "r": "체적 10 × 8 × 3 = 240㎥ → 240 ÷ 240 = 1.0회/h (③)",
+  "tip": [
+   "**CO₂ 조건이 있으면 이 공식**: 환기량 = 총 CO₂ 발생량 ÷ (허용농도 − 외기농도). 8명×15L/h = 120L/h = 0.12㎥/h, 1,000−500 = 500ppm = 0.0005 → 240㎥/h.",
+   "**실 체적 = 10×8×3 = 240㎥**.",
+   "**환기횟수 = 환기량 ÷ 체적**: 240 ÷ 240 = 1.0회/h. L를 ㎥로 바꾸지 않으면 1,000배 어긋납니다."
+  ]
+ },
+ "27-41": {
+  "f": "실내 CO₂ 농도 = 외기농도 + (CO₂ 발생량 ÷ 환기량)",
+  "s": "환기량 2회/h × (10 × 10 × 2.5 = 250㎥) = 500㎥/h / 발생량 10명 × 20L/h = 200L/h = 0.2㎥/h",
+  "r": "450ppm + (0.2 ÷ 500 = 400ppm) = 850ppm (③)",
+  "tip": [
+   "**환기량 = 환기횟수 × 체적**: 2회/h × (10×10×2.5 = 250㎥) = 500㎥/h.",
+   "**CO₂ 발생량**: 10명 × 20L/h = 200L/h = 0.2㎥/h. L→㎥로 바꾸는 것을 잊지 않습니다.",
+   "**농도 구하기는 역산**: 실내농도 = 외기농도 + 발생량÷환기량 → 450ppm + (0.2÷500 = 400ppm) = 850ppm."
+  ]
+ },
+ "r29-041": {
+  "f": "유속 v = 유량 Q ÷ 단면적 A, A = πD² ÷ 4",
+  "s": "Q = 300L/min = 5L/s = 0.005㎥/s / A = 3.14 × 0.05² ÷ 4 = 0.0019625㎡",
+  "r": "0.005 ÷ 0.0019625 ≒ 2.55 m/s (③)",
+  "tip": [
+   "**유량을 ㎥/s로**: 300L/min ÷ 60 = 5L/s = 0.005㎥/s. 시간당이면 ÷3,600, 분당이면 ÷60입니다.",
+   "**단면적 A = πD²/4**: 3.14 × 0.05² ÷ 4 = 0.0019625㎡ (반지름 0.025²×3.14와 같음). mm는 0.05m로 바꿉니다.",
+   "**v = Q ÷ A = 4Q ÷ (πD²)**: 0.005 ÷ 0.0019625 ≒ 2.55m/s. 유속은 관경의 제곱에 반비례하며, 셋째자리에서 반올림해 둘째자리까지 구합니다."
+  ]
+ },
+ "28-48": {
+  "f": "환기량 Q = 발열량 × 3,600 ÷ (공기 비중 × 비열 × 온도차), 환기횟수 = Q ÷ 실 체적",
+  "s": "Q = 20 × 3,600 ÷ (1.2 × 1.0 × (30 − 25)) = 12,000㎥/h / 체적 20 × 10 × 6 = 1,200㎥",
+  "r": "12,000 ÷ 1,200 = 10회/h (②)",
+  "tip": [
+   "**열량 공식에서 환기량만 남기기**: Q = 발열량×3,600 ÷ (1.2×1.0×(30−25 = 5)) = 12,000㎥/h. kW = kJ/s라서 ×3,600입니다.",
+   "**실 체적 = 20×10×6 = 1,200㎥**.",
+   "**환기횟수 = 12,000 ÷ 1,200 = 10회/h**. 온도차를 10K로 잘못 쓰면 5회/h(①) 함정입니다."
+  ]
+ }
+};
+</script>
+<script>
+/* ═══ [2026-12-20] 단계별 풀이 자동 부착 — 그린 뒤 해설 영역 끝에 [🧮 단계별 풀이]를 붙인다.
+   · 1문제 화면은 #card .exp 끝, 회독 화면은 .rcard[data-qid] 끝에 붙는다.
+   · 풀이 데이터가 있는 문항만 버튼이 생기고, 없는 문항은 화면이 전혀 바뀌지 않는다. */
+(function(){
+  if (typeof T123 === 'undefined' || !T123.STEPS) return;
+  var BY = null, t = null;
+  function byId(id){
+    if (!BY && typeof DATA !== 'undefined'){ BY = {}; for (var i = 0; i < DATA.length; i++) BY[DATA[i].id] = DATA[i]; }
+    return BY ? BY[id] : null;
+  }
+  function stepsFor(q){ return (window.__T123STEP && q) ? (window.__T123STEP(q) || '') : ''; }
+  function inject(){
+    var card = document.getElementById('card'); if (!card) return;
+    var cards = card.querySelectorAll('.rcard[data-qid]');
+    for (var i = 0; i < cards.length; i++){
+      var c = cards[i];
+      if (c.querySelector('.t123stp')) continue;
+      var q0 = byId(c.getAttribute('data-qid')); if (!q0) continue;
+      var h = stepsFor(q0); if (h) c.insertAdjacentHTML('beforeend', h);
+    }
+    var exp = cards.length ? null : card.querySelector('.exp');
+    if (exp && !exp.closest('.rcard') && !exp.querySelector('.t123stp') && typeof list !== 'undefined' && list && list[cur]){
+      var h2 = stepsFor(list[cur]);
+      if (h2) exp.insertAdjacentHTML('beforeend', h2);
+    }
+  }
+  function soon(){ if (t) clearTimeout(t); t = setTimeout(inject, 30); }
+  function hook(){
+    if (typeof render === 'function' && !render.__t123){
+      var _r = render;
+      var _r2 = function(){ var r = _r.apply(this, arguments); soon(); return r; };
+      _r2.__t123 = 1; try { render = _r2; } catch(e) {}
+    }
+    if (typeof renderRead === 'function' && !renderRead.__t123){
+      var _rr = renderRead;
+      var _rr2 = function(){ var r = _rr.apply(this, arguments); soon(); return r; };
+      _rr2.__t123 = 1; try { renderRead = _rr2; } catch(e) {}
+    }
+    var card = document.getElementById('card');
+    if (card && window.MutationObserver) new MutationObserver(soon).observe(card, {childList: true});
+    soon();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hook); else hook();
+})();
 </script>
 <!-- ═══ CBT 4대 기능 + 해설 줄넘김 (2026-12-16) ═══ -->
 <script id="cbt4js">
