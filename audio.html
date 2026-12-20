@@ -152,7 +152,41 @@ button{font-family:inherit}
 .sa b{color:var(--chg);font-weight:800;margin-right:4px}
 
 .foot{margin:12px 4px 0;font-size:11.5px;line-height:1.6;color:var(--grey);text-align:center;word-break:keep-all}
-.foot a{color:var(--navy-l);font-weight:800;text-decoration:none}</style>
+.foot a{color:var(--navy-l);font-weight:800;text-decoration:none}
+/* ===== 2026-12-21: 2줄 미니 바 + 대본 기본 펼침(1문제씩) + 문제 이동 ===== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.minibar{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:7px 10px 8px;margin-bottom:8px}
+.mb1{display:flex;align-items:center;gap:7px}
+.mb-play{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:linear-gradient(160deg,#1d4f80,#123a63);color:#fff;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(18,58,99,.30)}
+.mb-play:active{transform:scale(.96)}
+:root[data-theme="dark"] .mb-play{background:linear-gradient(160deg,#4d8bcc,#2c6aa3)}
+.mb-title{flex:1 1 auto;min-width:0;font-size:13px;font-weight:800;letter-spacing:-.35px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-time{flex:none;font-size:11px;font-weight:700;color:var(--grey);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mb-sync{flex:none;display:inline-block;font-size:10px;font-weight:800;color:var(--chg);background:var(--chgbg);border-radius:7px;padding:2px 5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mb-sync.syncing{color:var(--navy-l);background:var(--soft)}
+.mb-sync.warn{color:#8a4b00;background:#fff1dc}
+.mb2{display:flex;align-items:center;gap:5px;margin-top:4px}
+.mb-ctrl{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:8px;padding:4px 6px;font-size:11px;font-weight:800;letter-spacing:-.3px;cursor:pointer;white-space:nowrap;line-height:1.25}
+.mb-ctrl:active{background:var(--soft)}
+.mb-spd{flex:none;border:1px solid var(--line);background:var(--card);color:var(--navy-l);border-radius:8px;padding:4px 5px;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums;cursor:pointer;min-width:42px;line-height:1.25}
+.mb-spd:active{background:var(--soft)}
+.minibar .seek{flex:1 1 auto;min-width:0;height:22px}
+.minibar .seek::-webkit-slider-runnable-track{height:5px}
+.minibar .seek::-webkit-slider-thumb{width:15px;height:15px;margin-top:-5px;border-width:2px}
+.script summary{padding:9px 12px;font-size:13px}
+.qnav{display:flex;align-items:center;gap:5px;padding:6px 10px;border-top:1px solid var(--line2)}
+.qnums{display:flex;flex-wrap:wrap;gap:3px;flex:1 1 auto;min-width:0;justify-content:center}
+.qnum{min-width:23px;height:24px;padding:0 3px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:10.5px;font-weight:800;cursor:pointer;font-variant-numeric:tabular-nums}
+.qnum.on{background:var(--navy-l);border-color:var(--navy-l);color:#fff}
+:root[data-theme="dark"] .qnum.on{color:#0d1522}
+.qbtn{flex:none;width:32px;height:27px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font-size:12.5px;font-weight:800;cursor:pointer;padding:0;line-height:1}
+.qbtn:active{background:var(--soft)}
+.qbtn:disabled{opacity:.32;cursor:default}
+.qpos{flex:none;min-width:58px;text-align:center;font-size:11.5px;font-weight:800;color:var(--grey);font-variant-numeric:tabular-nums;white-space:nowrap}
+.qcard[hidden]{display:none}
+.qlist{padding:0 9px 9px}
+.qcard{padding:12px}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -180,44 +214,29 @@ button{font-family:inherit}
   </header>
 
   <main class="main">
-    <section class="player" aria-label="오디오 플레이어">
-      <div class="hero">
-        <div class="hero-art" aria-hidden="true">🎧</div>
-        <div class="hero-txt">
-          <div class="track-t" id="trackT">민법총칙 대표 기출 5문제 · 25지문</div>
-          <div class="track-s" id="trackS">질문자 · 해설 2인 대화 낭독</div>
-        </div>
+    <section class="minibar" id="player" aria-label="오디오 플레이어">
+      <div class="mb1">
+        <button type="button" class="mb-play" id="playBtn" aria-label="재생">▶</button>
+        <div class="mb-title" id="trackT">민법 1편 · 기본 핵심 5문제</div>
+        <span class="mb-time"><span id="cur">00:00</span> / <span id="dur">00:00</span></span>
+        <span class="mb-sync syncing" id="offNote" role="status" aria-live="polite" title="오프라인 자동 저장 준비 중">🔄</span>
       </div>
-
-      <div class="resume-row" id="resumeRow" hidden>
-        <button type="button" class="resume-btn" id="resumeBtn">▶ 이어 듣기 (00:00)</button>
-      </div>
-
-      <div class="progress-wrap">
+      <div class="mb2">
+        <button type="button" class="mb-ctrl" id="back15" aria-label="15초 뒤로">↺15</button>
         <input type="range" class="seek" id="seek" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
-        <div class="times"><span id="cur">00:00</span><span id="dur">00:00</span></div>
+        <button type="button" class="mb-ctrl" id="fwd15" aria-label="15초 앞으로">15↻</button>
+        <button type="button" class="mb-spd" id="speedBtn" aria-label="재생 속도 1.0배속">1.0x</button>
       </div>
-
-      <div class="controls">
-        <button type="button" class="ctrl" id="back15" aria-label="15초 뒤로">↺ 15초</button>
-        <button type="button" class="play" id="playBtn" aria-label="재생">▶</button>
-        <button type="button" class="ctrl" id="fwd15" aria-label="15초 앞으로">15초 ↻</button>
-      </div>
-
-      <div class="speedrow" role="group" aria-label="재생 속도">
-        <button type="button" class="speed" data-rate="0.9" aria-label="0.9배속">0.9x</button>
-        <button type="button" class="speed on" data-rate="1" aria-label="1.0배속">1.0x</button>
-        <button type="button" class="speed" data-rate="1.2" aria-label="1.2배속">1.2x</button>
-        <button type="button" class="speed" data-rate="1.5" aria-label="1.5배속">1.5x</button>
-      </div>
-
-      <p class="offnote syncing" id="offNote" role="status" aria-live="polite">🔄 오프라인 자동 저장 준비 중 (0/8)</p>
-
-      <div class="status" id="status" role="status" aria-live="polite">재생 버튼을 누르면 시작됩니다.</div>
+      <div class="sr-only" id="status" role="status" aria-live="polite">재생 버튼을 누르면 시작됩니다.</div>
     </section>
 
-    <details class="script" id="scriptBox">
-      <summary id="scriptSummary">📖 민법 1편 대본 · 5문제 · 25지문 <span class="sg">펼쳐서 확인</span></summary>
+    <details class="script" id="scriptBox" open>
+      <summary id="scriptSummary">📖 민법 1편 대본 · 5문제 · 25지문</summary>
+      <div class="qnav" id="qNavTop">
+        <button type="button" class="qbtn" id="qPrevTop" aria-label="이전 문제">◀</button>
+        <div class="qnums" id="qNumsTop" role="group" aria-label="문제 선택"></div>
+        <button type="button" class="qbtn" id="qNextTop" aria-label="다음 문제">▶</button>
+      </div>
       <div class="qlist">
       <div class="sub-script" id="script-civil1" role="tabpanel" aria-labelledby="tab-civil">
           <article class="qcard">
@@ -1340,6 +1359,857 @@ button{font-family:inherit}
             </ol>
           </article>
       </div>
+      <div class="sub-script" id="script-civil6" role="tabpanel" aria-labelledby="tab-civil" hidden>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">1</span><span class="qid">제21회 1번 · r21-001</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">신의성실의 원칙에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>소멸시효에 기한 항변권 행사에도 신의칙이 적용될 수 있다.</p>
+                <p class="sa"><b>핵심</b>판례는 소멸시효 완성의 주장도 신의칙과 권리남용 금지의 지배를 받는다고 봅니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>계약교섭의 부당한 파기는 신의칙에 비추어 불법행위를 구성할 수 있다.</p>
+                <p class="sa"><b>핵심</b>계약 체결에 대한 정당한 기대를 갖게 한 뒤 상당한 이유 없이 교섭을 끊으면 위법한 불법행위가 됩니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>신의칙에 반하는 것은 당사자의 주장이 없더라도 법원이 직권으로 판단할 수 있다.</p>
+                <p class="sa"><b>핵심</b>신의칙 위반은 강행규정 위반과 같으므로 법원이 직권으로 판단할 수 있습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>강행법규에 반하는 법률행위를 한 자가 스스로 강행법규 위반을 이유로 그 법률행위의 무효를 주장하는 것은 신의칙에 반하지 않는다.</p>
+                <p class="sa"><b>핵심</b>신의칙을 이유로 이를 막으면 강행법규의 취지가 몰각됩니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>본인의 지위를 단독상속한 무권대리인이 상속 전에 행한 무권대리행위에 대하여 본인의 지위에서 추인을 거절하는 것은 신의칙에 반한다.</p>
+                <p class="sa"><b>핵심</b>본인을 단독상속한 무권대리인이 본인의 지위에서 추인을 거절하는 것은 자기 행위를 뒤집는 것이어서 신의칙에 반합니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>강행법규 위반자가 스스로 무효를 주장하는 것은 신의칙에 반하지 않는다(강행법규가 신의칙보다 앞선다).</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">2</span><span class="qid">제23회 1번 · r23-001</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">관습법에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>물권은 관습법에 의해서도 창설할 수 있다.</p>
+                <p class="sa"><b>핵심</b>민법 제185조는 물권을 법률 또는 관습법에 의하여 창설할 수 있다고 정합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>미등기 무허가건물의 양수인에게는 소유권에 준하는 관습상의 물권이 인정되지 않는다.</p>
+                <p class="sa"><b>핵심</b>판례는 등기를 마치지 않은 이상 소유권에 준하는 관습상의 물권도 인정되지 않는다고 봅니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>사실인 관습은 관습법과는 달리 법령의 효력이 없는 단순한 관행으로서 법률행위 당사자의 의사를 보충함에 그친다.</p>
+                <p class="sa"><b>핵심</b>사실인 관습은 법적 확신이 없는 단순한 관행으로서 법률행위 당사자의 의사를 보충하는 기능만 합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>민사에 관하여 법률에 규정이 없으면 관습법에 의하고 관습법이 없으면 조리에 의한다.</p>
+                <p class="sa"><b>핵심</b>민법 제1조가 정한 법원의 적용 순서(법률 → 관습법 → 조리)입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>관습법으로 승인되었던 관행이 그러한 관습법을 적용해야 할 시점에서의 전체 법질서에 부합하지 않게 되었다면, 그 관습법은 법적 규범으로서의 효력이 부정된다.</p>
+                <p class="sa"><b>핵심</b>판례는 적용 시점의 전체 법질서에 부합하지 않게 되면 관습법의 효력이 부정된다고 봅니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>민사 재판의 기준 순서는 법률 → 관습법 → 조리. 미등기 무허가건물 양수인에게 관습상 물권은 없다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">3</span><span class="qid">제24회 1번 · r24-001</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">법원(法源)에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>민사에 관하여 법률과 관습법이 없는 경우에는 조리에 의한다.</p>
+                <p class="sa"><b>핵심</b>제1조는 관습법 다음 순서로 조리를 듭니다. 사실인 관습은 법원이 아니라 제106조의 해석 기준입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>법률의 규정을 집행하기 위해 세칙을 정하는 집행명령이 민사에 관한 것이면 민법의 법원이 된다.</p>
+                <p class="sa"><b>핵심</b>제1조의 법률은 국회가 만든 법률만이 아니라 명령·규칙 등 성문법 전체를 뜻합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>관습법이 사회질서의 변화로 인하여 적용 시점의 전체 법질서에 반하게 된 때에는 법적 규범으로서의 효력이 부정된다.</p>
+                <p class="sa"><b>핵심</b>판례는 사회질서의 변화로 전체 법질서에 반하게 되면 관습법의 효력이 부정된다고 봅니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>관습법은 당사자의 주장ㆍ증명이 없더라도 법원(法院)이 직권으로 이를 확정하여야 한다.</p>
+                <p class="sa"><b>핵심</b>관습법은 법령과 같은 효력이 있어 법원이 직권으로 확정해야 합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>헌법에 의해 체결ㆍ공포된 조약 중 민사에 관한 것은 민법의 법원이 된다.</p>
+                <p class="sa"><b>핵심</b>헌법 제6조 제1항에 따라 조약은 국내법과 같은 효력을 가집니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>민사 재판의 기준 순서는 법률 → 관습법 → 조리이고, 사실인 관습은 해석 기준일 뿐이다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">4</span><span class="qid">제25회 1번 · r25-001</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">민법의 법원(法源)에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>일반적으로 승인된 국제법규가 민사에 관한 것이면 민법의 법원이 될 수 있다.</p>
+                <p class="sa"><b>핵심</b>헌법에 따라 체결·공포된 조약과 일반적으로 승인된 국제법규는 국내법과 같은 효력을 가집니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>민사에 관하여 법률에 규정이 없으면 관습법에 의하고 관습법이 없으면 조리에 의한다.</p>
+                <p class="sa"><b>핵심</b>민법 제1조가 정한 법원의 적용 순서입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>사실인 관습은 사적 자치가 인정되는 분야에서 법률행위 당사자의 의사를 보충하는 기능을 한다.</p>
+                <p class="sa"><b>핵심</b>사실인 관습은 법규범은 아니지만 법률행위 해석의 기준이 됩니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>민사에 관한 대법원규칙은 민법의 법원이 될 수 있다.</p>
+                <p class="sa"><b>핵심</b>대법원규칙도 민사에 관한 성문법으로서 민법의 법원이 됩니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>관습법은 당사자가 그 존재를 주장ㆍ증명하지 않더라도 법원(法院)이 직권으로 그 존재를 확정하여 적용해야 한다.</p>
+                <p class="sa"><b>핵심</b>관습법은 법령과 같은 효력을 가져 법원이 직권으로 확정합니다. 주장·증명이 필요한 것은 사실인 관습입니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>관습법은 법원으로서 법령과 같은 효력을 가지므로, 당사자의 주장·증명이 없어도 법원이 직권으로 확정한다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">5</span><span class="qid">제26회 1번 · r26-001</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">관습법과 사실인 관습에 관한 설명으로 옳은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>물권은 관습법에 의하여 창설될 수 있다.</p>
+                <p class="sa"><b>핵심</b>민법 제185조는 물권을 법률 또는 관습법에 의하여 창설할 수 있다고 정합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>사실인 관습은 법령에 저촉되지 않더라도 법칙으로서의 효력을 갖지 않는다.</p>
+                <p class="sa"><b>핵심</b>법칙으로서의 효력은 관습법에 있고, 사실인 관습은 법률행위 해석의 기준이 될 뿐입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>사실인 관습은 당사자의 주장ㆍ증명이 있을 때에 법원이 이를 확정할 수 있다.</p>
+                <p class="sa"><b>핵심</b>법원이 직권으로 확정하는 것은 관습법이고, 사실인 관습은 당사자가 주장·증명해야 합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>관습법이 사회질서의 변화로 인하여 적용 시점의 전체 법질서에 반하게 되면 법적 규범으로서의 효력이 부정된다.</p>
+                <p class="sa"><b>핵심</b>관습법도 사회질서의 변화로 전체 법질서에 반하게 되면 법적 규범의 효력을 잃습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>관습법은 사회생활규범이 사회의 법적 확신에 의하여 법적 규범으로 승인된 것을 말한다.</p>
+                <p class="sa"><b>핵심</b>법적 확신에 이르지 못한 관행이 사실인 관습입니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>관습법도 적용 시점의 전체 법질서에 부합해야 하고, 사회질서의 변화로 반하게 되면 법적 규범의 효력을 잃는다(판례).</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">6</span><span class="qid">제27회 1번 · r27-001</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">민법의 법원(法源)에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>일반적으로 승인된 국제법규가 민사에 관한 것이면 민법의 법원이 될 수 있다.</p>
+                <p class="sa"><b>핵심</b>헌법에 따라 체결·공포된 조약과 일반적으로 승인된 국제법규는 국내법과 같은 효력을 가집니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>민사에 관한 대통령의 긴급재정명령은 민법의 법원이 될 수 있다.</p>
+                <p class="sa"><b>핵심</b>긴급재정명령은 헌법에 의하여 법률과 같은 효력을 가집니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>법원(法院)은 관습법에 관한 당사자의 주장이 없어도 직권으로 이를 확정할 수 있다.</p>
+                <p class="sa"><b>핵심</b>관습법은 법규범이므로 법원이 직권으로 확정할 수 있습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>법원(法院)은 관습법이 헌법에 위반되는지 여부를 판단할 수 있다.</p>
+                <p class="sa"><b>핵심</b>관습법은 헌법재판소의 위헌심판 대상은 아니지만 법원이 헌법 위반 여부를 심사할 수 있습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>사실인 관습은 사적자치가 인정되는 분야에서 법률행위 해석기준이 될 수 있다.</p>
+                <p class="sa"><b>핵심</b>사실인 관습은 사적 자치가 인정되는 분야에서 법률행위 해석의 기준이 됩니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>대통령의 긴급재정명령은 헌법에 의하여 법률과 같은 효력을 가지므로, 민사에 관한 것이면 민법의 법원이 된다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">7</span><span class="qid">제28회 1번 · r28-001</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">민법의 법원(法源)에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>헌법에 의하여 체결ㆍ공포된 조약이 민사에 관한 것이면 민법의 법원이 될 수 있다.</p>
+                <p class="sa"><b>핵심</b>헌법에 따라 체결·공포된 조약은 국내법과 같은 효력을 가집니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>대법원이 제정한 부동산등기규칙은 민법의 법원이 될 수 있다.</p>
+                <p class="sa"><b>핵심</b>부동산등기규칙은 대법원이 제정한 민사에 관한 성문법입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>관습법은 당사자의 주장ㆍ증명이 없더라도 법원(法院)이 직권으로 이를 확정할 수 있다.</p>
+                <p class="sa"><b>핵심</b>관습법은 법규범이므로 법원이 직권으로 확정할 수 있습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>종중 구성원의 자격을 성년남자만으로 제한하는 종래의 관습법은 법적 효력을 상실하였다.</p>
+                <p class="sa"><b>핵심</b>판례는 종중 구성원의 자격을 성년남자로 제한하는 관습법이 법적 효력을 상실했다고 보았습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>민사에 관하여 법률에 규정이 없으면 관습법에 의하고 관습법이 없으면 조리에 의한다.</p>
+                <p class="sa"><b>핵심</b>민법 제1조가 정한 법원의 적용 순서입니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>관습법은 법규범이므로 당사자의 주장·증명이 없더라도 법원이 직권으로 확정할 수 있다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">8</span><span class="qid">제29회 1번 · r29-001</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">관습법과 사실인 관습에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>법원은 당사자의 주장ㆍ증명 없이 직권으로 관습법의 존재를 확정할 수 있다.</p>
+                <p class="sa"><b>핵심</b>관습법은 법규범이므로 법원이 직권으로 그 존재를 확정할 수 있습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>미등기 무허가건물의 취득자에게는 소유권에 준하는 관습상의 물권이 인정되지 않는다.</p>
+                <p class="sa"><b>핵심</b>미등기 무허가건물의 양수인에게 소유권에 준하는 관습상의 물권은 인정되지 않습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>사실인 관습은 법령으로서의 효력이 없는 단순한 관행으로서 법률행위 당사자의 의사를 보충함에 그친다.</p>
+                <p class="sa"><b>핵심</b>사실인 관습은 법규범의 효력이 없어 당사자의 의사 보충 기능만 합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>관습법이 그 적용 시점에서의 전체 법질서에 부합하지 않게 되면 그 법적 규범으로서의 효력이 부정된다.</p>
+                <p class="sa"><b>핵심</b>판례는 전체 법질서에 부합하지 않게 되면 관습법의 효력이 부정된다고 봅니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>사실인 관습은 사적 자치가 인정되는 분야의 제정법이 임의규정일 경우에 법률행위의 해석기준이 되므로 이를 재판의 자료로 삼을 수 있다.</p>
+                <p class="sa"><b>핵심</b>제정법이 임의규정인 분야에서 사실인 관습은 법률행위 해석의 기준이 됩니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>관습법이 적용 시점의 전체 법질서에 부합하지 않게 되면 법적 규범으로서의 효력이 부정된다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">9</span><span class="qid">제21회 2번 · r21-002</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">법원(法源)에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>민사에 관한 대통령의 긴급명령은 민법의 법원이 된다.</p>
+                <p class="sa"><b>핵심</b>긴급명령은 헌법 제76조에 따라 법률의 효력을 가집니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>민사에 관하여 법률에 규정이 없으면 관습법에 의하고 관습법이 없으면 조리에 의한다.</p>
+                <p class="sa"><b>핵심</b>민법 제1조가 정한 법원의 적용 순서입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>일반적으로 승인된 국제법규는 민사에 관한 것이면 민법의 법원이 될 수 있다.</p>
+                <p class="sa"><b>핵심</b>헌법 제6조 제1항에 따라 국제법규는 국내법과 같은 효력을 가집니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>관습법은 당사자의 주장ㆍ증명이 없더라도 법원(法院)이 직권으로 이를 확정할 수 있다.</p>
+                <p class="sa"><b>핵심</b>관습법은 법령과 같은 효력이 있어 법원이 직권으로 확정합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>관습법이 그 적용시점에서 전체 법질서에 부합하지 않게 된 경우, 그 관습법의 효력은 부정된다.</p>
+                <p class="sa"><b>핵심</b>판례는 전체 법질서에 부합하지 않게 되면 관습법의 효력이 부정된다고 봅니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>법률의 효력을 가지는 것(긴급명령·조약·국제법규)은 모두 민법의 법원이다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">10</span><span class="qid">제24회 2번 · r24-002</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">신의성실의 원칙(이하 ‘신의칙’)에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>세무사와 의뢰인 사이에 약정된 보수액이 부당하게 과다하여 신의칙에 반하는 경우, 세무사는 상당하다고 인정되는 범위의 보수액만 청구할 수 있다.</p>
+                <p class="sa"><b>핵심</b>약정 보수가 부당하게 과다하여 신의칙에 반하면 상당하다고 인정되는 범위의 보수만 청구할 수 있습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>계속적 보증계약의 보증인은 주채무가 확정된 이후에는 사정변경을 이유로 보증계약을 해지할 수 없다.</p>
+                <p class="sa"><b>핵심</b>주채무가 확정된 뒤에는 사정변경을 이유로 보증계약을 해지할 수 없습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>병원은 입원계약에 따라 입원환자들의 휴대품이 도난되지 않도록 할 신의칙상 보호 의무를 진다.</p>
+                <p class="sa"><b>핵심</b>병원은 입원계약에 부수하여 입원환자의 휴대품 도난 방지 조치를 할 신의칙상 보호의무를 집니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>인지청구권은 포기할 수 없는 권리이므로 실효의 원칙이 적용되지 않는다.</p>
+                <p class="sa"><b>핵심</b>인지청구권은 포기할 수 없는 일신전속적 신분권이라 실효의 원칙이 적용되지 않습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>관련 법령을 위반하여 무효인 편입허가를 받은 자에 대하여 오랜 기간이 경과한 후 편입학을 취소하는 것은 신의칙에 위반되지 않는다.</p>
+                <p class="sa"><b>핵심</b>강행법규를 위반한 무효를 주장하는 것을 신의칙으로 막을 수 없습니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>강행법규 위반의 무효 주장은 신의칙으로 막지 못한다.</p>
+          </article>
+      </div>
+      <div class="sub-script" id="script-civil7" role="tabpanel" aria-labelledby="tab-civil" hidden>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">1</span><span class="qid">제29회 2번 · r29-002</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">법원의 판결이 있어야 효과가 발생하는 형성권인 것은?</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>상계권은 상대방에 대한 의사표시만으로 효과가 발생하며, 법원의 판결이 필요 없다.</p>
+                <p class="sa"><b>핵심</b>상계는 일방적 의사표시만으로 효력이 생깁니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>계약해제권은 상대방에 대한 의사표시만으로 행사하며, 법원의 판결이 필요 없다.</p>
+                <p class="sa"><b>핵심</b>계약해제권도 의사표시만으로 효력이 생깁니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>채권자취소권은 법원의 판결이 있어야 효과가 발생하는 형성권이다.</p>
+                <p class="sa"><b>핵심</b>채권자취소권은 법원에 청구하는 방법으로만 행사할 수 있습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>법률행위에 대한 동의권은 의사표시만으로 효과가 발생하며, 법원의 판결이 필요 없다.</p>
+                <p class="sa"><b>핵심</b>동의권도 의사표시만으로 효력이 생깁니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>매매의 일방예약 완결권은 상대방에 대한 의사표시만으로 매매가 성립하며, 법원의 판결이 필요 없다.</p>
+                <p class="sa"><b>핵심</b>예약완결권도 의사표시만으로 효력이 생깁니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>채권자취소권은 소로써만 행사하는 형성권이고, 상계·해제·동의·예약완결권은 의사표시만으로 효력이 생긴다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">2</span><span class="qid">제20회 3번 · r20-003</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">신의성실의 원칙(이하 ‘신의칙’)에 관한 설명으로 옳은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>신의칙에 위반하는지 여부는 당사자의 주장이 없더라도 법원이 직권으로 판단할 수 있다.</p>
+                <p class="sa"><b>핵심</b>신의칙 위반은 강행규정 위반에 해당하므로 법원이 직권으로 판단합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>강행법규를 위반한 자가 스스로 그 약정의 무효를 주장하는 것은 특별한 사정이 없는 한 신의칙에 반하지 않는다.</p>
+                <p class="sa"><b>핵심</b>그렇게 보지 않으면 강행법규의 취지가 무너지기 때문입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>인지청구권은 장기간 행사하지 않아 상대방에게 정당한 기대가 형성되었더라도 실효되지 않는다.</p>
+                <p class="sa"><b>핵심</b>인지청구권은 일신전속적 신분권으로 포기할 수 없고 실효의 법리가 적용되지 않습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>신의칙은 사인간의 법률관계뿐만 아니라 일반 행정 법률관계에서의 관청의 행위에도 적용될 수 있다.</p>
+                <p class="sa"><b>핵심</b>판례는 행정 법률관계에도 신의칙이 적용된다고 봅니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>채무자의 소멸시효에 기한 항변권의 행사에 대해서도 신의칙이 적용될 수 있다.</p>
+                <p class="sa"><b>핵심</b>소멸시효 항변도 권리의 행사이므로 신의칙에 반하면 허용되지 않을 수 있습니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>신의칙은 직권판단·행정관계에도 적용되고 시효항변도 막는다. 강행법규 무효 주장은 신의칙 위반이 아니다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">3</span><span class="qid">제21회 3번 · r21-003</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">민법상 권리와 의무에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>임차인의 지상물매수청구권의 법적 성질은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>판례는 지상물매수청구권을 형성권으로 보아 행사만으로 매매계약이 성립합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>물권은 법률 또는 관습법에 의하는 외에는 임의로 창설하지 못한다.</p>
+                <p class="sa"><b>핵심</b>민법 제185조의 물권법정주의입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>인격권 침해에 대하여는 예방적 구제수단으로서 금지청구권이 인정된다.</p>
+                <p class="sa"><b>핵심</b>인격권 침해에는 사후 금전배상만으로 충분하지 않아 금지청구권이 인정됩니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>주된 권리의 소멸시효가 완성한 때에는 종속된 권리에 그 효력이 미친다.</p>
+                <p class="sa"><b>핵심</b>민법 제183조는 주된 권리의 소멸시효가 완성하면 종속된 권리에도 그 효력이 미친다고 정합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>저당권은 1필지인 토지의 일부에도 분필하지 않은 상태로 설정할 수 없다.</p>
+                <p class="sa"><b>핵심</b>저당권은 분필한 뒤에 설정해야 하고, 토지 일부에 설정할 수 있는 것은 지상권·전세권 등 용익물권입니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>토지 일부에 설정할 수 있는 것은 용익물권(지상권·지역권·전세권)이고, 저당권은 분필 후에만 설정할 수 있다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">4</span><span class="qid">제27회 3번 · r27-003</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">신의성실의 원칙과 그 파생원칙에 관한 설명으로 옳은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>권리의 행사와 의무의 이행은 신의에 좇아 성실히 하여야 한다.</p>
+                <p class="sa"><b>핵심</b>민법 제2조 제1항이 신의성실의 원칙을 정한 근거 조문입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>권리를 남용한 경우에도 그 권리가 언제나 소멸하는 것은 아니다.</p>
+                <p class="sa"><b>핵심</b>권리행사가 허용되지 않거나 손해배상책임이 생기는 것이 원칙입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>신의성실의 원칙에 반하는지의 여부는 법원이 직권으로 판단할 수 있다.</p>
+                <p class="sa"><b>핵심</b>당사자의 주장이 없더라도 법원이 직권으로 판단합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>신의성실의 원칙은 사법관계뿐만 아니라 공법관계에도 적용된다.</p>
+                <p class="sa"><b>핵심</b>신의칙은 공법관계에도 적용됩니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>사정변경의 원칙에서 사정은 계약의 기초가 된 객관적 사정을 의미한다.</p>
+                <p class="sa"><b>핵심</b>일방 당사자의 주관적 사정이 아니라 계약의 기초가 된 객관적 사정입니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>신의칙의 근거 조문은 민법 제2조 제1항이다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">5</span><span class="qid">제28회 3번 · r28-003</span><span class="qmeta">CHAPTER 01 민법 서론</span></div>
+            <p class="qstem">신의성실의 원칙(신의칙) 및 그 파생원칙에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>신의칙 위반은 당사자의 주장이 없더라도 법원이 직권으로 판단할 수 있다.</p>
+                <p class="sa"><b>핵심</b>신의칙 위반은 강행규정 위반과 같으므로 법원이 직권으로 판단할 수 있습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>법령에 위반되어 무효임을 알면서 법률행위를 한 자가 강행법규 위반을 이유로 그 무효를 주장하는 것은 특별한 사정이 없는 한 신의칙에 반하지 않는다.</p>
+                <p class="sa"><b>핵심</b>신의칙 위반으로 보면 강행법규의 입법 취지가 몰각됩니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>인지청구권은 포기가 허용되지 않으므로 실효의 법리가 적용될 여지가 없다.</p>
+                <p class="sa"><b>핵심</b>인지청구권은 일신전속적 권리로 포기할 수 없어 실효의 법리가 적용되지 않습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>아파트 분양자는 아파트단지 인근에 공동묘지가 조성되어 있는 사실을 수분양자에게 고지할 신의칙상 의무를 부담한다.</p>
+                <p class="sa"><b>핵심</b>판례는 아파트 분양자에게 공동묘지 조성 사실을 고지할 신의칙상 의무가 있다고 봅니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>사용자는 근로계약에 수반되는 신의칙상의 부수적 의무로서 근로자의 안전에 대한 보호의무를 부담한다.</p>
+                <p class="sa"><b>핵심</b>사용자는 근로자의 생명·신체의 안전을 보호할 신의칙상 부수의무를 집니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>강행법규 위반의 무효 주장은 특별한 사정이 없는 한 신의칙에 반하지 않는다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">6</span><span class="qid">제20회 2번 · r20-002</span><span class="qmeta">CHAPTER 02 권리와 의무</span></div>
+            <p class="qstem">사권(私權)에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>토지 임차인의 지상물매수청구권은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>토지 임차인의 지상물매수청구권은 행사하면 곧바로 매매계약이 성립하는 형성권입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>채권자취소권은 소로써만 행사할 수 있다.</p>
+                <p class="sa"><b>핵심</b>채권자취소권은 법원에 청구하는 방법, 곧 소로써만 행사할 수 있습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>청구권은 채권뿐만 아니라 물권으로부터도 생긴다.</p>
+                <p class="sa"><b>핵심</b>소유물반환청구권처럼 물권에서도 청구권이 생깁니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>하자담보책임에 기한 토지 매수인의 손해배상청구권은 제척기간과 함께 소멸시효 규정의 적용도 받는다.</p>
+                <p class="sa"><b>핵심</b>판례는 제척기간과 소멸시효가 함께 적용된다고 봅니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>항변권은 상대방의 청구권 자체를 소멸시키는 권리가 아니라 그 작용을 저지할 수 있는 권리이다.</p>
+                <p class="sa"><b>핵심</b>항변권은 상대방의 청구권 자체를 소멸시키지 않고 그 작용을 저지하는 권리입니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>하자담보 손해배상청구권은 제척기간과 소멸시효가 함께 적용된다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">7</span><span class="qid">제25회 2번 · r25-002</span><span class="qmeta">CHAPTER 02 권리와 의무</span></div>
+            <p class="qstem">권리를 분류할 때 그 연결이 옳지 않은 것은?</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>상계권은 청구권이 아니라 형성권이다.</p>
+                <p class="sa"><b>핵심</b>일방적 의사표시로 채권·채무를 소멸시키는 형성권입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>소유권은 지배권이다.</p>
+                <p class="sa"><b>핵심</b>물건을 배타적으로 지배하면서 사용·수익·처분하는 권리입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>사원총회에서의 결의권은 사원권이다.</p>
+                <p class="sa"><b>핵심</b>사단의 구성원이라는 자격에 기하여 가지는 권리입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>계약해제권은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>일방적 의사표시만으로 계약을 소멸시킵니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>소유권이전등기청구권은 재산권이다.</p>
+                <p class="sa"><b>핵심</b>계약에 기하여 생기는 재산적 가치가 있는 채권입니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>상계권은 청구권이 아니라 형성권이다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">8</span><span class="qid">제26회 2번 · r26-002</span><span class="qmeta">CHAPTER 02 권리와 의무</span></div>
+            <p class="qstem">권리와 의무에 관한 설명으로 옳은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>매매예약 완결권의 법적 성질은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>일방적 의사표시로 매매를 성립시키는 형성권입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>주된 권리가 시효로 소멸하면 종된 권리도 소멸한다.</p>
+                <p class="sa"><b>핵심</b>피담보채권이 시효로 소멸하면 그를 담보하는 저당권도 소멸합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>채권자취소권은 권리자의 의사표시만으로는 그 효과가 발생하지 않는다.</p>
+                <p class="sa"><b>핵심</b>채권자취소권은 재판상으로 행사해야 합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>연기적 항변권의 행사는 상대방의 청구권을 소멸시키지 않는다.</p>
+                <p class="sa"><b>핵심</b>청구권의 작용을 일시적으로 저지할 뿐입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>임대인의 임대차계약 해지권은 행사상 일신전속권이 아니다.</p>
+                <p class="sa"><b>핵심</b>재산적 형성권으로서 일신전속권이 아닙니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>주된 권리가 소멸하면 그를 담보하는 종된 권리도 함께 소멸한다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">9</span><span class="qid">제27회 2번 · r27-002</span><span class="qmeta">CHAPTER 02 권리와 의무</span></div>
+            <p class="qstem">형성권이 아닌 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>계약의 해제권은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>의사표시만으로 계약의 효력을 소급해 소멸시킵니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>법률행위의 취소권은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>의사표시로 법률행위의 효력을 소급해 없앱니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>점유자의 유익비상환청구권은 형성권이 아니다.</p>
+                <p class="sa"><b>핵심</b>상대방에게 일정한 이행을 청구하는 청구권입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>매매의 일방예약완결권은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>완결의 의사표시만으로 매매계약을 성립시킵니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>토지임차인의 지상물매수청구권은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>임차인의 행사만으로 매매계약이 성립합니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>점유자의 유익비상환청구권은 청구권이지 형성권이 아니다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">10</span><span class="qid">제28회 2번 · r28-002</span><span class="qmeta">CHAPTER 02 권리와 의무</span></div>
+            <p class="qstem">권리에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>점유권은 절대권이다.</p>
+                <p class="sa"><b>핵심</b>점유권도 물권이므로 모든 사람에게 주장할 수 있는 절대권입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>저당권은 지배권이다.</p>
+                <p class="sa"><b>핵심</b>목적물의 교환가치를 지배하는 물권이므로 지배권입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>지상권자의 지상물매수청구권은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>행사만으로 매매계약이 성립하는 형성권입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>매매에서의 일방예약완결권은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>완결의 의사표시로 본계약을 성립시키는 형성권입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>상속회복청구권은 형성권이 아니다.</p>
+                <p class="sa"><b>핵심</b>진정한 상속인이 참칭상속인에게 상속재산의 반환 등을 청구하는 청구권입니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>상속회복청구권은 형성권이 아니라 청구권이다.</p>
+          </article>
+      </div>
+      <div class="sub-script" id="script-civil8" role="tabpanel" aria-labelledby="tab-civil" hidden>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">1</span><span class="qid">제23회 3번 · r23-003</span><span class="qmeta">CHAPTER 02 권리와 의무</span></div>
+            <p class="qstem">형성권이 아닌 것은?</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>취소권은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>취소의 의사표시만으로 법률행위를 처음부터 무효로 만듭니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>상계권은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>대등액의 채무를 소멸시키는 일방적 의사표시의 권리입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>채권자대위권은 형성권이 아니다.</p>
+                <p class="sa"><b>핵심</b>채권자가 채무자의 권리를 대신 행사하는 권리입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>계약의 약정해지권은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>의사표시로 계약관계를 장래에 향하여 소멸시킵니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>매매의 일방예약 완결권은 형성권이다.</p>
+                <p class="sa"><b>핵심</b>완결의 의사표시로 매매의 효력이 생깁니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>채권자대위권은 채무자의 권리를 대신 행사하는 권리로서 형성권이 아니다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">2</span><span class="qid">제29회 8번 · r29-008</span><span class="qmeta">CHAPTER 02 권리와 의무</span></div>
+            <p class="qstem">권리에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>인격권의 침해에 대하여는 예방적 구제수단으로서 금지청구권이 인정될 수 있다.</p>
+                <p class="sa"><b>핵심</b>인격권 침해에는 예방적 구제수단인 금지청구권이 인정됩니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>보증인의 최고ㆍ검색의 항변권은 청구권의 행사를 일시적으로 저지할 수 있는 연기적 항변권에 해당한다.</p>
+                <p class="sa"><b>핵심</b>청구권의 행사를 영구적으로 저지하는 항변권이 아닙니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>주된 권리가 시효로 소멸하면 특별한 사정이 없는 한 종된 권리도 소멸한다.</p>
+                <p class="sa"><b>핵심</b>주된 권리가 소멸시효의 완성으로 소멸하면 종속된 권리도 소멸합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>부양청구권은 일신전속권에 해당한다.</p>
+                <p class="sa"><b>핵심</b>부양청구권은 신분관계에서 발생하는 일신전속적 권리입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>토지임차인의 지상물매수청구권은 형성권에 해당한다.</p>
+                <p class="sa"><b>핵심</b>토지임차인의 지상물매수청구권은 형성권입니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>보증인의 최고·검색의 항변권은 청구권의 행사를 일시적으로 저지하는 연기적 항변권이다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">3</span><span class="qid">제21회 13번 · r21-013</span><span class="qmeta">CHAPTER 02 권리와 의무</span></div>
+            <p class="qstem">승계취득에 해당하는 것은?</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>첨부로 인한 소유권 취득은 원시취득이다.</p>
+                <p class="sa"><b>핵심</b>부합·혼화·가공으로 새 물건의 소유권을 법률에 따라 얻습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>상속은 피상속인의 포괄적 권리의무를 승계하는 승계취득이다.</p>
+                <p class="sa"><b>핵심</b>민법 제1005조에 따른 포괄승계입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>건물의 신축은 원시취득이다.</p>
+                <p class="sa"><b>핵심</b>새 물건의 소유권을 처음 취득합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>유실물의 습득은 원시취득이다.</p>
+                <p class="sa"><b>핵심</b>공고 후 6개월 내 소유자가 권리를 주장하지 않으면 법률에 의해 소유권을 취득합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>무주물의 선점은 원시취득이다.</p>
+                <p class="sa"><b>핵심</b>주인 없는 동산을 소유의 의사로 점유해 소유권을 취득합니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>승계취득 = 매매·상속·합병 / 원시취득 = 선점·습득·발견·첨부·신축·시효취득·선의취득.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">4</span><span class="qid">제25회 24번 · r25-024</span><span class="qmeta">CHAPTER 02 권리와 의무</span></div>
+            <p class="qstem">권리의 원시취득에 해당하지 않는 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>건물의 신축에 의한 소유권취득</p>
+                <p class="sa"><b>핵심</b>종전 소유자의 권리에 기하지 아니하고 새로 취득하므로 원시취득입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>유실물의 습득에 의한 소유권취득</p>
+                <p class="sa"><b>핵심</b>유실물의 습득은 종전 소유자의 권리를 이어받지 않으므로 원시취득입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>무주물의 선점에 의한 소유권취득</p>
+                <p class="sa"><b>핵심</b>무주물의 선점은 권리자 없는 물건을 새로 취득하는 것이므로 원시취득입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>부동산점유취득시효에 의한 소유권취득</p>
+                <p class="sa"><b>핵심</b>부동산점유취득시효에 의한 소유권취득도 원시취득입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>근저당권 실행을 위한 경매에 의한 소유권취득은 승계취득이다.</p>
+                <p class="sa"><b>핵심</b>판례는 경매(임의경매 포함)에 의한 소유권취득을 전 소유자의 권리를 이어받는 승계취득으로 봅니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>경매(임의경매 포함)에 의한 소유권취득은 전 소유자의 권리를 이어받는 승계취득이다(판례).</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">5</span><span class="qid">제22회 2번 · r22-002</span><span class="qmeta">CHAPTER 01 자연인</span></div>
+            <p class="qstem">미혼인 18세의 甲은 친권자인 모(母) 乙과 생계를 같이 하고 있으며, 이웃의 丙을 친아버지처럼 의지하며 살고 있다. 이에 관한 설명으로 옳은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>丙의 甲에 대한 수권행위가 있으면 甲은 丙의 대리인으로 법률행위를 할 수 있고, 미성년임을 이유로 그 행위를 취소할 수 없다.</p>
+                <p class="sa"><b>핵심</b>대리인은 행위능력자임을 요하지 않으며, 대리행위의 효과는 본인에게 생깁니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>甲은 자신의 재산을 丙에게 준다는 유언을 할 수 있다.</p>
+                <p class="sa"><b>핵심</b>17세에 달한 사람은 유언을 할 수 있고, 유언에는 미성년자의 능력에 관한 규정이 적용되지 않습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>乙이 甲에게 특정한 영업을 허락하더라도 乙은 언제든지 그 영업에 대한 허락을 취소하거나 제한할 수 있다.</p>
+                <p class="sa"><b>핵심</b>다만 그 취소나 제한으로 선의의 제3자에게 대항하지 못할 뿐입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>甲이 법정대리인의 동의를 요하는 법률행위를 乙의 동의 없이 하였다면, 甲은 乙의 동의 없음을 이유로 그 행위를 취소할 수 있다.</p>
+                <p class="sa"><b>핵심</b>제한능력자 본인도 취소권자입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>甲이 법정대리인의 동의를 요하는 법률행위를 하면서 상대방에게 단순히 자신이 능력자라고 사언(詐言)한 경우라면, 乙의 동의 없음을 이유로 그 행위를 취소할 수 있다.</p>
+                <p class="sa"><b>핵심</b>단순히 능력자라고 말한 것은 제17조의 속임수가 아니므로 취소권이 남습니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>말로만 「성인이다」라고 한 것은 속임수가 아니어서 취소할 수 있다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">6</span><span class="qid">제26회 3번 · r26-003</span><span class="qmeta">CHAPTER 01 자연인</span></div>
+            <p class="qstem">권리능력에 관한 설명으로 옳은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>태아는 법정대리인에 의한 수증행위를 할 수 없다.</p>
+                <p class="sa"><b>핵심</b>태아는 증여를 받을 능력이 없으므로 법정대리인에 의한 수증행위도 할 수 없습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>실종선고가 있더라도 당사자가 생존하는 한 권리능력이 상실되는 것은 아니다.</p>
+                <p class="sa"><b>핵심</b>실종선고는 사망의 추정일 뿐이므로 실제로 생존하고 있으면 권리능력을 상실하지 않습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>인정사망 후 그에 대한 반증이 있으면 별도의 취소 절차 없이 사망의 추정력이 상실된다.</p>
+                <p class="sa"><b>핵심</b>인정사망은 사망의 추정일 뿐입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>출생 후 그 사실이 가족관계등록부에 기재되지 않더라도 권리능력이 인정된다.</p>
+                <p class="sa"><b>핵심</b>권리능력은 출생 사실로 취득하며, 가족관계등록부 기재 여부와 무관합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>2인 이상이 동일한 위난으로 사망한 경우에는 동시에 사망한 것으로 추정된다.</p>
+                <p class="sa"><b>핵심</b>민법 제30조는 동시사망을 추정할 뿐 간주하지 않습니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>실종선고를 받았더라도 실제로 생존하고 있으면 권리능력을 상실하지 않는다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">7</span><span class="qid">제29회 3번 · r29-003</span><span class="qmeta">CHAPTER 01 자연인</span></div>
+            <p class="qstem">권리능력에 관한 설명으로 옳은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>자연인은 출생한 때부터 권리능력을 취득한다.</p>
+                <p class="sa"><b>핵심</b>권리능력은 출생 사실로 취득하며 출생신고는 필요 없습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>반려동물은 위자료청구권의 귀속주체가 될 수 없다.</p>
+                <p class="sa"><b>핵심</b>반려동물은 물건이므로 권리의 객체일 뿐입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>2인 이상이 동일한 위난으로 사망한 경우에는 동시에 사망한 것으로 추정된다.</p>
+                <p class="sa"><b>핵심</b>동시사망은 추정할 뿐 간주하지 않습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>태아는 부(父)의 생명침해로 인한 위자료청구권에 관하여 이미 출생한 것으로 본다.</p>
+                <p class="sa"><b>핵심</b>태아는 손해배상청구권에 관하여 이미 출생한 것으로 보므로, 부의 생명침해로 인한 위자료청구권도 태아가 취득합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>인정사망 후에는 반대 증거가 제출되면 그 효력이 소멸한다.</p>
+                <p class="sa"><b>핵심</b>인정사망은 사망의 추정일 뿐입니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>태아는 손해배상청구권에 관하여 이미 출생한 것으로 본다 — 부(父)의 생명침해로 인한 위자료청구권도 태아가 취득한다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">8</span><span class="qid">제20회 4번 · r20-004</span><span class="qmeta">CHAPTER 01 자연인</span></div>
+            <p class="qstem">권리능력에 관한 설명으로 옳은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>법인의 권리능력은 정관에 명시된 목적 자체에 국한되지 않는다.</p>
+                <p class="sa"><b>핵심</b>정관의 목적 범위에는 그 목적을 수행하는 데 직접·간접으로 필요한 행위도 포함됩니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>제3자의 불법행위로 태아가 사산된 경우에는 태아에게 손해배상청구권이 생기지 않아 모(母)가 이를 상속할 수 없다.</p>
+                <p class="sa"><b>핵심</b>판례는 태아가 살아서 출생한 때에 권리능력을 취득한다고 봅니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>동시사망의 추정은 사실상의 추정이 아니라 법률상의 추정이다.</p>
+                <p class="sa"><b>핵심</b>민법 제30조의 동시사망은 사실상의 추정이 아니라 법률상의 추정입니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>증여에 관하여는 태아의 수증능력이 인정되지 아니하며, 그 법정대리인에 의한 수증행위도 인정되지 않는다.</p>
+                <p class="sa"><b>핵심</b>판례는 태아의 수증능력과 법정대리인에 의한 수증행위를 모두 인정하지 않습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>권리능력은 사망에 의해 상실된다.</p>
+                <p class="sa"><b>핵심</b>사망신고는 이미 일어난 사실을 알리는 절차일 뿐입니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>태아가 이미 출생한 것으로 보는 자리는 손해배상청구·상속·유증이고, 증여는 없다.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">9</span><span class="qid">제21회 4번 · r21-004</span><span class="qmeta">CHAPTER 01 자연인</span></div>
+            <p class="qstem">권리능력에 관한 설명으로 옳지 않은 것은? (다툼이 있으면 판례에 따름)</p>
+            <p class="qconv">원문은 ‘옳지 않은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>사람은 생존하는 동안 권리와 의무의 주체가 된다.</p>
+                <p class="sa"><b>핵심</b>민법 제3조는 사람은 생존한 동안 권리와 의무의 주체가 된다고 정합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>민법은 일정한 사항에 대하여만 예외적으로 태아가 이미 출생한 것으로 본다.</p>
+                <p class="sa"><b>핵심</b>민법은 손해배상청구·상속·유증 등 정한 사항에만 태아를 출생한 것으로 보는 개별주의를 따릅니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>자연인의 권리능력은 출생이라는 사실에 의하여 취득하는 것이고, 출생신고에 의하여 취득하는 것은 아니다.</p>
+                <p class="sa"><b>핵심</b>출생신고는 이미 생긴 사실을 알리는 보고적 신고에 불과합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>운전자 甲의 과실에 의한 교통사고로 母가 충격되어 태아가 사산(死産)된 경우, 母는 태아의 甲에 대한 손해배상청구권을 상속받아 행사할 수 없다.</p>
+                <p class="sa"><b>핵심</b>태아는 살아서 출생해야 권리능력을 소급 취득하므로 사산된 태아는 손해배상청구권을 취득하지 못합니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>태아 乙의 출생 전에 甲의 불법행위로 乙의 父가 사망한 경우, 출생한 乙은 甲에 대하여 父의 사망에 따른 자신의 정신적 손해에 대한 배상을 청구할 수 있다.</p>
+                <p class="sa"><b>핵심</b>민법 제762조는 태아를 손해배상청구권에 관하여 이미 출생한 것으로 봅니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>태아 보호는 살아서 출생해야 소급된다(정지조건설) · 사산이면 권리 없음.</p>
+          </article>
+          <article class="qcard">
+            <div class="qhead"><span class="qno">10</span><span class="qid">제22회 4번 · r22-004</span><span class="qmeta">CHAPTER 01 자연인</span></div>
+            <p class="qstem">제한능력자 등에 관한 설명으로 옳은 것은?</p>
+            <p class="qconv">원문은 ‘옳은 것’을 고르는 문장 · 아래 ①~⑤는 모두 옳은 문장으로 정리했습니다.</p>
+            <ol class="slist">
+              <li>
+                <p class="sq"><span class="no">①</span>성년후견인은 피성년후견인의 재산상 법률행위에 대한 대리권과 취소권이 있을 뿐 동의권은 없다.</p>
+                <p class="sa"><b>핵심</b>피성년후견인의 법률행위는 성년후견인의 동의를 받았더라도 취소할 수 있습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">②</span>피성년후견인의 법률행위가 일상생활에 필요하고 그 대가가 과도하지 않은 것이라면 성년후견인이 취소할 수 없다.</p>
+                <p class="sa"><b>핵심</b>일용품의 구입 등 일상생활에 필요하고 대가가 과도하지 않은 행위는 취소할 수 없습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">③</span>한정후견인의 동의권은 가정법원이 정한 범위의 행위에만 미치고, 대리권도 가정법원이 수여한 경우에만 생긴다.</p>
+                <p class="sa"><b>핵심</b>한정후견인의 권한은 모든 법률행위에 미치지 않습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">④</span>특정후견심판으로 특정후견인이 선임되더라도 피특정후견인의 행위능력은 제한되지 않는다.</p>
+                <p class="sa"><b>핵심</b>특정후견인 선임으로 피특정후견인의 행위능력은 제한되지 않습니다.</p>
+              </li>
+              <li>
+                <p class="sq"><span class="no">⑤</span>특정후견의 심판을 하는 경우에는 특정후견의 기간 또는 사무의 범위를 정하여야 한다.</p>
+                <p class="sa"><b>핵심</b>민법 제959조의14가 특정후견의 기간 또는 사무범위를 정하도록 합니다.</p>
+              </li>
+            </ol>
+            <p class="qkey"><b>핵심 포인트</b>성년후견인은 동의권 없음, 한정후견인은 법원이 정한 범위, 특정후견은 행위능력 제한 없음.</p>
+          </article>
+      </div>
+      </div>
+      <div class="qnav" id="qNavBot">
+        <button type="button" class="qbtn" id="qPrevBot" aria-label="이전 문제">◀</button>
+        <span class="qpos" id="qPosBot">1 / 5</span>
+        <button type="button" class="qbtn" id="qNextBot" aria-label="다음 문제">▶</button>
       </div>
     </details>
 
@@ -1352,12 +2222,12 @@ button{font-family:inherit}
 <script>
 (function(){
   'use strict';
-  var TRACKS = {"civil1": {"key": "civil1", "sub": "civil", "ep": 1, "epLabel": "1편", "tab": "민법", "label": "민법 1편", "pick": "기본 핵심 5문제", "summaryLabel": "민법 1편", "docTitle": "🎧 민법 1편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba1_pos", "rateKey": "mba1_rate", "mp3": "audio/minbeop_01.mp3", "desc": "1편 · 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 09초", "track": "민법총칙 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 1편"}, "civil2": {"key": "civil2", "sub": "civil", "ep": 2, "epLabel": "2편", "tab": "민법", "label": "민법 2편", "pick": "민법총칙", "summaryLabel": "민법 2편", "docTitle": "🎧 민법 2편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba2_pos", "rateKey": "mba2_rate", "mp3": "audio/minbeop_02.mp3", "desc": "2편 · 민법총칙 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 30초", "track": "민법총칙 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 2편"}, "civil3": {"key": "civil3", "sub": "civil", "ep": 3, "epLabel": "3편", "tab": "민법", "label": "민법 3편", "pick": "물권법", "summaryLabel": "민법 3편", "docTitle": "🎧 민법 3편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba3_pos", "rateKey": "mba3_rate", "mp3": "audio/minbeop_03.mp3", "desc": "3편 · 물권법 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 36초", "track": "물권법 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 3편"}, "civil4": {"key": "civil4", "sub": "civil", "ep": 4, "epLabel": "4편", "tab": "민법", "label": "민법 4편", "pick": "계약법", "summaryLabel": "민법 4편", "docTitle": "🎧 민법 4편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba4_pos", "rateKey": "mba4_rate", "mp3": "audio/minbeop_04.mp3", "desc": "4편 · 계약법 대표 기출 5문제 · 옳은 지문 25개", "durText": "7분 18초", "track": "계약법 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 4편"}, "civil5": {"key": "civil5", "sub": "civil", "ep": 5, "epLabel": "5편", "tab": "민법", "label": "민법 5편", "pick": "채권법 총론·부당이득과 불법행위", "summaryLabel": "민법 5편", "docTitle": "🎧 민법 5편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba5_pos", "rateKey": "mba5_rate", "mp3": "audio/minbeop_05.mp3", "desc": "5편 · 채권법 총론 · 부당이득과 불법행위 대표 기출 5문제 · 옳은 지문 25개", "durText": "7분 24초", "track": "채권법 총론 · 부당이득과 불법행위 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 5편"}, "acct": {"key": "acct", "sub": "acct", "ep": 1, "epLabel": "1편", "tab": "회계(말문제)", "label": "회계(말문제)", "summaryLabel": "회계(말문제)", "docTitle": "🎧 회계(말문제) 오디오북 1편 — 주택관리사보", "msAlbum": "4과목 오디오북 1편", "posKey": "aca1_pos", "rateKey": "aca1_rate", "mp3": "audio/accounting_01.mp3", "desc": "1편 · 말문제(이론) 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 16초", "track": "회계원리 말문제 핵심 지문 25선", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "my-accounting.html", "footText": "회계원리 CBT 열기", "msTitle": "회계원리 말문제 1편"}, "law": {"key": "law", "sub": "law", "ep": 1, "epLabel": "1편", "tab": "관계법규", "label": "관계법규", "summaryLabel": "관계법규", "docTitle": "🎧 관계법규 오디오북 1편 — 주택관리사보", "msAlbum": "4과목 오디오북 1편", "posKey": "lwa1_pos", "rateKey": "lwa1_rate", "mp3": "audio/laws_01.mp3", "desc": "1편 · 핵심 조문·숫자 대표 기출 5문제 · 옳은 지문 25개", "durText": "5분 54초", "track": "관계법규 핵심 조문·숫자 25선", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "2nd-3laws.html", "footText": "관계법규 CBT 열기", "msTitle": "관계법규 1편"}, "prac": {"key": "prac", "sub": "prac", "ep": 1, "epLabel": "1편", "tab": "관리실무", "label": "관리실무", "summaryLabel": "관리실무", "docTitle": "🎧 관리실무 오디오북 1편 — 주택관리사보", "msAlbum": "4과목 오디오북 1편", "posKey": "pra1_pos", "rateKey": "pra1_rate", "mp3": "audio/practice_01.mp3", "desc": "1편 · 행정·인사노무·법령·장기수선 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 55초", "track": "관리실무 핵심 지문 25선", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "practice.html", "footText": "관리실무 CBT 열기", "msTitle": "관리실무 1편"}};
-  var SUBJECTS = {"civil": {"tab": "민법", "eps": ["civil1", "civil2", "civil3", "civil4", "civil5"]}, "acct": {"tab": "회계(말문제)", "eps": ["acct"]}, "law": {"tab": "관계법규", "eps": ["law"]}, "prac": {"tab": "관리실무", "eps": ["prac"]}};
-  var ORDER = ['civil1','civil2','civil3','civil4','civil5','acct','law','prac'];
+  var TRACKS = {"civil1": {"key": "civil1", "sub": "civil", "ep": 1, "epLabel": "1편", "tab": "민법", "label": "민법 1편", "pick": "기본 핵심 5문제", "summaryLabel": "민법 1편", "docTitle": "🎧 민법 1편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba1_pos", "rateKey": "mba1_rate", "mp3": "audio/minbeop_01.mp3", "desc": "1편 · 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 09초", "track": "민법총칙 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 1편", "times": [0.0, 71.56, 147.98, 227.9, 303.78]}, "civil2": {"key": "civil2", "sub": "civil", "ep": 2, "epLabel": "2편", "tab": "민법", "label": "민법 2편", "pick": "민법총칙", "summaryLabel": "민법 2편", "docTitle": "🎧 민법 2편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba2_pos", "rateKey": "mba2_rate", "mp3": "audio/minbeop_02.mp3", "desc": "2편 · 민법총칙 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 30초", "track": "민법총칙 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 2편", "times": [0.0, 71.88, 155.17, 224.04, 319.32]}, "civil3": {"key": "civil3", "sub": "civil", "ep": 3, "epLabel": "3편", "tab": "민법", "label": "민법 3편", "pick": "물권법", "summaryLabel": "민법 3편", "docTitle": "🎧 민법 3편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba3_pos", "rateKey": "mba3_rate", "mp3": "audio/minbeop_03.mp3", "desc": "3편 · 물권법 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 36초", "track": "물권법 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 3편", "times": [0.0, 77.46, 149.36, 227.48, 311.76]}, "civil4": {"key": "civil4", "sub": "civil", "ep": 4, "epLabel": "4편", "tab": "민법", "label": "민법 4편", "pick": "계약법", "summaryLabel": "민법 4편", "docTitle": "🎧 민법 4편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba4_pos", "rateKey": "mba4_rate", "mp3": "audio/minbeop_04.mp3", "desc": "4편 · 계약법 대표 기출 5문제 · 옳은 지문 25개", "durText": "7분 18초", "track": "계약법 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 4편", "times": [0.0, 83.92, 185.87, 276.87, 362.17]}, "civil5": {"key": "civil5", "sub": "civil", "ep": 5, "epLabel": "5편", "tab": "민법", "label": "민법 5편", "pick": "채권법 총론·부당이득과 불법행위", "summaryLabel": "민법 5편", "docTitle": "🎧 민법 5편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba5_pos", "rateKey": "mba5_rate", "mp3": "audio/minbeop_05.mp3", "desc": "5편 · 채권법 총론 · 부당이득과 불법행위 대표 기출 5문제 · 옳은 지문 25개", "durText": "7분 24초", "track": "채권법 총론 · 부당이득과 불법행위 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 5편", "times": [0.0, 104.04, 191.47, 268.62, 358.95]}, "acct": {"key": "acct", "sub": "acct", "ep": 1, "epLabel": "1편", "tab": "회계(말문제)", "label": "회계(말문제)", "summaryLabel": "회계(말문제)", "docTitle": "🎧 회계(말문제) 오디오북 1편 — 주택관리사보", "msAlbum": "4과목 오디오북 1편", "posKey": "aca1_pos", "rateKey": "aca1_rate", "mp3": "audio/accounting_01.mp3", "desc": "1편 · 말문제(이론) 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 16초", "track": "회계원리 말문제 핵심 지문 25선", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "my-accounting.html", "footText": "회계원리 CBT 열기", "msTitle": "회계원리 말문제 1편", "times": [0.0, 88.39, 151.29, 210.13, 280.84]}, "law": {"key": "law", "sub": "law", "ep": 1, "epLabel": "1편", "tab": "관계법규", "label": "관계법규", "summaryLabel": "관계법규", "docTitle": "🎧 관계법규 오디오북 1편 — 주택관리사보", "msAlbum": "4과목 오디오북 1편", "posKey": "lwa1_pos", "rateKey": "lwa1_rate", "mp3": "audio/laws_01.mp3", "desc": "1편 · 핵심 조문·숫자 대표 기출 5문제 · 옳은 지문 25개", "durText": "5분 54초", "track": "관계법규 핵심 조문·숫자 25선", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "2nd-3laws.html", "footText": "관계법규 CBT 열기", "msTitle": "관계법규 1편", "times": [0.0, 79.17, 155.95, 215.03, 269.71]}, "prac": {"key": "prac", "sub": "prac", "ep": 1, "epLabel": "1편", "tab": "관리실무", "label": "관리실무", "summaryLabel": "관리실무", "docTitle": "🎧 관리실무 오디오북 1편 — 주택관리사보", "msAlbum": "4과목 오디오북 1편", "posKey": "pra1_pos", "rateKey": "pra1_rate", "mp3": "audio/practice_01.mp3", "desc": "1편 · 행정·인사노무·법령·장기수선 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 55초", "track": "관리실무 핵심 지문 25선", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "practice.html", "footText": "관리실무 CBT 열기", "msTitle": "관리실무 1편", "times": [0.0, 97.17, 184.53, 265.74, 356.06]}, "civil6": {"key": "civil6", "sub": "civil", "ep": 6, "epLabel": "6편", "tab": "민법", "label": "민법 6편", "pick": "민법 서론(법원·신의칙·관습법)", "summaryLabel": "민법 6편", "docTitle": "🎧 민법 6편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba6_pos", "rateKey": "mba6_rate", "mp3": "audio/minbeop_06.mp3", "desc": "6편 · 민법 서론 대표 기출 10문제 · 옳은 지문 50개", "durText": "12분 22초", "track": "민법 서론 핵심 기출 10문제 · 50지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 6편", "times": [0.0, 83.48, 165.45, 239.74, 310.37, 381.72, 446.7, 511.29, 593.09, 660.17]}, "civil7": {"key": "civil7", "sub": "civil", "ep": 7, "epLabel": "7편", "tab": "민법", "label": "민법 7편", "pick": "민법 서론·권리와 의무", "summaryLabel": "민법 7편", "docTitle": "🎧 민법 7편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba7_pos", "rateKey": "mba7_rate", "mp3": "audio/minbeop_07.mp3", "desc": "7편 · 민법 서론·권리와 의무 대표 기출 10문제 · 옳은 지문 50개", "durText": "9분 28초", "track": "민법 서론·권리와 의무 핵심 기출 10문제 · 50지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 7편", "times": [0.0, 54.9, 124.17, 198.99, 258.74, 336.53, 396.82, 439.34, 488.49, 526.45]}, "civil8": {"key": "civil8", "sub": "civil", "ep": 8, "epLabel": "8편", "tab": "민법", "label": "민법 8편", "pick": "권리와 의무·자연인", "summaryLabel": "민법 8편", "docTitle": "🎧 민법 8편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba8_pos", "rateKey": "mba8_rate", "mp3": "audio/minbeop_08.mp3", "desc": "8편 · 권리와 의무·자연인 대표 기출 10문제 · 옳은 지문 50개", "durText": "10분 08초", "track": "권리와 의무·자연인 핵심 기출 10문제 · 50지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 8편", "times": [0.0, 42.39, 99.27, 146.39, 200.54, 277.9, 336.58, 389.8, 453.35, 534.85]}};
+  var SUBJECTS = {"civil": {"tab": "민법", "eps": ["civil1", "civil2", "civil3", "civil4", "civil5", "civil6", "civil7", "civil8"]}, "acct": {"tab": "회계(말문제)", "eps": ["acct"]}, "law": {"tab": "관계법규", "eps": ["law"]}, "prac": {"tab": "관리실무", "eps": ["prac"]}};
+  var ORDER = ['civil1','civil2','civil3','civil4','civil5','civil6','civil7','civil8','acct','law','prac'];
   var RATES = [0.9, 1, 1.2, 1.5];
   var CACHE_NAME = 'cbt-audio-v1';
-  var CACHE_VER = '2';
+  var CACHE_VER = '3';
   var K_THEME = 'audio_theme';
   var K_SUB = 'audio1_sub';
   var K_EP_CIVIL = 'audio1_ep_civil';
@@ -1371,22 +2241,26 @@ button{font-family:inherit}
   var curEl = document.getElementById('cur');
   var durEl = document.getElementById('dur');
   var statusEl = document.getElementById('status');
-  var resumeRow = document.getElementById('resumeRow');
-  var resumeBtn = document.getElementById('resumeBtn');
   var themeBtn = document.getElementById('themeBtn');
   var offNote = document.getElementById('offNote');
   var hdSubEl = document.getElementById('hdSub');
   var trackTEl = document.getElementById('trackT');
-  var trackSEl = document.getElementById('trackS');
   var scriptSummaryEl = document.getElementById('scriptSummary');
   var footLink = document.getElementById('footLink');
   var epRow = document.getElementById('epRow');
   var epSel = document.getElementById('epSel');
-  var speedBtns = Array.prototype.slice.call(document.querySelectorAll('.speed'));
+  var speedBtn = document.getElementById('speedBtn');
+  var qNumsTop = document.getElementById('qNumsTop');
+  var qPosBot = document.getElementById('qPosBot');
+  var qPrevTop = document.getElementById('qPrevTop');
+  var qNextTop = document.getElementById('qNextTop');
+  var qPrevBot = document.getElementById('qPrevBot');
+  var qNextBot = document.getElementById('qNextBot');
 
   var curSub = null;       // 현재 선택된 과목
   var curEp = 1;           // 민법 현재 편(1~5)
   var curKey = null;       // 현재 선택된 트랙(과목·편)
+  var curQ = 0;            // 현재 표시 중인 문제(0부터)
   var mediaKey = null;     // 지금 <audio>에 실제로 실린 트랙
   var loadSeq = 0;
   var blobUrls = {};
@@ -1442,10 +2316,10 @@ button{font-family:inherit}
     return RATES.indexOf(r) >= 0 ? r : 1;
   }
   function paintSpeed(){
+    if (!speedBtn) return;
     var r = Math.round(audio.playbackRate * 10) / 10;
-    speedBtns.forEach(function(b){
-      b.classList.toggle('on', Math.abs(parseFloat(b.dataset.rate) - r) < 0.01);
-    });
+    speedBtn.textContent = (r === 1 ? '1.0' : r) + 'x';
+    speedBtn.setAttribute('aria-label', '재생 속도 ' + (r === 1 ? '1.0' : r) + '배속');
   }
 
   function updateMediaPos(){
@@ -1479,10 +2353,8 @@ button{font-family:inherit}
   function showResume(t){
     if (t > 0.5 && (!dur() || t < dur() - 0.5)) {
       savedPos = t;
-      resumeBtn.textContent = '▶ 이어 듣기 (' + fmt(t) + ')';
-      resumeRow.hidden = false;
     } else {
-      resumeRow.hidden = true;
+      savedPos = 0;
     }
   }
 
@@ -1517,7 +2389,6 @@ button{font-family:inherit}
       updateUI();
     } else {
       savedPos = 0;
-      resumeRow.hidden = true;
       statusEl.textContent = '재생 버튼을 누르면 시작됩니다.';
     }
   }
@@ -1548,25 +2419,34 @@ button{font-family:inherit}
   }
   function paintSyncUI(){
     var n = cachedCount(), total = ORDER.length;
-    offNote.classList.remove('syncing', 'done');
+    offNote.classList.remove('syncing', 'done', 'warn');
+    var msg = '', badge = '';
     if (!cachesOK()) {
-      offNote.textContent = '이 브라우저 또는 접속 방식에서는 오프라인 자동 저장을 지원하지 않습니다.';
-      return;
-    }
-    if (syncOffline) {
-      offNote.textContent = '📴 오프라인 모드 (저장됨 ' + n + '/' + total + ')';
+      msg = '이 브라우저 또는 접속 방식에서는 오프라인 자동 저장을 지원하지 않습니다.';
+      badge = '—';
+    } else if (syncOffline) {
+      msg = '📴 오프라인 모드 (저장됨 ' + n + '/' + total + ')';
+      badge = '📴 ' + n + '/' + total;
     } else if (n >= total) {
-      offNote.textContent = '✅ 오프라인 준비 완료 (' + n + '/' + total + ') · 새 편만 자동 저장';
+      msg = '✅ 오프라인 준비 완료 (' + n + '/' + total + ') · 새 편만 자동 저장';
+      badge = '✅ ' + n + '/' + total;
       offNote.classList.add('done');
     } else if (syncing) {
-      offNote.textContent = '🔄 오프라인 자동 저장 중 (' + n + '/' + total + ')';
+      msg = '🔄 오프라인 자동 저장 중 (' + n + '/' + total + ')';
+      badge = '🔄 ' + n + '/' + total;
       offNote.classList.add('syncing');
     } else if (syncFail > 0) {
-      offNote.textContent = '⚠️ 일부 저장 실패 (저장됨 ' + n + '/' + total + ') · 연결되면 다시 시도';
+      msg = '⚠️ 일부 저장 실패 (저장됨 ' + n + '/' + total + ') · 연결되면 다시 시도';
+      badge = '⚠️ ' + n + '/' + total;
+      offNote.classList.add('warn');
     } else {
-      offNote.textContent = '🔄 오프라인 자동 저장 준비 중 (' + n + '/' + total + ')';
+      msg = '🔄 오프라인 자동 저장 준비 중 (' + n + '/' + total + ')';
+      badge = '🔄 ' + n + '/' + total;
       offNote.classList.add('syncing');
     }
+    offNote.textContent = badge;
+    offNote.title = msg;
+    offNote.setAttribute('aria-label', msg);
   }
 
   function applySrc(key, src, isBlob){
@@ -1588,7 +2468,6 @@ button{font-family:inherit}
     lastSave = -1;
     savedPos = 0;
     resumeAfterMeta = !!opts.autoplay;
-    resumeRow.hidden = true;
     curEl.textContent = '00:00';
     durEl.textContent = '00:00';
     seek.value = '0';
@@ -1645,9 +2524,8 @@ button{font-family:inherit}
     var tr = TRACKS[key];
     ORDER.forEach(function(k){ TRACKS[k].panel.hidden = (k !== key); });
     hdSubEl.innerHTML = tr.desc + ' · 약 <b id="hdDur">' + tr.durText + '</b> · 잠금화면 이어듣기';
-    trackTEl.textContent = tr.track;
-    trackSEl.textContent = tr.trackS;
-    scriptSummaryEl.innerHTML = '📖 ' + tr.summaryLabel + ' 대본 · 5문제 · 25지문 <span class="sg">펼쳐서 확인</span>';
+    trackTEl.textContent = tr.label + ' · ' + (tr.pick || tr.track);
+    scriptSummaryEl.innerHTML = '📖 ' + tr.summaryLabel + ' 대본 · ' + tr.times.length + '문제 · ' + (tr.times.length * 5) + '지문';
     footLink.href = tr.footHref;
     footLink.textContent = tr.footText;
     document.title = tr.docTitle;
@@ -1662,6 +2540,8 @@ button{font-family:inherit}
     }
     updateMetadata(key);
     paintSyncUI();
+    buildQNav(key);
+    showQ(0);
     loadSubject(key, opts);
   }
 
@@ -1701,6 +2581,82 @@ button{font-family:inherit}
     selectTrack('civil' + n);
   }
 
+  /* ---- 문제별 대본 전환 + 문제 이동 (2026-12-21) ---- */
+  function trackQs(key){
+    var tr = TRACKS[key];
+    return (tr && tr.times && tr.times.length) ? tr.times.length : 0;
+  }
+  function panelCards(key){
+    var tr = TRACKS[key];
+    if (!tr || !tr.panel) return [];
+    return Array.prototype.slice.call(tr.panel.querySelectorAll('.qcard'));
+  }
+  function buildQNav(key){
+    var n = trackQs(key);
+    qNumsTop.innerHTML = '';
+    for (var i = 0; i < n; i++) {
+      (function(idx){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'qnum';
+        b.textContent = String(idx + 1);
+        b.setAttribute('aria-label', (idx + 1) + '번 문제로 이동');
+        b.addEventListener('click', function(){ gotoQ(idx); });
+        qNumsTop.appendChild(b);
+      })(i);
+    }
+  }
+  function showQ(idx){
+    if (!curKey) return;
+    var cards = panelCards(curKey);
+    var n = cards.length;
+    if (!n) return;
+    if (idx < 0) idx = 0;
+    if (idx >= n) idx = n - 1;
+    curQ = idx;
+    for (var i = 0; i < cards.length; i++) cards[i].hidden = (i !== idx);
+    var btns = qNumsTop.querySelectorAll('.qnum');
+    for (var j = 0; j < btns.length; j++) {
+      var on = (j === idx);
+      btns[j].classList.toggle('on', on);
+      btns[j].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    if (qPosBot) qPosBot.textContent = (idx + 1) + ' / ' + n;
+    if (qPrevTop) qPrevTop.disabled = (idx === 0);
+    if (qNextTop) qNextTop.disabled = (idx === n - 1);
+    if (qPrevBot) qPrevBot.disabled = (idx === 0);
+    if (qNextBot) qNextBot.disabled = (idx === n - 1);
+  }
+  function syncQFromTime(){
+    if (!mediaKey || !curKey || mediaKey !== curKey) return;
+    var tr = TRACKS[mediaKey];
+    if (!tr || !tr.times || !tr.times.length) return;
+    var t = audio.currentTime + 0.05;
+    var idx = 0;
+    for (var i = 0; i < tr.times.length; i++) {
+      if (t >= tr.times[i]) idx = i;
+    }
+    if (idx !== curQ) showQ(idx);
+  }
+  function gotoQ(idx){
+    if (!curKey) return;
+    var tr = TRACKS[curKey];
+    if (!tr || !tr.times || !tr.times.length) return;
+    if (idx < 0) idx = 0;
+    if (idx >= tr.times.length) idx = tr.times.length - 1;
+    showQ(idx);
+    if (dur() && mediaKey === curKey) {
+      try { audio.currentTime = Math.min(tr.times[idx] + 0.05, Math.max(dur() - 0.1, 0)); } catch(e){}
+      updateUI();
+      savePos(true);
+    }
+    statusEl.textContent = (idx + 1) + '번 문제로 이동했습니다';
+  }
+  qPrevTop.addEventListener('click', function(){ gotoQ(curQ - 1); });
+  qNextTop.addEventListener('click', function(){ gotoQ(curQ + 1); });
+  qPrevBot.addEventListener('click', function(){ gotoQ(curQ - 1); });
+  qNextBot.addEventListener('click', function(){ gotoQ(curQ + 1); });
+
   /* ---- 플레이어 버튼 ---- */
   playBtn.addEventListener('click', function(){
     if (audio.paused || audio.ended) {
@@ -1714,13 +2670,6 @@ button{font-family:inherit}
   back15.addEventListener('click', function(){ jump(-15); });
   fwd15.addEventListener('click', function(){ jump(15); });
 
-  resumeBtn.addEventListener('click', function(){
-    if (savedPos > 0 && dur()) { try { audio.currentTime = savedPos; } catch(e){} }
-    resumeRow.hidden = true;
-    var p = audio.play();
-    if (p && p.catch) p.catch(function(){});
-  });
-
   seek.addEventListener('input', function(){
     seeking = true;
     if (dur()) {
@@ -1733,19 +2682,20 @@ button{font-family:inherit}
     seeking = false;
     savePos(true);
     updateMediaPos();
+    syncQFromTime();
   });
 
-  speedBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var r = parseFloat(b.dataset.rate);
-      if (RATES.indexOf(r) < 0 || !mediaKey) return;
-      audio.playbackRate = r;
-      audio.defaultPlaybackRate = r;
-      try { localStorage.setItem(TRACKS[mediaKey].rateKey, String(r)); } catch(e){}
-      paintSpeed();
-      updateMediaPos();
-      statusEl.textContent = '재생 속도 ' + (r === 1 ? '1.0' : r) + '배속';
-    });
+  speedBtn.addEventListener('click', function(){
+    if (!mediaKey) return;
+    var cur = Math.round(audio.playbackRate * 10) / 10;
+    var i = RATES.indexOf(cur);
+    var r = RATES[(i + 1) % RATES.length];
+    audio.playbackRate = r;
+    audio.defaultPlaybackRate = r;
+    try { localStorage.setItem(TRACKS[mediaKey].rateKey, String(r)); } catch(e){}
+    paintSpeed();
+    updateMediaPos();
+    statusEl.textContent = '재생 속도 ' + (r === 1 ? '1.0' : r) + '배속';
   });
 
   /* ---- <audio> 이벤트 ---- */
@@ -1756,6 +2706,7 @@ button{font-family:inherit}
     try { audio.playbackRate = r; } catch(e){}
     paintSpeed();
     restorePos();
+    syncQFromTime();
     if (mediaKey === curKey) {
       var hd = document.getElementById('hdDur');
       if (hd && dur()) hd.textContent = fmtKo(audio.duration);
@@ -1771,6 +2722,7 @@ button{font-family:inherit}
   audio.addEventListener('timeupdate', function(){
     if (!mediaKey) return;
     updateUI();
+    syncQFromTime();
     if (!audio.paused) savePos(false);
   });
   audio.addEventListener('play', function(){
@@ -1789,7 +2741,6 @@ button{font-family:inherit}
     try { localStorage.setItem(TRACKS[mediaKey].posKey, '0'); } catch(e){}
     savedPos = 0;
     lastSave = 0;
-    resumeRow.hidden = true;
     updatePlayBtn();
     updateUI();
     statusEl.textContent = TRACKS[mediaKey].label + ' 끝까지 들었습니다. 수고하셨습니다.';
