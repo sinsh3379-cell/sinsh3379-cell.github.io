@@ -125,6 +125,13 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 .sinput{flex:1;min-width:0;border:1.5px solid #cfd6e2;border-radius:12px;padding:12px 14px;font-size:20px;font-family:inherit}
 .sinput:focus{outline:none;border-color:var(--navy2);background:#f6f9ff}
 .sbtn{align-self:flex-start}
+/* ══ [2026-12-20] 주관식 직접 입력 채점 — 단위 함정 힌트·정답 먼저 보기 ══ */
+.sbtns{display:flex;gap:8px;flex-wrap:wrap}
+.btn.ghost{background:#f7faff;border-color:#c9d6e8;color:#1d4f80}
+.peekbox{margin-top:2px;border:1px dashed #c9d6e8;background:#f7faff;border-radius:11px;padding:10px 12px;font-size:16.5px;line-height:1.55;color:#22314c;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+.peekbox b{color:#1d4f80}
+.peekbox .skbox{margin-top:8px}
+.unitip{flex:1 1 100%;margin-top:2px;padding:8px 11px;border-radius:9px;background:#fff7e6;border:1px solid #f0d59b;color:#7a4a10;font-size:15.5px;font-weight:800;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
 .actions{display:flex;gap:10px;margin-top:18px}
 .actions .btn{appearance:none;border:1px solid #cfd6e2;background:#fff;border-radius:12px;padding:12px 22px;
   font-size:16px;font-weight:700;color:#22314c;cursor:pointer}
@@ -2616,19 +2623,23 @@ function render(){
     const many = (q.blanks || []).length > 1;
     opts = `<div class="shortbox">` + (q.blanks || ['']).map((b, i) =>
       `<div class="srow"><span class="lab">${many ? '빈칸 ' + (i + 1) : '답'}</span>` +
-      `<input class="sinput" data-b="${i}" value="${esc(vals[i] || '')}" placeholder="답을 입력하세요" ${graded !== undefined && graded !== null ? 'readonly' : ''}></div>`).join('') +
-      ((graded === undefined || graded === null) ? `<button class="btn sbtn" id="btnCheck">정답 확인</button>` : '') + `</div>`;
+      `<input class="sinput" data-b="${i}" value="${esc(vals[i] || '')}" placeholder="${esc(suShortPh(q, i))}" ${graded !== undefined && graded !== null ? 'readonly' : ''}></div>`).join('') +
+      ((graded === undefined || graded === null)
+        ? `<div class="sbtns"><button class="btn sbtn" id="btnCheck">정답 확인</button><button type="button" class="btn sbtn ghost" id="btnPeek" aria-expanded="false">정답 보기</button></div>` +
+          `<div class="peekbox" id="peekBox" hidden><b>정답</b> ${esc(suAnsLine(q))}${q.sk ? `<div class="skbox hlz" data-hl="sk"><b>[단답 암기]</b> ${esc(q.sk)}</div>` : ''}</div>`
+        : '') + `</div>`;
   }
 
   let result = '';
-  const ansLine = q.short ? (q.blanks || []).map(blankMain).join(' / ') : q.ansText;
+  const ansLine = q.short ? suAnsLine(q) : q.ansText;
   if (q.noAns && graded === null) {
     result = `<div class="result warn">이 문항은 현행 기준으로 정답이 없습니다.${stored ? '' : ''}<button class="retry" id="btnRetry">다시 풀기</button></div>`;
   } else if (graded === true) {
     const gline = stored > 0 ? (wcur.g ? ' 🎓 오답 졸업 완료.' : ` 오답 연속 정답 ${wcur.s}/2${wcur.s < 2 ? ' — 한 번 더 맞히면 졸업합니다.' : ''}`) : '';
     result = `<div class="result ok">정답입니다.${gline}${ansLine ? ` (${esc(ansLine)})` : ''}<button class="retry" id="btnRetry">다시 풀기</button></div>`;
   } else if (graded === false) {
-    result = `<div class="result no">틀렸습니다. (정답 ${esc(ansLine)})<button class="retry" id="btnRetry">다시 풀기</button></div>`;
+    const utip = q.short ? suShortTrapHtml(q, picked) : '';
+    result = `<div class="result no">틀렸습니다. (정답 ${esc(ansLine)})${utip}<button class="retry" id="btnRetry">다시 풀기</button></div>`;
   }
 
   let exp = '';
@@ -2735,6 +2746,15 @@ function render(){
   });
   const bc = document.getElementById('btnCheck');
   if (bc) bc.onclick = gradeShort;
+  const bp = document.getElementById('btnPeek');
+  if (bp) bp.onclick = () => {
+    const pb = document.getElementById('peekBox');
+    if (!pb) return;
+    const show = pb.hasAttribute('hidden');
+    if (show) pb.removeAttribute('hidden'); else pb.setAttribute('hidden', '');
+    bp.setAttribute('aria-expanded', show ? 'true' : 'false');
+    bp.textContent = show ? '정답 숨기기' : '정답 보기';
+  };
 
   const bs = document.getElementById('btnStar');
   if (bs) bs.onclick = () => {
@@ -3037,7 +3057,7 @@ function rbKw(text){
 }
 function readAnsLine(q){
   if (q.short) {
-    const v = (q.blanks || []).map(blankMain).join(' / ');
+    const v = suAnsLine(q);
     return '<div class="rans"><span class="lab">정답</span><span class="val">' + esc(v || '—') + '</span></div>';
   }
   if (q.noAns) return '<div class="rans warn"><span class="lab">정답</span><span class="val">현행 기준 정답 없음</span></div>';
@@ -3221,6 +3241,270 @@ function toggleRead(){
 }
 
 function blankMain(b){ return String(b == null ? '' : b).split('|')[0].trim(); }
+/* ═══ [2026-12-20] ✍️ 주관식 「숫자+단위」 직접 입력 채점 — 단위 함정 체크 ═══════════
+   · 기존 주관식 채점(gradeShort)과 🙈 빈칸 암기 모드의 직접 입력 칸에서만 쓴다.
+   · 숫자 빈칸은 문장에 붙은 단위(일·개월·년·%·원·회·명·㎡·m 등)까지 맞혔는지 보고,
+     숫자는 맞는데 단위가 빠졌거나 다르면 구체적인 단위 힌트를 돌려준다.
+   · 문제 데이터(DATA)와 기록 키(state.answers/graded, mistakes, MantleDB)는 바꾸지 않는다. */
+var SU_ALIAS = {
+  '일':'일','일간':'일','일분':'일','년':'년','년간':'년','개월':'개월','개월간':'개월','달':'개월','월':'월',
+  '시간':'시간','분':'분','초':'초','세대':'세대','층':'층','개층':'층','호':'호','개':'개','개소':'개',
+  '명':'명','인':'명','회':'회','원':'원','퍼센트':'%','%':'%','프로':'%','톤':'톤','t':'톤',
+  '볼트':'볼트','v':'볼트','데시벨':'데시벨','db':'데시벨','피피엠':'ppm','ppm':'ppm',
+  'mg/l':'mg/L','l/min':'L/min','ℓ/min':'L/min','리터/분':'L/min','㎥/h':'㎥/h','m3/h':'㎥/h',
+  '㎫':'㎫','mpa':'㎫','킬로미터':'km','km':'km','미터':'m','m':'m','메터':'m',
+  '제곱미터':'제곱미터','㎡':'제곱미터','m2':'제곱미터','m²':'제곱미터','세제곱미터':'㎥','㎥':'㎥','m3':'㎥',
+  '센티미터':'cm','cm':'cm','㎝':'cm','밀리미터':'mm','mm':'mm','㎜':'mm','킬로그램':'kg','kg':'kg',
+  '리터':'L','l':'L','ℓ':'L','도':'도','배':'배','점':'점','대':'대'
+};
+var SU_SCALE = {'억':100000000,'천만':10000000,'백만':1000000,'만':10000,'천':1000,'백':100};
+var SU_DISP = {'일':'일','년':'년','개월':'개월','월':'월','시간':'시간','분':'분','초':'초','세대':'세대',
+  '층':'층','호':'호','개':'개','명':'명','회':'회','원':'원','%':'%','톤':'톤','볼트':'볼트',
+  '데시벨':'dB','ppm':'ppm','mg/L':'mg/L','L/min':'L/min','㎥/h':'㎥/h','㎫':'㎫','km':'km','m':'m',
+  '제곱미터':'㎡','㎥':'㎥','cm':'cm','mm':'mm','kg':'kg','L':'L','도':'도','배':'배','점':'점','대':'대'};
+var SU_ORD = 'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ';
+var SU_OVERRIDE = {
+  /* 문장에 단위가 안 붙어 있어 뜻으로 확인한 빈칸 (근거: 각 문항 core) */
+  'r27-053': { 1: {kind:'unit', u:'개월', mult:1, disp:'개월'} },   /* 총공급면적 × 12개월 × 계획기간(년) */
+  '21-80':   { 0: {kind:'unit', u:'㎥/h', mult:1, disp:'㎥/h'} }    /* 최소 외기도입량(㎥/h) */
+};
+var SU_CACHE = {};
+
+function suClean(s){ return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '').replace(/[,，·]/g, '').replace(/[()]/g, ''); }
+function suEq(a, b){ if (!isFinite(a) || !isFinite(b)) return false; return Math.abs(a - b) <= 1e-6 * Math.max(1, Math.abs(b)); }
+function suUnitOf(rest){
+  var t = suClean(rest).replace(/^[.。~]+|[.。~]+$/g, '');
+  if (!t) return '';
+  var dm = t.match(/^대(\d+)/);
+  if (dm) return '대' + dm[1];
+  for (var i = t.length; i >= 1; i--) { var p = t.slice(0, i); if (SU_ALIAS[p]) return SU_ALIAS[p]; }
+  return null;
+}
+function suParse(s){
+  var t = suClean(s).replace(/^[.。~]+|[.。~]+$/g, '');
+  if (!t) return null;
+  var m = t.match(/^(\d+(?:\.\d+)?)분의(\d+(?:\.\d+)?)$/);
+  if (m) return { val: parseFloat(m[2]) / parseFloat(m[1]), unit: '', rest: '', frac: true };
+  m = t.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if (m) return { val: parseFloat(m[1]) / parseFloat(m[2]), unit: '', rest: '', frac: true };
+  m = t.match(/^(\d+(?:\.\d+)?)(억|천만|백만|만|천|백)?(.*)$/);
+  if (!m) return null;
+  var val = parseFloat(m[1]) * (SU_SCALE[m[2]] || 1);
+  var rest = m[3] || '';
+  return { val: val, unit: suUnitOf(rest), rest: rest, frac: false };
+}
+function suIsNumBlank(raw){
+  var alts = String(raw == null ? '' : raw).split('|');
+  for (var i = 0; i < alts.length; i++) {
+    var a = alts[i].trim().replace(/,/g, '');
+    if (!/^\d+(\.\d+)?(억|천만|백만|만|천|백)?$/.test(a)) return false;
+  }
+  return true;
+}
+function suAfter(s){
+  var t = String(s || '').replace(/^[\s\u00a0]+/, '');
+  var m = t.match(/^(천만|백만|만|억)\s*(원|볼트|제곱미터|㎡)/);
+  if (m) {
+    var uu = SU_ALIAS[m[2].toLowerCase()] || m[2];
+    return { kind:'unit', u:uu, mult:SU_SCALE[m[1]] || 1, disp:m[1] + (m[2] === '원' ? ' ' : '') + m[2] };
+  }
+  m = t.match(/^대\s*(\d+)/);
+  if (m) return { kind:'unit', u:'대' + m[1], mult:1, disp:'대 ' + m[1] };
+  m = t.match(/^([가-힣A-Za-z%㎡㎥㎝㎜㎫℃/·²³]+)/);
+  if (m) {
+    var tok = m[1];
+    if (tok.indexOf('분의') === 0) {
+      var mm = t.match(/^분의\s*(\d+)/);
+      return { kind:'fracden', num: mm ? mm[1] : '', u:'', mult:1, disp:'' };
+    }
+    for (var i = tok.length; i >= 1; i--) {
+      var p = tok.slice(0, i).toLowerCase();
+      if (SU_ALIAS[p]) {
+        var cu = SU_ALIAS[p];
+        var disp = (p === '개층') ? '개층' : (SU_DISP[cu] || cu);
+        return { kind:'unit', u:cu, mult:1, disp:disp };
+      }
+    }
+  }
+  return null;
+}
+function suContext(q){
+  var parts = [];
+  if (q.stem) parts.push(String(q.stem));
+  if (Array.isArray(q.intro)) { for (var i = 0; i < q.intro.length; i++) parts.push(String(q.intro[i])); }
+  else if (q.intro) parts.push(String(q.intro));
+  (q.bogi || []).forEach(function(b){ parts.push(String((b && b.mk) || '') + ' ' + String((b && b.tx) || '')); });
+  (q.tables || []).forEach(function(t){ parts.push(String(t).replace(/<[^>]*>/g, ' ')); });
+  (q.tableRows || []).forEach(function(r){ parts.push((r || []).map(function(c){ return String(c); }).join(' | ')); });
+  var raw = parts.join('\n');
+  return raw.replace(/\(\s*[ㄱ-ㅎ]?\s*\)\s*에\s*(?:공통(?:적)?으로\s*)?(?:들어갈|들어가는)[^.\n]*/g, '');
+}
+function suOccMap(txt, nbl){
+  var re = /\(\s*([ㄱ-ㅎ]?)\s*\)/g, out = [], m, hasLabel = false;
+  while ((m = re.exec(txt)) !== null) {
+    var lab = m[1] || '';
+    out.push({ start:m.index, end:re.lastIndex, lab:lab });
+    if (lab) hasLabel = true;
+  }
+  for (var i = 0; i < out.length; i++) {
+    if (hasLabel) {
+      out[i].idx = out[i].lab ? SU_ORD.indexOf(out[i].lab) : -1;
+      if (out[i].idx < 0 || out[i].idx >= nbl) out[i].idx = Math.min(i, nbl - 1);
+    } else {
+      out[i].idx = (nbl === 1) ? 0 : Math.min(i, nbl - 1);
+    }
+  }
+  return out;
+}
+function suDesc(q){
+  if (SU_CACHE[q.id]) return SU_CACHE[q.id];
+  var bl = q.blanks || [], txt = suContext(q), om = suOccMap(txt, bl.length), res = [];
+  for (var i = 0; i < bl.length; i++) {
+    var raw = String(bl[i] == null ? '' : bl[i]);
+    if (!suIsNumBlank(raw)) { res.push(null); continue; }
+    var d = null;
+    for (var j = 0; j < om.length && !d; j++) {
+      if (om[j].idx !== i) continue;
+      d = suAfter(txt.slice(om[j].end, om[j].end + 18));
+    }
+    if (!d) {
+      for (var k = 0; k < om.length && !d; k++) {
+        if (om[k].idx !== i) continue;
+        var before = txt.slice(Math.max(0, om[k].start - 16), om[k].start);
+        var pm = before.match(/([\d,천백십]+)\s*분의\s*$/);
+        if (pm) {
+          var pfx = pm[1].replace(/,/g, '');
+          d = { kind:'pctprefix', prefix:pfx, den:(pfx.indexOf('천') >= 0 ? 1000 : (parseInt(pfx.replace(/[^\d]/g, ''), 10) || 1)), u:'%', mult:1, disp:'' };
+        }
+      }
+    }
+    if (!d) d = { kind:'none', u:'', mult:1, disp:'' };
+    var ov = SU_OVERRIDE[q.id] && SU_OVERRIDE[q.id][i];
+    if (ov) d = ov;
+    res.push(d);
+  }
+  SU_CACHE[q.id] = res;
+  return res;
+}
+function suBlankDispRaw(raw, d){
+  var main = String(raw == null ? '' : raw).split('|')[0].trim();
+  if (!d) return main;
+  if (d.kind === 'unit') return main + (d.disp || '');
+  if (d.kind === 'pctprefix') return d.prefix + '분의 ' + main;
+  if (d.kind === 'fracden') return d.num ? (main + '분의 ' + d.num) : main;
+  return main;
+}
+function suBlankDisp(q, i){
+  var bl = q.blanks || [];
+  return suBlankDispRaw(bl[i], suDesc(q)[i]);
+}
+function suAnsLine(q){
+  return (q.blanks || []).map(function(_, i){ return suBlankDisp(q, i); }).join(' / ');
+}
+function suBlankLabel(q, i){
+  var bl = q.blanks || [], txt = suContext(q), om = suOccMap(txt, bl.length), lab = '';
+  for (var j = 0; j < om.length; j++) { if (om[j].idx === i && om[j].lab) { lab = om[j].lab; break; } }
+  return lab || (bl.length > 1 ? '빈칸 ' + (i + 1) : '답');
+}
+function suBlankLabels(q){
+  var bl = q.blanks || [];
+  return bl.map(function(_, i){ return suBlankLabel(q, i); });
+}
+function suShortPh(q, i){
+  var d = suDesc(q)[i];
+  if (d && (d.kind === 'unit' || d.kind === 'pctprefix')) return '숫자+단위로 입력';
+  if (d && d.kind === 'fracden') return '분모 숫자 또는 분수';
+  return '답을 입력하세요';
+}
+function suJudge(raw, user, d){
+  var alts = String(raw == null ? '' : raw).split('|');
+  var usr = String(user == null ? '' : user).trim();
+  var t = suClean(usr).replace(/^[.。~]+|[.。~]+$/g, '');
+  if (!t) return { ok:false, trap:false, s:'no', msg:'' };
+  if (!d) d = {kind:'none', u:'', mult:1, disp:''};
+  var k = d.kind || 'none';
+  if (k === 'unit') {
+    var expVals = [];
+    for (var i = 0; i < alts.length; i++) { var pa = suParse(alts[i]); if (pa) expVals.push(pa.val * (d.mult || 1)); }
+    var pu = suParse(usr);
+    var label = d.disp || SU_DISP[d.u] || d.u;
+    var dispAll = suBlankDispRaw(raw, d);
+    if (!pu) return { ok:false, trap:false, s:'no', msg:'' };
+    var same = expVals.some(function(v){ return suEq(pu.val, v); });
+    if (same && pu.unit === d.u) return { ok:true, s:'ok', msg:'' };
+    if (same) {
+      if (pu.unit === '') return { ok:false, trap:true, s:'trap', msg:'숫자는 맞았지만 단위(' + label + ')가 빠졌습니다. \'' + dispAll + '\'처럼 단위까지 쓰세요.' };
+      var gl = (pu.unit && (SU_DISP[pu.unit] || pu.unit)) || (pu.rest || '').slice(0, 6);
+      return { ok:false, trap:true, s:'trap', msg:'숫자는 맞았지만 단위가 다릅니다 — 쓴 단위 \'' + gl + '\', 정답 단위 \'' + label + '\'. \'' + dispAll + '\'처럼 쓰세요.' };
+    }
+    if (pu.unit && pu.unit !== d.u) {
+      var gl2 = SU_DISP[pu.unit] || pu.unit;
+      return { ok:false, trap:true, s:'trap', msg:'단위를 확인하세요 — 정답 단위는 \'' + label + '\', 쓴 단위는 \'' + gl2 + '\'입니다.' };
+    }
+    return { ok:false, trap:false, s:'no', msg:'' };
+  }
+  if (k === 'pctprefix') {
+    var expN = suParse(alts[0]); var n = expN ? expN.val : NaN; var den = d.den || 100; var target = n / den;
+    var disp2 = d.prefix + '분의 ' + String(alts[0] == null ? '' : alts[0]).trim();
+    var forms = [suClean(d.prefix + '분의' + (alts[0] == null ? '' : alts[0])), suClean(den + '분의' + (alts[0] == null ? '' : alts[0]))];
+    if (d.prefix === '1천') forms.push(suClean('천분의' + (alts[0] == null ? '' : alts[0])));
+    if (forms.indexOf(t) >= 0) return { ok:true, s:'ok', msg:'' };
+    var pu2 = suParse(usr);
+    if (pu2 && pu2.frac && suEq(pu2.val, target)) return { ok:true, s:'ok', msg:'' };
+    if (pu2 && pu2.unit === '%' && suEq(pu2.val / 100, target)) return { ok:true, s:'ok', msg:'' };
+    if (pu2 && suEq(pu2.val, n)) {
+      if (pu2.unit === '') return { ok:false, trap:true, s:'trap', msg:'숫자는 맞았지만 단위가 빠졌습니다 — \'' + disp2 + '\' 또는 \'' + (n * 100 / den) + '%\'처럼 비율로 쓰세요.' };
+      var gl3 = SU_DISP[pu2.unit] || pu2.unit;
+      return { ok:false, trap:true, s:'trap', msg:'숫자는 맞았지만 단위가 다릅니다 — 쓴 단위 \'' + gl3 + '\', 정답은 \'' + disp2 + '\'(' + (n * 100 / den) + '%)입니다.' };
+    }
+    if (pu2 && pu2.unit === '' && suEq(pu2.val / 100, target)) return { ok:false, trap:true, s:'trap', msg:'숫자는 맞았지만 단위(%)가 빠졌습니다 — \'' + (n * 100 / den) + '%\' 또는 \'' + disp2 + '\'처럼 쓰세요.' };
+    return { ok:false, trap:false, s:'no', msg:'' };
+  }
+  if (k === 'fracden') {
+    var pa0 = suParse(alts[0]); var n2 = pa0 ? pa0.val : NaN;
+    var num = d.num || ''; var a0 = String(alts[0] == null ? '' : alts[0]).trim();
+    if (t === suClean(a0) || (num && t === suClean(a0 + '분의' + num))) return { ok:true, s:'ok', msg:'' };
+    var pu3 = suParse(usr);
+    if (pu3 && suEq(pu3.val, n2)) {
+      if (pu3.unit === '') return { ok:true, s:'ok', msg:'' };
+      return { ok:false, trap:true, s:'trap', msg:'숫자는 맞지만 이 빈칸은 \'' + a0 + '분의 ' + num + '\'의 분모입니다 — 단위가 아니라 분수 표현을 확인하세요.' };
+    }
+    return { ok:false, trap:false, s:'no', msg:'' };
+  }
+  var expVals2 = [];
+  for (var j2 = 0; j2 < alts.length; j2++) { var pb = suParse(alts[j2]); if (pb) expVals2.push(pb.val); }
+  var pu4 = suParse(usr);
+  if (pu4 && expVals2.some(function(v){ return suEq(pu4.val, v); })) return { ok:true, s:'ok', msg:'' };
+  return { ok:false, trap:false, s:'no', msg:'' };
+}
+/* 한 빈칸 판정 — 숫자 빈칸은 단위까지, 용어·분수·단위 포함 정답은 기존 규정 그대로 */
+function suCheckBlank(q, i, user){
+  var raw = String(((q.blanks || [])[i]) == null ? '' : (q.blanks || [])[i]);
+  if (suIsNumBlank(raw)) return suJudge(raw, user, suDesc(q)[i]);
+  var a = norm(user);
+  if (!a) return { ok:false, trap:false, s:'no', msg:'' };
+  var ok = raw.split('|').some(function(alt){
+    var b = norm(alt); if (!b) return false;
+    return a === b
+      || (a.length >= 2 && b.indexOf(a) >= 0)
+      || (b.length >= 2 && a.indexOf(b) === 0 && a.length - b.length <= 4);
+  });
+  return { ok:ok, trap:false, s: ok ? 'ok' : 'no', msg:'' };
+}
+/* 주관식 결과 줄 아래에 붙는 단위 힌트 — 사용자가 실제로 쓴 답(state.answers)에서 다시 계산한다 */
+function suShortTrapHtml(q, picked){
+  var vals = Array.isArray(picked) ? picked : (picked ? [picked] : []);
+  var bl = q.blanks || [], descs = suDesc(q), out = [], many = bl.length > 1;
+  for (var i = 0; i < bl.length; i++) {
+    var raw = String(bl[i] == null ? '' : bl[i]);
+    if (!suIsNumBlank(raw)) continue;
+    var r = suJudge(raw, vals[i] || '', descs[i]);
+    if (r.trap && r.msg) out.push((many ? suBlankLabel(q, i) + ': ' : '') + r.msg);
+  }
+  if (!out.length) return '';
+  return '<div class="unitip">💡 ' + out.map(esc).join('<br>💡 ') + '</div>';
+}
+
 function norm(s){
   return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '').replace(/[,，·]/g, '').replace(/[()]/g, '');
 }
@@ -3231,24 +3515,17 @@ function gradeShort(){
   if (!vals.length || vals.every(x => !x)) { toast('답을 입력해 주세요'); return; }
   const blanks = q.blanks || [];
   state.answers[q.id] = vals;
-  let ok = vals.length === blanks.length && vals.every((v, i) => {
-    const a = norm(v);
-    if (!a) return false;
-    // 정답이 '기간|기간시설'처럼 여러 표기를 담을 수 있고, 조사·명사가 겹쳐도 인정한다
-    return String(blanks[i] == null ? '' : blanks[i]).split('|').some(alt => {
-      const b = norm(alt);
-      if (!b) return false;
-      return a === b
-        || (a.length >= 2 && b.indexOf(a) >= 0)
-        || (b.length >= 2 && a.indexOf(b) === 0 && a.length - b.length <= 4);
-    });
-  });
+  /* ✍️ [2026-12-20] 숫자 빈칸은 단위(일·개월·년·%·원·회·명·㎡ 등)까지 맞혔는지 보고,
+     단위가 빠졌거나 다르면 단위 힌트를 띄운다. 용어 빈칸은 기존 규정 그대로. */
+  const checks = blanks.map((b, i) => suCheckBlank(q, i, vals[i] || ''));
+  let ok = vals.length === blanks.length && checks.every(c => c.ok);
   state.graded[q.id] = ok;
   if (!ok) markWrong(q.id, null, vals.join(' / '));
   const grad = ok ? markRight(q.id) : null;
   save(); markDaily(q.id, ok);
   render(); renderGrid(); renderScore(); buildSelectors();
   if (grad) toast(grad.g ? '🎓 오답 졸업 — 2번 연속 정답(2/2). 오답 목록에서 빠졌습니다.' : '✅ 1/2 — 한 번 더 맞히면 오답에서 졸업합니다.', 2600);
+  else if (!ok && checks.some(c => c.trap)) toast('💡 숫자는 맞았습니다 — 단위를 확인하세요.', 2400);
 }
 
 /* 전체 PART의 단원을 PART 순서대로 이어 붙인 목록 — PART 경계를 넘어 이동한다 */
