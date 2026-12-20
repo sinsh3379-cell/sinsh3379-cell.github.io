@@ -55,15 +55,18 @@ button{font-family:inherit}
 .tab:active{background:rgba(255,255,255,.24)}
 .tab.on:active{background:#fff}
 
-/* 민법 편 선택 */
-.eps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:6px}
+/* 민법 편 선택 드롭다운 */
+.eps{margin-top:6px}
 .eps[hidden]{display:none}
-.ep{min-width:0;padding:7px 1px;border-radius:9px;border:1px solid rgba(255,255,255,.24);
-  background:rgba(255,255,255,.08);color:#cfe0f3;font-size:12px;font-weight:800;letter-spacing:-.3px;
-  line-height:1.25;white-space:nowrap;cursor:pointer}
-.ep.on{background:#f3c14b;border-color:#f3c14b;color:#123a63}
-.ep:active{background:rgba(255,255,255,.24)}
-.ep.on:active{background:#f3c14b}
+.ep-sel{display:block;width:100%;min-width:0;min-height:44px;margin:0;padding:10px 34px 10px 12px;
+  -webkit-appearance:none;appearance:none;border-radius:10px;border:1px solid rgba(255,255,255,.28);
+  background-color:rgba(255,255,255,.10);color:#eaf2fb;font-family:inherit;font-size:12.5px;font-weight:800;
+  letter-spacing:-.2px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23cfe0f3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px}
+.ep-sel:active{background-color:rgba(255,255,255,.22)}
+.ep-sel:focus-visible{outline:2px solid #f3c14b;outline-offset:1px}
+.ep-sel option{color:#123a63;background:#ffffff;font-weight:700}
 
 /* 본문 */
 .main{padding:12px 12px 0}
@@ -109,15 +112,11 @@ button{font-family:inherit}
   border-radius:10px;padding:8px 0;font-size:13px;font-weight:800;cursor:pointer;font-variant-numeric:tabular-nums}
 .speed.on{background:var(--navy-l);color:#fff;border-color:var(--navy-l)}
 
-/* 오프라인 저장 */
-.offrow{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
-.offbtn{width:100%;border:1px solid #bfd6ee;background:var(--soft);color:var(--navy-l);
-  border-radius:11px;padding:10px 12px;font-size:13px;font-weight:800;letter-spacing:-.2px;cursor:pointer;word-break:keep-all}
-.offbtn:active{background:var(--soft2)}
-.offbtn.on{background:var(--chgbg);border-color:#b9dfc6;color:var(--chg)}
-.offbtn:disabled{opacity:.6;cursor:default}
-.offnote{margin:6px 0 0;font-size:11.5px;line-height:1.5;color:var(--grey);font-weight:600;
-  letter-spacing:-.1px;word-break:keep-all;text-align:center;min-height:16px}
+/* 오프라인 자동 동기화 상태 */
+.offnote{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--grey);font-weight:700;
+  letter-spacing:-.1px;word-break:keep-all;text-align:center;min-height:18px}
+.offnote.syncing{color:var(--navy-l)}
+.offnote.done{color:var(--chg)}
 
 .status{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600;text-align:center;
   letter-spacing:-.1px;min-height:18px;word-break:keep-all}
@@ -175,12 +174,8 @@ button{font-family:inherit}
       <button type="button" class="tab" role="tab" id="tab-law" data-sub="law" aria-selected="false" aria-controls="script-law">관계법규</button>
       <button type="button" class="tab" role="tab" id="tab-prac" data-sub="prac" aria-selected="false" aria-controls="script-prac">관리실무</button>
     </nav>
-    <div class="eps" id="epRow" role="tablist" aria-label="민법 편 선택">
-      <button type="button" class="ep on" role="tab" id="ep-civil-1" data-ep="1" aria-selected="true">1편</button>
-      <button type="button" class="ep" role="tab" id="ep-civil-2" data-ep="2" aria-selected="false">2편</button>
-      <button type="button" class="ep" role="tab" id="ep-civil-3" data-ep="3" aria-selected="false">3편</button>
-      <button type="button" class="ep" role="tab" id="ep-civil-4" data-ep="4" aria-selected="false">4편</button>
-      <button type="button" class="ep" role="tab" id="ep-civil-5" data-ep="5" aria-selected="false">5편</button>
+    <div class="eps" id="epRow">
+      <select class="ep-sel" id="epSel" aria-label="민법 편 선택"></select>
     </div>
   </header>
 
@@ -216,11 +211,7 @@ button{font-family:inherit}
         <button type="button" class="speed" data-rate="1.5" aria-label="1.5배속">1.5x</button>
       </div>
 
-      <div class="offrow">
-        <button type="button" class="offbtn" id="offBtn" aria-pressed="false">📥 이 편 오프라인 저장</button>
-        <button type="button" class="offbtn" id="offAllBtn" aria-pressed="false">📥 전체 오프라인 저장</button>
-      </div>
-      <p class="offnote" id="offNote">크롬 저장소에만 저장됩니다 · 다운로드 폴더에 파일이 생기지 않습니다.</p>
+      <p class="offnote syncing" id="offNote" role="status" aria-live="polite">🔄 오프라인 자동 저장 준비 중 (0/8)</p>
 
       <div class="status" id="status" role="status" aria-live="polite">재생 버튼을 누르면 시작됩니다.</div>
     </section>
@@ -1361,7 +1352,7 @@ button{font-family:inherit}
 <script>
 (function(){
   'use strict';
-  var TRACKS = {"civil1": {"key": "civil1", "sub": "civil", "ep": 1, "epLabel": "1편", "tab": "민법", "label": "민법 1편", "summaryLabel": "민법 1편", "docTitle": "🎧 민법 1편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba1_pos", "rateKey": "mba1_rate", "mp3": "audio/minbeop_01.mp3", "desc": "1편 · 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 09초", "track": "민법총칙 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 1편"}, "civil2": {"key": "civil2", "sub": "civil", "ep": 2, "epLabel": "2편", "tab": "민법", "label": "민법 2편", "summaryLabel": "민법 2편", "docTitle": "🎧 민법 2편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba2_pos", "rateKey": "mba2_rate", "mp3": "audio/minbeop_02.mp3", "desc": "2편 · 민법총칙 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 30초", "track": "민법총칙 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 2편"}, "civil3": {"key": "civil3", "sub": "civil", "ep": 3, "epLabel": "3편", "tab": "민법", "label": "민법 3편", "summaryLabel": "민법 3편", "docTitle": "🎧 민법 3편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba3_pos", "rateKey": "mba3_rate", "mp3": "audio/minbeop_03.mp3", "desc": "3편 · 물권법 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 36초", "track": "물권법 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 3편"}, "civil4": {"key": "civil4", "sub": "civil", "ep": 4, "epLabel": "4편", "tab": "민법", "label": "민법 4편", "summaryLabel": "민법 4편", "docTitle": "🎧 민법 4편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba4_pos", "rateKey": "mba4_rate", "mp3": "audio/minbeop_04.mp3", "desc": "4편 · 계약법 대표 기출 5문제 · 옳은 지문 25개", "durText": "7분 18초", "track": "계약법 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 4편"}, "civil5": {"key": "civil5", "sub": "civil", "ep": 5, "epLabel": "5편", "tab": "민법", "label": "민법 5편", "summaryLabel": "민법 5편", "docTitle": "🎧 민법 5편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba5_pos", "rateKey": "mba5_rate", "mp3": "audio/minbeop_05.mp3", "desc": "5편 · 채권법 총론 · 부당이득과 불법행위 대표 기출 5문제 · 옳은 지문 25개", "durText": "7분 24초", "track": "채권법 총론 · 부당이득과 불법행위 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 5편"}, "acct": {"key": "acct", "sub": "acct", "ep": 1, "epLabel": "1편", "tab": "회계(말문제)", "label": "회계(말문제)", "summaryLabel": "회계(말문제)", "docTitle": "🎧 회계(말문제) 오디오북 1편 — 주택관리사보", "msAlbum": "4과목 오디오북 1편", "posKey": "aca1_pos", "rateKey": "aca1_rate", "mp3": "audio/accounting_01.mp3", "desc": "1편 · 말문제(이론) 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 16초", "track": "회계원리 말문제 핵심 지문 25선", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "my-accounting.html", "footText": "회계원리 CBT 열기", "msTitle": "회계원리 말문제 1편"}, "law": {"key": "law", "sub": "law", "ep": 1, "epLabel": "1편", "tab": "관계법규", "label": "관계법규", "summaryLabel": "관계법규", "docTitle": "🎧 관계법규 오디오북 1편 — 주택관리사보", "msAlbum": "4과목 오디오북 1편", "posKey": "lwa1_pos", "rateKey": "lwa1_rate", "mp3": "audio/laws_01.mp3", "desc": "1편 · 핵심 조문·숫자 대표 기출 5문제 · 옳은 지문 25개", "durText": "5분 54초", "track": "관계법규 핵심 조문·숫자 25선", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "2nd-3laws.html", "footText": "관계법규 CBT 열기", "msTitle": "관계법규 1편"}, "prac": {"key": "prac", "sub": "prac", "ep": 1, "epLabel": "1편", "tab": "관리실무", "label": "관리실무", "summaryLabel": "관리실무", "docTitle": "🎧 관리실무 오디오북 1편 — 주택관리사보", "msAlbum": "4과목 오디오북 1편", "posKey": "pra1_pos", "rateKey": "pra1_rate", "mp3": "audio/practice_01.mp3", "desc": "1편 · 행정·인사노무·법령·장기수선 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 55초", "track": "관리실무 핵심 지문 25선", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "practice.html", "footText": "관리실무 CBT 열기", "msTitle": "관리실무 1편"}};
+  var TRACKS = {"civil1": {"key": "civil1", "sub": "civil", "ep": 1, "epLabel": "1편", "tab": "민법", "label": "민법 1편", "pick": "기본 핵심 5문제", "summaryLabel": "민법 1편", "docTitle": "🎧 민법 1편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba1_pos", "rateKey": "mba1_rate", "mp3": "audio/minbeop_01.mp3", "desc": "1편 · 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 09초", "track": "민법총칙 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 1편"}, "civil2": {"key": "civil2", "sub": "civil", "ep": 2, "epLabel": "2편", "tab": "민법", "label": "민법 2편", "pick": "민법총칙", "summaryLabel": "민법 2편", "docTitle": "🎧 민법 2편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba2_pos", "rateKey": "mba2_rate", "mp3": "audio/minbeop_02.mp3", "desc": "2편 · 민법총칙 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 30초", "track": "민법총칙 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 2편"}, "civil3": {"key": "civil3", "sub": "civil", "ep": 3, "epLabel": "3편", "tab": "민법", "label": "민법 3편", "pick": "물권법", "summaryLabel": "민법 3편", "docTitle": "🎧 민법 3편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba3_pos", "rateKey": "mba3_rate", "mp3": "audio/minbeop_03.mp3", "desc": "3편 · 물권법 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 36초", "track": "물권법 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 3편"}, "civil4": {"key": "civil4", "sub": "civil", "ep": 4, "epLabel": "4편", "tab": "민법", "label": "민법 4편", "pick": "계약법", "summaryLabel": "민법 4편", "docTitle": "🎧 민법 4편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba4_pos", "rateKey": "mba4_rate", "mp3": "audio/minbeop_04.mp3", "desc": "4편 · 계약법 대표 기출 5문제 · 옳은 지문 25개", "durText": "7분 18초", "track": "계약법 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 4편"}, "civil5": {"key": "civil5", "sub": "civil", "ep": 5, "epLabel": "5편", "tab": "민법", "label": "민법 5편", "pick": "채권법 총론·부당이득과 불법행위", "summaryLabel": "민법 5편", "docTitle": "🎧 민법 5편 오디오북 — 주택관리사보", "msAlbum": "민법 오디오북", "posKey": "mba5_pos", "rateKey": "mba5_rate", "mp3": "audio/minbeop_05.mp3", "desc": "5편 · 채권법 총론 · 부당이득과 불법행위 대표 기출 5문제 · 옳은 지문 25개", "durText": "7분 24초", "track": "채권법 총론 · 부당이득과 불법행위 대표 기출 5문제 · 25지문", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "minbeop.html", "footText": "민법 CBT 열기", "msTitle": "민법 5편"}, "acct": {"key": "acct", "sub": "acct", "ep": 1, "epLabel": "1편", "tab": "회계(말문제)", "label": "회계(말문제)", "summaryLabel": "회계(말문제)", "docTitle": "🎧 회계(말문제) 오디오북 1편 — 주택관리사보", "msAlbum": "4과목 오디오북 1편", "posKey": "aca1_pos", "rateKey": "aca1_rate", "mp3": "audio/accounting_01.mp3", "desc": "1편 · 말문제(이론) 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 16초", "track": "회계원리 말문제 핵심 지문 25선", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "my-accounting.html", "footText": "회계원리 CBT 열기", "msTitle": "회계원리 말문제 1편"}, "law": {"key": "law", "sub": "law", "ep": 1, "epLabel": "1편", "tab": "관계법규", "label": "관계법규", "summaryLabel": "관계법규", "docTitle": "🎧 관계법규 오디오북 1편 — 주택관리사보", "msAlbum": "4과목 오디오북 1편", "posKey": "lwa1_pos", "rateKey": "lwa1_rate", "mp3": "audio/laws_01.mp3", "desc": "1편 · 핵심 조문·숫자 대표 기출 5문제 · 옳은 지문 25개", "durText": "5분 54초", "track": "관계법규 핵심 조문·숫자 25선", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "2nd-3laws.html", "footText": "관계법규 CBT 열기", "msTitle": "관계법규 1편"}, "prac": {"key": "prac", "sub": "prac", "ep": 1, "epLabel": "1편", "tab": "관리실무", "label": "관리실무", "summaryLabel": "관리실무", "docTitle": "🎧 관리실무 오디오북 1편 — 주택관리사보", "msAlbum": "4과목 오디오북 1편", "posKey": "pra1_pos", "rateKey": "pra1_rate", "mp3": "audio/practice_01.mp3", "desc": "1편 · 행정·인사노무·법령·장기수선 대표 기출 5문제 · 옳은 지문 25개", "durText": "6분 55초", "track": "관리실무 핵심 지문 25선", "trackS": "질문자 · 해설 2인 대화 낭독", "footHref": "practice.html", "footText": "관리실무 CBT 열기", "msTitle": "관리실무 1편"}};
   var SUBJECTS = {"civil": {"tab": "민법", "eps": ["civil1", "civil2", "civil3", "civil4", "civil5"]}, "acct": {"tab": "회계(말문제)", "eps": ["acct"]}, "law": {"tab": "관계법규", "eps": ["law"]}, "prac": {"tab": "관리실무", "eps": ["prac"]}};
   var ORDER = ['civil1','civil2','civil3','civil4','civil5','acct','law','prac'];
   var RATES = [0.9, 1, 1.2, 1.5];
@@ -1383,8 +1374,6 @@ button{font-family:inherit}
   var resumeRow = document.getElementById('resumeRow');
   var resumeBtn = document.getElementById('resumeBtn');
   var themeBtn = document.getElementById('themeBtn');
-  var offBtn = document.getElementById('offBtn');
-  var offAllBtn = document.getElementById('offAllBtn');
   var offNote = document.getElementById('offNote');
   var hdSubEl = document.getElementById('hdSub');
   var trackTEl = document.getElementById('trackT');
@@ -1392,7 +1381,7 @@ button{font-family:inherit}
   var scriptSummaryEl = document.getElementById('scriptSummary');
   var footLink = document.getElementById('footLink');
   var epRow = document.getElementById('epRow');
-  var epBtns = Array.prototype.slice.call(document.querySelectorAll('.ep'));
+  var epSel = document.getElementById('epSel');
   var speedBtns = Array.prototype.slice.call(document.querySelectorAll('.speed'));
 
   var curSub = null;       // 현재 선택된 과목
@@ -1402,7 +1391,8 @@ button{font-family:inherit}
   var loadSeq = 0;
   var blobUrls = {};
   var cacheState = {};
-  var savedPos = 0, seeking = false, lastSave = -1, switching = false, resumeAfterMeta = false, busy = false;
+  var syncing = false, syncOffline = false, syncFail = 0;
+  var savedPos = 0, seeking = false, lastSave = -1, switching = false, resumeAfterMeta = false;
 
   ORDER.forEach(function(k){
     var tr = TRACKS[k];
@@ -1416,13 +1406,20 @@ button{font-family:inherit}
       if (curSub !== s) switchSubject(s);
     });
   });
-  epBtns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var n = parseInt(b.dataset.ep, 10);
-      if (!n || n < 1 || n > SUBJECTS.civil.eps.length) return;
-      if (curSub !== 'civil') { switchSubject('civil', {ep: n}); return; }
-      if (curEp !== n) switchEpisode(n);
-    });
+  /* 편 선택 드롭다운 — TRACKS에서 옵션 생성(편이 늘어나도 1줄 유지) */
+  SUBJECTS.civil.eps.forEach(function(k){
+    var tr = TRACKS[k];
+    if (!tr) return;
+    var o = document.createElement('option');
+    o.value = String(tr.ep);
+    o.textContent = tr.label + ' · ' + (tr.pick || tr.track) + ' (' + tr.durText + ')';
+    epSel.appendChild(o);
+  });
+  epSel.addEventListener('change', function(){
+    var n = parseInt(epSel.value, 10);
+    if (!n || n < 1 || n > SUBJECTS.civil.eps.length) return;
+    if (curSub !== 'civil') { switchSubject('civil', {ep: n}); return; }
+    if (curEp !== n) switchEpisode(n);
   });
 
   function fmt(sec){
@@ -1544,31 +1541,31 @@ button{font-family:inherit}
     } catch(e){}
   }
 
-  function paintOffUI(){
-    var curCached = !!(curKey && cacheState[curKey]);
-    if (curCached) {
-      offBtn.classList.add('on');
-      offBtn.textContent = '✅ 이 편 저장됨 (삭제 가능)';
-      offBtn.setAttribute('aria-pressed', 'true');
-    } else {
-      offBtn.classList.remove('on');
-      offBtn.textContent = '📥 이 편 오프라인 저장';
-      offBtn.setAttribute('aria-pressed', 'false');
-    }
-    var n = ORDER.filter(function(k){ return cacheState[k]; }).length;
-    if (n === ORDER.length) {
-      offAllBtn.classList.add('on');
-      offAllBtn.textContent = '✅ 전체 저장됨 (삭제 가능)';
-      offAllBtn.setAttribute('aria-pressed', 'true');
-    } else {
-      offAllBtn.classList.remove('on');
-      offAllBtn.textContent = '📥 전체 오프라인 저장';
-      offAllBtn.setAttribute('aria-pressed', 'false');
-    }
+  function cachedCount(){
+    var n = 0;
+    ORDER.forEach(function(k){ if (cacheState[k]) n++; });
+    return n;
+  }
+  function paintSyncUI(){
+    var n = cachedCount(), total = ORDER.length;
+    offNote.classList.remove('syncing', 'done');
     if (!cachesOK()) {
-      offBtn.disabled = true;
-      offAllBtn.disabled = true;
-      offNote.textContent = '이 브라우저 또는 접속 방식에서는 오프라인 저장을 지원하지 않습니다.';
+      offNote.textContent = '이 브라우저 또는 접속 방식에서는 오프라인 자동 저장을 지원하지 않습니다.';
+      return;
+    }
+    if (syncOffline) {
+      offNote.textContent = '📴 오프라인 모드 (저장됨 ' + n + '/' + total + ')';
+    } else if (n >= total) {
+      offNote.textContent = '✅ 오프라인 준비 완료 (' + n + '/' + total + ') · 새 편만 자동 저장';
+      offNote.classList.add('done');
+    } else if (syncing) {
+      offNote.textContent = '🔄 오프라인 자동 저장 중 (' + n + '/' + total + ')';
+      offNote.classList.add('syncing');
+    } else if (syncFail > 0) {
+      offNote.textContent = '⚠️ 일부 저장 실패 (저장됨 ' + n + '/' + total + ') · 연결되면 다시 시도';
+    } else {
+      offNote.textContent = '🔄 오프라인 자동 저장 준비 중 (' + n + '/' + total + ')';
+      offNote.classList.add('syncing');
     }
   }
 
@@ -1607,13 +1604,15 @@ button{font-family:inherit}
     }).then(function(res){
       if (seq !== loadSeq) return null;
       if (!res) {
-        cacheState[key] = false;
-        if (key === curKey) paintOffUI();
+        if (!cacheState[key]) {
+          cacheState[key] = false;
+          if (key === curKey) paintSyncUI();
+        }
         applySrc(key, tr.url, false);
         return null;
       }
       cacheState[key] = true;
-      if (key === curKey) paintOffUI();
+      if (key === curKey) paintSyncUI();
       return res.blob().then(function(blob){
         if (seq !== loadSeq) return;
         applySrc(key, URL.createObjectURL(blob), true);
@@ -1634,13 +1633,7 @@ button{font-family:inherit}
     var multi = !!(curSub && SUBJECTS[curSub].eps.length > 1);
     epRow.hidden = !multi;
     if (curSub === 'civil') {
-      epBtns.forEach(function(b){
-        var n = parseInt(b.dataset.ep, 10);
-        var on = (n === curEp);
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-        b.tabIndex = on ? 0 : -1;
-      });
+      epSel.value = String(curEp);
     }
   }
 
@@ -1668,7 +1661,7 @@ button{font-family:inherit}
       } catch(e){}
     }
     updateMetadata(key);
-    paintOffUI();
+    paintSyncUI();
     loadSubject(key, opts);
   }
 
@@ -1814,154 +1807,121 @@ button{font-family:inherit}
     try { navigator.mediaSession.setActionHandler('seekto', function(d){ if (d && typeof d.seekTime === 'number') { audio.currentTime = d.seekTime; updateUI(); savePos(true); } }); } catch(e){}
   }
 
-  /* ---- 오프라인 저장 (Cache Storage cbt-audio-v1) ---- */
+  /* ---- 오프라인 자동 저장 (Cache Storage cbt-audio-v1) ---- */
+  function swapCurToBlob(key){
+    if (key !== curKey || key !== mediaKey) return;
+    if (!cacheState[key] || !dur()) return;
+    var wasPlaying = !audio.paused && !audio.ended;
+    if (wasPlaying || audio.currentTime > 0.5) savePos(true);
+    loadSubject(key, {autoplay: wasPlaying});
+  }
+
+  function buildSyncQueue(){
+    var q = ORDER.filter(function(k){ return !cacheState[k]; });
+    if (curKey && q.indexOf(curKey) > 0) {
+      q.sort(function(a, b){
+        if (a === curKey) return -1;
+        if (b === curKey) return 1;
+        return ORDER.indexOf(a) - ORDER.indexOf(b);
+      });
+    }
+    return q;
+  }
+
+  function autoSync(){
+    if (!cachesOK()) { paintSyncUI(); return; }
+    if (syncing) return;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      syncOffline = true;
+      paintSyncUI();
+      return;
+    }
+    syncOffline = false;
+    var queue = buildSyncQueue();
+    if (!queue.length) { paintSyncUI(); return; }
+    syncing = true;
+    syncFail = 0;
+    paintSyncUI();
+    var failStreak = 0;
+    caches.open(CACHE_NAME).then(function(c){
+      var i = 0;
+      function next(){
+        if (i >= queue.length) return Promise.resolve();
+        var key = queue[i++];
+        var url = TRACKS[key].url;
+        return c.match(url).catch(function(){ return null; }).then(function(hit){
+          if (hit) {
+            cacheState[key] = true;
+            paintSyncUI();
+            return next();
+          }
+          return fetch(url, {cache: 'no-store'}).then(function(res){
+            if (!res || !res.ok) throw new Error('http ' + (res ? res.status : 'x'));
+            return c.put(url, res);
+          }).then(function(){
+            cacheState[key] = true;
+            failStreak = 0;
+            paintSyncUI();
+            swapCurToBlob(key);
+            return next();
+          }).catch(function(){
+            syncFail++;
+            failStreak++;
+            if ((typeof navigator !== 'undefined' && navigator.onLine === false) || failStreak >= 2) {
+              syncOffline = true;
+              return;
+            }
+            return next();
+          });
+        });
+      }
+      return next();
+    }).then(function(){
+      syncing = false;
+      paintSyncUI();
+    }).catch(function(){
+      syncing = false;
+      paintSyncUI();
+    });
+  }
+
   function initCacheState(){
-    if (!cachesOK()) { paintOffUI(); return; }
+    if (!cachesOK()) { paintSyncUI(); return; }
     var ver = null;
     try { ver = localStorage.getItem(K_CACHE_VER); } catch(e){}
     caches.open(CACHE_NAME).then(function(c){
-      if (ver === CACHE_VER) return 0;
-      return c.keys().then(function(reqs){
-        if (!reqs.length) return 0;
-        return Promise.all(reqs.map(function(r){ return c.delete(r); })).then(function(){ return reqs.length; });
-      }).then(function(n){
-        try { localStorage.setItem(K_CACHE_VER, CACHE_VER); } catch(e){}
-        return n;
-      });
-    }).then(function(cleared){
-      if (cleared) offNote.textContent = '이전 저장본 ' + cleared + '개를 새 버전으로 정리했습니다 · 다시 저장해 주세요.';
-      return caches.open(CACHE_NAME).then(function(c){
+      var clean = Promise.resolve();
+      if (ver !== CACHE_VER) {
+        clean = c.keys().then(function(reqs){
+          return Promise.all(reqs.map(function(r){ return c.delete(r); })).then(function(){
+            try { localStorage.setItem(K_CACHE_VER, CACHE_VER); } catch(e){}
+          });
+        });
+      }
+      return clean.then(function(){
         return Promise.all(ORDER.map(function(k){
           return c.match(TRACKS[k].url).then(function(res){
             cacheState[k] = !!res;
             return cacheState[k];
-          }).catch(function(){ return false; });
+          }).catch(function(){ cacheState[k] = false; return false; });
         }));
       });
     }).then(function(){
-      if (curKey) paintOffUI();
-    }).catch(function(){});
-  }
-
-  function deleteTrack(key){
-    if (!cachesOK() || busy || !key) return;
-    busy = true;
-    offBtn.disabled = true;
-    offAllBtn.disabled = true;
-    var wasBlob = !!(blobUrls[key] && audio.currentSrc === blobUrls[key]);
-    var wasPlaying = !audio.paused && !audio.ended;
-    if (key === curKey) savePos(true);
-    caches.open(CACHE_NAME).then(function(c){
-      return c.delete(TRACKS[key].url);
-    }).then(function(){
-      cacheState[key] = false;
-      busy = false;
-      offBtn.disabled = false;
-      offAllBtn.disabled = false;
-      paintOffUI();
-      offNote.textContent = '오프라인 저장본을 삭제했습니다 · 이제 인터넷에서 스트리밍합니다.';
-      if (key === curKey && wasBlob) loadSubject(curKey, {force: true, autoplay: wasPlaying});
+      paintSyncUI();
+      autoSync();
     }).catch(function(){
-      busy = false;
-      offBtn.disabled = false;
-      offAllBtn.disabled = false;
-      offNote.textContent = '삭제에 실패했습니다. 다시 시도해 주세요.';
+      paintSyncUI();
     });
   }
 
-  offBtn.addEventListener('click', function(){
-    if (!cachesOK() || busy) return;
-    var key = curKey;
-    if (!key) return;
-    if (cacheState[key]) { deleteTrack(key); return; }
-    busy = true;
-    offBtn.disabled = true;
-    offAllBtn.disabled = true;
-    offNote.textContent = '이 편을 크롬 저장소에 저장하는 중입니다…';
-    var url = TRACKS[key].url, cacheRef = null;
-    caches.open(CACHE_NAME).then(function(c){
-      cacheRef = c;
-      return fetch(url, {cache: 'no-store'});
-    }).then(function(res){
-      if (!res || !res.ok) throw new Error('http ' + (res ? res.status : 'x'));
-      return cacheRef.put(url, res);
-    }).then(function(){
-      cacheState[key] = true;
-      busy = false;
-      offBtn.disabled = false;
-      offAllBtn.disabled = false;
-      paintOffUI();
-      offNote.textContent = '오프라인 저장 완료 · 인터넷 없이도 재생됩니다.';
-    }).catch(function(){
-      busy = false;
-      offBtn.disabled = false;
-      offAllBtn.disabled = false;
-      paintOffUI();
-      offNote.textContent = '오프라인 저장에 실패했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
-    });
+  window.addEventListener('online', function(){
+    syncOffline = false;
+    syncFail = 0;
+    autoSync();
   });
-
-  offAllBtn.addEventListener('click', function(){
-    if (!cachesOK() || busy) return;
-    var cachedCount = ORDER.filter(function(k){ return cacheState[k]; }).length;
-    if (cachedCount === ORDER.length) {
-      busy = true;
-      offBtn.disabled = true;
-      offAllBtn.disabled = true;
-      var wasCurCached = !!cacheState[curKey];
-      var wasPlaying = !audio.paused && !audio.ended;
-      if (wasCurCached) savePos(true);
-      caches.open(CACHE_NAME).then(function(c){
-        return Promise.all(ORDER.map(function(k){
-          return c.delete(TRACKS[k].url).then(function(){ cacheState[k] = false; });
-        }));
-      }).then(function(){
-        busy = false;
-        offBtn.disabled = false;
-        offAllBtn.disabled = false;
-        paintOffUI();
-        offNote.textContent = '전체 오프라인 저장본을 모두 삭제했습니다.';
-        if (wasCurCached && curKey) loadSubject(curKey, {force: true, autoplay: wasPlaying});
-      }).catch(function(){
-        busy = false;
-        offBtn.disabled = false;
-        offAllBtn.disabled = false;
-        offNote.textContent = '삭제에 실패했습니다. 다시 시도해 주세요.';
-      });
-      return;
-    }
-    busy = true;
-    offBtn.disabled = true;
-    offAllBtn.disabled = true;
-    offNote.textContent = '전체 8개 파일을 크롬 저장소에 저장하는 중입니다…';
-    var fail = 0;
-    caches.open(CACHE_NAME).then(function(c){
-      var chain = Promise.resolve();
-      ORDER.forEach(function(k){
-        chain = chain.then(function(){
-          if (cacheState[k]) return;
-          return fetch(TRACKS[k].url, {cache: 'no-store'}).then(function(res){
-            if (!res || !res.ok) throw new Error('http ' + (res ? res.status : 'x'));
-            return c.put(TRACKS[k].url, res);
-          }).then(function(){
-            cacheState[k] = true;
-          }).catch(function(){ fail++; });
-        });
-      });
-      return chain;
-    }).then(function(){
-      busy = false;
-      offBtn.disabled = false;
-      offAllBtn.disabled = false;
-      paintOffUI();
-      if (fail === 0) offNote.textContent = '전체 오프라인 저장 완료 · 인터넷 없이도 재생됩니다.';
-      else offNote.textContent = (ORDER.length - fail) + '개 저장 · ' + fail + '개 실패 — 인터넷 연결을 확인해 주세요.';
-    }).catch(function(){
-      busy = false;
-      offBtn.disabled = false;
-      offAllBtn.disabled = false;
-      offNote.textContent = '오프라인 저장에 실패했습니다. 인터넷 연결을 확인해 주세요.';
-    });
+  window.addEventListener('offline', function(){
+    syncOffline = true;
+    paintSyncUI();
   });
 
   /* ---- 밝기 전환 ---- */
@@ -1997,7 +1957,7 @@ button{font-family:inherit}
     try { initEp = parseInt(localStorage.getItem(K_EP_CIVIL), 10) || 1; } catch(e){ initEp = 1; }
   }
   if (!(initEp >= 1 && initEp <= SUBJECTS.civil.eps.length)) initEp = 1;
-  paintOffUI();
+  paintSyncUI();
   switchSubject(initSub, {ep: initEp});
   initCacheState();
 })();
