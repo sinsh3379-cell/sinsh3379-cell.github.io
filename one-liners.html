@@ -87,14 +87,62 @@ button,input{font-family:inherit}
 .searchclr{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:29px;height:29px;border:0;
   background:transparent;color:var(--grey2);font-size:15px;cursor:pointer;display:none;border-radius:8px;line-height:29px;padding:0}
 .searchclr.on{display:block}
-.tools{display:flex;align-items:center;gap:6px;margin-top:8px}
+.tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px}
 .maskbtn{flex:none;display:inline-flex;align-items:center;gap:4px;padding:7px 9px;border-radius:10px;
   border:1.5px solid var(--mask-ln);background:var(--mask-bg);color:var(--mask-fg);font-size:11.5px;font-weight:800;
   letter-spacing:-.3px;cursor:pointer;white-space:nowrap;line-height:1.35}
 .maskbtn.on{background:var(--on-bg);border-color:var(--on-bg);color:var(--on-fg);box-shadow:0 2px 6px rgba(18,58,99,.22)}
+.blankbtn{flex:none;display:inline-flex;align-items:center;gap:4px;padding:7px 9px;border-radius:10px;
+  border:1.5px solid var(--line);background:var(--input-bg);color:var(--ink2);font-size:11.5px;font-weight:800;
+  letter-spacing:-.3px;cursor:pointer;white-space:nowrap;line-height:1.35}
+.blankbtn.on{background:var(--on-bg);border-color:var(--on-bg);color:var(--on-fg);box-shadow:0 2px 6px rgba(18,58,99,.22)}
+body.blankmode .searchwrap,body.blankmode #foldbtn,body.blankmode #sum,body.blankmode #hint{display:none}
+body.blankmode .tools{margin-top:0}
+/* ── 🧠 3분 백지 꺼내기 ── */
+.blwrap{padding-top:2px}
+.bl-timer{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;border-radius:12px;
+  background:var(--blue-bg);border:1px solid var(--line);color:var(--ink2);font-size:12.5px;font-weight:800;
+  letter-spacing:-.2px;margin-bottom:9px}
+.bl-timer b{color:var(--navy-l);font-weight:900;font-size:14px;font-variant-numeric:tabular-nums;letter-spacing:0}
+.bl-timer .bl-pos{color:var(--navy-l);font-weight:900;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bl-timer.timeup b{color:var(--prac)}
+.bl-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 15px;
+  box-shadow:0 1px 3px rgba(18,58,99,.05)}
+.bl-title{margin:9px 0 0;font-size:19px;font-weight:900;color:var(--ink);letter-spacing:-.6px;line-height:1.35;
+  word-break:keep-all;overflow-wrap:anywhere}
+.bl-guide{margin-top:12px;padding:14px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--input-bg);
+  color:var(--ink2);font-size:13px;font-weight:600;line-height:1.65;letter-spacing:-.25px;word-break:keep-all}
+.bl-reveal{display:block;width:100%;margin-top:10px;padding:13px 10px;border:0;border-radius:12px;background:var(--on-bg);
+  color:var(--on-fg);font-size:14px;font-weight:900;letter-spacing:-.3px;cursor:pointer;line-height:1.35}
+.bl-reveal:active{filter:brightness(.93)}
+.bl-ans{margin-top:12px;padding:12px 13px 11px;border-radius:12px;border:1.5px solid var(--mask-ln);background:var(--mask-bg)}
+.bl-ans-h{font-size:12px;font-weight:900;color:var(--mask-fg);letter-spacing:-.2px;margin-bottom:6px}
+.bl-lines{margin:0;padding:0;list-style:none}
+.bl-lines li{position:relative;padding-left:11px;color:var(--ink);font-size:13px;font-weight:600;line-height:1.62;
+  letter-spacing:-.25px;word-break:keep-all;overflow-wrap:anywhere}
+.bl-lines li+li{margin-top:3px}
+.bl-lines li::before{content:"-";position:absolute;left:0;top:0;color:var(--mask-fg);font-weight:900}
+.bl-judge{display:flex;gap:8px;margin-top:10px}
+.bl-judge button{flex:1 1 0;min-width:0;padding:12px 6px;border-radius:12px;font-size:13.5px;font-weight:900;
+  letter-spacing:-.3px;cursor:pointer;line-height:1.35;white-space:nowrap}
+.bl-ok{background:var(--fac-bg);border:1.5px solid var(--fac);color:var(--fac)}
+.bl-no{background:var(--prac-bg);border:1.5px solid var(--prac);color:var(--prac)}
+.bl-judge button:active{filter:brightness(.94)}
+.bl-stats{display:flex;flex-direction:column;gap:7px;margin-top:12px;padding:12px 13px;border-radius:12px;
+  background:var(--input-bg);border:1.5px solid var(--line)}
+.bl-stat{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.bl-stat span{flex:none;color:var(--grey);font-size:12px;font-weight:800;letter-spacing:-.2px}
+.bl-stat b{color:var(--ink);font-size:13.5px;font-weight:900;letter-spacing:-.25px;text-align:right;word-break:keep-all}
+.bl-acts{display:flex;flex-direction:column;gap:8px;margin-top:11px}
+.bl-review,.bl-new{display:block;width:100%;padding:13px 10px;border-radius:12px;font-size:14px;font-weight:900;
+  letter-spacing:-.3px;cursor:pointer;line-height:1.35}
+.bl-review{background:var(--prac-bg);border:1.5px solid var(--prac);color:var(--prac)}
+.bl-new{background:var(--on-bg);border:1.5px solid var(--on-bg);color:var(--on-fg)}
+.bl-review:active,.bl-new:active{filter:brightness(.94)}
+.bl-foot{margin:16px 2px 0;text-align:center;color:var(--grey2);font-size:10.5px;font-weight:700;letter-spacing:-.2px;word-break:keep-all}
 .foldbtn{flex:none;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:var(--input-bg);
   color:var(--ink2);font-size:11.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;white-space:nowrap;line-height:1.35}
-.summary{flex:1;min-width:0;text-align:right;font-size:11px;color:var(--grey);font-weight:700;
+.summary{flex:1 1 72px;min-width:72px;text-align:right;font-size:11px;color:var(--grey);font-weight:700;
   letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .summary b{color:var(--navy-l);font-weight:900}
 .hint{margin-top:8px;padding:6px 9px;border-radius:9px;background:var(--blue-bg);border-left:3px solid var(--navy-l);
@@ -198,6 +246,7 @@ body.mask b.mk.open{background:var(--mask-bg);color:var(--mask-fg)!important;box
     </div>
     <div class="tools">
       <button type="button" class="maskbtn" id="maskbtn" aria-pressed="false"><span aria-hidden="true">🙈</span><span class="mtx">숫자·키워드 가리기</span></button>
+      <button type="button" class="blankbtn" id="blankbtn" aria-pressed="false"><span aria-hidden="true">🧠</span><span class="btx">3분 백지</span></button>
       <button type="button" class="foldbtn" id="foldbtn">모두 펼치기</button>
       <div class="summary" id="sum">표시 <b>0</b>건</div>
     </div>
@@ -311,6 +360,13 @@ const PAYLOAD = {"subjects":[{"n":"회계원리","k":"acct","c":400,"p":["재무
   /* 과목 화면 */
   let cur = 0, allOpen = false;
 
+  function paintTabs(si){
+    document.querySelectorAll('.tab').forEach(function(b, i){
+      b.classList.toggle('on', i === si);
+      b.setAttribute('aria-selected', i === si ? 'true' : 'false');
+    });
+  }
+
   function renderSubject(si){
     cur = si;
     qterms = [];
@@ -334,10 +390,7 @@ const PAYLOAD = {"subjects":[{"n":"회계원리","k":"acct","c":400,"p":["재무
     elMain.innerHTML = h;
     elSum.innerHTML = '표시 <b>' + fmt(s.c) + '</b>건 / ' + fmt(TOTAL);
     elHint.innerHTML = '<b>' + esc(s.n) + '</b> ' + s.u.length + '단원 · ' + fmt(s.c) + '문항 — 단원을 눌러 펼치세요.';
-    document.querySelectorAll('.tab').forEach(function(b, i){
-      b.classList.toggle('on', i === si);
-      b.setAttribute('aria-selected', i === si ? 'true' : 'false');
-    });
+    paintTabs(si);
     window.scrollTo(0, 0);
   }
 
@@ -411,7 +464,9 @@ const PAYLOAD = {"subjects":[{"n":"회계원리","k":"acct","c":400,"p":["재무
     if (!b) return;
     elQ.value = '';
     elQclr.classList.remove('on');
-    renderSubject(+b.dataset.s);
+    const si = +b.dataset.s;
+    if (bl.on){ cur = si; paintTabs(si); blStartRound(si); }
+    else renderSubject(si);
   });
 
   /* 가리기 */
@@ -443,6 +498,135 @@ const PAYLOAD = {"subjects":[{"n":"회계원리","k":"acct","c":400,"p":["재무
         }
       }
     });
+  });
+
+  /* 🧠 3분 백지 꺼내기 */
+  const BL_SEC = 180;
+  const elBlank = $('blankbtn'), elHdSub = document.querySelector('.hd-sub');
+  const hdSubList = elHdSub ? elHdSub.innerHTML : '';
+  const hdSubBlank = '<b>196</b>단원 · 3분 백지 꺼내기';
+  const bl = {on:false, units:[], again:[], i:0, revealed:false, results:[], startAt:0, endAt:0, tmr:null, mode:'round', si:0};
+
+  function blPad(n){ return (n < 10 ? '0' : '') + n; }
+  function blClock(sec){ return blPad(Math.floor(sec / 60)) + ':' + blPad(sec % 60); }
+  function blDur(ms){
+    const sec = Math.max(0, Math.round(ms / 1000));
+    if (sec < 60) return sec + '초';
+    return Math.floor(sec / 60) + '분 ' + (sec % 60) + '초';
+  }
+  function blStop(){ if (bl.tmr){ clearInterval(bl.tmr); bl.tmr = null; } }
+  function blLeft(){ return Math.max(0, Math.ceil((bl.endAt - Date.now()) / 1000)); }
+  function blPaintTimer(){
+    const elC = $('blClock');
+    if (!elC){ blStop(); return; }
+    const left = blLeft();
+    elC.textContent = blClock(left);
+    const bar = elC.closest('.bl-timer');
+    if (bar) bar.classList.toggle('timeup', left <= 0);
+    if (left <= 0) blStop();
+  }
+  function blStartTimer(){
+    blStop();
+    bl.startAt = Date.now();
+    bl.endAt = bl.startAt + BL_SEC * 1000;
+    bl.tmr = setInterval(blPaintTimer, 250);
+  }
+  function blDraw(si){
+    const all = [];
+    S[si].u.forEach(function(_, ui){ if ((idx[si].byUnit[ui] || []).length) all.push(ui); });
+    for (let i = all.length - 1; i > 0; i--){
+      const j = Math.floor(Math.random() * (i + 1));
+      const t = all[i]; all[i] = all[j]; all[j] = t;
+    }
+    return all.slice(0, 5);
+  }
+  function blStartRound(si, onlyUnits){
+    bl.si = si;
+    bl.mode = (onlyUnits && onlyUnits.length) ? 'review' : 'round';
+    bl.units = (onlyUnits && onlyUnits.length) ? onlyUnits.slice() : blDraw(si);
+    bl.i = 0; bl.revealed = false; bl.results = []; bl.again = [];
+    blStartTimer();
+    blRenderCard();
+    window.scrollTo(0, 0);
+  }
+  function blRenderCard(){
+    const si = bl.si, ui = bl.units[bl.i], s = S[si];
+    const rows = idx[si].byUnit[ui] || [];
+    let h = '<div class="blwrap">' +
+      '<div class="bl-timer"><span class="bl-tl">남은 시간 <b id="blClock">' + blClock(blLeft()) + '</b></span>' +
+      '<span class="bl-pos">' + (bl.i + 1) + ' / ' + bl.units.length + '</span></div>' +
+      '<section class="bl-card"><span class="stag ' + s.k + '">' + esc(s.n) + '</span>' +
+      '<h2 class="bl-title">' + esc(s.u[ui]) + '</h2>';
+    if (!bl.revealed){
+      h += '<div class="bl-guide">이 단원의 핵심 숫자·판례 결론을 머릿속으로 먼저 떠올려 보세요.</div>' +
+           '<button type="button" class="bl-reveal" id="blReveal">눌러서 정답 확인</button>';
+    } else {
+      h += '<div class="bl-ans"><div class="bl-ans-h">[핵심 한 줄 정리]</div><ul class="bl-lines">' +
+           rows.map(function(r){ return '<li>' + esc(r[4]) + '</li>'; }).join('') + '</ul></div>' +
+           '<div class="bl-judge"><button type="button" class="bl-ok" id="blOk">⭕ 기억함</button>' +
+           '<button type="button" class="bl-no" id="blNo">🔁 다시 볼 것</button></div>';
+    }
+    h += '</section><div class="bl-foot">5개 완료 시 ‘다시 볼 것’만 모아서 복습</div></div>';
+    elMain.innerHTML = h;
+    blPaintTimer();
+  }
+  function blJudge(ok){
+    bl.results.push({ui: bl.units[bl.i], ok: ok});
+    if (bl.i + 1 < bl.units.length){
+      bl.i++; bl.revealed = false;
+      blRenderCard();
+      window.scrollTo(0, 0);
+    } else blFinish();
+  }
+  function blFinish(){
+    blStop();
+    const total = bl.results.length;
+    const okN = bl.results.filter(function(r){ return r.ok; }).length;
+    const noN = total - okN;
+    bl.again = bl.results.filter(function(r){ return !r.ok; }).map(function(r){ return r.ui; });
+    const s = S[bl.si];
+    const title = bl.mode === 'review' ? '다시 볼 것 복습 완료' : '3분 백지 꺼내기 완료';
+    let h = '<div class="blwrap">' +
+      '<div class="bl-timer"><span class="bl-tl">' + (bl.mode === 'review' ? '복습 완료' : '3분 백지 완료') + '</span>' +
+      '<span class="bl-pos">' + total + ' / ' + total + '</span></div>' +
+      '<section class="bl-card"><span class="stag ' + s.k + '">' + esc(s.n) + '</span>' +
+      '<h2 class="bl-title">' + title + '</h2>' +
+      '<div class="bl-stats">' +
+      '<div class="bl-stat"><span>걸린 시간</span><b>' + blDur(Date.now() - bl.startAt) + '</b></div>' +
+      '<div class="bl-stat"><span>결과</span><b>기억함 ' + okN + '개 · 다시 볼 것 ' + noN + '개</b></div></div>' +
+      '<div class="bl-acts">' +
+      (bl.again.length ? '<button type="button" class="bl-review" id="blReview">🔁 다시 볼 ' + bl.again.length + '개만 복습</button>' : '') +
+      '<button type="button" class="bl-new" id="blNew">🎲 새 5개 뽑기</button></div>' +
+      '</section><div class="bl-foot">5개 완료 시 ‘다시 볼 것’만 모아서 복습</div></div>';
+    elMain.innerHTML = h;
+    window.scrollTo(0, 0);
+  }
+  function paintBlankBtn(){
+    elBlank.classList.toggle('on', bl.on);
+    elBlank.setAttribute('aria-pressed', bl.on ? 'true' : 'false');
+    elBlank.querySelector('.btx').textContent = bl.on ? '3분 백지 ON' : '3분 백지';
+  }
+  elBlank.addEventListener('click', function(){
+    bl.on = !bl.on;
+    document.body.classList.toggle('blankmode', bl.on);
+    paintBlankBtn();
+    if (bl.on){
+      if (elHdSub) elHdSub.innerHTML = hdSubBlank;
+      blStartRound(cur);
+    } else {
+      blStop();
+      if (elHdSub) elHdSub.innerHTML = hdSubList;
+      if (elQ.value.trim()) search(elQ.value); else renderSubject(cur);
+    }
+  });
+  elMain.addEventListener('click', function(e){
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.id === 'blReveal'){ bl.revealed = true; blRenderCard(); }
+    else if (t.id === 'blOk') blJudge(true);
+    else if (t.id === 'blNo') blJudge(false);
+    else if (t.id === 'blReview') blStartRound(bl.si, bl.again);
+    else if (t.id === 'blNew') blStartRound(bl.si);
   });
 
   /* 밝기 */
