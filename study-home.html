@@ -83,7 +83,6 @@ main{padding:10px 12px 18px}
 .dstat.weak .do:empty{display:none}
 
 /* 01 과목별 달성률 (접힘) */
-.subj-fold{margin-top:6px;background:#fbfcff;border:1px solid #e6edf6;border-radius:11px;box-shadow:none}
 .subj-fold .fold-body{padding:2px 7px 7px}
 .sbars{display:flex;flex-direction:column;gap:4px}
 .srow{display:block;padding:5px 8px 6px;border-radius:9px;background:#fff;border:1px solid #e6edf6;
@@ -380,58 +379,6 @@ main{padding:10px 12px 18px}
             <span class="dv"><strong id="dWeak">–</strong><span class="do" id="dWeakAcc"></span></span>
           </div>
         </div>
-        <details class="fold-card subj-fold" id="subjFold">
-          <summary class="fold-sum">
-            <span class="fold-no" aria-hidden="true">01</span>
-            <span class="fold-t">과목별 달성률</span>
-            <span class="fold-sub">5과목 진행 막대 · 눌러서 펼침</span>
-            <span class="fold-chev" aria-hidden="true">▾</span>
-          </summary>
-          <div class="fold-body">
-            <div class="sbars" aria-label="과목별 진행률 — 누르면 해당 과목으로 이동">
-              <a class="srow" href="my-accounting.html" data-sid="accounting" style="--c1:#2f5fd0;--c2:#7aa2ee">
-                <span class="srow-h">
-                  <span class="snm"><span class="sico" aria-hidden="true">🧮</span>회계원리</span>
-                  <span class="scnt"><b id="dn-accounting">–</b> / <span id="dt-accounting">400</span></span>
-                  <span class="sacc" id="acc-accounting">–</span>
-                </span>
-                <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-accounting"></span></span>
-              </a>
-              <a class="srow" href="facilities.html" data-sid="facilities" style="--c1:#0f766e;--c2:#4bb3a4">
-                <span class="srow-h">
-                  <span class="snm"><span class="sico" aria-hidden="true">🏗️</span>시설개론</span>
-                  <span class="scnt"><b id="dn-facilities">–</b> / <span id="dt-facilities">400</span></span>
-                  <span class="sacc" id="acc-facilities">–</span>
-                </span>
-                <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-facilities"></span></span>
-              </a>
-              <a class="srow" href="minbeop.html" data-sid="minbeop" style="--c1:#6d3fd8;--c2:#a488f0">
-                <span class="srow-h">
-                  <span class="snm"><span class="sico" aria-hidden="true">📘</span>민법</span>
-                  <span class="scnt"><b id="dn-minbeop">–</b> / <span id="dt-minbeop">400</span></span>
-                  <span class="sacc" id="acc-minbeop">–</span>
-                </span>
-                <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-minbeop"></span></span>
-              </a>
-              <a class="srow" href="2nd-3laws.html" data-sid="3law" style="--c1:#b45309;--c2:#e0964a">
-                <span class="srow-h">
-                  <span class="snm"><span class="sico" aria-hidden="true">⚖️</span>관계법규</span>
-                  <span class="scnt"><b id="dn-3law">–</b> / <span id="dt-3law">418</span></span>
-                  <span class="sacc" id="acc-3law">–</span>
-                </span>
-                <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-3law"></span></span>
-              </a>
-              <a class="srow" href="practice.html" data-sid="practice" style="--c1:#be123c;--c2:#e86a8a">
-                <span class="srow-h">
-                  <span class="snm"><span class="sico" aria-hidden="true">🏢</span>관리실무</span>
-                  <span class="scnt"><b id="dn-practice">–</b> / <span id="dt-practice">400</span></span>
-                  <span class="sacc" id="acc-practice">–</span>
-                </span>
-                <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-practice"></span></span>
-              </a>
-            </div>
-          </div>
-        </details>
         <div class="dash-foot">
           <span class="dash-note">클라우드 기록은 읽기만 합니다 · 5과목 2,018문항 기준</span>
           <button type="button" class="dretry" id="dashRetry" hidden>다시 불러오기</button>
@@ -439,10 +386,10 @@ main{padding:10px 12px 18px}
       </div>
     </section>
 
-    <!-- ═══ 02 오늘의 목표 · 페이스 — 최근 7일 페이스는 바로 보이고, 목표 조절·회독 표는 접어 둔다 ═══ -->
+    <!-- ═══ 01 오늘의 목표 · 페이스 — 최근 7일 페이스는 바로 보이고, 목표 조절·회독 표는 접어 둔다 ═══ -->
     <section class="sec pace-sec" id="pace" aria-labelledby="paceH">
       <div class="sec-head">
-        <span class="sec-no" aria-hidden="true">02</span>
+        <span class="sec-no" aria-hidden="true">01</span>
         <h2 id="paceH">오늘의 목표 · 페이스</h2>
         <span class="sec-line" aria-hidden="true"></span>
       </div>
@@ -504,10 +451,67 @@ main{padding:10px 12px 18px}
       </details>
     </section>
 
-    <!-- ═══ 📖 김영곤 교수 합격 학습법 요약 (접이식) — 2026-12-03 밴드 공지 · [유형 3] 맞춤만 추림 ═══ -->
+    <!-- ═══ 02 과목별 달성률 (기본 접힘) ═══ -->
+    <section class="sec" id="subj" aria-label="과목별 달성률">
+      <details class="fold-card subj-fold" id="subjFold">
+        <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">02</span>
+          <span class="fold-t">과목별 달성률</span>
+          <span class="fold-sub">5과목 달성률 · 정답률 · 눌러서 펼침</span>
+          <span class="fold-chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="fold-body">
+          <div class="sbars" aria-label="과목별 진행률 — 누르면 해당 과목으로 이동">
+            <a class="srow" href="my-accounting.html" data-sid="accounting" style="--c1:#2f5fd0;--c2:#7aa2ee">
+              <span class="srow-h">
+                <span class="snm"><span class="sico" aria-hidden="true">🧮</span>회계원리</span>
+                <span class="scnt"><b id="dn-accounting">–</b> / <span id="dt-accounting">400</span></span>
+                <span class="sacc" id="acc-accounting">–</span>
+              </span>
+              <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-accounting"></span></span>
+            </a>
+            <a class="srow" href="facilities.html" data-sid="facilities" style="--c1:#0f766e;--c2:#4bb3a4">
+              <span class="srow-h">
+                <span class="snm"><span class="sico" aria-hidden="true">🏗️</span>시설개론</span>
+                <span class="scnt"><b id="dn-facilities">–</b> / <span id="dt-facilities">400</span></span>
+                <span class="sacc" id="acc-facilities">–</span>
+              </span>
+              <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-facilities"></span></span>
+            </a>
+            <a class="srow" href="minbeop.html" data-sid="minbeop" style="--c1:#6d3fd8;--c2:#a488f0">
+              <span class="srow-h">
+                <span class="snm"><span class="sico" aria-hidden="true">📘</span>민법</span>
+                <span class="scnt"><b id="dn-minbeop">–</b> / <span id="dt-minbeop">400</span></span>
+                <span class="sacc" id="acc-minbeop">–</span>
+              </span>
+              <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-minbeop"></span></span>
+            </a>
+            <a class="srow" href="2nd-3laws.html" data-sid="3law" style="--c1:#b45309;--c2:#e0964a">
+              <span class="srow-h">
+                <span class="snm"><span class="sico" aria-hidden="true">⚖️</span>관계법규</span>
+                <span class="scnt"><b id="dn-3law">–</b> / <span id="dt-3law">418</span></span>
+                <span class="sacc" id="acc-3law">–</span>
+              </span>
+              <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-3law"></span></span>
+            </a>
+            <a class="srow" href="practice.html" data-sid="practice" style="--c1:#be123c;--c2:#e86a8a">
+              <span class="srow-h">
+                <span class="snm"><span class="sico" aria-hidden="true">🏢</span>관리실무</span>
+                <span class="scnt"><b id="dn-practice">–</b> / <span id="dt-practice">400</span></span>
+                <span class="sacc" id="acc-practice">–</span>
+              </span>
+              <span class="sbar" aria-hidden="true"><span class="sfill" id="bar-practice"></span></span>
+            </a>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ═══ 03 📖 김영곤 교수 합격 학습법 요약 (접이식) — 2026-12-03 밴드 공지 · [유형 3] 맞춤만 추림 ═══ -->
     <section class="sec guide" id="kygGuide" aria-labelledby="kygGuideH">
       <details class="guide-card" id="kygGuideCard">
         <summary class="fold-sum">
+          <span class="fold-no" aria-hidden="true">03</span>
           <span class="guide-ico" aria-hidden="true">📖</span>
           <span class="guide-tt">
             <span class="guide-title" id="kygGuideH">김영곤 교수 합격 학습법 요약</span>
@@ -570,52 +574,55 @@ main{padding:10px 12px 18px}
       </details>
     </section>
 
-    <!-- ═══ 03 통합 공부 메뉴 — 매일·5과목 CBT 6개는 바로, 나머지 보조 그룹은 접어 둔다 ═══ -->
+    <!-- ═══ 04 통합 공부 메뉴 (메뉴별 숨김) — 3개 그룹 모두 접힘 ═══ -->
     <section class="sec" id="menu" aria-labelledby="menuH">
       <div class="sec-head">
-        <span class="sec-no" aria-hidden="true">03</span>
+        <span class="sec-no" aria-hidden="true">04</span>
         <h2 id="menuH">통합 공부 메뉴</h2>
         <span class="sec-line" aria-hidden="true"></span>
       </div>
-      <div class="mgroup">
-        <div class="mgroup-h">
-          <h3>매일·5과목 CBT</h3>
-          <span class="mgroup-n">6개</span>
+      <details class="fold-card mgroup-fold" id="cbtFold">
+        <summary class="fold-sum">
+          <span class="fold-t">매일·5과목 CBT</span>
+          <span class="fold-sub">6개 · 오늘의 문제·5과목 CBT</span>
+          <span class="fold-chev" aria-hidden="true">▾</span>
+        </summary>
+        <div class="fold-body pad">
+          <div class="grid">
+              <a class="tile daily" href="daily.html" style="--chip:#ffe9b3;--wash:rgba(245,180,30,.16)">
+              <span class="tile-ico" aria-hidden="true">📅</span>
+              <span class="tile-t">오늘의 문제 <span class="cnt">(매일 44문항)</span></span>
+              <span class="tile-go" aria-hidden="true">›</span>
+              </a>
+              <a class="tile" href="my-accounting.html" style="--chip:#e3ebfd;--wash:rgba(29,78,216,.08)">
+              <span class="tile-ico" aria-hidden="true">🧮</span>
+              <span class="tile-t">1차 회계원리 <span class="cnt">(400)</span></span>
+              <span class="tile-go" aria-hidden="true">›</span>
+              </a>
+              <a class="tile" href="facilities.html" style="--chip:#dff3ee;--wash:rgba(15,118,110,.08)">
+              <span class="tile-ico" aria-hidden="true">🏗️</span>
+              <span class="tile-t">1차 시설개론 <span class="cnt">(400)</span></span>
+              <span class="tile-go" aria-hidden="true">›</span>
+              </a>
+              <a class="tile" href="minbeop.html" style="--chip:#efe8ff;--wash:rgba(124,58,237,.08)">
+              <span class="tile-ico" aria-hidden="true">📘</span>
+              <span class="tile-t">1차 민법 <span class="cnt">(400)</span></span>
+              <span class="tile-go" aria-hidden="true">›</span>
+              </a>
+              <a class="tile" href="2nd-3laws.html" style="--chip:#fdf0dc;--wash:rgba(180,83,9,.08)">
+              <span class="tile-ico" aria-hidden="true">⚖️</span>
+              <span class="tile-t">2차 관계법규 <span class="cnt">(418)</span></span>
+              <span class="tile-go" aria-hidden="true">›</span>
+              </a>
+              <a class="tile" href="practice.html" style="--chip:#fde8ed;--wash:rgba(190,18,60,.08)">
+              <span class="tile-ico" aria-hidden="true">🏢</span>
+              <span class="tile-t">2차 관리실무 <span class="cnt">(400)</span></span>
+              <span class="tile-go" aria-hidden="true">›</span>
+              </a>
+          </div>
         </div>
-        <div class="grid">
-          <a class="tile daily" href="daily.html" style="--chip:#ffe9b3;--wash:rgba(245,180,30,.16)">
-          <span class="tile-ico" aria-hidden="true">📅</span>
-          <span class="tile-t">오늘의 문제 <span class="cnt">(매일 44문항)</span></span>
-          <span class="tile-go" aria-hidden="true">›</span>
-          </a>
-          <a class="tile" href="my-accounting.html" style="--chip:#e3ebfd;--wash:rgba(29,78,216,.08)">
-          <span class="tile-ico" aria-hidden="true">🧮</span>
-          <span class="tile-t">1차 회계원리 <span class="cnt">(400)</span></span>
-          <span class="tile-go" aria-hidden="true">›</span>
-          </a>
-          <a class="tile" href="facilities.html" style="--chip:#dff3ee;--wash:rgba(15,118,110,.08)">
-          <span class="tile-ico" aria-hidden="true">🏗️</span>
-          <span class="tile-t">1차 시설개론 <span class="cnt">(400)</span></span>
-          <span class="tile-go" aria-hidden="true">›</span>
-          </a>
-          <a class="tile" href="minbeop.html" style="--chip:#efe8ff;--wash:rgba(124,58,237,.08)">
-          <span class="tile-ico" aria-hidden="true">📘</span>
-          <span class="tile-t">1차 민법 <span class="cnt">(400)</span></span>
-          <span class="tile-go" aria-hidden="true">›</span>
-          </a>
-          <a class="tile" href="2nd-3laws.html" style="--chip:#fdf0dc;--wash:rgba(180,83,9,.08)">
-          <span class="tile-ico" aria-hidden="true">⚖️</span>
-          <span class="tile-t">2차 관계법규 <span class="cnt">(418)</span></span>
-          <span class="tile-go" aria-hidden="true">›</span>
-          </a>
-          <a class="tile" href="practice.html" style="--chip:#fde8ed;--wash:rgba(190,18,60,.08)">
-          <span class="tile-ico" aria-hidden="true">🏢</span>
-          <span class="tile-t">2차 관리실무 <span class="cnt">(400)</span></span>
-          <span class="tile-go" aria-hidden="true">›</span>
-          </a>
-        </div>
-      </div>
-      <details class="fold-card mgroup-fold">
+      </details>
+      <details class="fold-card mgroup-fold" id="sumFold">
         <summary class="fold-sum">
           <span class="fold-t">요약·검색·암기</span>
           <span class="fold-sub">9개 · 오답 요약·암기 도구</span>
@@ -671,7 +678,7 @@ main{padding:10px 12px 18px}
           </div>
         </div>
       </details>
-      <details class="fold-card mgroup-fold">
+      <details class="fold-card mgroup-fold" id="trainFold">
         <summary class="fold-sum">
           <span class="fold-t">약점·실전 훈련</span>
           <span class="fold-sub">11개 · 약점 분석·모의고사</span>
