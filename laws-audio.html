@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0c2542">
+<title>🎧 관계법규 핵심 조문·숫자 오디오북 — 주택관리사보</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('lwa1_theme')}catch(e){}if(!t){t=(window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})();</script>
+<style>
+
+:root{
+  color-scheme:light dark;
+  --navy:#123a63;--navy-d:#0c2542;--navy-l:#1d4f80;
+  --ink:#1b2536;--ink2:#33405a;--grey:#6b7787;--grey2:#8b95a4;
+  --line:#e3e9f3;--line2:#eef2f8;--bg:#f4f6fa;--card:#ffffff;
+  --soft:#edf4fc;--soft2:#e3eefb;--chg:#1f6b41;--chgbg:#e8f5ec;
+  --shadow:0 6px 20px rgba(20,40,70,.07);
+}
+:root[data-theme="dark"]{
+  --navy:#7fb1e6;--navy-d:#0c2542;--navy-l:#93c2f0;
+  --ink:#e8eef8;--ink2:#c6d2e2;--grey:#9aa9bd;--grey2:#7f8ea4;
+  --line:#29374c;--line2:#1f2b3d;--bg:#0d1522;--card:#162132;
+  --soft:#182a3f;--soft2:#1d3250;--chg:#8ed3a9;--chgbg:#15301f;
+  --shadow:0 6px 20px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Noto Sans KR','Noto Sans CJK KR',Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,-apple-system,sans-serif;
+  font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font-family:inherit}
+.wrap{max-width:470px;margin:0 auto;padding-bottom:28px;min-height:100vh}
+
+.hd{position:sticky;top:0;z-index:30;background:linear-gradient(160deg,#0c2542 0%,#123a63 62%,#17487a 100%);
+  padding:11px 14px 13px;box-shadow:0 2px 12px rgba(12,37,66,.18)}
+.hd-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.hd-t{color:#fff;font-size:16px;font-weight:800;letter-spacing:-.5px;line-height:1.3;word-break:keep-all}
+.hd-sub{margin-top:4px;color:#a9c2dd;font-size:11.5px;letter-spacing:-.1px;line-height:1.5;word-break:keep-all}
+.hd-sub b{color:#dbe9f7;font-weight:800}
+.hd-btns{flex:none;display:flex;align-items:center;gap:6px;margin-top:1px}
+.hd-home{flex:none;padding:6px 10px;border-radius:9px;background:rgba(255,255,255,.14);
+  border:1px solid rgba(255,255,255,.24);color:#eaf2fb;font-size:12px;font-weight:800;letter-spacing:-.2px;
+  white-space:nowrap;text-decoration:none;line-height:1.35}
+.hd-home:active{background:rgba(255,255,255,.26)}
+.hd-ico{flex:none;width:31px;height:31px;padding:0;border-radius:9px;background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);color:#dbe9f7;font-size:14px;line-height:1;cursor:pointer}
+.hd-ico:active{background:rgba(255,255,255,.26)}
+
+.main{padding:12px 12px 0}
+.player{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 14px 14px;
+  box-shadow:var(--shadow);margin-bottom:12px}
+.hero{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.hero-art{flex:none;width:56px;height:56px;border-radius:14px;background:var(--soft);
+  display:flex;align-items:center;justify-content:center;font-size:28px;border:1px solid var(--line2)}
+.hero-txt{min-width:0}
+.track-t{font-size:16px;font-weight:800;letter-spacing:-.4px;line-height:1.35;word-break:keep-all}
+.track-s{margin-top:2px;font-size:12px;color:var(--grey);font-weight:600;letter-spacing:-.1px}
+
+.resume-row{margin:0 0 10px}
+.resume-btn{width:100%;border:1px solid #bfd6ee;background:var(--soft);color:var(--navy-l);
+  border-radius:12px;padding:10px 12px;font-size:14px;font-weight:800;letter-spacing:-.2px;cursor:pointer}
+.resume-btn:active{background:var(--soft2)}
+
+.progress-wrap{margin:0 1px 8px}
+.seek{width:100%;height:28px;margin:0;padding:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer;display:block}
+.seek::-webkit-slider-runnable-track{height:7px;border-radius:99px;
+  background:linear-gradient(to right,var(--navy-l) 0%,var(--navy-l) var(--pct,0%),var(--line) var(--pct,0%),var(--line) 100%)}
+.seek::-moz-range-track{height:7px;border-radius:99px;background:var(--line)}
+.seek::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;margin-top:-6.5px;border-radius:50%;
+  background:var(--navy-l);border:3px solid var(--card);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.seek::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--navy-l);border:3px solid var(--card)}
+.times{display:flex;justify-content:space-between;font-size:12px;color:var(--grey);font-weight:700;
+  font-variant-numeric:tabular-nums;letter-spacing:0}
+
+.controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:4px 0 12px}
+.ctrl{flex:1 1 0;max-width:112px;border:1px solid var(--line);background:var(--card);color:var(--ink2);
+  border-radius:12px;padding:11px 4px;font-size:12.5px;font-weight:800;letter-spacing:-.3px;cursor:pointer;white-space:nowrap}
+.ctrl:active{background:var(--soft)}
+.play{flex:none;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;
+  background:linear-gradient(160deg,#1d4f80,#123a63);color:#fff;font-size:26px;line-height:1;
+  box-shadow:0 4px 14px rgba(18,58,99,.35);display:flex;align-items:center;justify-content:center;padding:0}
+.play:active{transform:scale(.96)}
+:root[data-theme="dark"] .play{background:linear-gradient(160deg,#4d8bcc,#2c6aa3);color:#fff}
+
+.speedrow{display:flex;gap:6px}
+.speed{flex:1 1 0;border:1px solid var(--line);background:var(--card);color:var(--grey);
+  border-radius:10px;padding:8px 0;font-size:13px;font-weight:800;cursor:pointer;font-variant-numeric:tabular-nums}
+.speed.on{background:var(--navy-l);color:#fff;border-color:var(--navy-l)}
+
+.offrow{display:flex;align-items:center;gap:8px;margin-top:10px}
+.offbtn{flex:1 1 auto;border:1px solid #bfd6ee;background:var(--soft);color:var(--navy-l);
+  border-radius:11px;padding:10px 12px;font-size:13px;font-weight:800;letter-spacing:-.2px;cursor:pointer;word-break:keep-all}
+.offbtn:active{background:var(--soft2)}
+.offbtn.on{background:var(--chgbg);border-color:#b9dfc6;color:var(--chg)}
+.offbtn:disabled{opacity:.6;cursor:default}
+.offnote{margin-top:6px;font-size:11.5px;line-height:1.5;color:var(--grey);font-weight:600;
+  letter-spacing:-.1px;word-break:keep-all;text-align:center;min-height:16px}
+
+.status{margin-top:10px;font-size:12px;color:var(--grey);font-weight:600;text-align:center;
+  letter-spacing:-.1px;min-height:18px;word-break:keep-all}
+
+.script{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.script summary{list-style:none;cursor:pointer;padding:14px 14px;font-size:14.5px;font-weight:800;
+  letter-spacing:-.3px;display:flex;align-items:center;justify-content:space-between;gap:8px;word-break:keep-all}
+.script summary::-webkit-details-marker{display:none}
+.script summary::after{content:'▾';flex:none;font-size:14px;color:var(--grey);transition:transform .15s}
+.script[open] summary::after{transform:rotate(180deg)}
+.script summary .sg{font-size:11px;font-weight:700;color:var(--grey);margin-left:auto;white-space:nowrap}
+
+.qcard{padding:14px;border-top:1px solid var(--line2)}
+.qcard:first-child{border-top:0}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qno{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;
+  background:var(--navy-l);color:#fff;font-size:12px;font-weight:800;flex:none}
+:root[data-theme="dark"] .qno{color:#0d1522}
+.qid{font-size:11.5px;font-weight:800;color:var(--navy-l);background:var(--soft);border:1px solid var(--line2);
+  border-radius:7px;padding:2px 7px;letter-spacing:-.1px;white-space:nowrap}
+.qmeta{font-size:11.5px;color:var(--grey);font-weight:700;letter-spacing:-.1px;word-break:keep-all}
+.qstem{margin:8px 0 0;font-size:13.5px;font-weight:800;line-height:1.55;color:var(--ink);letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere}
+.qcore{margin-top:8px;padding:9px 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line2);
+  font-size:12.5px;line-height:1.6;color:var(--ink2);letter-spacing:-.15px;word-break:keep-all;overflow-wrap:anywhere}
+.qcore b{display:block;color:var(--chg);font-weight:800;font-size:11.5px;margin-bottom:2px}
+.slist{margin:8px 0 0;padding:0;list-style:none}
+.slist li{padding:9px 0;border-top:1px dashed var(--line2)}
+.sq{margin:0;font-size:13px;font-weight:700;line-height:1.55;color:var(--ink);letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere}
+.sq .no{display:inline-block;min-width:20px;color:var(--navy-l);font-weight:800}
+.sa{margin:4px 0 0 20px;font-size:12.5px;line-height:1.6;color:var(--ink2);letter-spacing:-.15px;word-break:keep-all;overflow-wrap:anywhere}
+.sa b{color:var(--chg);font-weight:800;margin-right:4px}
+
+.foot{margin:12px 4px 0;font-size:11.5px;line-height:1.6;color:var(--grey);text-align:center;word-break:keep-all}
+.foot a{color:var(--navy-l);font-weight:800;text-decoration:none}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hd">
+    <div class="hd-top">
+      <div>
+        <div class="hd-t">🎧 관계법규 핵심 조문·숫자 오디오북</div>
+        <div class="hd-sub">1편 · 핵심 조문·숫자 대표 기출 5문제 · 옳은 지문 25개 · 약 <b>5분 50초</b> · 잠금화면 이어듣기 · 오프라인 저장</div>
+      </div>
+      <div class="hd-btns">
+        <button type="button" class="hd-ico" id="themeBtn" aria-label="밝기 전환">🌙</button>
+        <a class="hd-home" href="index.html" aria-label="홈으로 — 5과목 CBT">🏠 홈</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="player" aria-label="오디오 플레이어">
+      <div class="hero">
+        <div class="hero-art" aria-hidden="true">🎧</div>
+        <div class="hero-txt">
+          <div class="track-t">관계법규 핵심 조문·숫자 25선</div>
+          <div class="track-s">질문자 · 해설 2인 대화 낭독</div>
+        </div>
+      </div>
+
+      <div class="resume-row" id="resumeRow" hidden>
+        <button type="button" class="resume-btn" id="resumeBtn">▶ 이어 듣기 (00:00)</button>
+      </div>
+
+      <div class="progress-wrap">
+        <input type="range" class="seek" id="seek" min="0" max="1000" step="1" value="0" aria-label="재생 위치">
+        <div class="times"><span id="cur">00:00</span><span id="dur">00:00</span></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="ctrl" id="back15" aria-label="15초 뒤로">↺ 15초</button>
+        <button type="button" class="play" id="playBtn" aria-label="재생">▶</button>
+        <button type="button" class="ctrl" id="fwd15" aria-label="15초 앞으로">15초 ↻</button>
+      </div>
+
+      <div class="speedrow" role="group" aria-label="재생 속도">
+        <button type="button" class="speed" data-rate="0.9" aria-label="0.9배속">0.9x</button>
+        <button type="button" class="speed on" data-rate="1" aria-label="1.0배속">1.0x</button>
+        <button type="button" class="speed" data-rate="1.2" aria-label="1.2배속">1.2x</button>
+        <button type="button" class="speed" data-rate="1.5" aria-label="1.5배속">1.5x</button>
+      </div>
+
+      <div class="offrow">
+        <button type="button" class="offbtn" id="offBtn" aria-label="오프라인 저장" aria-pressed="false">📥 오프라인 저장</button>
+      </div>
+      <div class="offnote" id="offNote" role="status">누르면 이 오디오를 브라우저에 저장해 인터넷이 없어도 들을 수 있습니다.</div>
+
+      <div class="status" id="status" role="status" aria-live="polite">재생 버튼을 누르면 시작됩니다.</div>
+    </section>
+
+    <details class="script" id="scriptBox">
+      <summary>📖 수록 5문제 · 옳은 지문 25개 대본 <span class="sg">펼쳐서 눈으로 확인</span></summary>
+      <div class="qlist">
+      <article class="qcard" id="q1">
+        <div class="qhead"><span class="qno">1</span><span class="qid">r20-006 · 제20회 6번</span><span class="qmeta">공동주택관리법 · 공동주택관리법 총칙과 관리방법</span></div>
+        <p class="qstem">공동주택관리법령상 의무관리대상 공동주택에 해당하지 않는 것은?</p>
+        <div class="qcore"><b>핵심 포인트</b>의무관리대상 공동주택은 300세대 이상이거나, 150세대 이상으로서 승강기가 설치되었거나 중앙집중식 난방방식(지역난방방식 포함)이거나, 건축허가를 받아 주택 외의 시설과 동일 건축물로 건축한 건축물로서 주택이 150세대 이상인 경우다(공동주택관리법 제2조 제1항 제2호). 승강기가 설치된 100세대는 해당하지 않는다.</div>
+        <ol class="slist">
+          <li>
+            <p class="sq"><span class="no">①</span>승강기가 설치된 100세대의 공동주택은 의무관리대상 공동주택에 해당하지 않는다.</p>
+            <p class="sa"><b>해설</b>승강기가 설치된 공동주택은 150세대 이상이어야 하므로 100세대는 해당하지 않습니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">②</span>1,000세대의 공동주택은 의무관리대상 공동주택에 해당한다.</p>
+            <p class="sa"><b>해설</b>300세대 이상이므로 의무관리대상입니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">③</span>중앙집중식 난방방식인 150세대의 공동주택은 의무관리대상 공동주택에 해당한다.</p>
+            <p class="sa"><b>해설</b>중앙집중식 난방방식으로 150세대 이상이므로 해당합니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">④</span>건축법상 건축허가를 받아 주택 외의 시설과 주택을 동일건축물로 건축한 건축물로서 주택이 200세대인 건축물은 의무관리대상 공동주택에 해당한다.</p>
+            <p class="sa"><b>해설</b>주택 외 시설과 동일 건축물은 주택이 150세대 이상이면 해당합니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">⑤</span>지역난방방식인 150세대의 공동주택은 의무관리대상 공동주택에 해당한다.</p>
+            <p class="sa"><b>해설</b>지역난방방식도 중앙집중식 난방방식에 포함됩니다.</p>
+          </li>
+        </ol>
+      </article>
+      <article class="qcard" id="q2">
+        <div class="qhead"><span class="qno">2</span><span class="qid">r21-007 · 제21회 7번</span><span class="qmeta">집합건물법 · 재건축 결의</span></div>
+        <p class="qstem">「집합건물의 소유 및 관리에 관한 법률」상 건물의 재건축 결의에 관한 설명으로 옳지 않은 것은?</p>
+        <div class="qcore"><b>핵심 포인트</b>재건축 결의는 구분소유자와 의결권 각각 5분의 4 이상의 결의에 따른다. 다른 건물의 구분소유자에게 특별한 영향을 미치면 그 승낙을 받아야 하고, 의사록에는 각 구분소유자의 찬반 의사를 적으며, 새 건물의 구분소유권 귀속은 형평이 유지되도록 정한다. 촉구를 받은 날부터 2개월 이내에 회답하지 않으면 재건축에 참가하지 않겠다는 뜻으로 본다(집합건물법 제48조).</div>
+        <ol class="slist">
+          <li>
+            <p class="sq"><span class="no">①</span>재건축의 내용이 단지 내 다른 건물의 구분소유자에게 특별한 영향을 미칠 때에는 그 구분소유자의 승낙을 받아야 한다.</p>
+            <p class="sa"><b>해설</b>다른 건물의 구분소유자에게 특별한 영향을 미치면 승낙을 받아야 합니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">②</span>재건축 결의를 위한 관리단집회의 의사록에는 결의에 대한 각 구분소유자의 찬반 의사를 적어야 한다.</p>
+            <p class="sa"><b>해설</b>의사록에는 각 구분소유자의 찬반 의사를 적어야 합니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">③</span>재건축 결의는 구분소유자의 5분의 4 이상 및 의결권의 5분의 4 이상의 결의에 따른다.</p>
+            <p class="sa"><b>해설</b>구분소유자와 의결권 각각 5분의 4 이상이 필요합니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">④</span>재건축을 결의할 때에는 새 건물의 구분소유권의 귀속에 관한 사항은 각 구분소유자 사이에 형평이 유지되도록 정하여야 한다.</p>
+            <p class="sa"><b>해설</b>새 건물의 구분소유권 귀속은 형평이 유지되도록 정합니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">⑤</span>재건축에 참가할 것인지 여부를 회답할 것을 촉구받은 구분소유자가 촉구를 받은 날부터 2개월 이내에 회답하지 아니한 경우에는 재건축에 참가하지 아니하겠다는 뜻을 회답한 것으로 본다.</p>
+            <p class="sa"><b>해설</b>2개월 이내에 회답하지 않으면 참가하지 않겠다는 뜻으로 봅니다.</p>
+          </li>
+        </ol>
+      </article>
+      <article class="qcard" id="q3">
+        <div class="qhead"><span class="qno">3</span><span class="qid">r25-002 · 제25회 2번</span><span class="qmeta">주택법 · 주택의 공급</span></div>
+        <p class="qstem">주택법령상 주택상환사채에 관한 설명으로 옳지 않은 것은?</p>
+        <div class="qcore"><b>핵심 포인트</b>주택상환사채는 한국토지주택공사와 등록사업자가 발행할 수 있고, 발행계획은 국토교통부장관의 승인을 받아야 한다. 상환기간은 3년을 초과할 수 없으며, 등록사업자의 등록이 말소되어도 이미 발행한 사채의 효력에는 영향이 없다. 납입금은 보증기관과 발행자가 협의하여 정하는 금융기관에서 관리한다.</div>
+        <ol class="slist">
+          <li>
+            <p class="sq"><span class="no">①</span>한국토지주택공사는 주택상환사채를 발행할 수 있다.</p>
+            <p class="sa"><b>해설</b>한국토지주택공사와 등록사업자가 발행할 수 있습니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">②</span>주택상환사채를 발행하려는 자는 주택상환사채발행계획을 수립하여 국토교통부장관의 승인을 받아야 한다.</p>
+            <p class="sa"><b>해설</b>발행계획의 승인 주체는 국토교통부장관입니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">③</span>주택상환사채의 상환기간은 3년을 초과할 수 없다.</p>
+            <p class="sa"><b>해설</b>상환기간은 3년을 초과할 수 없습니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">④</span>등록사업자의 등록이 말소된 경우에도 등록사업자가 발행한 주택상환사채의 효력에는 영향을 미치지 아니한다.</p>
+            <p class="sa"><b>해설</b>등록이 말소되어도 이미 발행한 사채의 효력에는 영향이 없습니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">⑤</span>주택상환사채의 납입금은 해당 보증기관과 주택상환사채발행자가 협의하여 정하는 금융기관에서 관리한다.</p>
+            <p class="sa"><b>해설</b>납입금은 보증기관과 발행자가 협의해 정하는 금융기관이 관리합니다.</p>
+          </li>
+        </ol>
+      </article>
+      <article class="qcard" id="q4">
+        <div class="qhead"><span class="qno">4</span><span class="qid">r29-013 · 제29회 13번</span><span class="qmeta">건축법 · 건축법 총칙과 건축물의 용도</span></div>
+        <p class="qstem">건축법령상 건축물의 대수선에 해당하지 않는 것은? (단, 증축·개축 또는 재축에 해당하지 아니하는 것을 전제로 함)</p>
+        <div class="qcore"><b>핵심 포인트</b>대수선은 내력벽 30제곱미터 이상 수선·변경, 기둥·보·지붕틀 3개 이상 수선·변경, 주계단·피난계단·특별피난계단 수선, 다가구주택 가구 간·다세대주택 세대 간 경계벽 수선, 외벽 마감재료 30제곱미터 이상 수선 등이다(건축법 시행령 제3조의2). 내력벽 20제곱미터 변경은 대수선이 아니다.</div>
+        <ol class="slist">
+          <li>
+            <p class="sq"><span class="no">①</span>내력벽의 벽면적을 20제곱미터 변경하는 것은 대수선에 해당하지 않는다.</p>
+            <p class="sa"><b>해설</b>내력벽은 30제곱미터 이상이어야 대수선이므로 20제곱미터는 해당하지 않습니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">②</span>기둥을 세 개 수선하는 것은 대수선에 해당한다.</p>
+            <p class="sa"><b>해설</b>기둥은 3개 이상 수선하면 대수선입니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">③</span>특별피난계단을 해체하는 것은 대수선에 해당한다.</p>
+            <p class="sa"><b>해설</b>주계단·피난계단·특별피난계단의 수선·해체는 대수선입니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">④</span>다세대주택의 세대 간 경계벽을 수선하는 것은 대수선에 해당한다.</p>
+            <p class="sa"><b>해설</b>다세대주택의 세대 간 경계벽 수선은 대수선입니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">⑤</span>다가구주택의 가구 간 경계벽을 증설하는 것은 대수선에 해당한다.</p>
+            <p class="sa"><b>해설</b>다가구주택의 가구 간 경계벽 증설도 대수선입니다.</p>
+          </li>
+        </ol>
+      </article>
+      <article class="qcard" id="q5">
+        <div class="qhead"><span class="qno">5</span><span class="qid">r29-023 · 제29회 23번</span><span class="qmeta">민간임대주택법 · 임대료 증액</span></div>
+        <p class="qstem">민간임대주택에 관한 특별법령상 임대사업자가 민간임대주택의 임대기간 동안 임대료 증액을 청구하는 경우에 관한 설명으로 옳지 않은 것은?</p>
+        <div class="qcore"><b>핵심 포인트</b>임대료 증액은 5퍼센트의 범위에서 대통령령으로 정하는 증액 비율을 초과할 수 없고, 증액이 있은 후 1년 이내에는 다시 청구하지 못한다(민간임대주택법 제44조). 임대보증금을 월임대료로 전환하려면 임차인의 동의를 받아야 하고, 초과 지급한 임대료는 반환을 청구할 수 있으며, 임대료는 신용카드 등으로도 받을 수 있다.</div>
+        <ol class="slist">
+          <li>
+            <p class="sq"><span class="no">①</span>임대사업자가 임대보증금을 월임대료로 전환하려는 경우에는 임차인의 동의를 받아야 한다.</p>
+            <p class="sa"><b>해설</b>보증금을 월임대료로 전환하려면 임차인 동의가 필요합니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">②</span>임대료 증액 청구는 약정한 임대료의 증액이 있은 후 1년 이내에는 하지 못한다.</p>
+            <p class="sa"><b>해설</b>임대료 증액은 1년 이내에는 다시 청구하지 못합니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">③</span>임대사업자는 임대료를 현금 또는 「여신전문금융업법」 제2조에 따른 신용카드, 직불카드, 선불카드를 이용한 결제로 받을 수 있다.</p>
+            <p class="sa"><b>해설</b>임대료는 현금뿐 아니라 신용카드 등으로도 받을 수 있습니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">④</span>임차인은 임대료 증액 비율을 초과하여 증액된 임대료를 지급한 경우 초과 지급한 임대료 상당금액의 반환을 청구할 수 있다.</p>
+            <p class="sa"><b>해설</b>초과 지급한 임대료는 반환을 청구할 수 있습니다.</p>
+          </li>
+          <li>
+            <p class="sq"><span class="no">⑤</span>임대사업자는 임대료의 5퍼센트의 범위에서 주거비 물가지수, 인근 지역의 임대료 변동률, 임대주택 세대수 등을 고려하여 대통령령으로 정하는 증액 비율을 초과하여 청구해서는 아니 된다.</p>
+            <p class="sa"><b>해설</b>증액은 5퍼센트 범위에서 대통령령이 정한 비율을 넘지 못합니다.</p>
+          </li>
+        </ol>
+      </article>
+      </div>
+    </details>
+
+    <p class="foot">화면을 끄거나 잠가도 크롬 미디어 컨트롤에서 재생·일시정지·15초 이동이 됩니다.<br>마지막 위치와 재생 속도는 자동 저장됩니다. · <a href="2nd-3laws.html">관계법규 CBT 열기</a></p>
+  </main>
+</div>
+
+<audio id="audio" preload="auto" src="audio/laws_01.mp3"></audio>
+
+<script>
+(function(){
+  'use strict';
+  var audio = document.getElementById('audio');
+  var playBtn = document.getElementById('playBtn');
+  var back15 = document.getElementById('back15');
+  var fwd15 = document.getElementById('fwd15');
+  var seek = document.getElementById('seek');
+  var curEl = document.getElementById('cur');
+  var durEl = document.getElementById('dur');
+  var statusEl = document.getElementById('status');
+  var resumeRow = document.getElementById('resumeRow');
+  var resumeBtn = document.getElementById('resumeBtn');
+  var themeBtn = document.getElementById('themeBtn');
+  var offBtn = document.getElementById('offBtn');
+  var offNote = document.getElementById('offNote');
+  var speedBtns = Array.prototype.slice.call(document.querySelectorAll('.speed'));
+  var K_POS = 'lwa1_pos', K_RATE = 'lwa1_rate', K_THEME = 'lwa1_theme';
+  var AUDIO_URL = new URL('audio/laws_01.mp3', document.baseURI).href, CACHE_NAME = 'cbt-audio-v1';
+  var RATES = [0.9, 1, 1.2, 1.5];
+  var savedPos = 0, seeking = false, lastSave = -1, blobUrl = null;
+
+  function fmt(sec){
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    sec = Math.floor(sec);
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function dur(){ return (isFinite(audio.duration) && audio.duration > 0) ? audio.duration : 0; }
+
+  function readSaved(){
+    try {
+      var p = parseFloat(localStorage.getItem(K_POS));
+      if (isFinite(p) && p > 0) savedPos = p;
+      var r = parseFloat(localStorage.getItem(K_RATE));
+      if (RATES.indexOf(r) >= 0) { audio.playbackRate = r; audio.defaultPlaybackRate = r; }
+    } catch (e) {}
+    paintSpeed();
+  }
+  function savePos(force){
+    if (!dur()) return;
+    var t = audio.currentTime;
+    if (!force && Math.abs(t - lastSave) < 0.9) return;
+    lastSave = t;
+    try {
+      localStorage.setItem(K_POS, String(Math.round(t * 10) / 10));
+      localStorage.setItem(K_RATE, String(audio.playbackRate));
+    } catch (e) {}
+  }
+
+  function updateMediaPos(){
+    if (!('mediaSession' in navigator) || !navigator.mediaSession.setPositionState) return;
+    if (!dur()) return;
+    try {
+      navigator.mediaSession.setPositionState({
+        duration: dur(),
+        playbackRate: audio.playbackRate,
+        position: Math.min(Math.max(audio.currentTime, 0), dur())
+      });
+    } catch (e) {}
+  }
+
+  function updateUI(){
+    var d = dur();
+    curEl.textContent = fmt(audio.currentTime);
+    durEl.textContent = d ? fmt(d) : '00:00';
+    if (!seeking && d) {
+      var v = Math.round(audio.currentTime / d * 1000);
+      seek.value = String(v);
+      seek.style.setProperty('--pct', (v / 10) + '%');
+    }
+    updateMediaPos();
+  }
+
+  function updatePlayBtn(){
+    var playing = !audio.paused && !audio.ended;
+    playBtn.textContent = playing ? '⏸' : '▶';
+    playBtn.setAttribute('aria-label', playing ? '일시정지' : '재생');
+    try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'; } catch (e) {}
+  }
+
+  function paintSpeed(){
+    var r = Math.round(audio.playbackRate * 10) / 10;
+    speedBtns.forEach(function(b){
+      b.classList.toggle('on', Math.abs(parseFloat(b.dataset.rate) - r) < 0.01);
+    });
+  }
+
+  function showResume(t){
+    if (t > 0.5 && (!dur() || t < dur() - 0.5)) {
+      savedPos = t;
+      resumeBtn.textContent = '▶ 이어 듣기 (' + fmt(t) + ')';
+      resumeRow.hidden = false;
+    } else {
+      resumeRow.hidden = true;
+    }
+  }
+
+  /* 저장된 위치로 즉시 이동 — 메인 재생 버튼과 이어 듣기 버튼 모두 이 지점부터 재생된다 */
+  function restore(){
+    var p = 0;
+    try { p = parseFloat(localStorage.getItem(K_POS)); } catch (e) {}
+    if (isFinite(p) && p > 0.5 && dur() && p < dur() - 0.5) {
+      try { audio.currentTime = p; } catch (e) {}
+      savedPos = p;
+      showResume(p);
+      statusEl.textContent = '이어 듣기 지점부터 준비되었습니다 (' + fmt(p) + ')';
+      updateUI();
+    } else {
+      resumeRow.hidden = true;
+      statusEl.textContent = '재생 버튼을 누르면 시작됩니다.';
+    }
+  }
+
+  function jump(delta){
+    if (!dur()) return;
+    var t = Math.min(Math.max(audio.currentTime + delta, 0), Math.max(dur() - 0.05, 0));
+    audio.currentTime = t;
+    updateUI();
+    savePos(true);
+  }
+
+  playBtn.addEventListener('click', function(){
+    if (audio.paused || audio.ended) {
+      if (audio.ended) { audio.currentTime = 0; }
+      var p = audio.play();
+      if (p && p.catch) p.catch(function(){ statusEl.textContent = '재생을 시작하지 못했습니다. 다시 눌러 주세요.'; });
+    } else {
+      audio.pause();
+    }
+  });
+  back15.addEventListener('click', function(){ jump(-15); });
+  fwd15.addEventListener('click', function(){ jump(15); });
+
+  resumeBtn.addEventListener('click', function(){
+    if (savedPos > 0 && dur()) audio.currentTime = savedPos;
+    resumeRow.hidden = true;
+    var p = audio.play();
+    if (p && p.catch) p.catch(function(){});
+  });
+
+  seek.addEventListener('input', function(){
+    seeking = true;
+    if (dur()) {
+      audio.currentTime = (parseInt(seek.value, 10) / 1000) * dur();
+      curEl.textContent = fmt(audio.currentTime);
+      seek.style.setProperty('--pct', (parseInt(seek.value, 10) / 10) + '%');
+    }
+  });
+  seek.addEventListener('change', function(){
+    seeking = false;
+    savePos(true);
+    updateMediaPos();
+  });
+
+  speedBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var r = parseFloat(b.dataset.rate);
+      if (RATES.indexOf(r) < 0) return;
+      audio.playbackRate = r;
+      audio.defaultPlaybackRate = r;
+      try { localStorage.setItem(K_RATE, String(r)); } catch (e) {}
+      paintSpeed();
+      updateMediaPos();
+      statusEl.textContent = '재생 속도 ' + (r === 1 ? '1.0' : r) + '배속';
+    });
+  });
+
+  audio.addEventListener('loadedmetadata', function(){
+    durEl.textContent = fmt(audio.duration);
+    restore();
+    updateUI();
+    updatePlayBtn();
+  });
+  audio.addEventListener('timeupdate', function(){
+    updateUI();
+    if (!audio.paused) savePos(false);
+  });
+  audio.addEventListener('play', function(){ updatePlayBtn(); statusEl.textContent = '재생 중'; });
+  audio.addEventListener('pause', function(){ savePos(true); updatePlayBtn(); if (!audio.ended) statusEl.textContent = '일시정지 · 위치가 저장되었습니다'; });
+  audio.addEventListener('ended', function(){
+    try { localStorage.setItem(K_POS, '0'); } catch (e) {}
+    savedPos = 0; lastSave = 0;
+    resumeRow.hidden = true;
+    updatePlayBtn();
+    updateUI();
+    statusEl.textContent = '1편을 모두 들었습니다. 수고하셨습니다.';
+  });
+  audio.addEventListener('ratechange', paintSpeed);
+  window.addEventListener('pagehide', function(){ savePos(true); });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden) savePos(true); });
+
+  /* Media Session — 잠금화면·알림창·화면 꺼짐 제어 */
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: '관계법규 핵심 조문·숫자 25선',
+        artist: '주택관리사보 수험 오디오북',
+        album: '관계법규 오디오북 1편'
+      });
+    } catch (e) {}
+    try { navigator.mediaSession.setActionHandler('play', function(){ audio.play().catch(function(){}); }); } catch (e) {}
+    try { navigator.mediaSession.setActionHandler('pause', function(){ audio.pause(); }); } catch (e) {}
+    try { navigator.mediaSession.setActionHandler('seekbackward', function(d){ jump(-((d && d.seekOffset) || 15)); }); } catch (e) {}
+    try { navigator.mediaSession.setActionHandler('seekforward', function(d){ jump((d && d.seekOffset) || 15); }); } catch (e) {}
+    try { navigator.mediaSession.setActionHandler('seekto', function(d){ if (d && typeof d.seekTime === 'number') { audio.currentTime = d.seekTime; updateUI(); savePos(true); } }); } catch (e) {}
+  }
+
+  /* 오프라인 저장 — 크롬 내부 Cache Storage */
+  function cachesOK(){
+    try { return ('caches' in window) && /^https?:$/.test(location.protocol); } catch (e) { return false; }
+  }
+  function setOffUI(saved, note){
+    if (saved) {
+      offBtn.classList.add('on');
+      offBtn.textContent = '✅ 오프라인 저장됨';
+      offBtn.setAttribute('aria-pressed', 'true');
+    } else {
+      offBtn.classList.remove('on');
+      offBtn.textContent = '📥 오프라인 저장';
+      offBtn.setAttribute('aria-pressed', 'false');
+    }
+    if (typeof note === 'string') offNote.textContent = note;
+  }
+  function openCache(){ return caches.open(CACHE_NAME); }
+  function useCachedAudio(){
+    if (!cachesOK()) return Promise.resolve(false);
+    return openCache().then(function(c){ return c.match(AUDIO_URL); }).then(function(res){
+      if (!res) return false;
+      return res.blob().then(function(blob){
+        if (blobUrl) { try { URL.revokeObjectURL(blobUrl); } catch (e) {} }
+        blobUrl = URL.createObjectURL(blob);
+        audio.src = blobUrl;
+        audio.load();
+        setOffUI(true, '브라우저에 저장된 오디오로 재생합니다. 인터넷이 끊겨도 들을 수 있습니다.');
+        return true;
+      });
+    }).catch(function(){ return false; });
+  }
+  offBtn.addEventListener('click', function(){
+    if (!cachesOK()) {
+      offNote.textContent = '이 브라우저에서는 오프라인 저장을 지원하지 않습니다.';
+      return;
+    }
+    if (!offBtn.classList.contains('on')) {
+      offBtn.disabled = true;
+      offNote.textContent = '오디오를 브라우저에 저장하는 중입니다…';
+      fetch(AUDIO_URL, {cache: 'reload'}).then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return openCache().then(function(c){ return c.put(AUDIO_URL, res); });
+      }).then(function(){
+        offBtn.disabled = false;
+        setOffUI(true, '오디오를 브라우저에 저장했습니다. 인터넷이 없어도 들을 수 있습니다.');
+      }).catch(function(){
+        offBtn.disabled = false;
+        setOffUI(false, '오프라인 저장에 실패했습니다. 인터넷 연결을 확인해 주세요.');
+      });
+    } else {
+      offBtn.disabled = true;
+      openCache().then(function(c){ return c.delete(AUDIO_URL); }).then(function(){
+        offBtn.disabled = false;
+        setOffUI(false, '오프라인 저장을 해제했습니다.');
+      }).catch(function(){
+        offBtn.disabled = false;
+        offNote.textContent = '오프라인 저장을 해제하지 못했습니다.';
+      });
+    }
+  });
+  if (!cachesOK()) {
+    offBtn.disabled = true;
+    offNote.textContent = '이 브라우저에서는 오프라인 저장을 지원하지 않습니다.';
+  } else {
+    useCachedAudio();
+  }
+
+  /* 밝기 전환 */
+  function paintTheme(){
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+    themeBtn.setAttribute('aria-label', dark ? '밝게 보기' : '어둡게 보기');
+  }
+  themeBtn.addEventListener('click', function(){
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem(K_THEME, next); } catch (e) {}
+    paintTheme();
+  });
+  paintTheme();
+
+  /* 초기화 */
+  readSaved();
+  if (audio.readyState >= 1) { durEl.textContent = fmt(audio.duration); restore(); updateUI(); }
+  updatePlayBtn();
+})();
+</script>
+</body>
+</html>
