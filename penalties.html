@@ -135,14 +135,14 @@ button,input{font-family:inherit}
 .c-note{margin:5px 0 0;font-size:11.5px;color:var(--grey);line-height:1.5;letter-spacing:-.1px;word-break:keep-all;overflow-wrap:anywhere}
 
 /* 가리기 모드 */
-.list.masked .card{cursor:pointer}
-.list.masked .card:not(.revealed) .c-val{color:transparent !important;text-shadow:none;user-select:none;cursor:pointer;
+.masked .card{cursor:pointer}
+.masked .card:not(.revealed) .c-val{color:transparent !important;text-shadow:none;user-select:none;cursor:pointer;
   background:var(--val-bg);box-shadow:inset 0 0 0 1px var(--line)}
-.list.masked .card:not(.revealed) .c-val::after{content:"••• 눌러서 확인";position:absolute;left:4px;right:4px;top:0;bottom:0;
+.masked .card:not(.revealed) .c-val::after{content:"••• 눌러서 확인";position:absolute;left:4px;right:4px;top:0;bottom:0;
   display:flex;align-items:center;justify-content:center;color:var(--grey2);font-size:11.5px;font-weight:800;
   letter-spacing:-.2px;white-space:nowrap}
-.list.masked .card:not(.revealed) .c-val{min-width:112px}
-.list.masked .card.revealed{box-shadow:0 0 0 1.5px var(--navy-l),0 6px 14px -12px rgba(18,58,99,.25)}
+.masked .card:not(.revealed) .c-val{min-width:112px}
+.masked .card.revealed{box-shadow:0 0 0 1.5px var(--navy-l),0 6px 14px -12px rgba(18,58,99,.25)}
 .empty{margin:26px 0;text-align:center;color:var(--grey2);font-size:12.5px;line-height:1.7}
 .empty b{display:block;color:var(--ink2);font-size:13px}
 .empty button{margin-top:8px;padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);
@@ -150,6 +150,34 @@ button,input{font-family:inherit}
 .foot{margin:16px 2px 0;color:var(--grey2);font-size:10.5px;line-height:1.7;letter-spacing:-.2px;text-align:center;word-break:keep-all}
 .foot a{color:var(--grey);text-decoration:none;border-bottom:1px solid var(--line)}
 .foot b{color:var(--grey);font-weight:800}
+/* 유사 숫자·기간 비교 보기 (2026-12-20) */
+.cmp-bar{background:var(--card);border-bottom:1px solid var(--line);padding:9px 12px 10px;margin:0 -12px 10px;
+  box-shadow:0 1px 3px rgba(18,58,99,.04)}
+.cmp-cats{margin-top:0}
+.cmp-grps{margin-top:6px}
+.cmp-hint{margin-top:8px;padding:7px 10px;border-radius:9px;background:var(--blue-bg);border-left:3px solid var(--navy-l);
+  color:var(--ink2);font-size:11.5px;line-height:1.55;letter-spacing:-.2px;word-break:keep-all}
+.cmp-hint b{color:var(--navy-l);font-weight:800}
+.g-chip.zero{opacity:.5}
+.cmp-grp{margin:2px 4px 16px}
+.cmp-num{position:relative;display:inline-block;border-radius:6px}
+.cmp.masked .cmp-grp:not(.gbare) .cmp-num{color:transparent !important;cursor:pointer;user-select:none;
+  background:var(--val-bg);box-shadow:inset 0 0 0 1px var(--line);padding:0 7px;min-width:2.4em;text-align:center}
+.cmp.masked .cmp-grp:not(.gbare) .cmp-num::after{content:"•••";position:absolute;left:0;right:0;top:0;bottom:0;
+  display:flex;align-items:center;justify-content:center;color:var(--grey2);font-size:11.5px;font-weight:800}
+.cmp.masked .cmp-grp:not(.gbare) .cmp-h{cursor:pointer}
+.cmp-laws{margin:-3px 2px 8px 17px;font-size:11px;line-height:1.55;color:var(--grey);
+  letter-spacing:-.2px;word-break:keep-all;overflow-wrap:anywhere}
+.cmp-laws b{color:var(--ink2);font-weight:800}
+.cmp.masked .cmp-grp:not(.gbare) .cmp-laws{color:transparent;user-select:none;position:relative;min-height:1.55em}
+.cmp.masked .cmp-grp:not(.gbare) .cmp-laws *{visibility:hidden}
+.cmp.masked .cmp-grp:not(.gbare) .cmp-laws::after{content:"••• 법령 분포 (묶음 제목을 누르면 확인)";position:absolute;left:0;top:0;
+  color:var(--grey2);font-weight:700;visibility:visible}
+.cmp.masked .card{cursor:pointer}
+.cmp.masked .card:not(.revealed) .c-basis{position:relative;color:transparent !important;user-select:none;cursor:pointer;
+  background:var(--val-bg);border-radius:5px;box-shadow:inset 0 0 0 1px var(--line)}
+.cmp.masked .card:not(.revealed) .c-basis::after{content:"••• 법령";position:absolute;left:0;right:0;top:0;bottom:0;
+  display:flex;align-items:center;justify-content:flex-end;padding:0 4px;color:var(--grey2);font-size:10.5px;font-weight:800}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
@@ -176,6 +204,7 @@ button,input{font-family:inherit}
       <button type="button" class="chip" data-t="fine" aria-pressed="false">과태료 <em>126</em></button>
       <button type="button" class="chip" data-t="pen" aria-pressed="false">벌칙 <em>33</em></button>
       <button type="button" class="chip" data-t="period" aria-pressed="false">기한·기간 <em>82</em></button>
+      <button type="button" class="chip" data-t="compare" aria-pressed="false">🔀 유사 숫자·기간 비교</button>
     </div>
     <div class="chips sub" id="subchips" role="group" aria-label="과목 필터">
       <button type="button" class="chip s-chip on" data-s="all" aria-pressed="true">전체 <em>241</em></button>
@@ -1733,6 +1762,19 @@ button,input{font-family:inherit}
   </div>
 </section>
     </div>
+    <div class="cmp" id="cmp" hidden>
+      <div class="cmp-bar">
+        <div class="chips cmp-cats" id="cmpcats" role="group" aria-label="비교 묶음 종류">
+          <button type="button" class="chip s-chip on" data-cat="period" aria-pressed="true">⏳ 기한·기간 <em>82</em></button>
+          <button type="button" class="chip s-chip" data-cat="fine" aria-pressed="false">💰 과태료 <em>126</em></button>
+          <button type="button" class="chip s-chip" data-cat="pen" aria-pressed="false">⚖️ 벌칙 <em>33</em></button>
+        </div>
+        <div class="chips cmp-grps" id="cmpgrps" role="group" aria-label="유사 숫자·기간 묶음 선택"></div>
+        <div class="cmp-hint" id="cmphint">같은 숫자끼리 묶어 법령별로 비교합니다. 묶음을 누르면 그 숫자만 모아 봅니다. 🙈 <b>가리기</b> 중에는 묶음 숫자·법령·값이 가려지며, 묶음 제목이나 카드를 누르면 그 부분만 보입니다.</div>
+      </div>
+      <div id="cmpbody"></div>
+    </div>
+
     <div class="empty" id="empty" hidden>
       <b>조건에 맞는 항목이 없습니다</b>
       검색어나 분류·과목 필터를 바꿔 보세요.<br>
@@ -1750,7 +1792,7 @@ button,input{font-family:inherit}
 window.__PEN_DATA__ = {"total": 241, "types": {"fine": 126, "pen": 33, "period": 82}, "subs": {"법규": 239, "실무": 156}};
 </script>
 <script>
-/* ⚖️ 과태료·벌칙·기한 암기표 (2026-12-17) */
+/* ⚖️ 과태료·벌칙·기한 암기표 (2026-12-17) · 유사 숫자·기간 비교 보강 (2026-12-20) */
 (function(){
   'use strict';
   var listEl = document.getElementById('list');
@@ -1763,31 +1805,289 @@ window.__PEN_DATA__ = {"total": 241, "types": {"fine": 126, "pen": 33, "period":
   var maskBtn = document.getElementById('maskbtn');
   var typeChips = Array.prototype.slice.call(document.querySelectorAll('#typechips .chip'));
   var subChips = Array.prototype.slice.call(document.querySelectorAll('#subchips .chip'));
-  var state = {type:'all', sub:'all'};
+  var cmpEl = document.getElementById('cmp');
+  var cmpBody = document.getElementById('cmpbody');
+  var cmpGrpsEl = document.getElementById('cmpgrps');
+  var cmpCats = Array.prototype.slice.call(document.querySelectorAll('#cmpcats .chip'));
+  var state = {type:'all', sub:'all', view:'list', cmpCat:'period', cmpGrp:'', masked:false};
 
   function norm(s){ return String(s).toLowerCase().replace(/\s+/g, ''); }
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function txt(el){ return el ? String(el.textContent).replace(/\s+/g, ' ').trim() : ''; }
+  function lawOf(basis){
+    var b = String(basis || '');
+    var head = b.split(/\s+제/)[0] || b;
+    return head.replace(/\s+시행(령|규칙)$/, '');
+  }
+
+  /* 기존 241개 카드 DOM에서 1회 읽어 비교용 모델을 만든다 (원본 카드 마크업은 그대로) */
+  var DATA = cards.map(function(c, i){
+    var subsRaw = c.getAttribute('data-subs') || '';
+    var basis = txt(c.querySelector('.c-basis'));
+    return {
+      i:i, el:c, id:c.getAttribute('data-id') || ('c' + i),
+      type:c.getAttribute('data-type') || '',
+      subsRaw:subsRaw, subs:subsRaw.split(',').filter(Boolean),
+      s:c.getAttribute('data-s') || '',
+      basis:basis, title:txt(c.querySelector('.c-title')),
+      val:txt(c.querySelector('.c-val')), note:txt(c.querySelector('.c-note')),
+      law:lawOf(basis), ptokens:{}, fkey:'', pkey:''
+    };
+  });
+
+  /* ── 1) 유사 기한·기간 묶음 정의 ── */
+  var PERIOD_SPECS = [
+    {key:'d5',  n:5,  unit:'일',   chip:'5일'},
+    {key:'d7',  n:7,  unit:'일',   chip:'7일'},
+    {key:'d10', n:10, unit:'일',   chip:'10일'},
+    {key:'d14', n:14, unit:'일',   chip:'14일'},
+    {key:'d15', n:15, unit:'일',   chip:'15일'},
+    {key:'d30', n:30, unit:'일',   chip:'30일'},
+    {key:'d60', n:60, unit:'일',   chip:'60일'},
+    {key:'m1',  n:1,  unit:'개월', chip:'1개월'},
+    {key:'m3',  n:3,  unit:'개월', chip:'3개월'},
+    {key:'m6',  n:6,  unit:'개월', chip:'6개월'},
+    {key:'y1',  n:1,  unit:'년',   chip:'1년'},
+    {key:'y2',  n:2,  unit:'년',   chip:'2년'},
+    {key:'y3',  n:3,  unit:'년',   chip:'3년'},
+    {key:'y5',  n:5,  unit:'년',   chip:'5년'},
+    {key:'y10', n:10, unit:'년',   chip:'10년'}
+  ];
+  /* ── 2) 유사 과태료 묶음 정의 ── */
+  var FINE_SPECS = [
+    {key:'f3000', label:'3,000만원 이하', chip:'3,000만'},
+    {key:'f2000', label:'2,000만원 이하', chip:'2,000만'},
+    {key:'f1000', label:'1,000만원 이하', chip:'1,000만'},
+    {key:'f500',  label:'500만원 이하',   chip:'500만'},
+    {key:'f300',  label:'300만원 이하',   chip:'300만'},
+    {key:'f200',  label:'200만원 이하',   chip:'200만'},
+    {key:'f100',  label:'100만원 이하',   chip:'100만'},
+    {key:'f50',   label:'50만원 이하',    chip:'50만'}
+  ];
+  /* ── 3) 유사 벌칙(처벌 기준) 묶음 정의 ── */
+  var PEN_SPECS = [
+    {key:'p1',     label:'1년 이하 / 1천만원 이하',     chip:'1년/1천만',       mask:true},
+    {key:'p2',     label:'2년 이하 / 2천만원 이하',     chip:'2년/2천만',       mask:true},
+    {key:'p3',     label:'3년 이하 / 3천만원 이하',     chip:'3년/3천만',       mask:true},
+    {key:'p5',     label:'5년 이하 / 5천만원 이하',     chip:'5년/5천만',       mask:true},
+    {key:'p10',    label:'10년 이하 징역 (사망·상해)',  chip:'10년(사망·상해)', mask:true},
+    {key:'pother', label:'그 외 징역·벌금 기준',        chip:'그 외',           mask:false},
+    {key:'pfine',  label:'벌금 단독',                   chip:'벌금 단독',       mask:false}
+  ];
+
+  var PERIOD_TOKEN2KEY = {};
+  PERIOD_SPECS.forEach(function(sp){ PERIOD_TOKEN2KEY[sp.n + sp.unit] = sp.key; });
+
+  DATA.forEach(function(d){
+    if(d.type === 'period'){
+      var re = /(\d[\d,]*)\s*(일|개월|년)/g, m, hay = d.val + ' ' + d.note;
+      while((m = re.exec(hay))){
+        var tok = String(parseInt(m[1].replace(/,/g, ''), 10)) + m[2];
+        if(PERIOD_TOKEN2KEY[tok]) d.ptokens[PERIOD_TOKEN2KEY[tok]] = true;
+      }
+    } else if(d.type === 'fine'){
+      var fm = /([\d,]+)\s*만원/.exec(d.val);
+      if(fm) d.fkey = 'f' + fm[1].replace(/,/g, '');
+    } else if(d.type === 'pen'){
+      var v = d.val;
+      if(v.indexOf('1년 이하 징역 또는 1천만원 이하 벌금') === 0) d.pkey = 'p1';
+      else if(v.indexOf('2년 이하 징역 또는 2천만원 이하 벌금') === 0) d.pkey = 'p2';
+      else if(v.indexOf('3년 이하 징역 또는 3천만원 이하 벌금') === 0) d.pkey = 'p3';
+      else if(/^5년 이하 징역(·금고)? 또는 5천만원 이하 벌금/.test(v)) d.pkey = 'p5';
+      else if(v.indexOf('10년 이하 징역 (사망·상해') === 0) d.pkey = 'p10';
+      else if(v.indexOf('징역') < 0) d.pkey = 'pfine';
+      else d.pkey = 'pother';
+    }
+  });
+
+  var CATS = {
+    period:{name:'기한·기간', cls:'t-period', specs:PERIOD_SPECS,
+            match:function(d, k){ return d.type === 'period' && !!d.ptokens[k]; }},
+    fine:{name:'과태료', cls:'t-fine', specs:FINE_SPECS,
+          match:function(d, k){ return d.type === 'fine' && d.fkey === k; }},
+    pen:{name:'벌칙', cls:'t-pen', specs:PEN_SPECS,
+         match:function(d, k){ return d.type === 'pen' && d.pkey === k; }}
+  };
+  var GROUPS = {period:[], fine:[], pen:[]};
+  ['period','fine','pen'].forEach(function(cat){
+    CATS[cat].specs.forEach(function(sp){
+      var members = DATA.filter(function(d){ return CATS[cat].match(d, sp.key); });
+      GROUPS[cat].push({cat:cat, key:sp.key, label:sp.label || sp.chip, chip:sp.chip,
+                        mask:sp.mask !== false, members:members, clones:[], matchCount:members.length});
+    });
+  });
+
+  function lawDist(members){
+    var counts = {}, order = [];
+    members.forEach(function(d){
+      var l = d.law || '기타';
+      if(!counts[l]){ counts[l] = 0; order.push(l); }
+      counts[l]++;
+    });
+    order.sort(function(a, b){ return counts[b] - counts[a] || a.localeCompare(b, 'ko'); });
+    return order.map(function(l){ return esc(l) + ' ' + counts[l]; }).join(' · ');
+  }
+
+  function buildCompare(){
+    ['period','fine','pen'].forEach(function(cat){
+      var cfg = CATS[cat];
+      GROUPS[cat].forEach(function(g){
+        var sec = document.createElement('section');
+        sec.className = 'grp cmp-grp ' + cfg.cls;
+        sec.setAttribute('data-cat', cat);
+        sec.setAttribute('data-key', g.key);
+        var hd = document.createElement('div');
+        hd.className = 'grp-h cmp-h';
+        hd.innerHTML = '<span class="gdot" aria-hidden="true"></span><h2>' + esc(cfg.name) +
+          ' · <span class="cmp-num" role="button" tabindex="0">' + esc(g.label) + '</span></h2>' +
+          '<span class="gcount">' + g.members.length + '건</span>';
+        var laws = document.createElement('div');
+        laws.className = 'cmp-laws';
+        laws.innerHTML = '<b>법령 분포</b> · ' + lawDist(g.members);
+        var box = document.createElement('div');
+        box.className = 'cards';
+        g.members.forEach(function(d){
+          var cl = d.el.cloneNode(true);
+          cl.removeAttribute('hidden');
+          cl.classList.remove('revealed');
+          cl.__d = d;
+          box.appendChild(cl);
+          g.clones.push(cl);
+        });
+        sec.appendChild(hd); sec.appendChild(laws); sec.appendChild(box);
+        cmpBody.appendChild(sec);
+        g.sec = sec;
+      });
+    });
+  }
+
   function matchesSub(card){
     if(state.sub === 'all') return true;
     return (',' + card.getAttribute('data-subs') + ',').indexOf(',' + state.sub + ',') >= 0;
   }
-  function apply(){
-    var toks = qEl.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(norm);
+  function matchData(d, toks){
+    if(state.sub !== 'all' && d.subs.indexOf(state.sub) < 0) return false;
+    for(var i = 0; i < toks.length; i++){ if(d.s.indexOf(toks[i]) < 0) return false; }
+    return true;
+  }
+
+  function applyList(toks){
     var shown = 0;
     cards.forEach(function(c){
       var ok = (state.type === 'all' || c.getAttribute('data-type') === state.type) && matchesSub(c);
       if(ok && toks.length){
         var hay = c.getAttribute('data-s') || '';
-        for(var i=0;i<toks.length;i++){ if(hay.indexOf(toks[i]) < 0){ ok = false; break; } }
+        for(var i = 0; i < toks.length; i++){ if(hay.indexOf(toks[i]) < 0){ ok = false; break; } }
       }
-      if(ok){ c.removeAttribute('hidden'); shown++; } else { c.setAttribute('hidden',''); }
+      if(ok){ c.removeAttribute('hidden'); shown++; } else { c.setAttribute('hidden', ''); }
     });
     sections.forEach(function(sec){
       var vis = sec.querySelectorAll('.card:not([hidden])').length;
-      if(vis) sec.removeAttribute('hidden'); else sec.setAttribute('hidden','');
+      if(vis) sec.removeAttribute('hidden'); else sec.setAttribute('hidden', '');
     });
     sumEl.innerHTML = '표시 <b>' + shown + '</b>건 / 전체 ' + cards.length + '건';
-    if(shown) emptyEl.setAttribute('hidden',''); else emptyEl.removeAttribute('hidden');
+    if(shown) emptyEl.setAttribute('hidden', ''); else emptyEl.removeAttribute('hidden');
+  }
+
+  function renderCmpChips(uniqAll){
+    var groups = GROUPS[state.cmpCat];
+    var out = '<button type="button" class="chip s-chip g-chip' + (state.cmpGrp ? '' : ' on') +
+      '" data-g="all" aria-pressed="' + (state.cmpGrp ? 'false' : 'true') + '"><span class="gtx">전체</span> <em>' + uniqAll + '</em></button>';
+    groups.forEach(function(g){
+      var on = state.cmpGrp === g.key;
+      var lbl = (state.masked && g.mask) ? '•••' : g.chip;
+      out += '<button type="button" class="chip s-chip g-chip' + (on ? ' on' : '') + (g.matchCount ? '' : ' zero') +
+        '" data-g="' + esc(g.key) + '" aria-pressed="' + (on ? 'true' : 'false') +
+        '" aria-label="' + esc(g.label) + ' 묶음 ' + g.matchCount + '건"><span class="gtx">' + esc(lbl) +
+        '</span> <em>' + g.matchCount + '</em></button>';
+    });
+    cmpGrpsEl.innerHTML = out;
+  }
+
+  function applyCompare(toks){
+    ['period','fine','pen'].forEach(function(cat){
+      if(cat !== state.cmpCat) GROUPS[cat].forEach(function(g){ g.sec.setAttribute('hidden', ''); });
+    });
+    var groups = GROUPS[state.cmpCat];
+    var shownGroups = 0, shownUniq = 0, seen = {}, allSeen = {};
+    groups.forEach(function(g){
+      var matchCount = 0, shownCount = 0;
+      var act = !state.cmpGrp || state.cmpGrp === g.key;
+      g.members.forEach(function(d){
+        if(matchData(d, toks)){ matchCount++; allSeen[d.id] = 1; }
+      });
+      g.clones.forEach(function(cl){
+        var d = cl.__d;
+        var ok = act && matchData(d, toks);
+        if(ok){ cl.removeAttribute('hidden'); shownCount++; if(!seen[d.id]){ seen[d.id] = 1; shownUniq++; } }
+        else cl.setAttribute('hidden', '');
+      });
+      g.matchCount = matchCount;
+      if(act && shownCount > 0){ g.sec.removeAttribute('hidden'); shownGroups++; }
+      else g.sec.setAttribute('hidden', '');
+    });
+    renderCmpChips(Object.keys(allSeen).length);
+    sumEl.innerHTML = '묶음 <b>' + shownGroups + '</b>개 · <b>' + shownUniq + '</b>건';
+    if(shownUniq) emptyEl.setAttribute('hidden', ''); else emptyEl.removeAttribute('hidden');
+  }
+
+  function apply(){
+    var toks = qEl.value.trim().toLowerCase().split(/\s+/).filter(Boolean).map(norm);
+    if(state.view === 'compare'){
+      listEl.hidden = true;
+      cmpEl.hidden = false;
+      applyCompare(toks);
+    } else {
+      listEl.hidden = false;
+      cmpEl.hidden = true;
+      applyList(toks);
+    }
     qclr.classList.toggle('on', qEl.value.length > 0);
+  }
+
+  function syncTypeChips(){
+    typeChips.forEach(function(x){
+      var t = x.getAttribute('data-t');
+      var on = (t === 'compare') ? (state.view === 'compare') : (state.view === 'list' && state.type === t);
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function syncSubChips(){
+    subChips.forEach(function(x){
+      var on = x.getAttribute('data-s') === state.sub;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function syncCmpCats(){
+    cmpCats.forEach(function(x){
+      var on = x.getAttribute('data-cat') === state.cmpCat;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function clearReveals(){
+    cards.forEach(function(c){ c.classList.remove('revealed'); });
+    ['period','fine','pen'].forEach(function(cat){
+      GROUPS[cat].forEach(function(g){
+        g.clones.forEach(function(cl){ cl.classList.remove('revealed'); });
+        if(g.sec) g.sec.classList.remove('gbare');
+      });
+    });
+  }
+
+  /* 가리기 모드 */
+  function setMasked(on){
+    state.masked = !!on;
+    listEl.classList.toggle('masked', state.masked);
+    cmpEl.classList.toggle('masked', state.masked);
+    maskBtn.classList.toggle('on', state.masked);
+    maskBtn.setAttribute('aria-pressed', state.masked ? 'true' : 'false');
+    maskBtn.querySelector('.mic').textContent = state.masked ? '👁' : '🙈';
+    maskBtn.querySelector('.mtx').textContent = state.masked ? '가리기 해제' : '금액·형량·일수 가리기';
+    clearReveals();
+    apply();
   }
 
   qEl.addEventListener('input', apply);
@@ -1795,45 +2095,91 @@ window.__PEN_DATA__ = {"total": 241, "types": {"fine": 126, "pen": 33, "period":
 
   typeChips.forEach(function(b){
     b.addEventListener('click', function(){
-      state.type = b.getAttribute('data-t');
-      typeChips.forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      var t = b.getAttribute('data-t');
+      if(t === 'compare'){
+        state.view = (state.view === 'compare') ? 'list' : 'compare';
+      } else {
+        state.type = t;
+        state.view = 'list';
+      }
+      clearReveals();
+      syncTypeChips();
       apply();
     });
   });
   subChips.forEach(function(b){
     b.addEventListener('click', function(){
       state.sub = b.getAttribute('data-s');
-      subChips.forEach(function(x){ var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      syncSubChips();
       apply();
     });
   });
-  document.getElementById('resetBtn').addEventListener('click', function(){
-    qEl.value = ''; state.type = 'all'; state.sub = 'all';
-    typeChips.forEach(function(x){ var on = x.getAttribute('data-t') === 'all'; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-    subChips.forEach(function(x){ var on = x.getAttribute('data-s') === 'all'; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  cmpCats.forEach(function(b){
+    b.addEventListener('click', function(){
+      var c = b.getAttribute('data-cat');
+      if(state.cmpCat === c) return;
+      state.cmpCat = c; state.cmpGrp = '';
+      clearReveals();
+      syncCmpCats();
+      apply();
+    });
+  });
+  cmpGrpsEl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('.g-chip') : null;
+    if(!b) return;
+    var k = b.getAttribute('data-g');
+    state.cmpGrp = (k === 'all') ? '' : k;
+    clearReveals();
     apply();
   });
-
-  /* 가리기 모드 */
-  function setMasked(on){
-    listEl.classList.toggle('masked', on);
-    maskBtn.classList.toggle('on', on);
-    maskBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    maskBtn.querySelector('.mic').textContent = on ? '👁' : '🙈';
-    maskBtn.querySelector('.mtx').textContent = on ? '가리기 해제' : '금액·형량·일수 가리기';
-    cards.forEach(function(c){ c.classList.remove('revealed'); });
-  }
-  maskBtn.addEventListener('click', function(){
-    setMasked(!listEl.classList.contains('masked'));
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    qEl.value = '';
+    state.sub = 'all'; state.cmpGrp = '';
+    if(state.view === 'list') state.type = 'all';
+    syncTypeChips(); syncSubChips();
+    apply();
   });
+  maskBtn.addEventListener('click', function(){ setMasked(!state.masked); });
+
   listEl.addEventListener('click', function(e){
-    if(!listEl.classList.contains('masked')) return;
+    if(!state.masked) return;
     var c = e.target.closest ? e.target.closest('.card') : null;
     if(!c || !listEl.contains(c)) return;
     c.classList.toggle('revealed');
   });
+  cmpEl.addEventListener('click', function(e){
+    if(!state.masked) return;
+    var row = e.target.closest ? e.target.closest('.card') : null;
+    if(row && cmpEl.contains(row)){ row.classList.toggle('revealed'); return; }
+    var h = e.target.closest ? e.target.closest('.cmp-h') : null;
+    if(h && cmpEl.contains(h)){
+      var sec = h.closest ? h.closest('.cmp-grp') : null;
+      if(sec) sec.classList.toggle('gbare');
+    }
+  });
+  cmpEl.addEventListener('keydown', function(e){
+    if(!state.masked) return;
+    if(e.key !== 'Enter' && e.key !== ' ') return;
+    var n = e.target.closest ? e.target.closest('.cmp-num') : null;
+    if(!n) return;
+    var sec = n.closest ? n.closest('.cmp-grp') : null;
+    if(sec){ e.preventDefault(); sec.classList.toggle('gbare'); }
+  });
 
-  window.__pen = { total: cards.length, state: state, apply: apply, setMasked: setMasked };
+  buildCompare();
+  syncTypeChips(); syncSubChips(); syncCmpCats();
+
+  window.__pen = {
+    total: cards.length, state: state, apply: apply, setMasked: setMasked,
+    cmp: {
+      groups: GROUPS,
+      uncovered: {
+        period: DATA.filter(function(d){ return d.type === 'period' && !Object.keys(d.ptokens).length; }).map(function(d){ return d.id; }),
+        fine: DATA.filter(function(d){ return d.type === 'fine' && !d.fkey; }).map(function(d){ return d.id; }),
+        pen: DATA.filter(function(d){ return d.type === 'pen' && !d.pkey; }).map(function(d){ return d.id; })
+      }
+    }
+  };
   apply();
 })();
 </script>
