@@ -14840,6 +14840,29 @@ button{font-family:inherit}
     try { initEp = parseInt(localStorage.getItem(epKey(initSub)), 10) || 1; } catch(e){ initEp = 1; }
   }
   if (!(initEp >= 1 && initEp <= SUBJECTS[initSub].eps.length)) initEp = 1;
+  /* 민법 3편(minbeop_08.mp3) 재녹음으로 타임라인이 바뀌어(2026-12-22) 기존 캐시 버전 기기의 저장 위치를 새 타임라인으로 1회 변환 */
+  try {
+    var prevCv = localStorage.getItem(K_CACHE_VER);
+    if (prevCv && prevCv !== CACHE_VER && localStorage.getItem('audio_mba8_mig_v9') !== '1') {
+      var oldT = [0, 42.39, 99.27, 146.39, 200.54, 277.9, 336.58, 389.8, 453.35, 534.85];
+      var newT = [0, 43.52, 105.63, 155.6, 212.83, 296.71, 362.25, 421.86, 489.45, 575.57];
+      var oldD = 607.53, newD = 655.04;
+      var op = parseFloat(localStorage.getItem('mba8_pos'));
+      if (isFinite(op) && op > 0.5) {
+        var np;
+        if (op >= oldD - 0.5) np = newD - 0.5;
+        else {
+          var mi = 0;
+          while (mi < oldT.length - 1 && op >= oldT[mi + 1]) mi++;
+          var o0 = oldT[mi], o1 = (mi + 1 < oldT.length) ? oldT[mi + 1] : oldD;
+          var n0 = newT[mi], n1 = (mi + 1 < newT.length) ? newT[mi + 1] : newD;
+          np = n0 + (op - o0) * (n1 - n0) / (o1 - o0);
+        }
+        if (isFinite(np) && np > 0.5) localStorage.setItem('mba8_pos', String(Math.round(np * 10) / 10));
+      }
+      localStorage.setItem('audio_mba8_mig_v9', '1');
+    }
+  } catch(e){}
   paintSyncUI();
   switchSubject(initSub, {ep: initEp});
   initCacheState();
