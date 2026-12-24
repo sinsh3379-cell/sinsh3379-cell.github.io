@@ -1354,9 +1354,12 @@ body.cb4filter .card{padding-bottom:66px}
 .expacenote.on{display:block;animation:expacein .45s ease}
 @keyframes expacein{from{opacity:0}to{opacity:.74}}
 /* 📖 회독 모드 — 바뀌기 쉬운 핵심 요소 은은한 강조(사용자 형광펜 .user-hl과 별개) */
-.rbkw{border-bottom:1.5px solid rgba(196,138,0,.5);
-  background:linear-gradient(180deg,transparent 58%,rgba(255,214,84,.30) 58%);
+/* [2026-12-25] 회독 핵심어(숫자·주체·결론 서술어) 자동 강조 — 노란 형광펜(#ffe95c)과 겹치지 않는 파란 밑줄 */
+.rbkw{border-bottom:2px solid #0284c7;
+  background:linear-gradient(180deg,transparent 60%,rgba(14,165,233,.13) 60%);
   border-radius:2px;padding:0 .4px}
+html.rbkwoff .rbkw{background:none;border-bottom-color:transparent}   /* [도구] 회독 핵심어 파란 밑줄 숨김 */
+html.termoff .cb4w{border-bottom-color:transparent;cursor:auto}        /* [도구] 용어 뜻풀이 점선 숨김 */
 /* 📖 회독 모드 — 과목별 1줄 공략 체크 */
 .rcard .rstrat{margin:0 0 9px;border:1px solid #d7e5f5;background:linear-gradient(180deg,#f6faff,#eff6ff);
   border-radius:9px;padding:6px 10px;font-size:12px;font-weight:800;color:#1a426f;line-height:1.45;
@@ -1372,6 +1375,7 @@ body.cb4filter .card{padding-bottom:66px}
 </head>
 <body>
 <script>/* [2026-12-01 · 2026-12-20 기본 숨김] 상단 메뉴 접힘 상태를 첫 화면 전에 먼저 복원(깜빡임 방지) — 저장값이 '0'일 때만 펼침 */try{if(localStorage.getItem('cbt_hdr_collapsed')!=='0')document.documentElement.classList.add('hdrcollapsed')}catch(e){}</script>
+<script>/* [2026-12-25] 회독 핵심어 파란 밑줄·용어 뜻풀이 점선 숨김 설정을 첫 화면 전에 먼저 복원(깜빡임 방지) */try{if(localStorage.getItem('cbt_rbkw')==='0')document.documentElement.classList.add('rbkwoff');if(localStorage.getItem('cbt_termdot')==='0')document.documentElement.classList.add('termoff')}catch(e){}</script>
 <div class="stickyhead">
 <header class="topbar">
   <div class="topin">
@@ -1420,6 +1424,8 @@ body.cb4filter .card{padding-bottom:66px}
     <button type="button" class="tpi" id="btnRadar"><span class="tpic">📊</span><span class="tptx"><b>약점 레이더</b><i>단원별 정답률·남은 오답을 보고 그 단원으로 바로 이동</i></span></button>
     <button type="button" class="tpi" id="btnY3" aria-pressed="false"><span class="tpic">🔥</span><span class="tptx"><b>최근 3개년</b><i>27·28·29회에 나온 문항만 모아 봅니다</i></span></button>
     <button type="button" class="tpi" id="btnPDF"><span class="tpic">📄</span><span class="tptx"><b>오답 PDF</b><i>남은 오답과 내 메모를 A4로 인쇄·PDF 저장</i></span></button>
+    <button type="button" class="tpi" id="btnRbkw" aria-pressed="true"><span class="tpic">🟦</span><span class="tptx"><b>회독 핵심어 파란 밑줄</b><i>숫자·주체·결론 서술어 자동 강조</i></span></button>
+    <button type="button" class="tpi" id="btnTermDot" aria-pressed="true"><span class="tpic">🔤</span><span class="tptx"><b>용어 뜻풀이 점선</b><i>점선 단어를 누르면 뜻풀이 팝업</i></span></button>
     <button type="button" class="tpi" id="btnNum" aria-pressed="false"><span class="tpic">🔢</span><span class="tptx"><b>숫자 전용</b><i>핵심 숫자가 들어 있는 지문만 모아 봅니다</i></span></button>
     <div class="tpdiv"></div>
     <a class="tpi hi" href="pareto.html"><span class="tpic">🏆</span><span class="tptx"><b>상위 20% 파레토</b><i>출제 빈도 상위 20% 단원·키워드·숫자 압축</i></span></a>
@@ -7694,6 +7700,7 @@ else wire();
     var tw = t.closest('.cb4w');
     if (tw) {
       if (hlOnNow()) return;                      /* 형광펜 중에는 칠하기를 방해하지 않는다 */
+      if (D.documentElement.classList.contains('termoff')) return;   /* [2026-12-25] 용어 뜻풀이 점선 숨김 중에는 팝업 없음 */
       e.preventDefault();
       e.stopPropagation();
       showPop(tw);
@@ -7904,6 +7911,39 @@ else wire();
   var xBtn=document.getElementById('trapX'); if(xBtn) xBtn.addEventListener('click', closeDrill);
   back.addEventListener('click', closeDrill);
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && document.body.classList.contains('trapopen')) closeDrill(); });
+})();
+</script>
+
+<script>
+/* ═══ [2026-12-25] [도구 ▾] 표시 토글 — 회독 핵심어 파란 밑줄 · 용어 뜻풀이 점선 ═══
+   · html 클래스(rbkwoff·termoff)로 숨기고, localStorage 'cbt_rbkw'·'cbt_termdot'(0=숨김)에 저장한다.
+   · 글자·DOM 구조는 그대로라 형광펜 위치·학습 기록에는 손대지 않는다. */
+(function(){
+  var D = document, H = D.documentElement;
+  function read(key){ try { return localStorage.getItem(key) !== '0'; } catch(e){ return true; } }
+  function write(key, cls, v){
+    try { localStorage.setItem(key, v ? '1' : '0'); } catch(e){}
+    H.classList.toggle(cls, !v);
+  }
+  function sync(){
+    var rb = D.getElementById('btnRbkw'), td = D.getElementById('btnTermDot');
+    var rv = read('cbt_rbkw'), tv = read('cbt_termdot');
+    if (rb){ rb.classList.toggle('on', rv); rb.setAttribute('aria-pressed', rv ? 'true' : 'false');
+      var rbB = rb.querySelector('b'); if (rbB) rbB.textContent = '회독 핵심어 파란 밑줄' + (rv ? ' ✓' : ''); }
+    if (td){ td.classList.toggle('on', tv); td.setAttribute('aria-pressed', tv ? 'true' : 'false');
+      var tdB = td.querySelector('b'); if (tdB) tdB.textContent = '용어 뜻풀이 점선' + (tv ? ' ✓' : ''); }
+  }
+  var rb = D.getElementById('btnRbkw');
+  if (rb) rb.addEventListener('click', function(){
+    var v = !read('cbt_rbkw'); write('cbt_rbkw', 'rbkwoff', v); sync();
+    try { toast('회독 핵심어 파란 밑줄을 ' + (v ? '표시합니다.' : '숨겼습니다.'), 1800); } catch(e){}
+  });
+  var td = D.getElementById('btnTermDot');
+  if (td) td.addEventListener('click', function(){
+    var v = !read('cbt_termdot'); write('cbt_termdot', 'termoff', v); sync();
+    try { toast('용어 뜻풀이 점선을 ' + (v ? '표시합니다.' : '숨겼습니다.'), 1800); } catch(e){}
+  });
+  sync();
 })();
 </script>
 </body>
