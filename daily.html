@@ -201,46 +201,21 @@ html.hdrcol .hltools{margin-top:10px}
 }
 .trap b{font-weight:900}
 
-/* ── 🖍️ 형광펜 ──────────────────────────────────────────────── */
+/* ── 상단 도구 줄 (용어 점선 · 동기화 · 중지) ───────────────────── */
 .hltools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:760px;margin:0 auto;padding:0 0 10px}
-.hlbtn{
+.toolbtn{
   appearance:none;font-family:inherit;font-size:12px;font-weight:800;letter-spacing:-.3px;
   border:1px solid rgba(255,255,255,.42);background:rgba(255,255,255,.12);color:#fff;
   border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap;
   display:inline-flex;align-items:center;gap:5px;
 }
-.hlbtn:active{opacity:.82}
-.hlbtn.on{background:#ffe95c;border-color:#e0c400;color:#5a4200;box-shadow:0 0 0 2px rgba(255,233,92,.35)}
-.hlbtn .hn{font-weight:900;font-variant-numeric:tabular-nums}
-.hlbtn .hn.zero{opacity:.6}
+.toolbtn:active{opacity:.82}
 .hlsyn{font-size:10.5px;color:#c9d8ec;font-weight:700;display:inline-flex;align-items:center;gap:3px;margin-left:2px}
 .hlsyn.wait{color:#ffe08a}
 .hlsyn.ok{color:#a6ebca}
 .hlsyn.err{color:#ffc2b8}
 
 .hlz{-webkit-user-select:text;user-select:text}
-mark.user-hl{
-  background:#ffe95c;color:inherit;padding:0;border-radius:2px;
-  -webkit-box-decoration-break:clone;box-decoration-break:clone;
-}
-body.hlmode .hlz{cursor:text}
-body.hlmode mark.user-hl{cursor:pointer}
-body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
-
-.hlfloat{
-  position:fixed;left:0;top:0;z-index:70;display:none;appearance:none;border:none;
-  background:#2a2205;color:#fff;border-radius:12px;padding:10px 15px;font-size:14px;font-weight:800;
-  box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;white-space:nowrap;font-family:inherit;
-}
-.hlfloat.show{display:inline-flex;align-items:center;gap:6px}
-
-.hlbar{
-  display:block;
-  background:#fffbe6;border:1px solid #ecd39b;border-radius:10px;padding:8px 11px;margin:0 0 10px;
-  font-size:12px;font-weight:700;color:#7a5a00;line-height:1.6;letter-spacing:-.2px;
-}
-.hlbar b{font-weight:900}
-
 #hltoast{
   position:fixed;left:50%;bottom:calc(74px + env(safe-area-inset-bottom));z-index:75;
   transform:translateX(-50%) translateY(8px);background:#2a2205;color:#fff;
@@ -327,7 +302,7 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
   .bogi-row{font-size:13px;padding:7px 9px}
   .det p,.opts li{font-size:13px}
   .why{font-size:13px}
-  .hlbtn{font-size:11.5px;padding:6px 10px}
+  .toolbtn{font-size:11.5px;padding:6px 10px}
 }
 @media (min-width:760px){
   body{font-size:16px}
@@ -338,18 +313,16 @@ body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
 }
 @media print{
   .hd{position:static;box-shadow:none}
-  .tabs,.dateline,.hd-badge,.hd-links,.hltools,.hlfloat,#hltoast,.hlbar,.donebar,.seqbar,.nextdaybar{display:none!important}
+  .tabs,.dateline,.hd-badge,.hd-links,.hltools,#hltoast,.donebar,.seqbar,.nextdaybar{display:none!important}
   .q{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
   body{background:#fff}
-  mark.user-hl{background:#ffe95c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 <style id="daily4css">
 /* ═══ 2026-12-16 밤: 5과목 용어 뜻풀이 · 오답 원인 1초 태깅 · 해설 줄넘김 ═══ */
 .cb4w{border-bottom:1px dotted #a8bccf;padding:0;margin:0;cursor:help;-webkit-tap-highlight-color:transparent}
 html.termoff .cb4w{border-bottom-color:transparent;cursor:auto}   /* [2026-12-25] 용어 뜻풀이 점선 숨김 */
-.hlbtn.tdoton{background:#bfe3ff;border-color:#7fc4f5;color:#0f3f63;box-shadow:0 0 0 2px rgba(125,195,255,.35)}
-body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
+.toolbtn.tdoton{background:#bfe3ff;border-color:#7fc4f5;color:#0f3f63;box-shadow:0 0 0 2px rgba(125,195,255,.35)}
 #cb4pop{position:fixed;z-index:96;max-width:min(340px,92vw);background:#fff;border:1px solid #cfdcec;
   border-radius:12px;box-shadow:0 12px 30px rgba(16,32,56,.24);padding:10px 12px;font-size:13px;line-height:1.45;
   color:#22364f;display:none;box-sizing:border-box}
@@ -387,9 +360,7 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
   </nav>
   <nav class="tabs" id="tabs" aria-label="과목 선택"></nav>
   <div class="hltools" id="hlTools">
-    <button type="button" class="hlbtn" id="btnHL" aria-pressed="false" title="형광펜 모드 — 켜면 원하는 글자를 선택해 칠할 수 있습니다. 다시 누르면 꺼집니다">🖍️ 형광펜</button>
-    <button type="button" class="hlbtn only" id="btnOnly" aria-pressed="false" title="형광펜을 칠해 둔 문항만 모아 봅니다 — 다시 누르면 전체 문제로 돌아갑니다">🖍️ 칠한 것만 <b class="hn zero" id="hlOnlyN">0</b></button>
-    <button type="button" class="hlbtn" id="btnTermDot" aria-pressed="true" title="용어 뜻풀이 점선 — 점선 단어를 누르면 뜻풀이 팝업이 뜹니다. 다시 누르면 숨깁니다">💬 용어 점선</button>
+    <button type="button" class="toolbtn" id="btnTermDot" aria-pressed="true" title="용어 뜻풀이 점선 — 점선 단어를 누르면 뜻풀이 팝업이 뜹니다. 다시 누르면 숨깁니다">💬 용어 점선</button>
     <span class="hlsyn" id="hlSync" title="기기 간 동기화"><span class="syni">☁️</span><span class="synt" id="hlSyncT">확인 중</span></span>
     <button type="button" class="pausebtn" id="btnPause" aria-pressed="false" hidden>⏸ 중지</button>
   </div>
@@ -399,7 +370,6 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
 <main class="wrap">
   <div class="seqbar" id="seqBar" hidden></div>
   <div class="lead" id="lead" hidden></div>
-  <div class="hlbar" id="hlbar" hidden></div>
   <section id="list" aria-live="polite">
     <div class="msg" id="msg">불러오는 중…</div>
   </section>
@@ -422,7 +392,6 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
   </p>
 </main>
 
-<button type="button" class="hlfloat" id="hlfloat">🖍️ 칠하기</button>
 <div id="hltoast" role="status" aria-live="polite"></div>
 
 <script>
@@ -463,7 +432,7 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
   "use strict";
   var DATA = null, curDay = 0, curSub = "전체";
   var hlFilter = false;
-  var hlOn = (function(){ try{ return window.localStorage.getItem("daily43_hlon_v1") === "1"; }catch(e){ return false; } })();
+  var hlOn = false;   /* [2026-12-26] 형광펜 기능 제거 — 항상 꺼짐(저장돼 있던 켜짐 값은 쓰지 않는다) */
   var QINFO = {};
   var $tabs  = document.getElementById("tabs");
   var $list  = document.getElementById("list");
@@ -472,8 +441,6 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
   var $date  = document.getElementById("dateline");
   var $sub   = document.getElementById("hdSub");
   var $bar   = document.getElementById("hlbar");
-  var $btnHL = document.getElementById("btnHL");
-  var $btnOnly = document.getElementById("btnOnly");
   var $sync  = document.getElementById("hlSync");
   var $syncT = document.getElementById("hlSyncT");
   var $toast = document.getElementById("hltoast");
@@ -705,7 +672,6 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
     }
     var tw = t.closest(".cb4w");
     if(tw){
-      if(hlOn) return;
       if(document.documentElement.classList.contains("termoff")) return;   /* [2026-12-25] 용어 뜻풀이 점선 숨김 중에는 팝업 없음 */
       e.preventDefault(); e.stopPropagation();
       showTermPop(tw);
@@ -727,16 +693,10 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
     });
   }
 
-  /* ══ 🖍️ 형광펜 — 7개 CBT(minbeop.html 등)와 같은 '직접 그어서 칠하기' ══════════
-     · 위의 [🖍️ 형광펜]을 켠 뒤 지문·선지·정답·해설에서 원하는 글자만 손가락으로 길게 눌러
-       선택하거나 마우스로 드래그하면, 딱 그 구간만 노란 형광펜(<mark>)으로 칠해집니다.
-     · 형광펜 모드가 꺼져 있으면 스크롤·복사·단추 누르기를 전혀 가로채지 않습니다.
-     · 칠한 구간은 문항 키(날짜|과목|번호)와 구역 키(stem·opt-0·why·det-0·trap·ans)별
-       글자 오프셋으로 localStorage 에 보관하고, 그 문항의 원문·정답·해설도 함께 보관합니다.
-       그래서 새로고침하거나 날짜가 daily-data.json 에서 빠져도 [🖍️ 칠한 것만]에서 그대로 보입니다.
-     · 기기 간에는 같은 문항의 구간만 가볍게 맞춥니다(MantleDB 'daily43hl' 몫). */
+  /* ══ [2026-12-26] 형광펜 기능 제거 ══════════════════════════════════════
+     버튼·모드·칠하기·[칠한 것만]은 없앴다. 기기에 이미 저장된 형광펜 기록(localStorage)과
+     클라우드 문서(daily43hl) 스키마는 그대로 읽고 병합·보관만 한다(이전 기록 유실 없음). */
 
-  var HLON_KEY = "daily43_hlon_v1";   /* 🖍️ 형광펜 모드 켜짐/꺼짐 — 직접 끌 때까지 유지(며칠이 지나도) */
   var HL_KEY = "daily43_hl_v2";       /* qk -> {t,d,s,si,n,tag,type,q,a,why,opts,detail,trap,g:{key:[[s,e]]}} */
   var HX_KEY = "daily43_hlx_v2";      /* qk -> 지운 시각(다른 기기에 삭제를 알리는 표시) */
   var SYNC_URL = "https://mantledb.sh/v2/sin-cbt-8f63a95fe0dabf99ceeaf55a/s/daily43hl";
@@ -745,7 +705,6 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
   var HLX = lsJSON(HX_KEY, {});
   var syncTimer = 0, syncBusy = false, syncAgain = false;
   var lastCloudM = null;              /* 마지막으로 받아 둔 클라우드 기록(올릴 때 위에 얹는다) */
-  var lastPaint = 0, lastApplyTs = 0, lastValidHL = null, lastPointer = "mouse";
 
   function lsJSON(k, dflt){
     try{
@@ -842,231 +801,6 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
       });
       hlSave(); hxSave();
     }catch(e){}
-  }
-
-  /* ── 형광펜 그리기 (minbeop.html 과 같은 방식) ───────────────── */
-  function mergeHL(arr0){
-    var a = (arr0 || []).map(function(r){
-      return [Math.max(0, Math.round(Number(r[0]))), Math.max(0, Math.round(Number(r[1])))];
-    }).filter(function(r){ return isFinite(r[0]) && isFinite(r[1]) && r[1] > r[0]; })
-      .sort(function(x, y){ return x[0] - y[0] || x[1] - y[1]; });
-    var out = [];
-    a.forEach(function(r){
-      var last = out[out.length - 1];
-      if(last && r[0] <= last[1]) last[1] = Math.max(last[1], r[1]);
-      else out.push([r[0], r[1]]);
-    });
-    return out;
-  }
-  function unwrapMarks(zone){
-    [].slice.call(zone.querySelectorAll("mark.user-hl")).forEach(function(m){
-      var p = m.parentNode;
-      while(m.firstChild) p.insertBefore(m.firstChild, m);
-      p.removeChild(m);
-    });
-    zone.normalize();
-  }
-  function paintZone(zone, ranges){
-    if(!zone) return;
-    unwrapMarks(zone);
-    var len = zone.textContent.length;
-    var rs = mergeHL(ranges).map(function(r){ return [r[0], Math.min(r[1], len)]; })
-      .filter(function(r){ return r[0] < len && r[1] > r[0]; });
-    if(!rs.length) return;
-    /* 글자 노드 하나씩 칠한다 — 보기 박스처럼 구역 안에 요소가 들어 있는 경우에도
-       요소가 쪼개지거나 빈 박스가 생기지 않고, 지문을 가로지르는 구간도 그대로 칠해진다. */
-    var nodes = [], acc = 0;
-    var w = document.createTreeWalker(zone, NodeFilter.SHOW_TEXT, null), n;
-    while((n = w.nextNode())){ nodes.push({ node: n, s: acc, e: acc + n.nodeValue.length }); acc += n.nodeValue.length; }
-    for(var i = rs.length - 1; i >= 0; i--){
-      var s = rs[i][0], e = rs[i][1];
-      for(var j = nodes.length - 1; j >= 0; j--){
-        var seg = nodes[j];
-        if(seg.e <= s || seg.s >= e) continue;
-        var a = Math.max(s, seg.s) - seg.s, b = Math.min(e, seg.e) - seg.s;
-        if(b <= a) continue;
-        var t = seg.node;
-        if(a > 0){ t = t.splitText(a); b -= a; }
-        if(b < t.nodeValue.length) t.splitText(b);
-        var mk = document.createElement("mark");
-        mk.className = "user-hl";
-        mk.dataset.range = s + "-" + e;
-        t.parentNode.insertBefore(mk, t);
-        mk.appendChild(t);
-      }
-    }
-  }
-  function artOf(qk){
-    var els = $list.querySelectorAll("article.q[data-qk]");
-    for(var i=0;i<els.length;i++){
-      if(els[i].getAttribute("data-qk") === qk) return els[i];
-    }
-    return null;
-  }
-  function zoneOf(qk, key){
-    var a = artOf(qk);
-    return a ? a.querySelector('[data-hl="' + key + '"]') : null;
-  }
-  function paintAll(){
-    var arts = $list.querySelectorAll("article.q[data-qk]");
-    for(var i=0;i<arts.length;i++){
-      var qk = arts[i].getAttribute("data-qk");
-      var rec = HLM[qk];
-      var g = (rec && rec.g) || {};
-      var zs = arts[i].querySelectorAll("[data-hl]");
-      for(var j=0;j<zs.length;j++){
-        var key = zs[j].getAttribute("data-hl");
-        paintZone(zs[j], g[key] || []);
-      }
-    }
-  }
-
-  /* ── 선택 → 오프셋 ─────────────────────────────────────────── */
-  function hlZoneOf(node){
-    var el = node && (node.nodeType === 1 ? node : node.parentElement);
-    return (el && el.closest) ? el.closest("[data-hl]") : null;
-  }
-  function textOffsetIn(zone, node, off){
-    if(!zone.contains(node)) return null;
-    var pre = document.createRange();
-    pre.selectNodeContents(zone);
-    try{ pre.setEnd(node, off); }catch(err){ return null; }
-    return pre.toString().length;
-  }
-  function hlSelection(){
-    var sel = window.getSelection();
-    if(!sel || !sel.rangeCount || sel.isCollapsed) return null;
-    var r = sel.getRangeAt(0);
-    var z1 = hlZoneOf(r.startContainer), z2 = hlZoneOf(r.endContainer);
-    if(!z1 || !z2 || z1 !== z2) return null;
-    var art = z1.closest("article.q[data-qk]");
-    if(!art) return null;
-    var txt = z1.textContent;
-    var s = textOffsetIn(z1, r.startContainer, r.startOffset);
-    var e = textOffsetIn(z1, r.endContainer, r.endOffset);
-    if(s == null || e == null) return null;
-    while(s < e && /\s/.test(txt.charAt(s))) s++;
-    while(e > s && /\s/.test(txt.charAt(e - 1))) e--;
-    if(e <= s) return null;
-    return { qk: art.getAttribute("data-qk"), key: z1.getAttribute("data-hl"), start: s, end: e };
-  }
-  function hideFloat(){ if($float) $float.classList.remove("show"); }
-  function updateFloat(){
-    if(!$float) return;
-    if(!hlOn){ hideFloat(); return; }
-    var hit = hlSelection();
-    if(!hit){ hideFloat(); return; }
-    lastValidHL = hit;
-    var sel = window.getSelection();
-    var rect = sel.getRangeAt(0).getBoundingClientRect();
-    $float.classList.add("show");
-    var w = $float.offsetWidth || 120, h = $float.offsetHeight || 40;
-    var left = rect.left + rect.width/2 - w/2;
-    left = Math.max(8, Math.min(window.innerWidth - w - 8, left));
-    var top = rect.bottom + 10;
-    if(top + h > window.innerHeight - 8) top = Math.max(8, rect.top - h - 10);
-    $float.style.left = left + "px";
-    $float.style.top = top + "px";
-  }
-
-  /* ── 칠하기 / 지우기 ───────────────────────────────────────── */
-  function addRange(qk, key, s, e){
-    if(!qk || !key || e <= s) return false;
-    var rec = HLM[qk];
-    if(!rec){
-      rec = recFromInfo(qk) || pendRec(qk);
-      HLM[qk] = rec;
-    }
-    delete HLX[qk];
-    rec.t = Date.now();
-    rec.pend = 0;
-    var g = rec.g || (rec.g = {});
-    g[key] = mergeHL((g[key] || []).concat([[s, e]]));
-    hlSave();
-    lastPaint = Date.now();
-    paintZone(zoneOf(qk, key), g[key]);
-    afterChange();
-    return true;
-  }
-  function dropRange(qk, key, s, e){
-    var rec = HLM[qk];
-    if(!rec || !rec.g || !rec.g[key]) return;
-    var g = rec.g;
-    g[key] = mergeHL(g[key]).filter(function(r){ return !(r[0] === s && r[1] === e); });
-    if(!g[key].length) delete g[key];
-    var t = Date.now();
-    if(!Object.keys(g).length){ delete HLM[qk]; HLX[qk] = t; }
-    else rec.t = t;
-    hlSave(); hxSave();
-    lastPaint = t;
-    paintZone(zoneOf(qk, key), g[key] || []);
-    afterChange();
-  }
-  function afterChange(){
-    syncHLUI();
-    scheduleSync();
-    if(hlFilter){ renderFilter(); }
-  }
-  function applyHLSelection(){
-    var hit = hlSelection() || lastValidHL;
-    if(!hit) return false;
-    lastValidHL = null;
-    var sel = window.getSelection();
-    if(sel) sel.removeAllRanges();
-    addRange(hit.qk, hit.key, hit.start, hit.end);
-    hideFloat();
-    toast("🖍️ 칠했습니다. 칠한 곳을 다시 누르면 지워집니다.", 1400);
-    return true;
-  }
-  function tryApplyHL(){
-    var hit = hlSelection() || lastValidHL;
-    if(!hit) return false;
-    var now = Date.now();
-    if(now - lastApplyTs < 400) return false;
-    lastApplyTs = now;
-    return applyHLSelection();
-  }
-
-  /* ── 형광펜 모드 켜기/끄기 ─────────────────────────────────── */
-  function setHlMode(on, quiet){
-    hlOn = !!on;
-    document.body.classList.toggle("hlmode", hlOn);
-    if($btnHL){
-      $btnHL.classList.toggle("on", hlOn);
-      $btnHL.setAttribute("aria-pressed", hlOn ? "true" : "false");
-    }
-    if(!hlOn){
-      hideFloat();
-      lastValidHL = null;
-      try{ var s = window.getSelection(); if(s && s.removeAllRanges) s.removeAllRanges(); }catch(e){}
-      if($bar && !hlFilter){ /* 본문 화면에는 안내를 띄우지 않는다 */ }
-    }
-    if(!quiet){
-      try{ window.localStorage.setItem(HLON_KEY, hlOn ? "1" : "0"); }catch(e){}   /* 다음에 열어도 그대로 */
-      toast(hlOn
-        ? "🖍️ 형광펜 모드 — 칠할 글자를 손가락으로 길게 눌러 선택하세요. 컴퓨터에서는 마우스로 드래그하면 바로 칠해집니다. 칠한 곳을 다시 누르면 지워집니다."
-        : "형광펜 모드를 껐습니다. (칠한 표시는 그대로 남습니다)", hlOn ? 3200 : 1600);
-    }
-  }
-  function syncHlBtn(){ setHlMode(hlOn, true); }
-
-  /* ── 개수·모아보기 ─────────────────────────────────────────── */
-  function hlCount(){ return Object.keys(HLM).length; }
-  function syncHLUI(){
-    var n = hlCount();
-    var el = document.getElementById("hlOnlyN");
-    if(el){ el.textContent = n; el.classList.toggle("zero", n === 0); }
-    if($btnOnly){
-      $btnOnly.classList.toggle("on", hlFilter);
-      $btnOnly.setAttribute("aria-pressed", hlFilter ? "true" : "false");
-    }
-  }
-  function setFilter(on){
-    if(!DATA){ toast("문제를 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.", 1600); return; }
-    hlFilter = !!on;
-    syncHLUI();
-    render();
-    window.scrollTo({top:0, behavior:"auto"});
   }
 
   /* ── ☁️ 기기 간 동기화 (문항 키 + 구간 + 본문) ───────────────── */
@@ -1205,12 +939,10 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
         if(changed){
           fillPending();
           pruneArchive();
-          if(hlFilter) renderFilter(); else paintAll();
-          syncHLUI();
         }
         var doc = docForPost();
         if(!Object.keys(doc.m).length){
-          setSync("ok", "동기화됨", "아직 올릴 형광펜 기록이 없습니다.");
+          setSync("ok", "동기화됨", "아직 올릴 기록이 없습니다.");
           return null;
         }
         var same = sameMap(lastCloudM, doc.m);
@@ -1221,7 +953,7 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
         }).then(function(r2){
           if(!r2.ok) throw new Error("POST " + r2.status);
           lastCloudM = doc.m;
-          setSync("ok", "동기화됨", "기기 간 형광펜 기록을 맞췄습니다.");
+          setSync("ok", "동기화됨", "기기 간 기록을 맞췄습니다.");
         });
       })
       .catch(function(){
@@ -1990,67 +1722,6 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
     return h;
   }
 
-  /* ── 🖍️ 칠한 것만 모아 보기 ── */
-  function renderFilter(){
-    var qks = Object.keys(HLM).sort(function(a,b){
-      var A = HLM[a], B = HLM[b];
-      if(A.d !== B.d) return A.d < B.d ? 1 : -1;
-      if((A.si||0) !== (B.si||0)) return (A.si||0) - (B.si||0);
-      return (A.n||0) - (B.n||0);
-    });
-
-    $date.hidden = true;
-    $lead.hidden = true;
-    if($doneBar) $doneBar.hidden = true;
-    if($btnPause) $btnPause.hidden = true;   /* 모아보기에서는 날짜 중지 버튼을 숨긴다 */
-    if($seqBar){ $seqBar.hidden = true; $seqBar.innerHTML = ""; }
-    if($nextBar){ $nextBar.hidden = true; $nextBar.innerHTML = ""; }
-    $tabs.innerHTML = "";
-    $sub.textContent = "🖍️ 칠한 것만 · " + qks.length + "문항";
-    document.title = "🖍️ 칠한 것만 — 오늘의 문제";
-    if($bar){
-      if(qks.length){
-        $bar.hidden = false;
-        $bar.innerHTML = '<b>🖍️ 칠한 것만</b> · 저장된 <b>' + qks.length + '문항</b> — 날짜가 지나 문제 목록에서 빠져도 여기서 칠해 둔 그대로 다시 볼 수 있습니다. 위의 <b>🖍️ 칠한 것만</b>을 다시 누르면 전체 문제로 돌아갑니다.';
-      } else { $bar.hidden = true; }
-    }
-
-    var out = [];
-    var lastDate = "";
-    var subsByDate = {};
-    qks.forEach(function(qk){
-      var r = HLM[qk];
-      var arr = subsByDate[r.d] || (subsByDate[r.d] = []);
-      if(r.s && arr.indexOf(r.s) < 0) arr.push(r.s);
-    });
-    qks.forEach(function(qk){
-      var rec = HLM[qk];
-      if(rec.d !== lastDate){
-        lastDate = rec.d;
-        var wd = "";
-        for(var i=0;i<(DATA && DATA.days ? DATA.days.length : 0);i++){
-          if(DATA.days[i].date === rec.d){ wd = DATA.days[i].weekday || ""; break; }
-        }
-        out.push('<div class="sechd"><span class="ic">🖍️</span><div><h2>' + esc(rec.d) + (wd ? " " + esc(wd) : "")
-          + '</h2><span class="src">형광펜 칠한 문항 · ' + esc((subsByDate[rec.d] || []).join(" · ")) + '</span></div></div>');
-      }
-      if(rec.pend && !rec.q){
-        out.push('<article class="q" data-qk="' + esc(qk) + '"><div class="qh"><span class="qn">' + pad(rec.n || 0) + '</span>'
-          + '<span class="qtag">' + esc(rec.s || "") + '</span></div>'
-          + '<div class="qt">다른 기기에서 칠한 문항입니다. 이 기기에는 본문이 없어 형광펜 위치만 맞춰 두었습니다. 이 날짜가 문제 목록에 다시 들어오면 본문과 함께 그대로 보입니다.</div></article>');
-      } else {
-        out.push(cardHTML(rec, rec.n, qk));
-      }
-    });
-    if(!qks.length){
-      out.push('<div class="msg"><b>아직 형광펜을 칠한 문항이 없습니다.</b><br>'
-        + '위의 <b>🖍️ 형광펜</b>을 켜고 지문·선지·해설에서 원하는 글자를 길게 눌러 선택하면 그 부분만 칠해집니다.</div>');
-    }
-    $list.innerHTML = out.join("");
-    decorateList();
-    paintAll();
-    syncHLUI();
-  }
 
   /* 날짜 줄에서 선택된 날짜 칩이 화면 가운데에 오도록 가로 스크롤을 맞춘다 */
   function centerDateChip(){
@@ -2065,7 +1736,6 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
   /* ── 본문 렌더 ── */
   function render(){
     if(!DATA) return;
-    if(hlFilter){ renderFilter(); return; }
     if($bar){ $bar.hidden = true; $bar.innerHTML = ""; }   /* 모아보기 안내 바는 본문 화면에서 치운다 */
 
     var d = DATA.days[curDay];
@@ -2114,7 +1784,7 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
       + (d.headline?esc(d.headline):"")+' · 지금 <b>'+shown+'문항</b> 보기</div>'
       + '<div class="sum">'+chips+"</div>"
       + '<div class="hint">채점 없이 <b>문제 → 정답 → 해설</b> 순서로 그대로 읽습니다. 과목 탭으로 한 과목만 골라 볼 수 있습니다. '
-      + '위의 <b>🖍️ 형광펜</b>을 켜면 지문·선지·해설에서 원하는 글자만 골라 칠할 수 있습니다.</div>';
+      + '</div>';
 
     /* 본문 */
     var out = [], seq = 0;
@@ -2140,8 +1810,6 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
     $list.innerHTML = out.join("");
     decorateList();
     fillPending();
-    paintAll();
-    syncHLUI();
     syncDoneBtn();
     syncPauseBtn();
     renderSeqBar();
@@ -2151,8 +1819,6 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
   /* ── 단추·탭 ───────────────────────────────────────────────── */
   var $reload = document.getElementById("btnReload");
   if($reload) $reload.addEventListener("click", function(){ location.reload(); });
-  if($btnHL) $btnHL.addEventListener("click", function(){ setHlMode(!hlOn); });
-  if($btnOnly) $btnOnly.addEventListener("click", function(){ setFilter(!hlFilter); });
 
   $tabs.addEventListener("click", function(e){
     var b = e.target.closest(".tab");
@@ -2176,83 +1842,11 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
     setTimeout(function(){ savePos(true); }, 40);      /* 새 날짜의 맨 위로 저장 */
   });
 
-  /* ── 칠한 곳 다시 누르면 그 형광펜만 지우기 ───────────────────
-     · '톡 누르기'만 지우기로 본다. 글자를 드래그·선택하는 중(손가락이 6px 넘게 움직임)에는
-       지우지 않는다 — 칠해 둔 글자를 다시 골라 칠할 때 지워지던 문제를 막는다. */
-  var downPt = null, ptrMoved = false;
-  document.addEventListener("pointerdown", function(e){
-    ptrMoved = false;
-    downPt = ($list.contains(e.target)) ? { x: e.clientX, y: e.clientY } : null;
-  }, true);
-  document.addEventListener("pointermove", function(e){
-    if(!downPt) return;
-    if(Math.abs(e.clientX - downPt.x) > 6 || Math.abs(e.clientY - downPt.y) > 6) ptrMoved = true;
-  }, true);
-
-  function dropFromMark(mk){
-    if(!mk) return false;
-    var z = mk.closest("[data-hl]");
-    var art = z ? z.closest("article.q[data-qk]") : null;
-    if(!z || !art) return false;
-    var dr = String(mk.dataset.range || "").split("-");
-    if(dr.length !== 2) return false;
-    dropRange(art.getAttribute("data-qk"), z.getAttribute("data-hl"), Number(dr[0]), Number(dr[1]));
-    toast("형광펜을 지웠습니다.", 1000);
-    return true;
-  }
-  $list.addEventListener("click", function(e){
-    if(!hlOn) return;                                  /* 꺼져 있으면 클릭을 건드리지 않는다 */
-    if(ptrMoved) return;                               /* 드래그·선택 중이면 지우지 않는다 */
-    var curSel = window.getSelection();
-    if(curSel && !curSel.isCollapsed) return;          /* 글자를 고르는 중이면 지우지 않는다(touchend 와 같은 보호) */
-    if(Date.now() - lastPaint < 350) return;
-    var mk = e.target.closest ? e.target.closest("mark.user-hl") : null;
-    if(!mk) return;
-    e.preventDefault();
-    e.stopPropagation();
-    dropFromMark(mk);
-  });
-  $list.addEventListener("touchend", function(e){
-    if(!hlOn) return;
-    if(ptrMoved) return;                               /* 드래그·선택 중이면 지우지 않는다 */
-    var sel = window.getSelection();
-    if(sel && !sel.isCollapsed) return;                /* 글자를 선택하는 중이면 지우지 않는다 */
-    if(Date.now() - lastPaint < 400) return;
-    var mk = e.target.closest ? e.target.closest("mark.user-hl") : null;
-    if(!mk) return;
-    dropFromMark(mk);
-  }, {passive:true});
-
-  /* ── 선택 감시 (7개 CBT와 같은 방식) ───────────────────────── */
-  if($float){
-    /* 안드로이드: touchstart 기본동작을 막으면 click 이 오지 않는다 →
-       기본동작만 막아 '선택이 풀리는 것'을 막고, 칠하기는 touchend·click 양쪽에서 한 번만 */
-    $float.addEventListener("mousedown", function(e){ e.preventDefault(); });
-    $float.addEventListener("touchstart", function(e){ if(e.cancelable) e.preventDefault(); }, {passive:false});
-    $float.addEventListener("touchend", function(e){ if(e.cancelable) e.preventDefault(); tryApplyHL(); }, {passive:false});
-    $float.addEventListener("click", function(e){ e.preventDefault(); tryApplyHL(); });
-  }
-  document.addEventListener("pointerdown", function(e){ lastPointer = e.pointerType || "mouse"; }, true);
-  document.addEventListener("mouseup", function(){
-    if(!hlOn || lastPointer !== "mouse") return;
-    setTimeout(function(){ applyHLSelection(); }, 0);
-  }, true);
-  document.addEventListener("touchend", function(){ if(hlOn) setTimeout(updateFloat, 30); }, true);
-  document.addEventListener("selectionchange", function(){ if(hlOn) setTimeout(updateFloat, 120); });
-  document.addEventListener("keydown", function(e){
-    if(e.key === "Escape" && hlOn) setHlMode(false);
-  });
-
   /* ══ 화면을 나갔다 와도 칠이 그대로 ══════════════════════════════════════
      · 나갈 때(앱 전환·화면 끔·뒤로가기·탭 닫기): 방금 칠한 것까지 바로 올린다(flushHL).
      · 다시 보일 때: 렌더가 캐시에서 복원됐거나 다시 그려졌어도 paintAll()로 한 번 더 칠한다
        (보이지 않는 동안 브라우저가 화면을 다시 만들면 mark 가 빠질 수 있어서). */
-  function repaintOnReturn(){
-    if(!DATA || hlFilter) return;
-    if(!Object.keys(HLM).length) return;
-    try{ if($list.querySelector("article.q[data-qk]")) paintAll(); }catch(e){}
-    try{ syncHLUI(); }catch(e){}
-  }
+  function repaintOnReturn(){ /* [2026-12-26] 형광펜 제거 — 다시 칠할 것이 없다 */ }
   window.addEventListener("pageshow", function(){ repaintOnReturn(); });
   window.addEventListener("focus", function(){ repaintOnReturn(); });
   document.addEventListener("visibilitychange", function(){
@@ -2271,7 +1865,6 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
   /* ── 데이터: 캐시 회피용 쿼리 + 실패 시 안내 ───────────────── */
   buildTermRe();
   setTimeout(pullTags4, 700);
-  if(hlOn) setHlMode(true, true);        /* 지난번에 켜 둔 🖍️ 형광펜 모드를 그대로 되살린다 */
   normalizeHL();
   var stamp = Date.now();
   load("daily-data.json?t=" + stamp)
@@ -2284,7 +1877,6 @@ body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
       DATA.days.sort(function(a,b){ return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
       if($msg) $msg.remove();
       pruneArchive();
-      syncHLUI();
       /* 📌 이어서 시작 — 마지막으로 풀던 ‘미완료’ 날짜·문제 위치 (2026-12-15)
          · 저장한 날짜가 아직 안 끝났으면 그 날짜 + 저장한 문항 위치로 바로
          · 그 날짜가 이미 완료됐거나 목록에 없으면 아직 안 푼 가장 앞선 날짜
