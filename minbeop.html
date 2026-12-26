@@ -71,7 +71,22 @@ select{appearance:none;border:1px solid #cfd6e2;background:#fff;border-radius:10
   width:48px;height:44px;border-radius:12px;font-size:22px;line-height:1;cursor:pointer}
 .star.on{background:var(--goldbg);border-color:#e0bd52;color:#d29b00}
 .qtools{display:flex;gap:8px;align-items:flex-start;flex:0 0 auto;margin-left:auto}
+.hlbtn{appearance:none;border:1px solid #e3d3a6;background:#fffdf5;color:#8a6100;height:44px;
+  padding:0 13px;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px}
+.hlbtn:active{background:#fdf3cf}
+.hlbtn.on{background:#fff0a0;border-color:#d9a800;color:#6b4f00;box-shadow:0 0 0 2px rgba(255,214,0,.22)}
+body.hlmode .opt{cursor:text}
 .hlz{-webkit-user-select:text;user-select:text}
+mark.user-hl{background:#ffe95c;color:inherit;padding:0;border-radius:2px;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+body.hlmode mark.user-hl{cursor:pointer}
+body.hlmode .hlz ::selection,body.hlmode .hlz::selection{background:#bcd8ff}
+.hlfloat{position:fixed;left:0;top:0;z-index:70;display:none;appearance:none;border:none;
+  background:#2a2205;color:#fff;border-radius:12px;padding:11px 16px;font-size:15px;font-weight:800;
+  box-shadow:0 8px 22px rgba(0,0,0,.28);cursor:pointer;white-space:nowrap}
+.hlfloat.show{display:inline-flex;align-items:center;gap:6px}
+.stem{font-size:25px;line-height:1.5;font-weight:700;letter-spacing:-.2px}
 .stem{font-size:25px;line-height:1.5;font-weight:700;letter-spacing:-.2px}
 .intro{font-size:21px;line-height:1.6;color:#1b2536;margin:10px 0 0}
 .bogi{margin:16px 0 4px;border:1px solid #dbe2ee;background:#f7f9fd;border-radius:14px;padding:16px 18px}
@@ -274,6 +289,7 @@ body.readmode .gi.rcur::after{content:'';position:absolute;left:3px;top:3px;widt
   .tbtn{padding:8px 10px;font-size:13px}
   .qhead{flex-wrap:wrap;row-gap:8px}
   .qno{order:1} .qtools{order:2} .qmain{order:3;flex:1 1 100%}
+  .hlbtn{padding:0 11px;font-size:14.5px;height:42px}
   .star{height:42px;width:46px;font-size:20px}
   .note{display:grid;grid-template-columns:auto auto 1fr;
         grid-template-areas:"no mk tx" ". . rd";column-gap:8px;row-gap:1px;font-size:17px}
@@ -320,7 +336,7 @@ body.readmode .gi.rcur::after{content:'';position:absolute;left:3px;top:3px;widt
   .qmeta { margin-bottom: 4px !important; gap: 4px !important; }
   .b { padding: 2px 6px !important; font-size: 11px !important; }
   .stem { font-size: 15px !important; line-height: 1.35 !important; letter-spacing: -0.3px !important; }
-  .star { height: 32px !important; padding: 0 8px !important; font-size: 13px !important; border-radius: 8px !important; }
+  .hlbtn, .star { height: 32px !important; padding: 0 8px !important; font-size: 13px !important; border-radius: 8px !important; }
   .star { width: 36px !important; font-size: 16px !important; }
   .opts { grid-template-columns: 1fr !important; gap: 6px !important; margin-top: 10px !important; }
   .opt { padding: 8px 10px !important; border-radius: 10px !important; gap: 8px !important; }
@@ -698,6 +714,9 @@ body.exampaused .exsp{display:inline}
 .toolpop .tpf{padding:8px 13px 10px;font-size:11px;font-weight:600;color:#8b95a4;border-top:1px solid #eef1f6}
 @media (max-width:430px){.toolpop{width:calc(100vw - 16px);max-height:78vh}}
 /* 🖍️ 형광펜 — 회독 모드에서만 이 버튼 줄에 나타난다(1문제 화면은 문제 옆 버튼을 쓴다) */
+.nfb.hlrd{display:none;border-color:#e3d3a6;background:#fffdf5;color:#8a6100}
+.nfb.hlrd.on{background:#fff0a0;border-color:#d9a800;color:#6b4f00;box-shadow:0 0 0 2px rgba(255,214,0,.22)}
+body.readmode .nfb.hlrd{display:inline-flex}
 @media (max-width:430px){
   .selin.newrow{gap:5px;padding:0 12px 8px}
   .nfb{flex:1 1 0;min-width:0;justify-content:center;font-size:11.5px;padding:6px 4px;gap:2px;overflow:hidden}
@@ -804,7 +823,7 @@ body.pdfopen .pdfview{display:block;position:fixed;inset:0;z-index:70;background
 @media print{
   @page{size:A4;margin:13mm 12mm}
   html,body{background:#fff !important}
-  body.pdfopen .stickyhead,body.pdfopen .shell,body.pdfopen .drawer,
+  body.pdfopen .stickyhead,body.pdfopen .shell,body.pdfopen .drawer,body.pdfopen .hlfloat,
   body.pdfopen .toast,body.pdfopen .radarback,body.pdfopen .radarpanel,
   body.pdfopen .oxback,body.pdfopen .oxpanel{display:none !important}
   .pdfview{position:static !important;display:block !important;background:#fff !important;
@@ -929,6 +948,7 @@ html.hdrcollapsed .selrow{display:none}
 .readtab.tooltab{border-color:#c7b8e8;color:#4a2f86;background:#f7f4ff}
 .readtab.tooltab:active{background:#efe8fd}
 .readtab .car{font-size:8px;line-height:1;margin-left:1px;opacity:.85;position:relative;top:.5px}
+.selin.moderow .nfb.hlrd{flex:0 0 auto}
 .toolpop .tpdiv{border-top:1px solid #eef1f6;margin:5px 4px}
 .toolpop .tpi.on{background:#fbf8ff}
 .toolpop .tpi.on b{color:#4a2f86}
@@ -1001,6 +1021,9 @@ body.mockopen .mockpanel{display:flex}
   body.readmode .selin.moderow .readtab{flex:1 1 auto;margin-left:0;min-width:0;padding:6px 8px;justify-content:center}
   body.readmode .selin.moderow .readtab.tooltab .rlbl,
   body.readmode .selin.moderow .readtab.examtab .rlbl{display:none}
+  body.readmode .selin.moderow .nfb.hlrd{flex:1 1 auto;margin-left:0;min-width:0;justify-content:center;padding:6px 8px;font-size:11px}
+  body.readmode .selin.moderow .nfb.hlrd .nlbl{display:inline}
+  body.readmode .selin.moderow .nfb.hlrd .ns{display:none}
 }
 .toolpop{width:560px;max-width:calc(100vw - 16px);max-height:calc(100vh - 96px);overflow:auto}
 .toolpop .tpl{display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;padding:6px;max-height:none;overflow:visible;align-content:start}
@@ -1170,6 +1193,7 @@ body.t123open .t123panel{display:flex}
 <style id="cbt4css">
 /* ═══ CBT 4대 기능 + 해설 줄넘김 (2026-12-16) ═══ */
 .cb4w{border-bottom:1px dotted #a8bccf;padding:0;margin:0;cursor:help;-webkit-tap-highlight-color:transparent}
+body.hlmode .cb4w{border-bottom-color:transparent;cursor:auto}
 #cb4pop{position:fixed;z-index:96;max-width:min(340px,92vw);background:#fff;border:1px solid #cfdcec;
   border-radius:12px;box-shadow:0 12px 30px rgba(16,32,56,.24);padding:10px 12px;font-size:13px;line-height:1.45;
   color:#22364f;display:none;box-sizing:border-box}
@@ -1280,15 +1304,10 @@ body.cb4filter .card{padding-bottom:66px}
 .expacenote.on{display:block;animation:expacein .45s ease}
 @keyframes expacein{from{opacity:0}to{opacity:.74}}
 /* 📖 회독 모드 — 바뀌기 쉬운 핵심 요소 은은한 강조(사용자 형광펜 .user-hl과 별개) */
-/* [2026-12-25] 회독 핵심어(숫자·주체·결론 서술어) 자동 강조 — 노란 형광펜(#ffe95c)과 겹치지 않는 파란 밑줄 */
 .readmore{display:flex;justify-content:center;padding:14px 0 4px}
 .readmorebtn{appearance:none;border:1px solid #c6d6ee;background:#f5f9ff;color:#1d4f80;border-radius:12px;
   padding:11px 18px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.3}
 .readmorebtn small{font-weight:700;color:#5b6b80;font-size:12px}
-.rbkw{border-bottom:2px solid #0284c7;
-  background:linear-gradient(180deg,transparent 60%,rgba(14,165,233,.13) 60%);
-  border-radius:2px;padding:0 .4px}
-html.rbkwoff .rbkw{background:none;border-bottom-color:transparent}   /* [도구] 회독 핵심어 파란 밑줄 숨김 */
 html.termoff .cb4w{border-bottom-color:transparent;cursor:auto}        /* [도구] 용어 뜻풀이 점선 숨김 */
 /* 📖 회독 모드 — 과목별 1줄 공략 체크 */
 .rcard .rstrat{margin:0 0 9px;border:1px solid #d7e5f5;background:linear-gradient(180deg,#f6faff,#eff6ff);
@@ -1305,7 +1324,7 @@ html.termoff .cb4w{border-bottom-color:transparent;cursor:auto}        /* [도�
 </head>
 <body>
 <script>/* [2026-12-01 · 2026-12-20 기본 숨김] 상단 메뉴 접힘 상태를 첫 화면 전에 먼저 복원(깜빡임 방지) — 저장값이 '0'일 때만 펼침 */try{if(localStorage.getItem('cbt_hdr_collapsed')!=='0')document.documentElement.classList.add('hdrcollapsed')}catch(e){}</script>
-<script>/* [2026-12-25] 회독 핵심어 파란 밑줄·용어 뜻풀이 점선 숨김 설정을 첫 화면 전에 먼저 복원(깜빡임 방지) */try{if(localStorage.getItem('cbt_rbkw')==='0')document.documentElement.classList.add('rbkwoff');if(localStorage.getItem('cbt_termdot')==='0')document.documentElement.classList.add('termoff')}catch(e){}</script>
+<script>/* [2026-12-25] 용어 뜻풀이 점선 숨김 설정을 첫 화면 전에 먼저 복원(깜빡임 방지) */try{if(localStorage.getItem('cbt_termdot')==='0')document.documentElement.classList.add('termoff')}catch(e){}</script>
 <div class="stickyhead">
 <header class="topbar">
   <div class="topin">
@@ -1328,7 +1347,7 @@ html.termoff .cb4w{border-bottom-color:transparent;cursor:auto}        /* [도�
     <select id="selUnit" title="단원"></select>
     <select id="selView" title="보기 범위" style="display:none"></select>
   </div>
-  <div class="selin moderow"><div class="modetabs" id="modeTabs"></div><button type="button" class="readtab" id="btnRead" aria-pressed="false" title="이 단원의 모든 문제를 정답·해설까지 한 번에 펼쳐 봅니다">📖 회독 모드</button><button type="button" class="readtab examtab" id="btnExam" title="회차별 모의고사 — 제20~29회 중 한 회차를 골라 기출 문항 번호 순서대로 풉니다"><span class="ric">⏱️</span><span class="rlbl">모의고사</span></button><button type="button" class="readtab tooltab" id="btnTools" aria-haspopup="dialog" aria-expanded="false" aria-controls="toolPop" title="학습 도구 — 약점 레이더·최근 3개년·오답 PDF·숫자 전용을 한 메뉴에 모았습니다"><span class="ric">📚</span><span class="rlbl">도구</span><span class="car">▼</span></button></div>
+  <div class="selin moderow"><div class="modetabs" id="modeTabs"></div><button type="button" class="readtab" id="btnRead" aria-pressed="false" title="이 단원의 모든 문제를 정답·해설까지 한 번에 펼쳐 봅니다">📖 회독 모드</button><button type="button" class="readtab examtab" id="btnExam" title="회차별 모의고사 — 제20~29회 중 한 회차를 골라 기출 문항 번호 순서대로 풉니다"><span class="ric">⏱️</span><span class="rlbl">모의고사</span></button><button type="button" class="readtab tooltab" id="btnTools" aria-haspopup="dialog" aria-expanded="false" aria-controls="toolPop" title="학습 도구 — 약점 레이더·최근 3개년·오답 PDF·숫자 전용을 한 메뉴에 모았습니다"><span class="ric">📚</span><span class="rlbl">도구</span><span class="car">▼</span></button><button type="button" class="nfb hlrd" id="btnReadHL" aria-pressed="false" title="회독 모드에서 형광펜 모드를 켜고 끕니다 — 글자를 드래그해 선택하면 칠해지고, 칠한 곳을 누르면 지워집니다"><span class="nic">🖍️</span><span class="nlbl">형광펜</span><span class="ns">형광</span></button></div>
 
 </div>
 
@@ -1353,7 +1372,6 @@ html.termoff .cb4w{border-bottom-color:transparent;cursor:auto}        /* [도�
     <button type="button" class="tpi" id="btnRadar"><span class="tpic">📊</span><span class="tptx"><b>약점 레이더</b><i>단원별 정답률·남은 오답을 보고 그 단원으로 바로 이동</i></span></button>
     <button type="button" class="tpi" id="btnY3" aria-pressed="false"><span class="tpic">🔥</span><span class="tptx"><b>최근 3개년</b><i>27·28·29회에 나온 문항만 모아 봅니다</i></span></button>
     <button type="button" class="tpi" id="btnPDF"><span class="tpic">📄</span><span class="tptx"><b>오답 PDF</b><i>남은 오답과 내 메모를 A4로 인쇄·PDF 저장</i></span></button>
-    <button type="button" class="tpi" id="btnRbkw" aria-pressed="true"><span class="tpic">🟦</span><span class="tptx"><b>회독 핵심어 파란 밑줄</b><i>숫자·주체·결론 서술어 자동 강조</i></span></button>
     <button type="button" class="tpi" id="btnTermDot" aria-pressed="true"><span class="tpic">💬</span><span class="tptx"><b>용어 뜻풀이 점선</b><i>점선 단어를 누르면 뜻풀이 팝업</i></span></button>
     <div class="tpdiv"></div>
     <a class="tpi hi" href="pareto.html"><span class="tpic">🏆</span><span class="tptx"><b>상위 20% 파레토</b><i>출제 빈도 상위 20% 단원·키워드·숫자 압축</i></span></a>
@@ -1362,7 +1380,7 @@ html.termoff .cb4w{border-bottom-color:transparent;cursor:auto}        /* [도�
     <a class="tpi" href="mindmap.html"><span class="tpic">🧠</span><span class="tptx"><b>마인드맵</b><i>5과목 뼈대 목차 60장</i></span></a>
     <button type="button" class="tpi trapmenu" id="btnTrapDrill"><span class="tpic">⚡</span><span class="tptx"><b>함정 숫자·주체 1분 훈련</b><i>날짜·금액·비율·주체를 O/X로 10문항 스피드 판별</i></span></button>
     <button type="button" class="tpi t123menu" id="btnT123Case"><span class="tpic">⚖️</span><span class="tptx"><b>판례 결론 훈련</b><i>유효·무효·대항·취소 — 판례 요지 한 줄로 결론을 찍습니다</i></span></button>
-    <a class="tpi" href="export-notes.html"><span class="tpic">🖨️</span><span class="tptx"><b>5과목 오답 노트</b><i>전과목 오답을 모아 A4 인쇄·PDF 저장</i></span></a>
+    <a class="tpi" href="export-notes.html"><span class="tpic">🖨️</span><span class="tptx"><b>5과목 오답·형광펜</b><i>전과목 오답·형광펜 모아 A4 인쇄·PDF 저장</i></span></a>
   </div>
   <div class="tpf">메뉴 밖을 누르거나 Esc를 누르면 닫힙니다.</div>
 </div>
@@ -1404,6 +1422,7 @@ html.termoff .cb4w{border-bottom-color:transparent;cursor:auto}        /* [도�
 </aside>
 </div>
 
+<button class="hlfloat" id="hlfloat">🖍️ 칠하기</button>
 <div class="toast" id="toast"></div>
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -1891,12 +1910,44 @@ function renderDaily(){
     + (n ? `<div class="ts">맞음 ${m} · 정답률 ${Math.round(m/n*100)}%</div>` : '');
 }
 
-/* ── [2026-12-26] 형광펜 기능 제거 ─────────────────────────────────────
-   화면·버튼·선택 이벤트는 없앴다. 기존 localStorage(_highlights)와 클라우드 문서의 hl 스키마는
-   그대로 읽고 병합만 한다(데이터 유실 없음 · 화면에는 칠하지 않음). */
+/* ── 형광펜 ───────────────────────────────────────────────────────── */
 const LSH = LS + '_highlights';
+let hlOn = !!readJSON(LS + '_hlon', false);
 let HLS = readJSON(LSH, {});
 if (!HLS || typeof HLS !== 'object' || Array.isArray(HLS)) HLS = {};
+let lastPaint = 0;
+/* ── 형광펜 모드 자동 해제 ──────────────────────────────────────────────
+   문제를 넘기거나 단원·보기 필터로 목록을 다시 짜면 형광펜 모드는 저절로 꺼진다.
+   (켜 둔 채로 다음 문제를 보면 선지가 안 눌려 답을 못 고르는 문제를 막는다) */
+let hlBoot = true;                   // 첫 화면을 그리기 전에는 저장된 형광펜 모드를 건드리지 않는다
+function hlOff(quiet){
+  if (!hlOn) return false;
+  if (hlBoot) return false;
+  hlOn = false;
+  writeJSON(LS + '_hlon', false);
+  document.body.classList.remove('hlmode');
+  const bh = document.getElementById('btnHL');
+  if (bh) bh.classList.remove('on');
+  const bh2 = document.getElementById('btnReadHL');
+  if (bh2) { bh2.classList.remove('on'); bh2.setAttribute('aria-pressed', 'false'); }
+  hideFloat();
+  lastValidHL = null;
+  try { const s = window.getSelection(); if (s && s.removeAllRanges) s.removeAllRanges(); } catch (e) {}
+  if (!quiet) toast('🖍️ 형광펜 모드를 껐습니다.', 1500);
+  return true;
+}
+/* 형광펜 모드가 켜진 채 선지를 눌렀을 때 — 왜 답이 안 골라지는지 알려 준다 */
+function hlWarn(){
+  toast('🖍️ 형광펜 모드가 켜져 있어요. 위 형광펜 버튼을 눌러 끄고 답을 고르세요.', 2200);
+}
+let lastValidHL = null;              // 마지막으로 유효했던 선택 범위(터치에서 선택이 풀려도 남겨 둔다)
+let lastApplyTs = 0;                 // touchend·click 중복 실행 방지
+
+function hlStore(id){
+  const s = HLS[id];
+  return (s && typeof s === 'object' && !Array.isArray(s)) ? s : {};
+}
+function hlSave(){ writeJSON(LSH, HLS); }
 function mergeHL(arr0){
   const a = (arr0 || []).map(r => [Math.max(0, Math.round(Number(r[0]))), Math.max(0, Math.round(Number(r[1])))])
     .filter(r => isFinite(r[0]) && isFinite(r[1]) && r[1] > r[0])
@@ -1908,6 +1959,191 @@ function mergeHL(arr0){
     else out.push([r[0], r[1]]);
   });
   return out;
+}
+function locateText(root, offset){
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  let acc = 0, n;
+  while ((n = w.nextNode())) {
+    const len = n.nodeValue.length;
+    if (offset <= acc + len) return {node: n, off: Math.max(0, offset - acc)};
+    acc += len;
+  }
+  return null;
+}
+function unwrapMarks(zone){
+  [].slice.call(zone.querySelectorAll('mark.user-hl')).forEach(m => {
+    const p = m.parentNode;
+    while (m.firstChild) p.insertBefore(m.firstChild, m);
+    p.removeChild(m);
+  });
+  zone.normalize();
+}
+function paintZone(zone, ranges){
+  unwrapMarks(zone);
+  const len = zone.textContent.length;
+  const rs = mergeHL(ranges).map(r => [r[0], Math.min(r[1], len)]).filter(r => r[0] < len && r[1] > r[0]);
+  for (let i = rs.length - 1; i >= 0; i--) {
+    const s = rs[i][0], e = rs[i][1];
+    const a = locateText(zone, s), b = locateText(zone, e);
+    if (!a || !b) continue;
+    const rg = document.createRange();
+    try { rg.setStart(a.node, a.off); rg.setEnd(b.node, b.off); } catch (err) { continue; }
+    const mk = document.createElement('mark');
+    mk.className = 'user-hl';
+    mk.dataset.range = s + '-' + e;
+    try { rg.surroundContents(mk); }
+    catch (err) {
+      try { const frag = rg.extractContents(); mk.appendChild(frag); rg.insertNode(mk); } catch (err2) {}
+    }
+  }
+}
+function paintAllHL(){
+  const q = list[cur]; if (!q) return;
+  const store = hlStore(q.id);
+  [].slice.call(document.querySelectorAll('#card [data-hl]')).forEach(z => {
+    paintZone(z, store[z.dataset.hl] || []);
+  });
+}
+/* 🖍️ 이 구역이 어느 문제의 것인지 — 회독 모드 카드(.rcard[data-qid])면 그 문제 id, 1문제 화면이면 '' */
+function hlQidOf(zone){
+  const rc = (zone && zone.closest) ? zone.closest('#card .rcard[data-qid]') : null;
+  return rc ? String(rc.dataset.qid || '') : '';
+}
+/* 형광펜 구역 찾기 — qid가 있으면 그 문제 카드 안에서만 찾는다(회독 모드에서 엉뚱한 카드에 칠하지 않게) */
+function hlZoneFor(key, qid){
+  if (qid) {
+    const cards = document.querySelectorAll('#card .rcard[data-qid]');
+    for (let i = 0; i < cards.length; i++) {
+      if (cards[i].dataset.qid === qid) return cards[i].querySelector('[data-hl="' + key + '"]');
+    }
+    return null;
+  }
+  return document.querySelector('#card [data-hl="' + key + '"]');
+}
+function hlTargetId(qid){ return qid || (list[cur] || {}).id || ''; }
+function repaintKey(key, qid){
+  const id = hlTargetId(qid); if (!id) return;
+  const z = hlZoneFor(key, qid);
+  if (z) paintZone(z, hlStore(id)[key] || []);
+}
+function addRange(key, s, e, qid){
+  const id = hlTargetId(qid);
+  if (!id || !key || e <= s) return;
+  const store = HLS[id] || (HLS[id] = {});
+  store[key] = mergeHL((store[key] || []).concat([[s, e]]));
+  hlSave(); lastPaint = Date.now(); repaintKey(key, qid);
+}
+function dropRange(key, s, e, qid){
+  const id = hlTargetId(qid); if (!id) return;
+  const store = HLS[id];
+  if (!store || !store[key]) return;
+  store[key] = mergeHL(store[key]).filter(r => !(r[0] === s && r[1] === e));
+  if (!store[key].length) delete store[key];
+  if (!Object.keys(store).length) delete HLS[id];
+  hlSave(); lastPaint = Date.now(); repaintKey(key, qid);
+  toast('형광펜을 지웠습니다.', 1000);
+}
+function clearKey(key, qid){
+  const id = hlTargetId(qid); if (!id) return;
+  const store = HLS[id];
+  if (!store || !store[key]) return;
+  delete store[key];
+  if (!Object.keys(store).length) delete HLS[id];
+  hlSave(); lastPaint = Date.now(); repaintKey(key, qid);
+  toast('형광펜을 지웠습니다.', 1000);
+}
+function toggleLine(key, qid){
+  const id = hlTargetId(qid); if (!id) return;
+  const z = hlZoneFor(key, qid);
+  if (!z) return;
+  const len = z.textContent.length;
+  if (!len) return;
+  const cur0 = mergeHL(hlStore(id)[key] || []);
+  const full = cur0.length === 1 && cur0[0][0] === 0 && cur0[0][1] >= len;
+  if (full) clearKey(key, qid);
+  else { addRange(key, 0, len, qid); toast('한 줄 전체를 칠했습니다.', 1100); }
+}
+function hlZoneOf(node){
+  const el = node && (node.nodeType === 1 ? node : node.parentElement);
+  return (el && el.closest) ? el.closest('#card [data-hl]') : null;
+}
+function textOffsetIn(zone, node, off){
+  if (!zone.contains(node)) return null;
+  const pre = document.createRange();
+  pre.selectNodeContents(zone);
+  try { pre.setEnd(node, off); } catch (err) { return null; }
+  return pre.toString().length;
+}
+function hlSelection(){
+  const sel = window.getSelection();
+  if (!sel || !sel.rangeCount || sel.isCollapsed) return null;
+  const r = sel.getRangeAt(0);
+  const z1 = hlZoneOf(r.startContainer), z2 = hlZoneOf(r.endContainer);
+  if (!z1 || z1 !== z2) return null;
+  const txt = z1.textContent;
+  let s = textOffsetIn(z1, r.startContainer, r.startOffset);
+  let e = textOffsetIn(z1, r.endContainer, r.endOffset);
+  if (s == null || e == null) return null;
+  while (s < e && /\s/.test(txt.charAt(s))) s++;
+  while (e > s && /\s/.test(txt.charAt(e - 1))) e--;
+  if (e <= s) return null;
+  return {key: z1.dataset.hl, start: s, end: e, qid: hlQidOf(z1)};
+}
+function hideFloat(){
+  const f = document.getElementById('hlfloat');
+  if (f) f.classList.remove('show');
+}
+function updateFloat(){
+  const f = document.getElementById('hlfloat');
+  if (!f) return;
+  if (!hlOn) { hideFloat(); return; }
+  const hit = hlSelection();
+  if (!hit) { hideFloat(); return; }
+  lastValidHL = hit;                                 // 선택이 풀리기 전에 범위를 기억해 둔다
+  const sel = window.getSelection();
+  const rect = sel.getRangeAt(0).getBoundingClientRect();
+  f.classList.add('show');
+  const w = f.offsetWidth || 130, h = f.offsetHeight || 42;
+  let left = rect.left + rect.width / 2 - w / 2;
+  left = Math.max(8, Math.min(window.innerWidth - w - 8, left));
+  let top = rect.bottom + 10;
+  if (top + h > window.innerHeight - 8) top = Math.max(8, rect.top - h - 10);
+  f.style.left = left + 'px';
+  f.style.top = top + 'px';
+}
+function applyHLSelection(){
+  const hit = hlSelection() || lastValidHL;          // 터치에서 선택이 풀렸으면 마지막 유효 선택을 쓴다
+  if (!hit) return false;
+  lastValidHL = null;
+  const sel = window.getSelection();
+  if (sel) sel.removeAllRanges();                    // DOM을 바꾸기 전에 선택부터 풀어야 끊기지 않는다
+  addRange(hit.key, hit.start, hit.end, hit.qid);
+  hideFloat();
+  return true;
+}
+/* 🖍️ 칠하기 버튼 처리 — touchend 와 click 이 겹쳐도 한 번만 실행한다 */
+function tryApplyHL(){
+  const hit = hlSelection() || lastValidHL;
+  if (!hit) return false;
+  if (!hlZoneFor(hit.key, hit.qid)) { lastValidHL = null; return false; }
+  const now = Date.now();
+  if (now - lastApplyTs < 400) return false;
+  lastApplyTs = now;
+  return applyHLSelection();
+}
+function onCardClick(e){
+  if (!hlOn) return;
+  if (Date.now() - lastPaint < 350) return;
+  const t = e.target;
+  const mk = (t && t.closest) ? t.closest('mark.user-hl') : null;
+  if (mk) {
+    const z = mk.closest('[data-hl]');
+    const dr = String(mk.dataset.range || '').split('-');
+    if (z && dr.length === 2) dropRange(z.dataset.hl, Number(dr[0]), Number(dr[1]), hlQidOf(z));
+    e.preventDefault(); e.stopPropagation();
+    return;
+  }
+  /* 단순 클릭·탭으로는 칠하지 않는다 — 글자를 드래그해 선택한 범위만 형광펜이 적용된다 */
 }
 
 /* ── 선택·필터 ─────────────────────────────────────────────────────── */
@@ -2000,6 +2236,7 @@ function buildSelectors(){
 }
 
 function rebuild(){
+  if (!readMode) hlOff();          /* 회독 모드에서는 형광펜 모드를 끄지 않고 이어 쓴다 */
   list = DATA.filter(q => baseFilter(q) && matchView(q));
   if (state.view === 'rev') list = list.slice().sort((a, b) => (((srsOf(a.id) || {}).due || 0) - ((srsOf(b.id) || {}).due || 0)));   /* 🔁 도래가 오래된 문항부터 */
   cur = Math.min(state.idx || 0, Math.max(0, list.length - 1));
@@ -2185,6 +2422,7 @@ document.addEventListener('click', function(e){
   e.preventDefault();
 });
 function render(){
+  lastValidHL = null;                                // 화면이 바뀌면 이전 선택 범위는 버린다
   const card = document.getElementById('card');
   card.classList.remove('plain');
   const q = list[cur];
@@ -2310,6 +2548,7 @@ function render(){
         <div class="stem hlz" data-hl="stem">${q.stemBr ? esc(q.stem).replace(/○/g, '<br>○') : esc(q.stem)}</div>
       </div>
       <div class="qtools">
+        <button class="hlbtn ${hlOn ? 'on' : ''}" id="btnHL" title="형광펜 모드 켜기/끄기">🖍️ 형광펜</button>
         <button class="star ${isM ? 'on' : ''}" id="btnStar" title="${isM ? '핀 마킹 끄기' : '이 문제에 핀 꽂기'}" aria-label="핀 마킹">📌</button>
       </div>
     </div>
@@ -2324,6 +2563,7 @@ function render(){
 
   card.querySelectorAll('.opt').forEach(el => {
     el.onclick = () => {
+      if (hlOn) { hlWarn(); return; }
       if (state.view !== 'rev' && state.graded[q.id] !== undefined && state.graded[q.id] !== null) return;
       const n = el.dataset.opt;
       const c = q.choices.find(x => x.n === n);
@@ -2375,8 +2615,21 @@ function render(){
     delete state.answers[q.id];
     save(); render(); renderGrid(); renderScore();
   };
+  const bh = document.getElementById('btnHL');
+  if (bh) bh.onclick = () => {
+    hlOn = !hlOn;
+    writeJSON(LS + '_hlon', hlOn);
+    document.body.classList.toggle('hlmode', hlOn);
+    bh.classList.toggle('on', hlOn);
+    if (!hlOn) hideFloat();
+    syncHLBtn();
+    toast(hlOn
+      ? '형광펜 모드 — 글자를 드래그해 선택하세요. 칠한 곳을 누르면 지워집니다.'
+      : '형광펜 모드를 껐습니다. (칠한 표시는 그대로 남습니다)', hlOn ? 2800 : 1600);
+  };
   document.getElementById('btnPrev').onclick = () => go(-1);
   document.getElementById('btnNext').onclick = () => go(1);
+  paintAllHL();
   updateProgress();
 }
 
@@ -2386,6 +2639,23 @@ function render(){
    · 선지를 눌러도 채점·오답·형광펜·동기화 기록이 절대 바뀌지 않는다(누를 곳이 없다).
    · 회독 중 단원·필터를 바꾸면 그 조건의 문제로 바로 다시 그린다.
    · 끄면 원래 1문제씩 푸는 화면(render)으로 돌아가고 보던 문제 번호(cur)와 기록은 그대로다. */
+/* 🖍️ 형광펜 모드 켜기/끄기 — 1문제 화면의 문제 옆 버튼(#btnHL)과 회독 모드 버튼(#btnReadHL)이 같은 상태를 본다 */
+function syncHLBtn(){
+  const b1 = document.getElementById('btnHL');
+  if (b1) b1.classList.toggle('on', !!hlOn);
+  const b2 = document.getElementById('btnReadHL');
+  if (b2) { b2.classList.toggle('on', !!hlOn); b2.setAttribute('aria-pressed', hlOn ? 'true' : 'false'); }
+}
+function toggleHLMode(){
+  hlOn = !hlOn;
+  writeJSON(LS + '_hlon', hlOn);
+  document.body.classList.toggle('hlmode', hlOn);
+  if (!hlOn) hideFloat();
+  syncHLBtn();
+  toast(hlOn
+      ? '형광펜 모드 — 글자를 드래그해 선택하세요. 칠한 곳을 누르면 지워집니다.'
+      : '형광펜 모드를 껐습니다. (칠한 표시는 그대로 남습니다)', hlOn ? 2800 : 1600);
+}
 function syncReadBtn(){
   const b = document.getElementById('btnRead');
   if (!b) return;
@@ -2590,34 +2860,29 @@ function readJumpTo(qi){
   renderGrid(); readPaintGrid();
   try { closeDrawer(); } catch(e){}
 }
-/* 정답 안내 줄 — 선지형은 정답 기호와 그 지문, 빈칸형은 정답 단어 */
-/* ═══ [2026-12-20] 📖 회독 모드 — 바뀌기 쉬운 핵심 요소 은은한 강조 + 과목별 1줄 공략 ═══
-   · 숫자·기간·금액·비율, 주체/기관, 할 수 있다/없다, 하여야 한다, 이내/이상/이하/초과/미만, 유효/무효만
-     <span class="rbkw">로 감싼다. 글자는 한 글자도 바꾸지 않아 형광펜 오프셋·드래그·저장·지우기가 그대로다. */
-var READ_STRAT = '📌 조문·판례 결론(유효/무효·있다/없다) 지문 단위 확인 · 1분 컷';
-var RB_KW_RE = /(?:할\s*수\s*(?:있다|없다|있으며|없으며|있고|없고|있습니다|없습니다|있는|없는)|하여야\s*(?:한다|하며|하고|합니다|할|하는)|해야\s*(?:한다|하며|하고|합니다)|이내|이상|이하|초과|미만|유효|무효|국토교통부장관|행정안전부장관|법무부장관|보건복지부장관|교육부장관|산업통상자원부장관|기획재정부장관|환경부장관|고용노동부장관|시·도지사|시·군·구청장|시장·군수·구청장|시장·군수|특별시장|광역시장|도지사|구청장|군수|관리사무소장|입주자대표회의|소방서장|소방본부장|행정청|지방자치단체|중앙행정기관|법원|교육감|감사원|헌법재판소|소유자|점유자|임차인|임대인|세대주|입주민|입주자|관리인|사업자|시공자|도급인|수급인|감리자|설계자|건축주|대표자|이해관계인|권리자|의무자|(?:제\s*)?\d+(?:[.,]\d+)?\s*(?:개월|시간|개소|만원|천원|억원|퍼센트|세대|회차|주일|개년|분의|㎡|m²|㎥|m³|mm|cm|km|kg|kW|kw|Hz|년|월|일|분|초|주|회|차|층|개|명|인|호|세|점|배|%|원|조|항|목|m|L|ℓ|도|톤|실|동|g|t))/g;
-function rbKw(text){
-  var str = String(text == null ? '' : text);
-  if (!str) return '';
-  RB_KW_RE.lastIndex = 0;
-  var out = '', last = 0, m, guard = 0;
-  while ((m = RB_KW_RE.exec(str)) && guard++ < 600){
-    if (!m[0]) { RB_KW_RE.lastIndex++; continue; }
-    out += esc(str.slice(last, m.index)) + '<span class="rbkw">' + esc(m[0]) + '</span>';
-    last = m.index + m[0].length;
+/* 저장된 형광펜을 회독 카드에도 그대로 칠한다 — 카드마다 그 문제(q.id)의 기록만 쓴다 */
+function paintReadHL(cards0){
+  const cards = cards0 || document.querySelectorAll('#card .rcard');
+  for (let i = 0; i < cards.length; i++) {
+    const rc = cards[i];
+    const store = hlStore(rc.dataset.qid);
+    const ks = Object.keys(store);
+    for (let j = 0; j < ks.length; j++) {
+      const z = rc.querySelector('[data-hl="' + ks[j] + '"]');
+      if (z) paintZone(z, store[ks[j]] || []);
+    }
   }
-  if (!last) return esc(str);
-  return out + esc(str.slice(last));
 }
+/* 정답 안내 줄 — 선지형은 정답 기호와 그 지문, 빈칸형은 정답 단어 */
+var READ_STRAT = '📌 조문·판례 결론(유효/무효·있다/없다) 지문 단위 확인 · 1분 컷';
 function readAnsLine(q){
   if (q.short) {
     const v = (q.blanks || []).map(blankMain).join(' / ');
     return '<div class="rans"><span class="lab">정답</span><span class="val">' + esc(v || '—') + '</span></div>';
   }
   if (q.noAns) return '<div class="rans warn"><span class="lab">정답</span><span class="val">현행 기준 정답 없음</span></div>';
-  const c = (q.choices || []).filter(x => x.ans)[0];
-  if (c) return '<div class="rans"><span class="lab">정답</span><span class="val">' + esc(c.n) +
-    '</span><span class="tx hlz" data-hl="ansline">' + rbKw(c.text) + '</span></div>';
+  const cs = (q.choices || []).filter(x => x.ans);
+  if (cs.length) return '<div class="rans"><span class="lab">정답</span><span class="val">' + esc(cs.map(x => x.n).join('·')) + '</span></div>';
   return q.ansText ? '<div class="rans"><span class="lab">정답</span><span class="val">' + esc(q.ansText) + '</span></div>' : '';
 }
 /* 해설 묶음 — 풀이 화면(render)의 해설과 같은 순서·같은 형광펜 키를 쓴다 */
@@ -2684,7 +2949,7 @@ function readCardOf(q, i){
   if (q.bogi && q.bogi.length) {
     const items = q.bogi.map((p, bi) => {
       const k = p.mk ? '<span class="k">' + esc(p.mk) + '</span>' : '';
-      return '<div class="bi">' + k + '<span class="hlz" data-hl="bogi-' + bi + '">' + rbKw(p.tx) + '</span></div>';
+      return '<div class="bi">' + k + '<span class="hlz" data-hl="bogi-' + bi + '">' + esc(p.tx) + '</span></div>';
     }).join('');
     bogi = '<div class="bogi ' + (q.letters ? '' : 'law') + '">' + items + '</div>';
   } else if ((q.choices || []).length && !(q.tables || []).length && !q.img &&
@@ -2698,7 +2963,7 @@ function readCardOf(q, i){
       const cls = 'opt' + (c.ans ? ' correct' : '');
       const tag = c.ans ? '<span class="tag">정답</span>' : '';
       return '<div class="' + cls + '"><span class="num">' + c.n +
-        '</span><span class="txt hlz" data-hl="opt-' + ci + '">' + rbKw(c.text) + '</span>' + tag + '</div>';
+        '</span><span class="txt hlz" data-hl="opt-' + ci + '">' + esc(c.text) + '</span>' + tag + '</div>';
     }).join('') + '</div>';
   } else if (q.short) {
     opts = '<div class="shortbox">' + (q.blanks || ['']).map((b, bi) =>
@@ -2710,7 +2975,7 @@ function readCardOf(q, i){
     '<div class="rhead"><div class="rno">' + (i + 1) + '.</div><div class="rmeta">' + badges + '</div></div>' +
     '<div class="rstrat" role="note">' + READ_STRAT + '</div>' +
     '<div class="stem hlz" data-hl="stem">' +
-      (q.stemBr ? rbKw(q.stem).replace(/○/g, '<br>○') : rbKw(q.stem)) + '</div>' +
+      (q.stemBr ? esc(q.stem).replace(/○/g, '<br>○') : esc(q.stem)) + '</div>' +
     intro + bogi + tables + img + opts +
     (q.diff === '상' ? '<div class="sang-tip">💣 <b>[킬러 PASS]</b> 70점 목표면 시간 아껴 과감히 넘겨도 되는 고난이도 문제입니다.</div>' : '') +
     readAnsLine(q) + readExp(q) +
@@ -2747,6 +3012,7 @@ function readAppendMore(one){
   else c.appendChild(frag);
   readWinE = e;
   if (readWinE >= list.length && more && more.parentNode) more.parentNode.removeChild(more);
+  try { const ncs = []; for (let k = s; k < e; k++) { const el = c.querySelector('.rcard[data-i="' + k + '"]'); if (el) ncs.push(el); } paintReadHL(ncs); } catch(err){}
   try { if (window.CBT4 && typeof CBT4.decorate === 'function') CBT4.decorate(); } catch(err){}
   return true;
 }
@@ -2761,6 +3027,7 @@ function readPrependMore(){
   readWinS = s;
   const anchor = c.querySelector('.rcard[data-i="' + e + '"]');
   if (anchor) { const d = anchor.getBoundingClientRect().top - top0; if (Math.abs(d) > 1) window.scrollBy(0, d); }
+  try { const ncs = []; for (let k = s; k < e; k++) { const el = c.querySelector('.rcard[data-i="' + k + '"]'); if (el) ncs.push(el); } paintReadHL(ncs); } catch(err){}
   try { if (window.CBT4 && typeof CBT4.decorate === 'function') CBT4.decorate(); } catch(err){}
   return true;
 }
@@ -2775,6 +3042,7 @@ function readEnsure(i){
   c.innerHTML = readWinHtml(s, e) + readMoreHtml() + readNavHtml();
   readWinS = s; readWinE = e;
   bindReadMore(); bindReadNav();
+  paintReadHL();
   try { if (window.CBT4 && typeof CBT4.decorate === 'function') CBT4.decorate(); } catch(err){}
   return true;
 }
@@ -2807,6 +3075,7 @@ function readHookedScroll(){
 }
 /* 회독 화면 — 처음에는 읽던 자리 주변 READ_BATCH문항만 그린다 */
 function renderRead(){
+  lastValidHL = null;
   const card = document.getElementById('card');
   card.classList.add('plain');
   const sig = readSig(), readLastSig0 = readLastSig;
@@ -2841,6 +3110,7 @@ function renderRead(){
   card.innerHTML = readWinHtml(s, e) + readMoreHtml() + readNavHtml();
   readWinS = s; readWinE = e;
   bindReadMore(); bindReadNav();
+  paintReadHL();
   readLastSig = sig;
   readHookedScroll();
   try { if (window.CBT4 && typeof CBT4.decorate === 'function') CBT4.decorate(); } catch(err){}
@@ -2864,8 +3134,11 @@ function toggleRead(){
   writeJSON(LSR, readMode);                        /* 켠 채로 닫아도 다음에 회독 모드로 열린다 */
   readLastSig = '';
   document.body.classList.toggle('readmode', readMode);
+  if (!readMode && hlOn) hlOff(true);              /* 회독 모드를 끄면 형광펜 모드도 함께 끈다(선지 오클릭 방지) */
+  syncHLBtn();
   if (readMode) {
     try { const s = window.getSelection(); if (s && s.removeAllRanges) s.removeAllRanges(); } catch (e) {}
+    hideFloat();
     list = DATA.filter(q => baseFilter(q) && matchView(q));
     const idx = Math.max(0, state.idx || 0);
     cur = list.length ? Math.min(idx, list.length - 1) : 0;
@@ -3022,6 +3295,7 @@ function go(d){
   if (state.view === 'fp') return;   // 목록 화면에서는 문항 이동 없음
   const n = cur + d;
   if (n >= 0 && n < list.length) {
+    hlOff();
     cur = n; state.idx = n; save(); render();
     window.scrollTo({top: 0, behavior: 'smooth'});
     return;
@@ -3087,6 +3361,7 @@ function renderGrid(){
         return;
       }
       if (state.view === 'fp') { closeDrawer(); focusQuestion((list[qi] || {}).id); return; }
+      hlOff();
       cur = qi; state.idx = cur; save(); render(); renderGrid(); closeDrawer();
     };
   });
@@ -3125,17 +3400,52 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') go(1);
   else if (e.key === 'ArrowLeft') go(-1);
   else if (/^[1-5]$/.test(e.key)) {
+    if (hlOn) { hlWarn(); return; }
     const el = document.querySelectorAll('.opt')[+e.key - 1];
     if (el) el.click();
   }
 });
 document.getElementById('btnRead').onclick = toggleRead;
+const _brh = document.getElementById('btnReadHL'); if (_brh) _brh.onclick = toggleHLMode;
 document.getElementById('btnReload').onclick = () => { location.reload(); };
 document.getElementById('btnList').onclick = () => {
   const d = document.querySelector('.drawer');
   if (d.classList.contains('open')) closeDrawer(); else openDrawer();
 };
 document.getElementById('btnClose').onclick = closeDrawer;
+
+document.getElementById('card').addEventListener('click', onCardClick);
+/* 터치에서는 click 이 오지 않는 경우가 있어, 칠해 둔 형광펜 탭 지우기를 touchend 에서도 받는다 */
+document.getElementById('card').addEventListener('touchend', e => {
+  if (!hlOn) return;
+  const sel = window.getSelection();
+  if (sel && !sel.isCollapsed) return;               // 글자를 선택하는 중이면 지우지 않는다
+  if (Date.now() - lastPaint < 400) return;          // 방금 칠한 직후의 탭은 무시
+  const t = e.target;
+  const mk = (t && t.closest) ? t.closest('mark.user-hl') : null;
+  if (!mk) return;
+  const z = mk.closest('[data-hl]');
+  const dr = String(mk.dataset.range || '').split('-');
+  if (z && dr.length === 2) dropRange(z.dataset.hl, Number(dr[0]), Number(dr[1]), hlQidOf(z));
+}, {passive: true});
+const hf = document.getElementById('hlfloat');
+if (hf) {
+  /* 안드로이드 태블릿: touchstart 기본동작을 막으면 click 자체가 오지 않는다.
+     → 기본동작은 막아 '선택이 풀리는 것'만 막고, 칠하기는 touchend·click 양쪽에서 한 번만 실행한다. */
+  hf.addEventListener('mousedown', e => e.preventDefault());
+  hf.addEventListener('touchstart', e => { if (e.cancelable) e.preventDefault(); }, {passive: false});
+  hf.addEventListener('touchend', e => { if (e.cancelable) e.preventDefault(); tryApplyHL(); }, {passive: false});
+  hf.addEventListener('click', e => { e.preventDefault(); tryApplyHL(); });
+}
+let lastPointer = 'mouse';
+document.addEventListener('pointerdown', e => { lastPointer = e.pointerType || 'mouse'; }, true);
+document.addEventListener('mouseup', () => {
+  if (!hlOn || lastPointer !== 'mouse') return;
+  setTimeout(() => { applyHLSelection(); }, 0);
+}, true);
+document.addEventListener('touchend', () => { if (hlOn) setTimeout(updateFloat, 30); }, true);
+document.addEventListener('selectionchange', () => { if (hlOn) setTimeout(updateFloat, 120); });
+document.body.classList.toggle('hlmode', hlOn);
 
 (function starCSS(){
   if (document.getElementById('starCSS')) return;
@@ -3149,10 +3459,12 @@ document.getElementById('btnClose').onclick = closeDrawer;
 })();
 buildSelectors();
 rebuild();
+hlBoot = false;                                  // 첫 화면 완료 — 이후부터는 문제 이동·필터 변경 때 형광펜 자동 해제
 
 /* 📖 회독 모드로 닫았으면 — 다시 열 때 회독 모드 그대로, 읽던 문제 자리로 복원한다 */
 if (readMode) {
   document.body.classList.add('readmode');       /* 회독 모드에서도 형광펜 모드는 그대로 살린다 */
+  syncHLBtn();
   syncReadBtn();
   lockReadScroll(900);
   restoreReadPos();
@@ -4443,6 +4755,7 @@ function startExam(round){
     document.body.classList.remove('readmode');
     if (typeof syncReadBtn === 'function') syncReadBtn();
   }
+  if (hlOn) hlOff(true);
   try { closeDrawer(); } catch (e){}
 
   var pool = shuffle(examPool().slice());
@@ -4796,6 +5109,7 @@ function exitExam(quiet){
   if (EX.prevRead){
     readMode = true; writeJSON(LSR, true);
     document.body.classList.add('readmode');
+    hlOff(true);
     if (typeof syncReadBtn === 'function') syncReadBtn();
   }
   buildSelectors();
@@ -6262,7 +6576,7 @@ else wire();
   }
   function data() { return safe(function () { return DATA; }, []) || []; }
   function toast0(msg, ms) { try { toast(msg, ms); } catch (e) {} }
-  function hlOnNow() { return false; }   /* [2026-12-26] 형광펜 기능 제거 */
+  function hlOnNow() { return D.body.classList.contains('hlmode'); }
 
   /* ══════════════════════════════════════════════════════════════════════
      해설 구분점 줄넘김 — '공통)' '※' '▶' '[핵심]' 등이 앞 문장에 붙은 곳
@@ -7287,9 +7601,9 @@ else wire();
 </script>
 
 <script>
-/* ═══ [2026-12-25] [도구 ▾] 표시 토글 — 회독 핵심어 파란 밑줄 · 용어 뜻풀이 점선 ═══
-   · html 클래스(rbkwoff·termoff)로 숨기고, localStorage 'cbt_rbkw'·'cbt_termdot'(0=숨김)에 저장한다.
-   · 글자·DOM 구조는 그대로라 형광펜 위치·학습 기록에는 손대지 않는다. */
+/* ═══ [2026-12-25] [도구 ▾] 표시 토글 — 용어 뜻풀이 점선 ═══
+   · html 클래스(termoff)로 숨기고, localStorage 'cbt_termdot'(0=숨김)에 저장한다.
+   · 글자·DOM 구조는 그대로라 학습 기록에는 손대지 않는다. */
 (function(){
   var D = document, H = D.documentElement;
   function read(key){ try { return localStorage.getItem(key) !== '0'; } catch(e){ return true; } }
@@ -7298,18 +7612,11 @@ else wire();
     H.classList.toggle(cls, !v);
   }
   function sync(){
-    var rb = D.getElementById('btnRbkw'), td = D.getElementById('btnTermDot');
-    var rv = read('cbt_rbkw'), tv = read('cbt_termdot');
-    if (rb){ rb.classList.toggle('on', rv); rb.setAttribute('aria-pressed', rv ? 'true' : 'false');
-      var rbB = rb.querySelector('b'); if (rbB) rbB.textContent = '회독 핵심어 파란 밑줄' + (rv ? ' ✓' : ''); }
+    var td = D.getElementById('btnTermDot');
+    var tv = read('cbt_termdot');
     if (td){ td.classList.toggle('on', tv); td.setAttribute('aria-pressed', tv ? 'true' : 'false');
       var tdB = td.querySelector('b'); if (tdB) tdB.textContent = '용어 뜻풀이 점선' + (tv ? ' ✓' : ''); }
   }
-  var rb = D.getElementById('btnRbkw');
-  if (rb) rb.addEventListener('click', function(){
-    var v = !read('cbt_rbkw'); write('cbt_rbkw', 'rbkwoff', v); sync();
-    try { toast('회독 핵심어 파란 밑줄을 ' + (v ? '표시합니다.' : '숨겼습니다.'), 1800); } catch(e){}
-  });
   var td = D.getElementById('btnTermDot');
   if (td) td.addEventListener('click', function(){
     var v = !read('cbt_termdot'); write('cbt_termdot', 'termoff', v); sync();
