@@ -409,6 +409,7 @@ body.readmode .progtxt{font-size:11.5px}
 .rans .tx{font-weight:600;color:#175233;font-size:17px;flex:1 1 100%;line-height:1.5}
 .rans.warn{border-color:#ecd9a3;background:#fff7e0;color:#8a6100}
 .rans.warn .lab{background:#8a6100}
+.opts>.rans{margin:0;align-items:center}
 .rcard .exp{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 @media (max-width:768px){
   .rcard .rno{font-size:15px}
@@ -761,12 +762,10 @@ body.pdfopen .pdfview{display:block;position:fixed;inset:0;z-index:70;background
 }
 
 
-/* ═══ [2026-11-29 통일] ① 회차 배지 난이도 색 ② 상 문제 킬러 PASS 문구 ③ 상단 카테고리 배치 ═══ */
+/* ═══ [2026-11-29 통일] ① 회차 배지 난이도 색 ② 상 문제 안내 문구(2026-12-29 삭제) ③ 상단 카테고리 배치 ═══ */
 .b.round.r-ha{background:#d93829;color:#fff}
 .b.round.r-jung{background:#1d63dc;color:#fff}
 .b.round.r-sang{background:transparent;color:#6c7684;border:1px solid #cbd3de}
-.sang-tip{margin:12px 0 4px;padding:10px 13px;border-radius:10px;background:#f8f9fb;border:1.5px dashed #b8c2cf;color:#475467;font-size:13px;line-height:1.45;font-weight:600}
-.sang-tip b{color:#344054}
 /* 상단 카테고리: 1줄 PART(100%) · 2줄 단원(100%) · 3줄 보조 필터(1개면 100%, 2개면 2열 균등) */
 .selrow>.selin.selcat{gap:8px}
 .selrow>.selin.selcat>select{flex:1 1 100%;width:100%;min-width:0;box-sizing:border-box}
@@ -1235,15 +1234,10 @@ body.cb4filter .card{padding-bottom:66px}
   padding:11px 18px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1.3}
 .readmorebtn small{font-weight:700;color:#5b6b80;font-size:12px}
 html.termoff .cb4w{border-bottom-color:transparent;cursor:auto}        /* [도구] 용어 뜻풀이 점선 숨김 */
-/* 📖 회독 모드 — 과목별 1줄 공략 체크 */
-.rcard .rstrat{margin:0 0 9px;border:1px solid #d7e5f5;background:linear-gradient(180deg,#f6faff,#eff6ff);
-  border-radius:9px;padding:6px 10px;font-size:12px;font-weight:800;color:#1a426f;line-height:1.45;
-  word-break:keep-all;overflow-wrap:anywhere}
 /* 🎯 회독 목표 패널 — 30회 시험 대비 안내 줄 */
 .goalbox .gbprep{margin-top:6px;border:1px solid #d5e6fa;background:#eaf3ff;border-radius:8px;
   padding:4px 8px;font-size:11.5px;font-weight:800;color:#14508f;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
 @media (max-width:430px){
-  .rcard .rstrat{font-size:11.5px;padding:5px 8px}
   .goalbox .gbprep{font-size:11px;padding:4px 7px}
 }
 </style>
@@ -2377,7 +2371,6 @@ function render(){
       </div>
     </div>
     ${intro}${bogi}${tables}${img}${opts}
-    ${q.diff === '상' ? '<div class="sang-tip">💣 <b>[킬러 PASS]</b> 70점 목표면 시간 아껴 과감히 넘겨도 되는 고난이도 문제입니다.</div>' : ''}
     <div class="actions">
       <button class="btn" id="btnPrev">← 이전</button>
       <button class="btn" id="btnNext">다음 →</button>
@@ -2707,7 +2700,6 @@ function paintReadHL(cards0){
   }
 }
 /* 정답 안내 줄 — 선지형은 정답 기호와 그 지문, 빈칸형은 정답 단어 */
-var READ_STRAT = '📌 계산은 손풀이 3회+ · 이론은 기출 지문 키워드 암기';
 function readAnsLine(q){
   if (q.short) {
     const v = (q.blanks || []).map(blankMain).join(' / ');
@@ -2788,13 +2780,16 @@ function readCardOf(q, i){
   }
 
   let opts = '';
+  let ansInGrid = false;
   if (q.choices && q.choices.length) {
+    const al = readAnsLine(q);
+    ansInGrid = !!(al && q.choices.length % 2 === 1);   /* 2열 그리드의 빈 칸(⑤ 오른쪽 6번째 칸)에 정답 박스 배치 */
     opts = '<div class="opts">' + q.choices.map((c, ci) => {
       const cls = 'opt' + (c.ans ? ' correct' : '');
       const tag = c.ans ? '<span class="tag">정답</span>' : '';
       return '<div class="' + cls + '"><span class="num">' + c.n +
         '</span><span class="txt hlz" data-hl="opt-' + ci + '">' + esc(c.text) + '</span>' + tag + '</div>';
-    }).join('') + '</div>';
+    }).join('') + (ansInGrid ? al : '') + '</div>';
   } else if (q.short) {
     opts = '<div class="shortbox">' + (q.blanks || ['']).map((b, bi) =>
       '<div class="srow"><span class="lab">' + ((q.blanks || []).length > 1 ? '빈칸 ' + (bi + 1) : '답') +
@@ -2803,12 +2798,10 @@ function readCardOf(q, i){
 
   return '<section class="rcard" id="rq-' + i + '" data-i="' + i + '" data-qid="' + esc(q.id) + '">' +
     '<div class="rhead"><div class="rno">' + (i + 1) + '.</div><div class="rmeta">' + badges + '</div></div>' +
-    '<div class="rstrat" role="note">' + READ_STRAT + '</div>' +
     '<div class="stem hlz" data-hl="stem">' +
       (q.stemBr ? esc(q.stem).replace(/○/g, '<br>○') : esc(q.stem)) + '</div>' +
     intro + bogi + tables + img + opts +
-    (q.diff === '상' ? '<div class="sang-tip">💣 <b>[킬러 PASS]</b> 70점 목표면 시간 아껴 과감히 넘겨도 되는 고난이도 문제입니다.</div>' : '') +
-    readAnsLine(q) + readExp(q) +
+    (ansInGrid ? '' : readAnsLine(q)) + readExp(q) +
   '</section>';
 }
 /* 회독 화면 전체 — list의 모든 문제를 위아래로 이어 붙인다 */
