@@ -468,14 +468,14 @@ body.readmode .progtxt{font-size:11.5px}
 .rcard .opt.correct:hover{background:var(--greenbg);border-color:var(--green)}
 .rcard .opt:not(.correct):hover{background:#fff;border-color:#dbe2ee}
 .rans{margin:14px 0 0;border:1px solid var(--greenline);background:var(--greenbg);border-radius:12px;
-  padding:11px 14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;
+  padding:11px 14px;display:flex;gap:8px;align-items:baseline;flex-wrap:nowrap;white-space:nowrap;
   font-size:18px;font-weight:800;color:var(--green)}
 .rans .lab{flex:0 0 auto;border-radius:7px;background:var(--green);color:#fff;font-size:12.5px;font-weight:800;padding:3px 8px}
-.rans .val{font-size:20px;font-weight:800}
+.rans .val{font-size:20px;font-weight:800;white-space:nowrap;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .rans .tx{font-weight:600;color:#175233;font-size:17px;flex:1 1 100%;line-height:1.5}
 .rans.warn{border-color:#ecd9a3;background:#fff7e0;color:#8a6100}
 .rans.warn .lab{background:#8a6100}
-.opts>.rans{margin:0;align-items:center}
+.opts>.rans{margin:0;align-items:flex-end;align-content:flex-end}
 .rcard .exp{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
 @media (max-width:768px){
   .rcard .rno{font-size:15px}
@@ -3211,6 +3211,20 @@ function readMoreHtml(){
   return '<div class="readmore" id="readMore"><button type="button" class="readmorebtn" id="btnReadMore">' +
     '▼ 다음 ' + Math.min(READ_BATCH, left) + '문항 더 보기 <small>(남은 ' + left + '문항)</small></button></div>';
 }
+/* 📏 정답 박스 한 줄 맞춤(2026-12-31) — 긴 주관식 정답도 줄바꿈 없이 그 칸 최하단 한 줄로: 넘치면 글자만 줄인다 */
+function fitRans(root){
+  var box = root || document;
+  if (!box.querySelectorAll) return;
+  var els = box.querySelectorAll('.rans .val');
+  for (var i = 0; i < els.length; i++){
+    var v = els[i];
+    v.style.fontSize = '';
+    if (v.scrollWidth > v.clientWidth + 0.5){
+      var fs = parseFloat(window.getComputedStyle(v).fontSize) || 15, n = 0;
+      while (v.scrollWidth > v.clientWidth + 0.5 && fs > 9.5 && n < 30){ fs -= 0.5; v.style.fontSize = fs + 'px'; n++; }
+    }
+  }
+}
 function readWinHtml(s, e){
   const out = [];
   for (let k = s; k < e; k++) out.push(readCardOf(list[k], k));
@@ -3229,6 +3243,7 @@ function readAppendMore(one){
   else if (nav) nav.parentNode.insertBefore(frag, nav);
   else c.appendChild(frag);
   readWinE = e;
+  try { fitRans(c); } catch(err){}
   if (readWinE >= list.length && more && more.parentNode) more.parentNode.removeChild(more);
   try { const ncs = []; for (let k = s; k < e; k++) { const el = c.querySelector('.rcard[data-i="' + k + '"]'); if (el) ncs.push(el); } paintReadHL(ncs); } catch(err){}
   try { if (window.CBT4 && typeof CBT4.decorate === 'function') CBT4.decorate(); } catch(err){}
@@ -3242,6 +3257,7 @@ function readPrependMore(){
   const top0 = first ? first.getBoundingClientRect().top : 0;
   if (first) first.insertAdjacentHTML('beforebegin', readWinHtml(s, e));
   else c.insertAdjacentHTML('afterbegin', readWinHtml(s, e));
+  try { fitRans(c); } catch(err){}
   readWinS = s;
   const anchor = c.querySelector('.rcard[data-i="' + e + '"]');
   if (anchor) { const d = anchor.getBoundingClientRect().top - top0; if (Math.abs(d) > 1) window.scrollBy(0, d); }
@@ -3261,6 +3277,7 @@ function readEnsure(i){
   readWinS = s; readWinE = e;
   bindReadMore(); bindReadNav();
   paintReadHL();
+  try { fitRans(c); } catch(err){}
   try { if (window.CBT4 && typeof CBT4.decorate === 'function') CBT4.decorate(); } catch(err){}
   return true;
 }
@@ -3331,6 +3348,7 @@ function renderRead(){
   readWinS = s; readWinE = e;
   bindReadMore(); bindReadNav();
   paintReadHL();
+  try { fitRans(card); } catch(err){}
   readLastSig = sig;
   readHookedScroll();
   try { if (window.CBT4 && typeof CBT4.decorate === 'function') CBT4.decorate(); } catch(err){}
